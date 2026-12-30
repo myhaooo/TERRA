@@ -1282,3 +1282,14 @@ elif card=='T110':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('SAR',1096,'SAR03','NSAR01',10,'A')
+elif card=='T111':
+    national_open('MIN',1096,'MIN01')
+    assert not p.locator('#event-NMIN01-A').count()
+    show('focus')
+    click('#focus-MIN_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('MIN',1096,'MIN01','NMIN01',10,'A')
