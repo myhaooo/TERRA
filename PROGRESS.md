@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T101 · v0.1.100
+# 《泰拉：帝国时代》当前交接 · T102 · v0.1.101
 
-原工程 earth-and-crown。下一项 T102。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T103。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -503,3 +503,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T101 · v0.1.100
 
 通过。VIC 维多利亚 NVIC01–08（覆盖 1029 `NVIC01–04` 与 1096 `NVIC05–08`；接入 `border` `f.foreignContact >= 1` 与 `government` `f.pp >= 12` 及 `N*` 负向 `study`/`tax`/`unrest` 修正）、双图国策/专研/军官/开局驻地（`V1` / `VIC01`）、`SPEC_VIC`（`adjacent_factory`）专长、双图通畅与封路履约及 `domain_ui.py T101`（导出 `VIC-12.json` 与 `VIC-42.json`）通过。定向 24 项（全表 60/60）、原验收 175/175、V8 审阅 10/10（含 `NVIC01-normal` 与 `NVIC05-normal`）、全量 `npm test` 621/621 通过。独立证据见 `evidence/T101-run01/`。下一卡 T102。回退基准：commit `6e9e45f`（T100 v0.1.99）。
+
+## T102 · v0.1.101
+
+通过（M2 里程碑 `T100–T102` 收口）。LEI 莱塔尼亚 `NLEI01–10`（1029 单图事件，`NLEI07.A/B` `capacity` 运量调整按精确时长生效并在到期回合恢复，不重复结算）、双图开局与国策 `LEI_F1..6`/专研 `LEI_T1..2`/军官/开局驻地（`L1` / `LEI01`）、`SPEC_LEI`（`powered_tower`）专长、双图通畅与封路履约及 `domain_ui.py T102`（导出 `LEI-12.json`）通过。定向 29 项（全表 89/89）、原验收 213/213、V8 审阅 11/11（含 `NLEI01-normal`）、全量 `npm test` 650/650 通过。独立证据见 `evidence/T102-run01/`，M2 可试玩包位于 `play/M02_T102/`。下一卡 T103。回退基准：commit `46dda1e`（T101 v0.1.100）。

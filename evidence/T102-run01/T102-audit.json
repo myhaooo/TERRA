@@ -1,0 +1,1296 @@
+[
+  {
+    "id": "NLEI01",
+    "card": "T102",
+    "title": "无声总谱",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L1",
+        "name": "维杜尼亚",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "government",
+      "condition": "可支配政治点至少 12",
+      "check": {
+        "field": "pp",
+        "op": "gte",
+        "value": 12
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "可支配政治点至少 12",
+    "system": "政务/预算",
+    "normalProbePlan": "正常推进至可支配政治点门槛；保留预算和授权记录，不改变量。",
+    "domainReadsRequired": "unreserved political points",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {
+        "startingPP": 50,
+        "note": "政治点余额不等于未预定可支配额度"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI01.A",
+        "text": "留一拍给北地",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "mandate",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NLEI02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI01.B",
+        "text": "按总谱演奏",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "pp",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NLEI02"
+    ],
+    "afterText": "6 回合后，甲案中谈判纪要公开，乙案中使者向议事厅复命。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI02",
+    "card": "T102",
+    "title": "林茨寄存簿",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L2",
+        "name": "林茨",
+        "region": "LEI",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 88,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI02.A",
+        "text": "留给站长",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI02.B",
+        "text": "放进城心",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI03",
+    "card": "T102",
+    "title": "副塔的独奏",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "T3",
+        "name": "萨尔茨堡",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "当地仍有行政或救济组织",
+    "system": "地方治理",
+    "normalProbePlan": "保持本地合法行政/救济组织，核真实开闭状态与权限；仅有城市名不证明组织开门。",
+    "domainReadsRequired": "local administrative or relief organization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI03.A",
+        "text": "继续调试",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NLEI04"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI03.B",
+        "text": "保持民用照明",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NLEI04"
+    ],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI04",
+    "card": "T102",
+    "title": "施彤的税钟",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L7",
+        "name": "施彤",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI04.A",
+        "text": "退回差额",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI04.B",
+        "text": "听任领地裁决",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI05",
+    "card": "T102",
+    "title": "冬灵的七封信",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L11",
+        "name": "沃伦姆德",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        52,
+        84
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI05.A",
+        "text": "开仓轮供",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NLEI06"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI05.B",
+        "text": "资助本地清查",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NLEI06"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI06",
+    "card": "T102",
+    "title": "维谢海姆的午休",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L4",
+        "name": "维谢海姆",
+        "region": "LEI",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        62,
+        94
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI05",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 88,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI06.A",
+        "text": "延长调试",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI06.B",
+        "text": "改付夜班津贴",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI07",
+    "card": "T102",
+    "title": "接驳费",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L29",
+        "name": "韦尔斯",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        72,
+        104
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "NLEI07.A",
+        "text": "豁免器材",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -1,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [
+          "T062"
+        ],
+        "followUpObserve": [
+          "NLEI08"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI07.B",
+        "text": "给全车换一组拖挂",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              2,
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [
+          "T062"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NLEI08"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI08",
+    "card": "T102",
+    "title": "第三位签字人",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L18",
+        "name": "凯普拉尼",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        82,
+        114
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI08.A",
+        "text": "承认地方见证",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI08.B",
+        "text": "向首都申诉",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI09",
+    "card": "T102",
+    "title": "没有领主的仓单",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L22",
+        "name": "施泰尔",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        231,
+        263
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "至少一个可联系的外部主体",
+    "system": "外交/外部联系",
+    "normalProbePlan": "按正常外交/贸易接触系统核合法可联系主体，不直接操作外国。",
+    "domainReadsRequired": "foreignContact, visibility permission and legal relation",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI09.A",
+        "text": "由三镇共管",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI09",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NLEI10"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI09.B",
+        "text": "按市价征购",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI09",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NLEI10"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI10",
+    "card": "T102",
+    "title": "废墟上方的休止符",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L1",
+        "name": "维杜尼亚",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        237,
+        269
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI09",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一个可联系的外部主体",
+    "system": "外交/外部联系",
+    "normalProbePlan": "按正常外交/贸易接触系统核合法可联系主体，不直接操作外国。",
+    "domainReadsRequired": "foreignContact, visibility permission and legal relation",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NLEI10.A",
+        "text": "提早散场",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI10",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NLEI10.B",
+        "text": "做一次公开听证",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI10",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

@@ -11,6 +11,7 @@ import {execute} from './vendor/dot/commands.mjs'
 import {domainOrder} from './domains.mjs'
 import {openingRecord,specialty,logisticsProbe,paths,techs} from './country-audit.mjs'
 import {types} from './forces.mjs'
+import {traffic} from './traffic.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
   const card='T'+String(i+99).padStart(3,'0')
@@ -117,5 +118,26 @@ test('T099 empty c.followUps preserves [] in watch and priority never substitute
       assert.ok(eligible(good,next,next.trigger.phase))
       assert.ok(good.civic.events.queue.includes(nextId))
     }
+  }
+})
+
+test('T102 NLEI07.A/B capacity command adjusts road capacity for exact duration and recovers',()=>{
+  const e=table.get('NLEI07')
+  for(const [side,delta,duration] of [['A',-1,6],['B',2,12]]){
+    const choice='NLEI07.'+side,c=e.choices.find(x=>x.id===choice)
+    const {s,city}=fixture(e,c)
+    s.civic.network.adjustments=[{from:s.turn-1,until:s.turn+2,amount:1,choice:'prior'}]
+    const roadId=[...traffic(s.map,s.turn,s.sky,s.civic.network).roads.values()].find(r=>r.capacity>=4).id
+    const baseAt=turn=>traffic(s.map,turn,s.sky,s.civic.network).capacity({roadId})
+    const beforeNow=baseAt(s.turn),beforeLater=baseAt(s.turn+2),beforeEnd=baseAt(s.turn+duration)
+    const r=execute(s,{schema:6,gameId:s.gameId,map:s.map,actor:'LEI',kind:'National',turn:s.turn,phase:s.phase,
+      expectedRevision:s.revision,idempotencyKey:choice,body:{domain:'events',action:'decide',city,event:'NLEI07',choice}},domainOrder)
+    assert.ok(r.accepted,r.reason)
+    const after=r.state
+    const capAt=turn=>traffic(after.map,turn,after.sky,after.civic.network).capacity({roadId})
+    assert.equal(capAt(after.turn),beforeNow+delta)
+    assert.equal(capAt(after.turn+2),beforeLater+delta)
+    assert.equal(capAt(after.turn+duration-1),beforeEnd+delta)
+    assert.equal(capAt(after.turn+duration),beforeEnd)
   }
 })

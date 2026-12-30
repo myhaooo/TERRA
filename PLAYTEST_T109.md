@@ -59,3 +59,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T101 · 维多利亚（蒸汽装甲卫队）
 
 定向 24 项（`country-cards.test.mjs` 含 1029 与 1096 双图国策/专研/物流；全表 60/60）、原验收 175/175（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 10/10（`NVIC01–08` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NVIC01-normal` 与 `NVIC05-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 621/621 通过（独立证据见 `evidence/T101-run01/`）。浏览器 UI 实测（`domain_ui.py T101`）覆盖双年代开局：1029 维多利亚（`V1` 开局检查 `VIC_F1` / `VIC_F2`、军官、`SPEC_VIC` `adjacent_factory` 专长与国家目标，因 `V1` 满仓切换至有空仓容的 `V3` 启动 `VIC_F1`、专研与 `REC01` 并推进至第 12 回合导出 `VIC-12.json`，验证 `NVIC01.A/B` 预览后决选 `NVIC01.A` 并存档刷新推进复核）；1096 维多利亚（`VIC01` 开局受限，经可调度仓站 `VIC03` 核验开局界面并推进至第 42 回合导出 `VIC-42.json`，验证 `NVIC05.A/B` 预览后决选 `NVIC05.A` 并存档刷新推进复核）。同步核验 `border`/`government` 规则及 `NVIC02.A` 负向 `study -2` 与延迟回补结算。
+
+### T102 · 莱塔尼亚（高塔调律师）
+
+定向 29 项（`country-cards.test.mjs` 含 `NLEI01–10` 双案、1029/1096 双图国策/专研/物流及 `NLEI07.A/B` `capacity` 运量变更与到期恢复断言；全表 89/89）、原验收 213/213（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 11/11（`NLEI01–10` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NLEI01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 650/650 通过（独立证据见 `evidence/T102-run01/`）。浏览器 UI 实测（`domain_ui.py T102`）：1029 莱塔尼亚（`L1`）核验 `LEI_F1` / `LEI_F2` 启用与前置限制、军官任免、专研与 `SPEC_LEI`（`powered_tower` 专长）及国家目标显示；开局启动 `LEI_F1`、专研与 `REC01` 并推进至第 12 回合进入 `NLEI01` 窗口，确认 `NLEI01.A/B` 预览与选项均可用，导出 `LEI-12.json` 后执行 `NLEI01.A` 并存档刷新推进一回合确认 `已决 NLEI01.A` 持久留存且不可重复提交。同步构建打包 M2 试玩目录 `play/M02_T102/`。

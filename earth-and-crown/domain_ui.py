@@ -1174,3 +1174,15 @@ elif card=='T101':
     advance(41)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('VIC',1096,'VIC03','NVIC05',42,'A')
+
+elif card=='T102':
+    national_open('LEI',1029,'L1')
+    assert not p.locator('#event-NLEI01-A').count()
+    show('focus')
+    click('#focus-LEI_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(11)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('LEI',1029,'L1','NLEI01',12,'A')

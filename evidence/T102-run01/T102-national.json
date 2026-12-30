@@ -1,0 +1,546 @@
+{
+  "actor": "LEI",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "LEI_F1",
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"1-0-National\"]",
+      "received": {
+        "id": "LEI_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "LEI_F2",
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"13-13-National\"]",
+      "received": {
+        "id": "LEI_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "LEI_F4",
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"37-38-National\"]",
+      "received": {
+        "id": "LEI_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "energy",
+            "n": 6,
+            "status": "入库 LEI02"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "LEI_F6",
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"67-69-National\"]",
+      "received": {
+        "id": "LEI_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "towerPowerBP": 1250,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "LEI_F1",
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"1-0-National\"]",
+      "received": {
+        "id": "LEI_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "LEI_F3",
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"13-13-National\"]",
+      "received": {
+        "id": "LEI_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "LEI_F5",
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"37-38-National\"]",
+      "received": {
+        "id": "LEI_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "forecast",
+            "n": 1,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "LEI_F6",
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"67-69-National\"]",
+      "received": {
+        "id": "LEI_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "towerPowerBP": 1250,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T102/LEI_F1/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F1/complete",
+      "completed": true,
+      "focus_id": "LEI_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "LEI_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T102/LEI_F2/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F2/complete",
+      "completed": true,
+      "focus_id": "LEI_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LEI_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T102/LEI_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LEI_F1",
+      "before_hash": "496bd4a7a25fc3fb81d86a155a22c3c5e80ef49c8b440d7c3dcb45b0a0f35de2",
+      "after_hash": "496bd4a7a25fc3fb81d86a155a22c3c5e80ef49c8b440d7c3dcb45b0a0f35de2"
+    },
+    {
+      "case_id": "T102/LEI_F2/exclusive/LEI_F3",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F2/exclusive/LEI_F3",
+      "eligible": false,
+      "reason": "互斥 LEI_F2",
+      "before_hash": "ab7472c91a7fd154848596a4467094da7555910e25198e0bd04c53dea8a5524e",
+      "after_hash": "ab7472c91a7fd154848596a4467094da7555910e25198e0bd04c53dea8a5524e"
+    },
+    {
+      "case_id": "T102/LEI_F3/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F3/complete",
+      "completed": true,
+      "focus_id": "LEI_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LEI_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T102/LEI_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LEI_F1",
+      "before_hash": "05f78fa3cdace797112f8fe0695a403fffa34704bee0eb1de90fe0b5ba4e3102",
+      "after_hash": "05f78fa3cdace797112f8fe0695a403fffa34704bee0eb1de90fe0b5ba4e3102"
+    },
+    {
+      "case_id": "T102/LEI_F3/exclusive/LEI_F2",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F3/exclusive/LEI_F2",
+      "eligible": false,
+      "reason": "互斥 LEI_F3",
+      "before_hash": "8ec659b2e8edcdd0da7b047ec0c908e2cb69d571e2ab13b610fa507c32830463",
+      "after_hash": "8ec659b2e8edcdd0da7b047ec0c908e2cb69d571e2ab13b610fa507c32830463"
+    },
+    {
+      "case_id": "T102/LEI_F4/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F4/complete",
+      "completed": true,
+      "focus_id": "LEI_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LEI_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "energy": 6
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-2\",\"LEI\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "energy",
+          "n": 6,
+          "status": "入库 LEI02"
+        }
+      ]
+    },
+    {
+      "case_id": "T102/LEI_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LEI_F2",
+      "before_hash": "dcabac4c934e860b98f178825464317e1a1b3cb057c334aec8d7c7bd9b3d9c67",
+      "after_hash": "dcabac4c934e860b98f178825464317e1a1b3cb057c334aec8d7c7bd9b3d9c67"
+    },
+    {
+      "case_id": "T102/LEI_F5/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F5/complete",
+      "completed": true,
+      "focus_id": "LEI_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LEI_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "forecast": 1
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "forecast",
+          "n": 1,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T102/LEI_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LEI_F3",
+      "before_hash": "8f865e2ecd9eb2855ee50c8e4cee0ec7fd1449eca36c4a50bda18262bb95c002",
+      "after_hash": "8f865e2ecd9eb2855ee50c8e4cee0ec7fd1449eca36c4a50bda18262bb95c002"
+    },
+    {
+      "case_id": "T102/LEI_F6/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F6/complete",
+      "completed": true,
+      "focus_id": "LEI_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "LEI_F6.done",
+      "effects": {
+        "towerPowerBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LEI-3\",\"LEI\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T102/LEI_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 LEI_F4 或 LEI_F5",
+      "before_hash": "c470a95ff5b835a06ab8f4783532c414060a5a156fecc0d072af2b5a5def2549",
+      "after_hash": "c470a95ff5b835a06ab8f4783532c414060a5a156fecc0d072af2b5a5def2549"
+    },
+    {
+      "case_id": "T102/LEI_T1/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_T1/complete",
+      "completed": true,
+      "tech_id": "LEI_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "LEI_T1"
+    },
+    {
+      "case_id": "T102/LEI_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "ebecdd0ae30cf20645c2fdba487e6d39fb43348c950776a094edf7216c448b75",
+      "after_hash": "ebecdd0ae30cf20645c2fdba487e6d39fb43348c950776a094edf7216c448b75"
+    },
+    {
+      "case_id": "T102/LEI_T2/complete",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_T2/complete",
+      "completed": true,
+      "tech_id": "LEI_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "LEI_T2"
+    },
+    {
+      "case_id": "T102/LEI_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T102-national.json#LEI_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 LEI_T1、T03",
+      "before_hash": "3ce4f3d268965d28467a6b7053db067bc706a9c5cae46c416910afb97a23a053",
+      "after_hash": "3ce4f3d268965d28467a6b7053db067bc706a9c5cae46c416910afb97a23a053"
+    },
+    {
+      "case_id": "T102/ability/active",
+      "status": "observed",
+      "evidence": "T102-national.json#ability/active",
+      "active": true,
+      "stat": "range",
+      "observed_bonus": 1,
+      "context": {
+        "network": true
+      },
+      "condition": "powered_tower"
+    },
+    {
+      "case_id": "T102/ability/inactive",
+      "status": "observed",
+      "evidence": "T102-national.json#ability/inactive",
+      "active": false,
+      "stat": "range",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "powered_tower"
+    },
+    {
+      "case_id": "T102/start/1096",
+      "status": "observed",
+      "evidence": "T102-national.json#start/1096",
+      "seat": "LEI01",
+      "station": "LEI01",
+      "starting_unit": "SPEC_LEI",
+      "focus": "LEI_F1",
+      "objective_visible": true,
+      "goal": "保住一组冗余塔路和三处可征税治所",
+      "roster_ids": [
+        "LEI_O5",
+        "LEI_O6"
+      ],
+      "roles": [
+        {
+          "id": "LEI_O5",
+          "period": 1096,
+          "role": "指挥兼运输",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "LEI_O6",
+          "period": 1096,
+          "role": "医务",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "ac90808298780fe2eb12a17bdb24acd8bc28592b185eadb3014db49e9b108583"
+    },
+    {
+      "case_id": "T102/start/1029",
+      "status": "observed",
+      "evidence": "T102-national.json#start/1029",
+      "seat": "L1",
+      "station": "T1",
+      "starting_unit": "SPEC_LEI",
+      "focus": "LEI_F1",
+      "objective_visible": true,
+      "goal": "安置两批居民 或 共鸣完成或两次民用预警",
+      "roster_ids": [
+        "LEI_O1",
+        "LEI_O2",
+        "LEI_O3",
+        "LEI_O4"
+      ],
+      "roles": [
+        {
+          "id": "LEI_O1",
+          "period": 1029,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "LEI_O2",
+          "period": 1029,
+          "role": "后勤",
+          "unlock": "LEI_F1",
+          "available": false
+        },
+        {
+          "id": "LEI_O3",
+          "period": 1029,
+          "role": "工务",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "LEI_O4",
+          "period": 1029,
+          "role": "侦察",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "bd7ec62b98141bc328c135909d420a3bd9a726a6a711bc483a85c8a7f7217066"
+    },
+    {
+      "case_id": "T102/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T102-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LEI-0\",\"LEI\",\"1-0-National\"]",
+      "route": {
+        "city": "LEI01",
+        "target": "DLEI08",
+        "roads": [
+          "XR0648",
+          "XR0908"
+        ],
+        "distance": 32
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-LEI-0\",\"LEI\",\"7-7-National\"]",
+        "turn": 7,
+        "quantity": 1,
+        "receiver": "DLEI08"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "79d02b9bc1174d774b2a7259f79372651246de93d4190dae641b0ba3f18ed37a"
+    },
+    {
+      "case_id": "T102/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T102-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LEI-1\",\"LEI\",\"1-0-National\"]",
+      "route": {
+        "city": "LEI01",
+        "target": "DLEI08",
+        "roads": [
+          "XR0648",
+          "XR0908"
+        ],
+        "distance": 32
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "c0e0a12cdef301ffc86719363ed2f6ab3c966aad81676bcb6179788f78fad3a4"
+    }
+  ]
+}
