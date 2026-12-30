@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T109 · v0.1.108
+# 《泰拉：帝国时代》当前交接 · T110 · v0.1.109
 
-原工程 earth-and-crown。下一项 T110。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T111。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -535,3 +535,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T109 · v0.1.108
 
 通过。RIM 雷姆必拓 `NRIM01–03`（1096，`border` 外部联系与 `work` 民用产线检查，兼容 `B18`/`D10` 矿路调度）、国策 `RIM_F1..6`/专研 `RIM_T1..2`/军官 `RIM_O1..2`/开局驻地 `RIM01`、`SPEC_RIM`（`repair_rail`）专长、通畅与封路履约及 `domain_ui.py T109`（导出 `RIM-10.json`）通过。定向 11 项、原验收 78/78、V8 审阅 4/4（`NRIM01–03` + `NRIM01-normal`）、全量 `npm test` 718/718 通过。独立证据见 `evidence/T109-run01/`。下一卡 T110。回退基准：commit `34bcd4d`（T108 v0.1.107）。
+
+## T110 · v0.1.109
+
+通过。SAR 萨尔贡 `NSAR01–02`（1096，`merchant` 连通本方仓站与 `work` 民用产线检查；`country-audit.mjs` 补齐 `desert` 等 `T110–T117` 专长正例上下文）、国策 `SAR_F1..6`/专研 `SAR_T1..2`/军官 `SAR_O1..2`/开局驻地 `SAR03`、`SPEC_SAR`（`desert`）专长、通畅与封路履约及 `domain_ui.py T110`（导出 `SAR-10.json`）通过。定向 9 项、原验收 60/60、V8 审阅 3/3（`NSAR01–02` + `NSAR01-normal`）、全量 `npm test` 727/727 通过。独立证据见 `evidence/T110-run01/`。下一卡 T111。回退基准：commit `340dfed`（T109 v0.1.108）。

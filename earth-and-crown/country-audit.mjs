@@ -37,7 +37,9 @@ export function openingRecord(actor,map){
 
 const activeContexts={snow:{terrain:'i'},open_charge:{steps:2,terrain:'.'},adjacent_factory:{runningFactory:true},powered_tower:{network:true},
   own_territory:{legal:true,admin:true},forest:{terrain:'f'},escorting_refugees:{escort:'refugees',together:true},urban:{city:true},
-  escorting_envoy:{escort:'envoy',together:true},coast:{sea:true,light:true},repair_rail:{repairing:true,railDamage:true}}
+  escorting_envoy:{escort:'envoy',together:true},coast:{sea:true,light:true},repair_rail:{repairing:true,railDamage:true},
+  desert:{terrain:'d',water:1},adjacent_ally:{ally:true},disaster:{disaster:true},cut_supply:{hungry:1},
+  new_town:{age:0},mountain:{terrain:'m'},stale_intel:{stale:6},after_capture:{participated:true,sinceCapture:1}}
 export function specialty(type,present){
   const a=types.get(type).ability
   const context=present?activeContexts[a.condition]:{terrain:'.'}

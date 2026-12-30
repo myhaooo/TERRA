@@ -420,3 +420,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T109 · v0.1.108
 
 通过。`prepare.py` 推至 `storyCard=109`；接入雷姆必拓 `NRIM01–03`（`border`/`work` 规则，兼容 `B18`/`D10` 矿路调度）并核对 `RIM_F1..6`、`RIM_T1..2`、`RIM_O1..2`、`RIM01` 与 `SPEC_RIM`（`repair_rail`）；`domain_ui.py` 与 `v8-run.mjs` 接入 `T109` 与 `NRIM01: 'RIM-10'`。定向 11 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 718/718 通过，独立证据见 `evidence/T109-run01/`。下一卡 T110。回退基准：commit `34bcd4d`（T108 v0.1.107）。
+
+## T110 · v0.1.109
+
+通过。`prepare.py` 推至 `storyCard=110`；`country-audit.mjs` 的 `activeContexts` 补齐 `desert` 等 `T110–T117` 专长正例上下文；接入萨尔贡 `NSAR01–02`（`merchant`/`work`）与 `domain_ui.py T110` / `NSAR01: 'SAR-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 727/727 通过，独立证据见 `evidence/T110-run01/`。下一卡 T111。回退基准：commit `340dfed`（T109 v0.1.108）。

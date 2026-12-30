@@ -1,0 +1,503 @@
+{
+  "actor": "SAR",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "SAR_F1",
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"1-0-National\"]",
+      "received": {
+        "id": "SAR_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "SAR_F2",
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"13-13-National\"]",
+      "received": {
+        "id": "SAR_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "SAR_F4",
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"37-38-National\"]",
+      "received": {
+        "id": "SAR_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "water",
+            "n": 5,
+            "status": "待接水源"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "SAR_F6",
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"67-69-National\"]",
+      "received": {
+        "id": "SAR_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "desertCapacity": 4,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "SAR_F1",
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"1-0-National\"]",
+      "received": {
+        "id": "SAR_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "SAR_F3",
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"13-13-National\"]",
+      "received": {
+        "id": "SAR_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "SAR_F5",
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"37-38-National\"]",
+      "received": {
+        "id": "SAR_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "tradeLicense",
+            "n": 2,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "SAR_F6",
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"67-69-National\"]",
+      "received": {
+        "id": "SAR_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "desertCapacity": 4,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T110/SAR_F1/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F1/complete",
+      "completed": true,
+      "focus_id": "SAR_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "SAR_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T110/SAR_F2/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F2/complete",
+      "completed": true,
+      "focus_id": "SAR_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SAR_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T110/SAR_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAR_F1",
+      "before_hash": "3d75dfdf639299e7988633615bd7699d2bb3438f4ab21c7c7aa238a86a966fac",
+      "after_hash": "3d75dfdf639299e7988633615bd7699d2bb3438f4ab21c7c7aa238a86a966fac"
+    },
+    {
+      "case_id": "T110/SAR_F2/exclusive/SAR_F3",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F2/exclusive/SAR_F3",
+      "eligible": false,
+      "reason": "互斥 SAR_F2",
+      "before_hash": "2f220a3993eafec2aa8d2a964a6242e31a80d16bff46951ae8976ee9b73ccf3a",
+      "after_hash": "2f220a3993eafec2aa8d2a964a6242e31a80d16bff46951ae8976ee9b73ccf3a"
+    },
+    {
+      "case_id": "T110/SAR_F3/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F3/complete",
+      "completed": true,
+      "focus_id": "SAR_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SAR_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T110/SAR_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAR_F1",
+      "before_hash": "6c58d14db717fecd0398d0a8b9f968f6beeddef6285f637b23edcc357373453f",
+      "after_hash": "6c58d14db717fecd0398d0a8b9f968f6beeddef6285f637b23edcc357373453f"
+    },
+    {
+      "case_id": "T110/SAR_F3/exclusive/SAR_F2",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F3/exclusive/SAR_F2",
+      "eligible": false,
+      "reason": "互斥 SAR_F3",
+      "before_hash": "3946e2947d5ff76ce02dabc0575c20ca3470ebddedcac3dc586bb21e00e7a1fb",
+      "after_hash": "3946e2947d5ff76ce02dabc0575c20ca3470ebddedcac3dc586bb21e00e7a1fb"
+    },
+    {
+      "case_id": "T110/SAR_F4/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F4/complete",
+      "completed": true,
+      "focus_id": "SAR_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SAR_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "water": 5
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-2\",\"SAR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "water",
+          "n": 5,
+          "status": "待接水源"
+        }
+      ]
+    },
+    {
+      "case_id": "T110/SAR_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAR_F2",
+      "before_hash": "05167b9bb1be033cad0ddbe80b8110410d3bb8b097c1c645f1d6fafbee406f88",
+      "after_hash": "05167b9bb1be033cad0ddbe80b8110410d3bb8b097c1c645f1d6fafbee406f88"
+    },
+    {
+      "case_id": "T110/SAR_F5/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F5/complete",
+      "completed": true,
+      "focus_id": "SAR_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SAR_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "tradeLicense": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "tradeLicense",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T110/SAR_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAR_F3",
+      "before_hash": "cb520d269d01447bc4217aa3bb3c6050dcc503514e9903ccbc3f2be887c00fe7",
+      "after_hash": "cb520d269d01447bc4217aa3bb3c6050dcc503514e9903ccbc3f2be887c00fe7"
+    },
+    {
+      "case_id": "T110/SAR_F6/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F6/complete",
+      "completed": true,
+      "focus_id": "SAR_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "SAR_F6.done",
+      "effects": {
+        "desertCapacity": 4,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAR-3\",\"SAR\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T110/SAR_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 SAR_F4 或 SAR_F5",
+      "before_hash": "26d56ecbb3f43e687e737949ff0fd6708198410328dc944f64f31c02f2b0d128",
+      "after_hash": "26d56ecbb3f43e687e737949ff0fd6708198410328dc944f64f31c02f2b0d128"
+    },
+    {
+      "case_id": "T110/SAR_T1/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_T1/complete",
+      "completed": true,
+      "tech_id": "SAR_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "SAR_T1"
+    },
+    {
+      "case_id": "T110/SAR_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "3ad742e26b1ef26a0e8d073b590a7fe39e5af136cea59eb087cef861e43ba9d5",
+      "after_hash": "3ad742e26b1ef26a0e8d073b590a7fe39e5af136cea59eb087cef861e43ba9d5"
+    },
+    {
+      "case_id": "T110/SAR_T2/complete",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_T2/complete",
+      "completed": true,
+      "tech_id": "SAR_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "SAR_T2"
+    },
+    {
+      "case_id": "T110/SAR_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T110-national.json#SAR_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 SAR_T1、T03",
+      "before_hash": "b30c2c373d6998656ec1498ea23011257091c50ffe7889238a5770aac3bd942d",
+      "after_hash": "b30c2c373d6998656ec1498ea23011257091c50ffe7889238a5770aac3bd942d"
+    },
+    {
+      "case_id": "T110/ability/active",
+      "status": "observed",
+      "evidence": "T110-national.json#ability/active",
+      "active": true,
+      "stat": "capacity",
+      "observed_bonus": 5,
+      "context": {
+        "terrain": "d",
+        "water": 1
+      },
+      "condition": "desert"
+    },
+    {
+      "case_id": "T110/ability/inactive",
+      "status": "observed",
+      "evidence": "T110-national.json#ability/inactive",
+      "active": false,
+      "stat": "capacity",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "desert"
+    },
+    {
+      "case_id": "T110/start/1096",
+      "status": "observed",
+      "evidence": "T110-national.json#start/1096",
+      "seat": "SAR03",
+      "station": "SAR03",
+      "starting_unit": "SPEC_SAR",
+      "focus": "SAR_F1",
+      "objective_visible": true,
+      "goal": "取得三枚有效地方路印，贯通一条不靠驻军的商路",
+      "roster_ids": [
+        "SAR_O1",
+        "SAR_O2"
+      ],
+      "roles": [
+        {
+          "id": "SAR_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "SAR_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "SAR_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "aec8303b93411578ad6c7cba85bc92c33a5700b2956cc03d3c1c53de72ae032c"
+    },
+    {
+      "case_id": "T110/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T110-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SAR-0\",\"SAR\",\"1-0-National\"]",
+      "route": {
+        "city": "SAR01",
+        "target": "SAR03",
+        "roads": [
+          "XR0345",
+          "XR0347",
+          "XR0216",
+          "XR0537"
+        ],
+        "distance": 67
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-SAR-0\",\"SAR\",\"13-13-National\"]",
+        "turn": 13,
+        "quantity": 1,
+        "receiver": "SAR03"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "eedc15d2e68d0d2bb59829ced894e1fdf33cc6578da634250e7539e8fff3a33b"
+    },
+    {
+      "case_id": "T110/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T110-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SAR-1\",\"SAR\",\"1-0-National\"]",
+      "route": {
+        "city": "SAR01",
+        "target": "SAR03",
+        "roads": [
+          "XR0345",
+          "XR0347",
+          "XR0216",
+          "XR0537"
+        ],
+        "distance": 67
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "1a430572696a9a9793564ee8b3937ce199cd33a2cdd554be46bb1954edba375e"
+    }
+  ]
+}

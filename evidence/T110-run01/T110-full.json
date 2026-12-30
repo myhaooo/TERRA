@@ -1,0 +1,1573 @@
+{
+  "card": "T110",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 60,
+  "cases": [
+    {
+      "case_id": "T110/SAR_F1/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F1",
+        "definition": {
+          "id": "SAR_F1",
+          "nation": "SAR",
+          "name": "清点诸印",
+          "description": "确认谈判席位。绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "SAR_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "SAR_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F2/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F2",
+        "definition": {
+          "id": "SAR_F2",
+          "nation": "SAR",
+          "name": "帕夏征用",
+          "description": "帕夏先取水，干季军队可携带更长时间的储备。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SAR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SAR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "SAR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "SAR_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F2/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SAR_F2",
+        "definition": {
+          "id": "SAR_F2",
+          "nation": "SAR",
+          "name": "帕夏征用",
+          "description": "帕夏先取水，干季军队可携带更长时间的储备。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SAR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SAR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "SAR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F2/exclusive/SAR_F3",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "SAR_F2",
+        "try": "SAR_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F3/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F3",
+        "definition": {
+          "id": "SAR_F3",
+          "nation": "SAR",
+          "name": "王酋水盟",
+          "description": "王酋共认沿途井票，商旅以回程车抵偿汲水费。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SAR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SAR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "SAR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "SAR_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F3/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SAR_F3",
+        "definition": {
+          "id": "SAR_F3",
+          "nation": "SAR",
+          "name": "王酋水盟",
+          "description": "王酋共认沿途井票，商旅以回程车抵偿汲水费。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SAR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SAR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "SAR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F3/exclusive/SAR_F2",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "SAR_F3",
+        "try": "SAR_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F4/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F4",
+        "definition": {
+          "id": "SAR_F4",
+          "nation": "SAR",
+          "name": "行都储备",
+          "description": "王酋驮队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，商道水务厅登记供水 +5。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SAR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "SAR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "water": 5
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "SAR_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "water": 5
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F4/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SAR_F4",
+        "definition": {
+          "id": "SAR_F4",
+          "nation": "SAR",
+          "name": "行都储备",
+          "description": "王酋驮队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，商道水务厅登记供水 +5。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SAR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "SAR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "water": 5
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F5/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F5",
+        "definition": {
+          "id": "SAR_F5",
+          "nation": "SAR",
+          "name": "共井约章",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，商道水务厅登记贸易特许 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SAR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "SAR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "tradeLicense": 2
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "SAR_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "tradeLicense": 2
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F5/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SAR_F5",
+        "definition": {
+          "id": "SAR_F5",
+          "nation": "SAR",
+          "name": "共井约章",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，商道水务厅登记贸易特许 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SAR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "SAR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "tradeLicense": 2
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_F6/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SAR_F6",
+        "definition": {
+          "id": "SAR_F6",
+          "nation": "SAR",
+          "name": "交接商队",
+          "description": "把前一阶段的承诺兑现。取得三枚有效地方路印，贯通一条不靠驻军的商路。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "SAR_F4",
+            "SAR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "desertCapacity": 4,
+            "stability": 4
+          },
+          "setsFlag": "SAR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SAR_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "SAR_F6.done",
+        "effects": {
+          "desertCapacity": 4,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_F6/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SAR_F6",
+        "definition": {
+          "id": "SAR_F6",
+          "nation": "SAR",
+          "name": "交接商队",
+          "description": "把前一阶段的承诺兑现。取得三枚有效地方路印，贯通一条不靠驻军的商路。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "SAR_F4",
+            "SAR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "desertCapacity": 4,
+            "stability": 4
+          },
+          "setsFlag": "SAR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_T1/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "SAR_T1",
+          "name": "井位罗盘",
+          "nation": "SAR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "王酋驮队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "SAR_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_T1/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "SAR_T1",
+          "name": "井位罗盘",
+          "nation": "SAR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "王酋驮队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/SAR_T2/complete",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "SAR_T2",
+          "name": "密林绞具",
+          "nation": "SAR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "SAR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "王酋驮队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "SAR_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T110/SAR_T2/missing_prereq",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "SAR_T2",
+          "name": "密林绞具",
+          "nation": "SAR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "SAR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "王酋驮队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T110/ability/active",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_SAR",
+        "condition": "desert",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "capacity",
+        "observed_bonus": 5
+      }
+    },
+    {
+      "case_id": "T110/ability/inactive",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_SAR",
+        "condition": "desert",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "capacity",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T110/start/1096",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "SAR",
+        "canonical_start": {
+          "map": 1096,
+          "id": "SAR",
+          "name": "萨尔贡",
+          "seat": "SAR03",
+          "cityCount": 33,
+          "population": 1452000,
+          "workers": 609840,
+          "workforce": {
+            "farm": 100724,
+            "extract": 115082,
+            "factory": 115269,
+            "build": 57044,
+            "trade": 64913,
+            "military": 44847,
+            "free": 111961
+          },
+          "treasury": 230,
+          "pp": 59,
+          "stability": 54,
+          "researchSlots": 3,
+          "buildings": {
+            "CIV": 36,
+            "MIL": 13,
+            "MILL": 13,
+            "REFINE": 21,
+            "YARD": 1,
+            "DEPOT": 22,
+            "CLINIC": 6,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 612,
+            "timber": 304,
+            "iron": 304,
+            "steel": 172,
+            "ore": 304,
+            "energy": 348,
+            "supply": 436,
+            "gear": 172,
+            "med": 88
+          },
+          "maxCivilIP": 144,
+          "maxMilitaryIP": 39,
+          "taxBase": 91.08,
+          "strengthIndex": 102.8,
+          "specialty": [
+            "ore",
+            "food"
+          ],
+          "startingUnit": "SPEC_SAR",
+          "focus": "SAR_F1"
+        },
+        "objective": {
+          "label": "取得三枚有效地方路印，贯通一条不靠驻军的商路",
+          "how": "三枚不同地方有效路印，至少一张无驻军护路的运单签收",
+          "allGte": {
+            "seals": 3,
+            "openConvoys": 1
+          }
+        },
+        "roster_candidates": [
+          "SAR_O1",
+          "SAR_O2"
+        ],
+        "officers": [
+          {
+            "id": "SAR_O1",
+            "name": "莱拉",
+            "nation": "SAR",
+            "period": 1096,
+            "organization": "商道水务厅",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_SAR",
+              "TRUCK"
+            ],
+            "trait": "行都储备",
+            "skill": {
+              "name": "井位罗盘",
+              "when": "desert",
+              "stat": "capacity",
+              "value": 2,
+              "cooldown": 6,
+              "text": "脚下为荒漠且有水。载量+2，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "莱拉在商道水务厅负责指挥。帕夏先取水，干季军队可携带更长时间的储备。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "SAR_O2",
+            "name": "赛义德",
+            "nation": "SAR",
+            "period": 1096,
+            "organization": "商道水务厅",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_SAR",
+              "TRUCK"
+            ],
+            "trait": "共井约章",
+            "skill": {
+              "name": "密林绞具",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "SAR_F1",
+            "bio": "赛义德在商道水务厅负责后勤。王酋共认沿途井票，商旅以回程车抵偿汲水费。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "SAR03",
+        "starting_unit": "SPEC_SAR",
+        "focus": "SAR_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "SAR_O1",
+          "SAR_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T110/fulfillment/clear",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T110/fulfillment/blocked",
+      "nation": "SAR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/before",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/inside",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/rule_false",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/wrong_map",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/wrong_phase",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/already_chosen",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/after",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/all_false_0",
+      "event_id": "NSAR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR01/A/choose",
+      "event_id": "NSAR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSAR01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSAR01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NSAR02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NSAR01/A/retry",
+      "event_id": "NSAR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/A/reject",
+      "event_id": "NSAR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/A/reload",
+      "event_id": "NSAR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/A/delay",
+      "event_id": "NSAR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/B/choose",
+      "event_id": "NSAR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSAR01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSAR01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NSAR01/B/retry",
+      "event_id": "NSAR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/B/reject",
+      "event_id": "NSAR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/B/reload",
+      "event_id": "NSAR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR01/B/delay",
+      "event_id": "NSAR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/before",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/inside",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/rule_false",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/wrong_map",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/wrong_phase",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/already_chosen",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/after",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/all_false_0",
+      "event_id": "NSAR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSAR02/priority_boosted",
+      "event_id": "NSAR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NSAR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NSAR02/priority_plain",
+      "event_id": "NSAR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NSAR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NSAR02/A/choose",
+      "event_id": "NSAR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSAR02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSAR02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NSAR02/A/retry",
+      "event_id": "NSAR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/A/reject",
+      "event_id": "NSAR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/A/reload",
+      "event_id": "NSAR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/A/delay",
+      "event_id": "NSAR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/B/choose",
+      "event_id": "NSAR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSAR02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSAR02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NSAR02/B/retry",
+      "event_id": "NSAR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/B/reject",
+      "event_id": "NSAR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/B/reload",
+      "event_id": "NSAR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSAR02/B/delay",
+      "event_id": "NSAR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSAR02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

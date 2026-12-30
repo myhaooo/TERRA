@@ -1,0 +1,1750 @@
+{
+  "eventId": "NSAR01",
+  "mode": "normal",
+  "engineBuild": "v0.1.109",
+  "evidenceRefs": [
+    "samples/SAR-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "SAR",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "SAR",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "drought": 0,
+      "waterClaims": 0,
+      "totalCIV": 36,
+      "reachable": 1,
+      "activeFormations": 4
+    },
+    "placeIds": [
+      "SAR03"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "SAR",
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "drought": 0,
+          "waterClaims": 0,
+          "totalCIV": 36,
+          "reachable": 1,
+          "activeFormations": 4
+        },
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.SAR03",
+        "value": {
+          "food": 44,
+          "timber": 5,
+          "iron": 6,
+          "steel": 3,
+          "ore": 6,
+          "energy": 4,
+          "supply": 6,
+          "gear": 3,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.SAR03",
+        "value": null,
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.SAR03.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/SAR-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+    "afterProbeHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+    "noMutationEvidenceRefs": [
+      "samples/SAR-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "287729dc196957b426f20f8a9dfead2c0bf1fab6956ede34579249e1c72b9c9f",
+      "afterProbeHash": "287729dc196957b426f20f8a9dfead2c0bf1fab6956ede34579249e1c72b9c9f",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+      "afterProbeHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "3d87cd55a6ed5ec221c169fa21bbff391ef496440b67e43ff008b1b81ba81da5",
+      "afterProbeHash": "3d87cd55a6ed5ec221c169fa21bbff391ef496440b67e43ff008b1b81ba81da5",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "226099c13e1e9324daef47bb3814c595ba129ebe0471bbc4b3d3f052735c6065",
+      "afterProbeHash": "226099c13e1e9324daef47bb3814c595ba129ebe0471bbc4b3d3f052735c6065",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 0,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 0,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "5ff651d274b4608e1eb6b35799e5b3b4f4be0cc69b482f186d508205f8dddce1",
+      "afterProbeHash": "5ff651d274b4608e1eb6b35799e5b3b4f4be0cc69b482f186d508205f8dddce1",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 0,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 0,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 52,
+            "timber": 4,
+            "iron": 4,
+            "steel": 3,
+            "ore": 4,
+            "energy": 5,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "7ff8244358b71b1c5bd9f6d77551d25fdee82d3beb57a7edf7ad7b38bf2a5c01",
+      "afterProbeHash": "7ff8244358b71b1c5bd9f6d77551d25fdee82d3beb57a7edf7ad7b38bf2a5c01",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "105f9171d2cfb482a45941be380fb4ef86ebd1ad2b26525da1f8bed0f6fb8301",
+      "afterProbeHash": "105f9171d2cfb482a45941be380fb4ef86ebd1ad2b26525da1f8bed0f6fb8301",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "reachable": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "drought": 0,
+        "waterClaims": 0,
+        "totalCIV": 36,
+        "reachable": 0,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR03"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "drought": 0,
+            "waterClaims": 0,
+            "totalCIV": 36,
+            "reachable": 0,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR03",
+          "value": {
+            "food": 44,
+            "timber": 5,
+            "iron": 6,
+            "steel": 3,
+            "ore": 6,
+            "energy": 4,
+            "supply": 6,
+            "gear": 3,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SAR03.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "5ff651d274b4608e1eb6b35799e5b3b4f4be0cc69b482f186d508205f8dddce1",
+      "afterProbeHash": "5ff651d274b4608e1eb6b35799e5b3b4f4be0cc69b482f186d508205f8dddce1",
+      "noMutationEvidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NSAR01.A",
+      "samePreStateHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+      "seed": 1,
+      "selectionReceipt": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "pp",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.pp",
+          "before": 56,
+          "after": 52,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.pp",
+              "before": 56,
+              "after": 52
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "water",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.water",
+          "before": 5,
+          "after": 9,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "water": 9
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NSAR01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NSAR01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+        "afterHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "政治点 -4"
+        },
+        {
+          "text": "供水 +4"
+        }
+      ],
+      "watch": [
+        "NSAR02"
+      ],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "47c78a65e9d14b934d23d572f71c3245ad233e2c90747855de375517088aa27c",
+        "reloadedHash": "47c78a65e9d14b934d23d572f71c3245ad233e2c90747855de375517088aa27c",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "d8c64677e0bd171858e91c77aa2700b5e41959c74d0d32e08f6ca4984cfe019e",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "27bb2f5b3855ffa36aa48d5480cce69a2f379d00382077836d58dd09dedabf87",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "47c78a65e9d14b934d23d572f71c3245ad233e2c90747855de375517088aa27c"
+    },
+    {
+      "choiceId": "NSAR01.B",
+      "samePreStateHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+      "seed": 1,
+      "selectionReceipt": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "steel",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.SAR03.steel",
+          "before": 3,
+          "after": 1,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.SAR03.steel",
+              "before": 3,
+              "after": 1
+            },
+            {
+              "sourcePath": "civic.cities.SAR03.flows.6",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "steel",
+                "n": -2,
+                "reason": "NSAR01.B"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "shelter",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.shelter",
+          "before": 0,
+          "after": 3,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.logistics.district",
+              "before": null,
+              "after": {
+                "sites": [
+                  "SAR03"
+                ],
+                "slots": 3,
+                "families": [],
+                "turn": 10
+              }
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "shelter": 3
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NSAR01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NSAR01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAR-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants.intel",
+              "before": null,
+              "after": 2
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"1690926380-731490768-4124797135-2412418855\",\"SAR\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+        "afterHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "钢铁 -2"
+        },
+        {
+          "text": "储位批次 +3"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/SAR-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "37d3c445a6494a192835f7b88c76c86e4f02b4ad0e13ada1b6f69001993eb932",
+        "reloadedHash": "37d3c445a6494a192835f7b88c76c86e4f02b4ad0e13ada1b6f69001993eb932",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "ee02d163dd0d75a37b3199f05f25c569402493d527afe411a7dee63f55990007",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "834b597d2ca95fafa7ffa21cafdf564c6686bf042054dcad0cc2709d82f524fc",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "37d3c445a6494a192835f7b88c76c86e4f02b4ad0e13ada1b6f69001993eb932"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "SAR",
+    "stateHash": "21cb48dd334a755e82f55d9cec938eaf78b328d1f08395de838f286f9f9d947e",
+    "evidenceRefs": [
+      "samples/SAR-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "21cb48dd334a755e82f55d9cec938eaf78b328d1f08395de838f286f9f9d947e",
+      "afterHash": "d502fddb0efca1de8abf3037dd12260636386e0860fde1894814e6d393c89a05",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "d502fddb0efca1de8abf3037dd12260636386e0860fde1894814e6d393c89a05",
+      "afterHash": "7f1cebe4095588ee2e9b8c38ea781ca15a2161bc0006406c6a33288de507362b",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "7f1cebe4095588ee2e9b8c38ea781ca15a2161bc0006406c6a33288de507362b",
+      "afterHash": "8738764ad0dbe91bd7697528cf9786203326333e83dd1dc66180a9f5c89b6892",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "8738764ad0dbe91bd7697528cf9786203326333e83dd1dc66180a9f5c89b6892",
+      "afterHash": "73c1f230597c792943c4da7f5211231437abaa647d90eed44707c8eaa23fdb25",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "73c1f230597c792943c4da7f5211231437abaa647d90eed44707c8eaa23fdb25",
+      "afterHash": "83c55af7c5a9268122370ac00bba7e7352cd39eb942229b005b7effb5227d776",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "83c55af7c5a9268122370ac00bba7e7352cd39eb942229b005b7effb5227d776",
+      "afterHash": "fd3512295bfcac19a9715bbbadbd0854dcb7d6f78800bdcb75f9d58052ed61ad",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "fd3512295bfcac19a9715bbbadbd0854dcb7d6f78800bdcb75f9d58052ed61ad",
+      "afterHash": "7fed7346dc33eda5061d5c8cdedaf72b187924bb34096af8cb7e7703f7d9e368",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "7fed7346dc33eda5061d5c8cdedaf72b187924bb34096af8cb7e7703f7d9e368",
+      "afterHash": "a059c83bf07d2d3d9ec4b2f573bef65bd6f7c7e73dd303820bf7649120f17e2c",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "a059c83bf07d2d3d9ec4b2f573bef65bd6f7c7e73dd303820bf7649120f17e2c",
+      "afterHash": "2e282dad8f924096f03fbc68e5ca4e15f5175ae44e4a47ac38ded80dfb957ca8",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "2e282dad8f924096f03fbc68e5ca4e15f5175ae44e4a47ac38ded80dfb957ca8",
+      "afterHash": "21f010d82a358ec29968a4f522796a771889f381ee0cbae60f807dab736efea0",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "21f010d82a358ec29968a4f522796a771889f381ee0cbae60f807dab736efea0",
+      "afterHash": "179fcb596fd5829d37d0b6da9195fe8dfc312f0d62d6b62f96841251667f1800",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "179fcb596fd5829d37d0b6da9195fe8dfc312f0d62d6b62f96841251667f1800",
+      "afterHash": "0f941eed6844ae482609c04845b49355f28c2fc10e915388c59a3917961ae9bf",
+      "evidenceRefs": [
+        "samples/SAR-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

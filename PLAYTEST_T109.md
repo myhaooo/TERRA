@@ -91,3 +91,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T109 · 雷姆必拓（矿道工兵）
 
 定向 11 项（`country-cards.test.mjs` 含 `NRIM01–03` 双案、国策 `RIM_F1..6`/专研 `RIM_T1..2`/军官 `RIM_O1..2`/开局驻地 `RIM01`、`SPEC_RIM` `repair_rail` 专长与通畅/封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NRIM01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NRIM01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 718/718 通过（独立证据见 `evidence/T109-run01/`）。浏览器 UI 实测（`domain_ui.py T109`）：1096 雷姆必拓（`RIM01`）核验 `RIM_F1` / `RIM_F2` 启用与前置限制、军官任免、专研与 `SPEC_RIM` 专长及国家目标显示；开局启动 `RIM_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NRIM01` 窗口，确认 `NRIM01.A`（`cash -4`、`tradeTime -1`、6 回合后 `goodwill 2`）与 `NRIM01.B`（`pp -3`、`stability 4`、6 回合后 `archive 2`）预览与选项均可用，导出 `RIM-10.json` 后执行 `NRIM01.A` 并存档刷新推进一回合确认 `已决 NRIM01.A` 持久留存且不可重复提交。同步核对 `NRIM01–03` 与 `B18`/`D10` 矿路调度互不干扰。
+
+### T110 · 萨尔贡（王酋驮队）
+
+定向 9 项（`country-cards.test.mjs` 含 `NSAR01–02` 双案、国策 `SAR_F1..6`/专研 `SAR_T1..2`/军官 `SAR_O1..2`/开局驻地 `SAR03`、`SPEC_SAR` `desert` 专长有效与失效对照、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NSAR01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NSAR01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 727/727 通过（独立证据见 `evidence/T110-run01/`）。浏览器 UI 实测（`domain_ui.py T110`）：1096 萨尔贡（`SAR03`）核验 `SAR_F1` / `SAR_F2` 启用与前置限制、军官任免、专研与 `SPEC_SAR` 专长及国家目标显示；开局启动 `SAR_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NSAR01` 窗口，确认 `NSAR01.A`（`pp -4`、`water 4`、6 回合后 `credit 2`）与 `NSAR01.B`（`steel -2`、`shelter 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `SAR-10.json` 后执行 `NSAR01.A` 并存档刷新推进一回合确认 `已决 NSAR01.A` 持久留存且不可重复提交。
