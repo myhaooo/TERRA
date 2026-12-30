@@ -129,7 +129,6 @@ function reason(s,e,c,city){
 // Check again against the final orders on submission, using the same phase guard.
 function pending(s,e){
   const t=e.trigger
-  if(e.id[0]==='N'&&!campaign(e))return false
   const single=t.phase==='afterOrders'&&Array.isArray(t.window)&&t.window[0]===t.window[1]&&s.turn===t.window[0]
   return (s.civic.events.queue.includes(e.id)||single||campaign(e)&&t.phase==='afterOrders')&&eligible(s,e,t.phase)
 }
@@ -147,7 +146,7 @@ export const events={
   open(s){s.civic.events={queue:[],expired:[],decisions:{},fields:{},flags:{},history:[],watch:[],bound:{},values:{},delayed:[]}},
   view(s,city){
     const d=s.civic.events
-    const rows=(byMap.get(s.map)??[]).filter(e=>pending(s,e))
+    const rows=(byMap.get(s.map)??[]).filter(e=>(e.id[0]!=='N'||campaign(e))&&pending(s,e))
     rows.sort((a,b)=>priority(d,b)-priority(d,a)||a.id.localeCompare(b.id))
     const orders=Object.values(d.decisions).flatMap(choice=>choice.evidence.map(item=>item.orders??item.order)).flat().filter(Boolean)
     const actions=s.civic.foreign.actions.filter(a=>orders.includes(a.key)).map(a=>({

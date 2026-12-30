@@ -47,3 +47,7 @@ IBR-2 在历史页点 D01–06 可回看前事与位置，不会代选。两案�
 ### T098 · 雪崩、矿路与电网
 
 KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站清雪不能越过军令。SAM-2 两路复核，KZD-2 两批到达安置后才给维修人手，RIM-8 两矿真实采收、超载和分车，COL-14 先选 B12 再开诊所与工厂。以上五条从正常开局导出并实测两案。D11 在受控炎国场景接收真实乌萨斯核心城转移警报，核对当地医疗许可，不代决 B09。炎国独立开局未验证自主接警。原操作测试用真实观测与矿区场景替代不足的旧前提，原断言保留。阶段回归 366/366。
+
+### T099 · 乌萨斯（冻原戍卫）
+
+定向 26 项（`country-cards.test.mjs`）、原验收 211/211（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 11/11（`NURS01–10` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NURS07-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）、全量 `npm test` 587/587 与资料校验、`golden_smoke.py` 及 `economic_golden.py` 均通过（独立证据见 `evidence/T099-run01/`）。浏览器 UI 实测（`domain_ui.py T099`）：1029 乌萨斯（U1）与 1096 乌萨斯（URS01）依次核验国策启用与互斥（`URS_F1` / `URS_F2`）、军官任免队列、专研与 `SPEC_URS`（`snow` 条件专长）及事件国家目标；1096 局启动 `URS_F1`、专研与 `REC01` 民用排产并推进至第 7 回合导出 `URS-7.json`（含第 7 回合节点快照，供复核 `NURS07` 触发前态），随后选择 `NURS07.B`、存档并整页刷新读回继续推进一回合，确认 `已决 NURS07.B` 持久留存且 `NURS07.A` 不可重复提交。同步核验通畅与封路物流履约（`transportStatus` 与外层 `status: observed` 互不覆盖）、`NURS01`/`03`/`07`/`09` 的空 `c.followUps` 保留 `[]` 与优先级不替代前提，以及 `foreign.mjs`、`country-stories.mjs`、`production.mjs`、`events.mjs` 守护修复。

@@ -10,16 +10,16 @@ export function countryGoal(map,actor){
   const row=rules.rules[actor]
   return row?.metrics.filter(m=>row.activeAny.includes(m.index)).map(m=>m.label).join(' 或 ')??''
 }
-const live=(s,c)=>!!c&&!s.blocked.includes(c.id)&&controller(s,c.id)===s.actors[0]
+const live=(s,c)=>!!c&&!s.blocked?.includes(c.id)&&controller(s,c.id)===s.actors[0]
 function factories(s){
   return Object.values(s.civic.cities).reduce((n,c)=>n+(live(s,c)&&condition(s,c)>0&&
-    !(c.factoryUntil>s.turn)&&(!s.freight.moves[c.id]||s.freight.moves[c.id].phase==='docked')&&c.workforce.factory>0?c.buildings.CIV??0:0),0)
+    !(c.factoryUntil>s.turn)&&(!s.freight?.moves?.[c.id]||s.freight.moves[c.id].phase==='docked')&&c.workforce?.factory>0?c.buildings?.CIV??0:0),0)
 }
 function local(s,e){
   const a=s.civic
-  return e.places.some(k=>!s.blocked.includes(k)&&controller(s,k)===s.actors[0]||
-    a.logistics.district?.sites.includes(k)&&a.logistics.district.slots>0||
-    a.logistics.priority?.sites.includes(k)&&a.logistics.priority.slots>0)
+  return e.places.some(k=>!s.blocked?.includes(k)&&controller(s,k)===s.actors[0]||
+    a.logistics?.district?.sites.includes(k)&&a.logistics.district.slots>0||
+    a.logistics?.priority?.sites.includes(k)&&a.logistics.priority.slots>0)
 }
 export function countrySignals(s,table){
   const ids=release.national[s.actors[0]]

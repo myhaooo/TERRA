@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "NURS01",
+    "card": "T099",
+    "title": "先皇的暖炉",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U1",
+        "name": "圣骏堡",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 110,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS01.A",
+        "text": "优先给驻军",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NURS02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS01.B",
+        "text": "先供工棚",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NURS02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS02",
+    "card": "T099",
+    "title": "南调车次",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U2",
+        "name": "塔曼格勒德",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NURS01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 110,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS02.A",
+        "text": "调往南线",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS02.B",
+        "text": "继续接人",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS03",
+    "card": "T099",
+    "title": "一份未盖章的工伤单",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U27",
+        "name": "梁赞",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 110,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS03.A",
+        "text": "承认工伤",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NURS04"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS03.B",
+        "text": "先装临时隔板",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NURS04"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS04",
+    "card": "T099",
+    "title": "冻住的调度盘",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U30",
+        "name": "沃洛格达",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NURS03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 110,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS04.A",
+        "text": "安排巡查",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS04.B",
+        "text": "换上备用机件",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS05",
+    "card": "T099",
+    "title": "首都的地脚螺栓",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U1",
+        "name": "圣骏堡",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        247,
+        279
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 110,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS05.A",
+        "text": "重测地基",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS05.B",
+        "text": "先做缩比试验",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS06",
+    "card": "T099",
+    "title": "布列斯克的白名单",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS03",
+        "name": "布列斯克",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        50,
+        110
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "当地仍有行政或救济组织",
+    "system": "地方治理",
+    "normalProbePlan": "保持本地合法行政/救济组织，核真实开闭状态与权限；仅有城市名不证明组织开门。",
+    "domainReadsRequired": "local administrative or relief organization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS06.A",
+        "text": "增派医务车",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS06.B",
+        "text": "开放家属登记",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS07",
+    "card": "T099",
+    "title": "切城的第二张图纸",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS07",
+        "name": "切尔诺伯格",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        2,
+        10
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 107,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS07.A",
+        "text": "交技术组对照",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NURS08"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS07.B",
+        "text": "先清空维修层",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NURS08"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS08",
+    "card": "T099",
+    "title": "集团军的密封信",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS01",
+        "name": "圣骏堡",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        66,
+        126
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NURS07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS08.A",
+        "text": "承认临时副本",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS08.B",
+        "text": "另派信使",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS09",
+    "card": "T099",
+    "title": "图利斯卡亚试压",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS05",
+        "name": "图利斯卡亚",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        74,
+        134
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 107,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS09.A",
+        "text": "整批返工",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NURS10"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS09.B",
+        "text": "限压使用",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NURS10"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS10",
+    "card": "T099",
+    "title": "新城的通行簿",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS06",
+        "name": "新彼得罗夫斯克",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        82,
+        142
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NURS09",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 107,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NURS10.A",
+        "text": "登记常住",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NURS10.B",
+        "text": "改编护路队",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

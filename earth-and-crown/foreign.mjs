@@ -8,7 +8,7 @@ import atlas from './atlas.json' with {type:'json'}
 
 const allowed=['REL','TRADE','BAN','PASS','MED','AID']
 export function controller(s,id,sites) {
-  const admin=s.civic.foreign.control[id]??(sites??networkFor(s).sites).get(id)?.rights
+  const admin=s.civic.foreign?.control?.[id]??(sites??networkFor(s).sites).get(id)?.rights
   return admin?.occupier??admin?.admin
 }
 export function offer(s,to,id,turn=s.turn){

@@ -6,7 +6,7 @@ import studies from './content/v7/supplies.json' with {type:'json'}
 import officers from './content/v7/officers.json' with {type:'json'}
 import openings from './content/v7/civic.json' with {type:'json'}
 import {fixture} from './story-fixtures.mjs'
-import {events,table,eligible,scan} from './events.mjs'
+import {events,table,eligible,scan,priority} from './events.mjs'
 import {execute} from './vendor/dot/commands.mjs'
 import {domainOrder} from './domains.mjs'
 import {openingRecord,specialty,logisticsProbe,paths,techs} from './country-audit.mjs'
@@ -89,3 +89,31 @@ for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
     assert.deepEqual(clear.route,blocked.route)
   })
 }
+
+test('T099 empty c.followUps preserves [] in watch and priority never substitutes for prerequisites',()=>{
+  for(const [prevId,nextId] of [['NURS01','NURS02'],['NURS03','NURS04'],['NURS07','NURS08'],['NURS09','NURS10']]){
+    const prev=table.get(prevId),next=table.get(nextId)
+    assert.deepEqual(prev.followUps,[nextId])
+    assert.deepEqual(prev.choices[0].followUps,[nextId])
+    assert.deepEqual(prev.choices[1].followUps,[])
+    const basePriority=next.trigger.priority,boosted=basePriority+next.trigger.boostIf.priorityPlus
+    for(const side of ['A','B']){
+      const choice=prevId+'.'+side,c=prev.choices.find(x=>x.id===choice)
+      const {s,city}=fixture(prev,c)
+      const r=execute(s,{schema:6,gameId:s.gameId,map:s.map,actor:'URS',kind:'National',turn:s.turn,phase:s.phase,
+        expectedRevision:s.revision,idempotencyKey:choice,body:{domain:'events',action:'decide',city,event:prevId,choice}},domainOrder)
+      assert.ok(r.accepted,r.reason)
+      const after=r.state,d=after.civic.events
+      assert.deepEqual(d.watch,side==='A'?[nextId]:[])
+      assert.equal(priority(d,next),side==='A'?boosted:basePriority)
+      const bad=fixture(next,next.choices[0],'rule_false',structuredClone(after)).s
+      assert.equal(priority(bad.civic.events,next),side==='A'?boosted:basePriority)
+      assert.ok(!eligible(bad,next,next.trigger.phase))
+      assert.ok(!bad.civic.events.queue.includes(nextId))
+      const good=fixture(next,next.choices[0],'inside',structuredClone(after)).s
+      assert.equal(priority(good.civic.events,next),side==='A'?boosted:basePriority)
+      assert.ok(eligible(good,next,next.trigger.phase))
+      assert.ok(good.civic.events.queue.includes(nextId))
+    }
+  }
+})

@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T098 · v0.1.97
+# 《泰拉：帝国时代》当前交接 · T099 · v0.1.98
 
-原工程 earth-and-crown。下一项 T099。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T100。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -491,3 +491,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T098 · v0.1.97
 
 通过。D07–12 两案，五条正常浏览器档，D11 双阵营接触为受控场景。阶段回归 366/366。 定向 18 项，原验收 95/95，V8 轨迹见 PLAYTEST_T109.md。下一卡 T099。回退至 T097_v0.1.96.zip。
+
+## T099 · v0.1.98
+
+通过。URS 乌萨斯 NURS01–10 双案、国策/专研/军官/snow 专长、通畅与封路履约（transportStatus 与外层 status:observed 互不覆盖）、followUp 空数组回退回归及 domain.test/operations.test 守护修复。定向 26 项、原验收 211/211、V8 审阅 11/11、全量 587/587 通过。独立证据见 evidence/T099-run01/。下一卡 T100。回退基准：M0 commit 6a8c00b9e3 / T098_v0.1.97.zip。

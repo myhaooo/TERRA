@@ -52,7 +52,7 @@ export function configure(s,{body}){
   return {city,status:'更新采集与诊疗'}
 }
 export function condition(s,c){
-  return s.weather.damage[c.id]?.facilities??100
+  return s.weather?.damage?.[c.id]?.facilities??100
 }
 export function harvest(c,health){
   const p=c.potential,b=c.buildings,w=c.workforce
