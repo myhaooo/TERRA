@@ -1246,3 +1246,15 @@ elif card=='T107':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('LAT',1096,'LAT01','NLAT01',10,'A')
+
+elif card=='T108':
+    national_open('IBR',1096,'IBR07')
+    assert not p.locator('#event-NIBR01-A').count()
+    show('focus')
+    click('#focus-IBR_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('IBR',1096,'IBR07','NIBR01',10,'A')

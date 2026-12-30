@@ -1,0 +1,1126 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.107",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T108/IBR_F1/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F1/complete",
+      "completed": true,
+      "focus_id": "IBR_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "IBR_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-3\",\"IBR\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T108/IBR_F2/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F2/complete",
+      "completed": true,
+      "focus_id": "IBR_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "IBR_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-2\",\"IBR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T108/IBR_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 IBR_F1",
+      "before_hash": "456a4e0dd88ce6982b8955e33a4e9a01ba928e9529be9e4ab9fce9541d53d158",
+      "after_hash": "456a4e0dd88ce6982b8955e33a4e9a01ba928e9529be9e4ab9fce9541d53d158"
+    },
+    {
+      "case_id": "T108/IBR_F2/exclusive/IBR_F3",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F2/exclusive/IBR_F3",
+      "eligible": false,
+      "reason": "互斥 IBR_F2",
+      "before_hash": "c83f0bde77537c70aa486da930fb59ab9d0c669ebb64675b53577d80739c6ba7",
+      "after_hash": "c83f0bde77537c70aa486da930fb59ab9d0c669ebb64675b53577d80739c6ba7"
+    },
+    {
+      "case_id": "T108/IBR_F3/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F3/complete",
+      "completed": true,
+      "focus_id": "IBR_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "IBR_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-3\",\"IBR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T108/IBR_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 IBR_F1",
+      "before_hash": "f8b1264430d1aa79bf6b2d9f702a55dec61b6a23fe9e481e1ba9aee98b229dee",
+      "after_hash": "f8b1264430d1aa79bf6b2d9f702a55dec61b6a23fe9e481e1ba9aee98b229dee"
+    },
+    {
+      "case_id": "T108/IBR_F3/exclusive/IBR_F2",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F3/exclusive/IBR_F2",
+      "eligible": false,
+      "reason": "互斥 IBR_F3",
+      "before_hash": "5acb0455aeaefb69db1abe6ebdf1897781482f2f8b3ca97a5941fdd1c210ac09",
+      "after_hash": "5acb0455aeaefb69db1abe6ebdf1897781482f2f8b3ca97a5941fdd1c210ac09"
+    },
+    {
+      "case_id": "T108/IBR_F4/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F4/complete",
+      "completed": true,
+      "focus_id": "IBR_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "IBR_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "med": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-2\",\"IBR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "med",
+          "n": 4,
+          "status": "入库 IBR01"
+        }
+      ]
+    },
+    {
+      "case_id": "T108/IBR_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 IBR_F2",
+      "before_hash": "90a950a88db74c16098f09075d3dc4fb0d1dc4ff19b20d6d6bf8904cf88ea0c8",
+      "after_hash": "90a950a88db74c16098f09075d3dc4fb0d1dc4ff19b20d6d6bf8904cf88ea0c8"
+    },
+    {
+      "case_id": "T108/IBR_F5/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F5/complete",
+      "completed": true,
+      "focus_id": "IBR_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "IBR_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "credit": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-3\",\"IBR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "credit",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T108/IBR_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 IBR_F3",
+      "before_hash": "9d1057cdb9a9d99de8806f59118867bdff88e1524f69e1904a4bd9adb2e01355",
+      "after_hash": "9d1057cdb9a9d99de8806f59118867bdff88e1524f69e1904a4bd9adb2e01355"
+    },
+    {
+      "case_id": "T108/IBR_F6/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F6/complete",
+      "completed": true,
+      "focus_id": "IBR_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "IBR_F6.done",
+      "effects": {
+        "surveyTurns": -2,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-IBR-3\",\"IBR\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T108/IBR_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 IBR_F4 或 IBR_F5",
+      "before_hash": "eafc7b77cbe977c4c54452e7b8f27770163ebae7d2bbba4c4085481cd02f82ec",
+      "after_hash": "eafc7b77cbe977c4c54452e7b8f27770163ebae7d2bbba4c4085481cd02f82ec"
+    },
+    {
+      "case_id": "T108/IBR_T1/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_T1/complete",
+      "completed": true,
+      "tech_id": "IBR_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "IBR_T1"
+    },
+    {
+      "case_id": "T108/IBR_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "d09813a340edb78620976d7ec13d6b9f52f42074a2dd28662d3a02b8dfbd5358",
+      "after_hash": "d09813a340edb78620976d7ec13d6b9f52f42074a2dd28662d3a02b8dfbd5358"
+    },
+    {
+      "case_id": "T108/IBR_T2/complete",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_T2/complete",
+      "completed": true,
+      "tech_id": "IBR_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "IBR_T2"
+    },
+    {
+      "case_id": "T108/IBR_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T108-national.json#IBR_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 IBR_T1、T03",
+      "before_hash": "952b146c2f92dd51a2a823cd0d3febddcb67ebb538c0a670121bc70da4a67bfa",
+      "after_hash": "952b146c2f92dd51a2a823cd0d3febddcb67ebb538c0a670121bc70da4a67bfa"
+    },
+    {
+      "case_id": "T108/ability/active",
+      "status": "observed",
+      "evidence": "T108-national.json#ability/active",
+      "active": true,
+      "stat": "sight",
+      "observed_bonus": 3,
+      "context": {
+        "sea": true,
+        "light": true
+      },
+      "condition": "coast"
+    },
+    {
+      "case_id": "T108/ability/inactive",
+      "status": "observed",
+      "evidence": "T108-national.json#ability/inactive",
+      "active": false,
+      "stat": "sight",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "coast"
+    },
+    {
+      "case_id": "T108/start/1096",
+      "status": "observed",
+      "evidence": "T108-national.json#start/1096",
+      "seat": "IBR07",
+      "station": "IBR07",
+      "starting_unit": "SPEC_IBR",
+      "focus": "IBR_F1",
+      "objective_visible": true,
+      "goal": "完成两条复航试测并让三个港点越冬",
+      "roster_ids": [
+        "IBR_O1",
+        "IBR_O2"
+      ],
+      "roles": [
+        {
+          "id": "IBR_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "IBR_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "IBR_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "482bed610ce31cfa5a4e7911d8054157355cb56e38d32592c79498256fe8e501"
+    },
+    {
+      "case_id": "T108/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T108-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-IBR-0\",\"IBR\",\"1-0-National\"]",
+      "route": {
+        "city": "IBR01",
+        "target": "DIBR05",
+        "roads": [
+          "XR0251",
+          "XR0252",
+          "XR1146"
+        ],
+        "distance": 55
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-IBR-0\",\"IBR\",\"11-11-National\"]",
+        "turn": 11,
+        "quantity": 1,
+        "receiver": "DIBR05"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "3f71beef0a775309651b8d7d139f368b3b43d005340ee3ab87b12c672d428bf6"
+    },
+    {
+      "case_id": "T108/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T108-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-IBR-1\",\"IBR\",\"1-0-National\"]",
+      "route": {
+        "city": "IBR01",
+        "target": "DIBR05",
+        "roads": [
+          "XR0251",
+          "XR0252",
+          "XR1146"
+        ],
+        "distance": 55
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "4f87c77dfc2ddf2e539359c3c60a7f9693c1c48a8075533417b239424757673b"
+    },
+    {
+      "case_id": "NIBR01/before",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/before",
+      "eligible": false,
+      "before_hash": "be683f22b5ffc117404eacc11cc43af4d3ecee939e3b0806e4671e47e2d1fa1b",
+      "after_hash": "be683f22b5ffc117404eacc11cc43af4d3ecee939e3b0806e4671e47e2d1fa1b"
+    },
+    {
+      "case_id": "NIBR01/inside",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/inside",
+      "eligible": true,
+      "before_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "after_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2"
+    },
+    {
+      "case_id": "NIBR01/rule_false",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/rule_false",
+      "eligible": false,
+      "before_hash": "df73073a126cd65cff63673b6d35b763b128b4b6a5b8c3ce034959d8f75c3ee8",
+      "after_hash": "df73073a126cd65cff63673b6d35b763b128b4b6a5b8c3ce034959d8f75c3ee8"
+    },
+    {
+      "case_id": "NIBR01/wrong_map",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/wrong_map",
+      "eligible": false,
+      "before_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703",
+      "after_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703"
+    },
+    {
+      "case_id": "NIBR01/wrong_phase",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/wrong_phase",
+      "eligible": false,
+      "before_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "after_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2"
+    },
+    {
+      "case_id": "NIBR01/already_chosen",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/already_chosen",
+      "eligible": false,
+      "before_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b",
+      "after_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b"
+    },
+    {
+      "case_id": "NIBR01/after",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/after",
+      "eligible": false,
+      "before_hash": "59a969f30bbf9dc3d9fd9620c93121c135d6f3f62cc051f2d684fc750187fe62",
+      "after_hash": "59a969f30bbf9dc3d9fd9620c93121c135d6f3f62cc051f2d684fc750187fe62"
+    },
+    {
+      "case_id": "NIBR01/all_false_0",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/all_false_0",
+      "eligible": false,
+      "before_hash": "5f5603a46359fe1d6f15c2e691b94625aaeefea6bd7e331a48d56e7716cd4dca",
+      "after_hash": "5f5603a46359fe1d6f15c2e691b94625aaeefea6bd7e331a48d56e7716cd4dca"
+    },
+    {
+      "case_id": "NIBR01/A/choose",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "tradeTime",
+          "value": 1
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "intel",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": [
+        "NIBR02"
+      ]
+    },
+    {
+      "case_id": "NIBR01/A/retry",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/A/retry",
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b",
+      "after_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b",
+      "replay_receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/A/reject",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "after_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/A/reload",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/A/reload",
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b",
+      "after_hash": "bb20a0cf75330030d94b4e708d1535ce832c150d8897b90b91de212be51fb85b",
+      "replay_receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/A/delay",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NIBR01/B/choose",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "survey",
+          "args": [
+            "SEA2"
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NIBR01/B/retry",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/B/retry",
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e00c9e818b33e44e6588cdb2757dac97b1352988c8c2e06f9536e9860ccd51cd",
+      "after_hash": "e00c9e818b33e44e6588cdb2757dac97b1352988c8c2e06f9536e9860ccd51cd",
+      "replay_receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/B/reject",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "after_hash": "d4f1bc563c867a5d40e7cf60abbfdf7a6c7fe019cc61005ec81f734a17f941f2",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/B/reload",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/B/reload",
+      "receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e00c9e818b33e44e6588cdb2757dac97b1352988c8c2e06f9536e9860ccd51cd",
+      "after_hash": "e00c9e818b33e44e6588cdb2757dac97b1352988c8c2e06f9536e9860ccd51cd",
+      "replay_receipt_id": "[\"fixture-NIBR01\",\"IBR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR01/B/delay",
+      "status": "observed",
+      "evidence": "NIBR01.json#NIBR01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NIBR02/before",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/before",
+      "eligible": false,
+      "before_hash": "6fdbca483a8032e3ed0ea8878be6b175b32531abc4bcba8f7992558324f625d8",
+      "after_hash": "6fdbca483a8032e3ed0ea8878be6b175b32531abc4bcba8f7992558324f625d8"
+    },
+    {
+      "case_id": "NIBR02/inside",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/inside",
+      "eligible": true,
+      "before_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "after_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9"
+    },
+    {
+      "case_id": "NIBR02/rule_false",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/rule_false",
+      "eligible": false,
+      "before_hash": "84acbe2aff923debaa5d4a5159bd940e23d1063345a662842b42868f9860c5c9",
+      "after_hash": "84acbe2aff923debaa5d4a5159bd940e23d1063345a662842b42868f9860c5c9"
+    },
+    {
+      "case_id": "NIBR02/wrong_map",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/wrong_map",
+      "eligible": false,
+      "before_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703",
+      "after_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703"
+    },
+    {
+      "case_id": "NIBR02/wrong_phase",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/wrong_phase",
+      "eligible": false,
+      "before_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "after_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9"
+    },
+    {
+      "case_id": "NIBR02/already_chosen",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/already_chosen",
+      "eligible": false,
+      "before_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729",
+      "after_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729"
+    },
+    {
+      "case_id": "NIBR02/after",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/after",
+      "eligible": false,
+      "before_hash": "f56e15b0645469f4e316487261e0179ec3ff23b16db83eb8a2feee4949a23d53",
+      "after_hash": "f56e15b0645469f4e316487261e0179ec3ff23b16db83eb8a2feee4949a23d53"
+    },
+    {
+      "case_id": "NIBR02/all_false_0",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/all_false_0",
+      "eligible": false,
+      "before_hash": "56e7286502373e547c3b4a79206c1a2836b2f89d54719a1d20e69edce16b269f",
+      "after_hash": "56e7286502373e547c3b4a79206c1a2836b2f89d54719a1d20e69edce16b269f"
+    },
+    {
+      "case_id": "NIBR02/priority_boosted",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/priority_boosted",
+      "before_hash": "455d4992e93cf1fbf3d3c062afdd03862dbd0eb4f78f705362be48d865deac7c",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NIBR02\",\"IBR\",\"NIBR01.A\"]",
+      "after_hash": "455d4992e93cf1fbf3d3c062afdd03862dbd0eb4f78f705362be48d865deac7c"
+    },
+    {
+      "case_id": "NIBR02/priority_plain",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/priority_plain",
+      "before_hash": "9444b281743571fe98965b0a1384fca23cf444b084b3f58bf4e1392392d17eaa",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "9444b281743571fe98965b0a1384fca23cf444b084b3f58bf4e1392392d17eaa"
+    },
+    {
+      "case_id": "NIBR02/A/choose",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "archive",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NIBR02/A/retry",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/A/retry",
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729",
+      "after_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729",
+      "replay_receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/A/reject",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "after_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/A/reload",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/A/reload",
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729",
+      "after_hash": "4f79274cd2dcd0afb967cc1fbbd6de26ac95269d46c3843d4d22fd86fa50d729",
+      "replay_receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/A/delay",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NIBR02/B/choose",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "food",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NIBR02/B/retry",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/B/retry",
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "cca6dd171bf8957c0d3424585dba3117612d04293613965ba5d699ff09bdc803",
+      "after_hash": "cca6dd171bf8957c0d3424585dba3117612d04293613965ba5d699ff09bdc803",
+      "replay_receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/B/reject",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "after_hash": "9989dc774707ace3a507eba8fc70fabf012cc9baf2e301f5b1467da8ae3a37f9",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/B/reload",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/B/reload",
+      "receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "cca6dd171bf8957c0d3424585dba3117612d04293613965ba5d699ff09bdc803",
+      "after_hash": "cca6dd171bf8957c0d3424585dba3117612d04293613965ba5d699ff09bdc803",
+      "replay_receipt_id": "[\"fixture-NIBR02\",\"IBR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR02/B/delay",
+      "status": "observed",
+      "evidence": "NIBR02.json#NIBR02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NIBR03/before",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/before",
+      "eligible": false,
+      "before_hash": "f2db7fd01d54360bb388e60f244f0d822c2e239b9a7a2a498d0f94cc150cb2fa",
+      "after_hash": "f2db7fd01d54360bb388e60f244f0d822c2e239b9a7a2a498d0f94cc150cb2fa"
+    },
+    {
+      "case_id": "NIBR03/inside",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/inside",
+      "eligible": true,
+      "before_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "after_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311"
+    },
+    {
+      "case_id": "NIBR03/rule_false",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/rule_false",
+      "eligible": false,
+      "before_hash": "1db14c7f40c42c622e6cd68657e137432a6223495d50604505d04cf26c543a13",
+      "after_hash": "1db14c7f40c42c622e6cd68657e137432a6223495d50604505d04cf26c543a13"
+    },
+    {
+      "case_id": "NIBR03/wrong_map",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/wrong_map",
+      "eligible": false,
+      "before_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703",
+      "after_hash": "a37a61b0b4800102a59a04a4398a19cf7ae89c4e20f9b5ba8049ac6064000703"
+    },
+    {
+      "case_id": "NIBR03/wrong_phase",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/wrong_phase",
+      "eligible": false,
+      "before_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "after_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311"
+    },
+    {
+      "case_id": "NIBR03/already_chosen",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/already_chosen",
+      "eligible": false,
+      "before_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990",
+      "after_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990"
+    },
+    {
+      "case_id": "NIBR03/after",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/after",
+      "eligible": false,
+      "before_hash": "862347c83ec4e13e5fce4a25aedbdd5a2f0cc6437535296e2eec58a40ed8953e",
+      "after_hash": "862347c83ec4e13e5fce4a25aedbdd5a2f0cc6437535296e2eec58a40ed8953e"
+    },
+    {
+      "case_id": "NIBR03/all_false_0",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/all_false_0",
+      "eligible": false,
+      "before_hash": "719a795ac4f9e38547d2e762950bcebaf0de06d37217dc2d2d35af57fe2cabec",
+      "after_hash": "719a795ac4f9e38547d2e762950bcebaf0de06d37217dc2d2d35af57fe2cabec"
+    },
+    {
+      "case_id": "NIBR03/A/choose",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "med",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "quarantine",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR03",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NIBR03/A/retry",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/A/retry",
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990",
+      "after_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990",
+      "replay_receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/A/reject",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "after_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/A/reload",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/A/reload",
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990",
+      "after_hash": "e2a9091b673ca6875fbc1d7f7cefbb114411ac7ce3ed7c67e5a2d846c4314990",
+      "replay_receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/A/delay",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NIBR03/B/choose",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "water",
+          "value": -1
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NIBR03",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NIBR03/B/retry",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/B/retry",
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "a0879c6a647d6cb31385ccfc517a8963f318453e0bedfe2f7a3323b6aa23dc71",
+      "after_hash": "a0879c6a647d6cb31385ccfc517a8963f318453e0bedfe2f7a3323b6aa23dc71",
+      "replay_receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/B/reject",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "after_hash": "80687a48b195bc1ad1226417f4249378662b7799bdfc54fbbe89bdf3c6806311",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/B/reload",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/B/reload",
+      "receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "a0879c6a647d6cb31385ccfc517a8963f318453e0bedfe2f7a3323b6aa23dc71",
+      "after_hash": "a0879c6a647d6cb31385ccfc517a8963f318453e0bedfe2f7a3323b6aa23dc71",
+      "replay_receipt_id": "[\"fixture-NIBR03\",\"IBR\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NIBR03/B/delay",
+      "status": "observed",
+      "evidence": "NIBR03.json#NIBR03/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

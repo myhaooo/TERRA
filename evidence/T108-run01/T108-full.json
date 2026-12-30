@@ -1,0 +1,1927 @@
+{
+  "card": "T108",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 78,
+  "cases": [
+    {
+      "case_id": "T108/IBR_F1/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F1",
+        "definition": {
+          "id": "IBR_F1",
+          "nation": "IBR",
+          "name": "清点旧航标",
+          "description": "确认谈判席位。沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "IBR_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "IBR_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F2/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F2",
+        "definition": {
+          "id": "IBR_F2",
+          "nation": "IBR",
+          "name": "审判庭警戒",
+          "description": "按审判庭划定的灯塔警区登记每一次归航。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "IBR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "IBR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "IBR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "IBR_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F2/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "IBR_F2",
+        "definition": {
+          "id": "IBR_F2",
+          "nation": "IBR",
+          "name": "审判庭警戒",
+          "description": "按审判庭划定的灯塔警区登记每一次归航。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "IBR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "IBR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "IBR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F2/exclusive/IBR_F3",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "IBR_F2",
+        "try": "IBR_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F3/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F3",
+        "definition": {
+          "id": "IBR_F3",
+          "nation": "IBR",
+          "name": "港镇自救",
+          "description": "港镇自办救生会，联合为第二次试航承保。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "IBR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "IBR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "IBR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "IBR_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F3/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "IBR_F3",
+        "definition": {
+          "id": "IBR_F3",
+          "nation": "IBR",
+          "name": "港镇自救",
+          "description": "港镇自办救生会，联合为第二次试航承保。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "IBR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "IBR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "IBR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F3/exclusive/IBR_F2",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "IBR_F3",
+        "try": "IBR_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F4/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F4",
+        "definition": {
+          "id": "IBR_F4",
+          "nation": "IBR",
+          "name": "灯塔禁区",
+          "description": "海岸提灯队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，沿岸领航队登记医疗物资 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "IBR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "IBR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "med": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "IBR_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "med": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F4/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "IBR_F4",
+        "definition": {
+          "id": "IBR_F4",
+          "nation": "IBR",
+          "name": "灯塔禁区",
+          "description": "海岸提灯队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，沿岸领航队登记医疗物资 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "IBR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "IBR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "med": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F5/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F5",
+        "definition": {
+          "id": "IBR_F5",
+          "nation": "IBR",
+          "name": "试航担保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，沿岸领航队登记信用 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "IBR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "IBR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "IBR_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "credit": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F5/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "IBR_F5",
+        "definition": {
+          "id": "IBR_F5",
+          "nation": "IBR",
+          "name": "试航担保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，沿岸领航队登记信用 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "IBR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "IBR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_F6/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "IBR_F6",
+        "definition": {
+          "id": "IBR_F6",
+          "nation": "IBR",
+          "name": "重排潮汐表",
+          "description": "把前一阶段的承诺兑现。完成两条复航试测并让三个港点越冬。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "IBR_F4",
+            "IBR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "surveyTurns": -2,
+            "stability": 4
+          },
+          "setsFlag": "IBR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "IBR_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "IBR_F6.done",
+        "effects": {
+          "surveyTurns": -2,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_F6/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "IBR_F6",
+        "definition": {
+          "id": "IBR_F6",
+          "nation": "IBR",
+          "name": "重排潮汐表",
+          "description": "把前一阶段的承诺兑现。完成两条复航试测并让三个港点越冬。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "IBR_F4",
+            "IBR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "surveyTurns": -2,
+            "stability": 4
+          },
+          "setsFlag": "IBR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_T1/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "IBR_T1",
+          "name": "潮差簿",
+          "nation": "IBR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "海岸提灯队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "IBR_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_T1/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "IBR_T1",
+          "name": "潮差簿",
+          "nation": "IBR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "海岸提灯队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/IBR_T2/complete",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "IBR_T2",
+          "name": "雾中联络",
+          "nation": "IBR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "IBR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "海岸提灯队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "IBR_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T108/IBR_T2/missing_prereq",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "IBR_T2",
+          "name": "雾中联络",
+          "nation": "IBR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "IBR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "海岸提灯队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T108/ability/active",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_IBR",
+        "condition": "coast",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "sight",
+        "observed_bonus": 3
+      }
+    },
+    {
+      "case_id": "T108/ability/inactive",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_IBR",
+        "condition": "coast",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "sight",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T108/start/1096",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "IBR",
+        "canonical_start": {
+          "map": 1096,
+          "id": "IBR",
+          "name": "伊比利亚",
+          "seat": "IBR07",
+          "cityCount": 29,
+          "population": 2253000,
+          "workers": 946260,
+          "workforce": {
+            "farm": 161848,
+            "extract": 183336,
+            "factory": 170121,
+            "build": 87718,
+            "trade": 101520,
+            "military": 68791,
+            "free": 172926
+          },
+          "treasury": 148,
+          "pp": 56,
+          "stability": 47,
+          "researchSlots": 3,
+          "buildings": {
+            "CIV": 34,
+            "MIL": 13,
+            "MILL": 13,
+            "REFINE": 16,
+            "YARD": 0,
+            "DEPOT": 19,
+            "CLINIC": 15,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 940,
+            "timber": 266,
+            "iron": 266,
+            "steel": 152,
+            "ore": 266,
+            "energy": 304,
+            "supply": 380,
+            "gear": 152,
+            "med": 76
+          },
+          "maxCivilIP": 136,
+          "maxMilitaryIP": 39,
+          "taxBase": 124.77,
+          "strengthIndex": 109.9,
+          "specialty": [
+            "food",
+            "timber"
+          ],
+          "startingUnit": "SPEC_IBR",
+          "focus": "IBR_F1"
+        },
+        "objective": {
+          "label": "完成两条复航试测并让三个港点越冬",
+          "how": "两条试航线分别完成往返，三个港点完整过冬且有补给",
+          "allGte": {
+            "trialRoutes": 2,
+            "winterPorts": 3
+          }
+        },
+        "roster_candidates": [
+          "IBR_O1",
+          "IBR_O2"
+        ],
+        "officers": [
+          {
+            "id": "IBR_O1",
+            "name": "阿方索",
+            "nation": "IBR",
+            "period": 1096,
+            "organization": "沿岸领航队",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_IBR",
+              "INF"
+            ],
+            "trait": "灯塔禁区",
+            "skill": {
+              "name": "潮差簿",
+              "when": "coast",
+              "stat": "sight",
+              "value": 1,
+              "cooldown": 6,
+              "text": "与水面六邻接且岸灯有电。视野+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "阿方索在沿岸领航队负责指挥。按审判庭划定的灯塔警区登记每一次归航。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "IBR_O2",
+            "name": "英内斯",
+            "nation": "IBR",
+            "period": 1096,
+            "organization": "沿岸领航队",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_IBR",
+              "TRUCK"
+            ],
+            "trait": "试航担保",
+            "skill": {
+              "name": "雾中联络",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "IBR_F1",
+            "bio": "英内斯在沿岸领航队负责后勤。港镇自办救生会，联合为第二次试航承保。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "IBR07",
+        "starting_unit": "SPEC_IBR",
+        "focus": "IBR_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "IBR_O1",
+          "IBR_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T108/fulfillment/clear",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T108/fulfillment/blocked",
+      "nation": "IBR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/before",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/inside",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/rule_false",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/wrong_map",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/wrong_phase",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/already_chosen",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/after",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/all_false_0",
+      "event_id": "NIBR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR01/A/choose",
+      "event_id": "NIBR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [
+          "NIBR02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NIBR01/A/retry",
+      "event_id": "NIBR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/A/reject",
+      "event_id": "NIBR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/A/reload",
+      "event_id": "NIBR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/A/delay",
+      "event_id": "NIBR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/B/choose",
+      "event_id": "NIBR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "survey",
+            "args": [
+              "SEA2"
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NIBR01/B/retry",
+      "event_id": "NIBR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/B/reject",
+      "event_id": "NIBR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/B/reload",
+      "event_id": "NIBR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR01/B/delay",
+      "event_id": "NIBR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/before",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/inside",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/rule_false",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/wrong_map",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/wrong_phase",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/already_chosen",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/after",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/all_false_0",
+      "event_id": "NIBR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR02/priority_boosted",
+      "event_id": "NIBR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NIBR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NIBR02/priority_plain",
+      "event_id": "NIBR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NIBR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NIBR02/A/choose",
+      "event_id": "NIBR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NIBR02/A/retry",
+      "event_id": "NIBR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/A/reject",
+      "event_id": "NIBR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/A/reload",
+      "event_id": "NIBR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/A/delay",
+      "event_id": "NIBR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/B/choose",
+      "event_id": "NIBR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NIBR02/B/retry",
+      "event_id": "NIBR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/B/reject",
+      "event_id": "NIBR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/B/reload",
+      "event_id": "NIBR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR02/B/delay",
+      "event_id": "NIBR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/before",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/inside",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/rule_false",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/wrong_map",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/wrong_phase",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/already_chosen",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/after",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/all_false_0",
+      "event_id": "NIBR03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NIBR03/A/choose",
+      "event_id": "NIBR03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NIBR03/A/retry",
+      "event_id": "NIBR03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/A/reject",
+      "event_id": "NIBR03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/A/reload",
+      "event_id": "NIBR03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/A/delay",
+      "event_id": "NIBR03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/B/choose",
+      "event_id": "NIBR03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NIBR03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": -1
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NIBR03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NIBR03/B/retry",
+      "event_id": "NIBR03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/B/reject",
+      "event_id": "NIBR03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/B/reload",
+      "event_id": "NIBR03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NIBR03/B/delay",
+      "event_id": "NIBR03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NIBR03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

@@ -141,3 +141,19 @@ test('T102 NLEI07.A/B capacity command adjusts road capacity for exact duration 
     assert.equal(capAt(after.turn+duration),beforeEnd)
   }
 })
+
+test('T108 NIBR01.B survey only records SEA2 survey without granting agreements or beacons',()=>{
+  const e=table.get('NIBR01'),c=e.choices.find(x=>x.id==='NIBR01.B')
+  const {s,city}=fixture(e,c)
+  const r=execute(s,{schema:6,gameId:s.gameId,map:s.map,actor:'IBR',kind:'National',turn:s.turn,phase:s.phase,
+    expectedRevision:s.revision,idempotencyKey:'NIBR01.B-survey',body:{domain:'events',action:'decide',city,event:'NIBR01',choice:'NIBR01.B'}},domainOrder)
+  assert.ok(r.accepted,r.reason)
+  const after=r.state
+  assert.deepEqual(after.civic.network.surveys?.SEA2,{actor:'IBR',choice:'NIBR01.B',at:s.turn})
+  assert.equal(after.civic.network.beacons,undefined)
+  assert.deepEqual(after.civic.foreign.agreements,[])
+  for(const hist of ['B02','D01','D02']){
+    const he=table.get(hist)
+    assert.ok(!eligible(after,he,he.trigger.phase))
+  }
+})

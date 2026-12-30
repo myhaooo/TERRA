@@ -412,3 +412,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T107 · v0.1.106
 
 通过（M3 里程碑 `T103–T107`）。`prepare.py` 推至 `storyCard=107`；`focus.mjs` 修复在 `onComplete` 交付前统计 `applied` 以消除 `LAT_F5` 的 `goodwill` 重复计数；接入 `NLAT01–02`（`work`/`local`）并复核 `B11` 会谈邀请未签署不入有效条约；`domain_ui.py` 与 `v8-run.mjs` 接入 `T107` 与 `NLAT01: 'LAT-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 695/695 通过，独立证据见 `evidence/T107-run01/`；另构建并打包 `play/M03_T107/`。下一卡 T108。回退基准：commit `447f1a7`（T106 v0.1.105）。
+
+## T108 · v0.1.107
+
+通过。`prepare.py` 推至 `storyCard=108`；接入伊比利亚 `NIBR01–03`（`service`/`merchant` 规则）并在 `country-cards.test.mjs` 增补 `NIBR01.B` `survey('SEA2')` 仅完成勘察不附带航标/协定及 `B02`/`D01..02` 历史过滤断言；`domain_ui.py` 与 `v8-run.mjs` 接入 `T108` 与 `NIBR01: 'IBR-10'`。定向 12 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 707/707 通过，独立证据见 `evidence/T108-run01/`。下一卡 T109。回退基准：commit `749dfd4`（T107 v0.1.106）。

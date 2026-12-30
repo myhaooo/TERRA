@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T107 · v0.1.106
+# 《泰拉：帝国时代》当前交接 · T108 · v0.1.107
 
-原工程 earth-and-crown。下一项 T108。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T109。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -527,3 +527,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T107 · v0.1.106
 
 通过（M3 里程碑 `T103–T107` 收口）。LAT 拉特兰 `NLAT01–02`（1096，`work` 民用产线与 `local` 地方行政/救济组织检查，确认 `B11` 会谈邀请未签署前不入有效条约；修复 `focus.mjs` `after()` 在 `deliver` 前结算 `applied` 避免 `LAT_F5` `onComplete.goodwill` 重复计入 `effects`）、国策 `LAT_F1..6`/专研 `LAT_T1..2`/军官 `LAT_O1..2`/开局驻地 `LAT01`、`SPEC_LAT`（`escorting_envoy`）专长、通畅与封路履约及 `domain_ui.py T107`（导出 `LAT-10.json`）通过。定向 9 项（全表 134/134）、原验收 60/60、V8 审阅 3/3（`NLAT01–02` + `NLAT01-normal`）、全量 `npm test` 695/695 通过。独立证据见 `evidence/T107-run01/`，M3 可试玩包位于 `play/M03_T107/`。下一卡 T108。回退基准：commit `447f1a7`（T106 v0.1.105）。
+
+## T108 · v0.1.107
+
+通过（M4 首卡）。IBR 伊比利亚 `NIBR01–03`（1096，`service` 与 `merchant`；实测 `NIBR01.B` `survey('SEA2')` 仅登记测绘且不授予航标/航行协定，`NIBR03.B` `water -1` 与 `1096` 旧海岸历史过滤保持隔离）、国策 `IBR_F1..6`/专研 `IBR_T1..2`/军官 `IBR_O1..2`/开局驻地 `IBR07`、`SPEC_IBR`（`coast`）专长、通畅与封路履约及 `domain_ui.py T108`（导出 `IBR-10.json`）通过。定向 12 项、原验收 78/78、V8 审阅 4/4（`NIBR01–03` + `NIBR01-normal`）、全量 `npm test` 707/707 通过。独立证据见 `evidence/T108-run01/`。下一卡 T109。回退基准：commit `749dfd4`（T107 v0.1.106）。
