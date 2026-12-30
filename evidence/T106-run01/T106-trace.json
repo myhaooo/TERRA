@@ -1,0 +1,875 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.105",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T106/SIR_F1/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F1/complete",
+      "completed": true,
+      "focus_id": "SIR_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "SIR_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F2/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/complete",
+      "completed": true,
+      "focus_id": "SIR_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIR_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F1",
+      "before_hash": "34fddd42cbae4f0fd5527958f018e18194805e85480c38240e2af9231efe44cc",
+      "after_hash": "34fddd42cbae4f0fd5527958f018e18194805e85480c38240e2af9231efe44cc"
+    },
+    {
+      "case_id": "T106/SIR_F2/exclusive/SIR_F3",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/exclusive/SIR_F3",
+      "eligible": false,
+      "reason": "互斥 SIR_F2",
+      "before_hash": "dfeacd36e41759e6888447c6d6163d0989096fb55035b67ee450e3c77177d27d",
+      "after_hash": "dfeacd36e41759e6888447c6d6163d0989096fb55035b67ee450e3c77177d27d"
+    },
+    {
+      "case_id": "T106/SIR_F3/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/complete",
+      "completed": true,
+      "focus_id": "SIR_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIR_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F1",
+      "before_hash": "be87b7d6d015cb41c9a310de412da0ae3c8e21b0a5b3654db7d7e68024b6dcf0",
+      "after_hash": "be87b7d6d015cb41c9a310de412da0ae3c8e21b0a5b3654db7d7e68024b6dcf0"
+    },
+    {
+      "case_id": "T106/SIR_F3/exclusive/SIR_F2",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/exclusive/SIR_F2",
+      "eligible": false,
+      "reason": "互斥 SIR_F3",
+      "before_hash": "2e75ace15bd3828f6385b173a9401c01f7b98fb3fdcb5f0983b41f824d2680cb",
+      "after_hash": "2e75ace15bd3828f6385b173a9401c01f7b98fb3fdcb5f0983b41f824d2680cb"
+    },
+    {
+      "case_id": "T106/SIR_F4/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F4/complete",
+      "completed": true,
+      "focus_id": "SIR_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIR_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "guardNeed": -1
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "guardNeed",
+          "n": -1,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T106/SIR_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F2",
+      "before_hash": "e4f37fe64d05b218b534f81897e61388d3fd5672c7d4c35e0a0bafe68f666f86",
+      "after_hash": "e4f37fe64d05b218b534f81897e61388d3fd5672c7d4c35e0a0bafe68f666f86"
+    },
+    {
+      "case_id": "T106/SIR_F5/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F5/complete",
+      "completed": true,
+      "focus_id": "SIR_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIR_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "justice": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "justice",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T106/SIR_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F3",
+      "before_hash": "b9f0aa85a3f902e2144804d01b04ebb04b03f3e54180817ed0992a6f76b9238e",
+      "after_hash": "b9f0aa85a3f902e2144804d01b04ebb04b03f3e54180817ed0992a6f76b9238e"
+    },
+    {
+      "case_id": "T106/SIR_F6/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F6/complete",
+      "completed": true,
+      "focus_id": "SIR_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "SIR_F6.done",
+      "effects": {
+        "tradeRiskBP": -1600,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 SIR_F4 或 SIR_F5",
+      "before_hash": "a4ed9adba48bb37e216b9d7925fda3b870c9cab26e66d1d0336c9b62ba550409",
+      "after_hash": "a4ed9adba48bb37e216b9d7925fda3b870c9cab26e66d1d0336c9b62ba550409"
+    },
+    {
+      "case_id": "T106/SIR_T1/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T1/complete",
+      "completed": true,
+      "tech_id": "SIR_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "SIR_T1"
+    },
+    {
+      "case_id": "T106/SIR_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "3ff5b7a7c5b359fe09cda2849dbcdaf80a5e20a02dd0154bf37165cb3148c3ac",
+      "after_hash": "3ff5b7a7c5b359fe09cda2849dbcdaf80a5e20a02dd0154bf37165cb3148c3ac"
+    },
+    {
+      "case_id": "T106/SIR_T2/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T2/complete",
+      "completed": true,
+      "tech_id": "SIR_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "SIR_T2"
+    },
+    {
+      "case_id": "T106/SIR_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 SIR_T1、T03",
+      "before_hash": "faec0688b516c13322b9dbc560df7511ff3964cdd329e67e4a8fb70c94dc1ab5",
+      "after_hash": "faec0688b516c13322b9dbc560df7511ff3964cdd329e67e4a8fb70c94dc1ab5"
+    },
+    {
+      "case_id": "T106/ability/active",
+      "status": "observed",
+      "evidence": "T106-national.json#ability/active",
+      "active": true,
+      "stat": "attackBP",
+      "observed_bonus": 1600,
+      "context": {
+        "city": true
+      },
+      "condition": "urban"
+    },
+    {
+      "case_id": "T106/ability/inactive",
+      "status": "observed",
+      "evidence": "T106-national.json#ability/inactive",
+      "active": false,
+      "stat": "attackBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "urban"
+    },
+    {
+      "case_id": "T106/start/1096",
+      "status": "observed",
+      "evidence": "T106-national.json#start/1096",
+      "seat": "SIR01",
+      "station": "SIR01",
+      "starting_unit": "SPEC_SIR",
+      "focus": "SIR_F1",
+      "objective_visible": true,
+      "goal": "在三座城间建立可跨家族执行的契约",
+      "roster_ids": [
+        "SIR_O1",
+        "SIR_O2"
+      ],
+      "roles": [
+        {
+          "id": "SIR_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "SIR_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "SIR_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "daec50c6befcc3107d37ff1957c432d3ca3fd2b7b73f0b3268143793bff26ac5"
+    },
+    {
+      "case_id": "T106/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T106-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIR-0\",\"SIR\",\"1-0-National\"]",
+      "route": {
+        "city": "SIR01",
+        "target": "DSIR09",
+        "roads": [
+          "XR0160",
+          "XR0466",
+          "XR0102",
+          "XR0968"
+        ],
+        "distance": 46
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-SIR-0\",\"SIR\",\"9-9-National\"]",
+        "turn": 9,
+        "quantity": 1,
+        "receiver": "DSIR09"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "d99bd3ff921bfa85a63f17cc11795af540220fecdc013ca04345213570f7b42f"
+    },
+    {
+      "case_id": "T106/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T106-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIR-1\",\"SIR\",\"1-0-National\"]",
+      "route": {
+        "city": "SIR01",
+        "target": "DSIR09",
+        "roads": [
+          "XR0160",
+          "XR0466",
+          "XR0102",
+          "XR0968"
+        ],
+        "distance": 46
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "d2909d046258e7367c4eb83fa4f8f5a070e8f8fc0411b2bd70a808cbdddf61c4"
+    },
+    {
+      "case_id": "NSIR01/before",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/before",
+      "eligible": false,
+      "before_hash": "5d4c6e60f057e1aedf99a0a70bc885d6b9b380b73ec72ef6089b1083dce7ee01",
+      "after_hash": "5d4c6e60f057e1aedf99a0a70bc885d6b9b380b73ec72ef6089b1083dce7ee01"
+    },
+    {
+      "case_id": "NSIR01/inside",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/inside",
+      "eligible": true,
+      "before_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "after_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b"
+    },
+    {
+      "case_id": "NSIR01/rule_false",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/rule_false",
+      "eligible": false,
+      "before_hash": "f737ea0ab1720feb458eb0015fd781578e7dfbb3d06cb1e3f883a0e8c97c3b32",
+      "after_hash": "f737ea0ab1720feb458eb0015fd781578e7dfbb3d06cb1e3f883a0e8c97c3b32"
+    },
+    {
+      "case_id": "NSIR01/wrong_map",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/wrong_map",
+      "eligible": false,
+      "before_hash": "77212f059acfff27e0d138aa57b186a5a9207e7cc820a40a49fbdaa4b77218f2",
+      "after_hash": "77212f059acfff27e0d138aa57b186a5a9207e7cc820a40a49fbdaa4b77218f2"
+    },
+    {
+      "case_id": "NSIR01/wrong_phase",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/wrong_phase",
+      "eligible": false,
+      "before_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "after_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b"
+    },
+    {
+      "case_id": "NSIR01/already_chosen",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/already_chosen",
+      "eligible": false,
+      "before_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a",
+      "after_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a"
+    },
+    {
+      "case_id": "NSIR01/after",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/after",
+      "eligible": false,
+      "before_hash": "66fc0dc54cafd1d748fcba56e3efa7216c690fdd300c5a9437d02e895d78d4e2",
+      "after_hash": "66fc0dc54cafd1d748fcba56e3efa7216c690fdd300c5a9437d02e895d78d4e2"
+    },
+    {
+      "case_id": "NSIR01/all_false_0",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/all_false_0",
+      "eligible": false,
+      "before_hash": "5ff7dff619f498655eb6aba7390b4744ef1bd16e25fa6472a09eab921cbdf78a",
+      "after_hash": "5ff7dff619f498655eb6aba7390b4744ef1bd16e25fa6472a09eab921cbdf78a"
+    },
+    {
+      "case_id": "NSIR01/A/choose",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "justice",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NSIR01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "goodwill",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NSIR02"
+      ]
+    },
+    {
+      "case_id": "NSIR01/A/retry",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/A/retry",
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a",
+      "after_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a",
+      "replay_receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/A/reject",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "after_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/A/reload",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/A/reload",
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a",
+      "after_hash": "9ab9e978cd205a02493bf1989717fbadbbedee8b0e60b2eb142bc945bbe4de1a",
+      "replay_receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/A/delay",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "goodwill",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NSIR01/B/choose",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NSIR01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "archive",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NSIR01/B/retry",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/B/retry",
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "7783820f2a312f031818e74734a60717a914e0eb351ed412900a935685c79338",
+      "after_hash": "7783820f2a312f031818e74734a60717a914e0eb351ed412900a935685c79338",
+      "replay_receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/B/reject",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "after_hash": "12e12d5406cd1d2929dd5aa0bae02aa0c698665da0b90defad595d5a5d54193b",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/B/reload",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/B/reload",
+      "receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "7783820f2a312f031818e74734a60717a914e0eb351ed412900a935685c79338",
+      "after_hash": "7783820f2a312f031818e74734a60717a914e0eb351ed412900a935685c79338",
+      "replay_receipt_id": "[\"fixture-NSIR01\",\"SIR\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR01/B/delay",
+      "status": "observed",
+      "evidence": "NSIR01.json#NSIR01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "archive",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NSIR02/before",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/before",
+      "eligible": false,
+      "before_hash": "598aeb1b762ba2640064c161cb1b45663e80e2df0e29b48f8d54970902c2be5d",
+      "after_hash": "598aeb1b762ba2640064c161cb1b45663e80e2df0e29b48f8d54970902c2be5d"
+    },
+    {
+      "case_id": "NSIR02/inside",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/inside",
+      "eligible": true,
+      "before_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "after_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4"
+    },
+    {
+      "case_id": "NSIR02/rule_false",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/rule_false",
+      "eligible": false,
+      "before_hash": "a3936189de3a1022933f3c798340eb730ae3f34af38d5842b846b82c8790e39d",
+      "after_hash": "a3936189de3a1022933f3c798340eb730ae3f34af38d5842b846b82c8790e39d"
+    },
+    {
+      "case_id": "NSIR02/wrong_map",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/wrong_map",
+      "eligible": false,
+      "before_hash": "77212f059acfff27e0d138aa57b186a5a9207e7cc820a40a49fbdaa4b77218f2",
+      "after_hash": "77212f059acfff27e0d138aa57b186a5a9207e7cc820a40a49fbdaa4b77218f2"
+    },
+    {
+      "case_id": "NSIR02/wrong_phase",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/wrong_phase",
+      "eligible": false,
+      "before_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "after_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4"
+    },
+    {
+      "case_id": "NSIR02/already_chosen",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/already_chosen",
+      "eligible": false,
+      "before_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc",
+      "after_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc"
+    },
+    {
+      "case_id": "NSIR02/after",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/after",
+      "eligible": false,
+      "before_hash": "3aebfecb589b9ae38ae1e877ed28bff6549b674a9600ba5b9584d1c4d58c12c5",
+      "after_hash": "3aebfecb589b9ae38ae1e877ed28bff6549b674a9600ba5b9584d1c4d58c12c5"
+    },
+    {
+      "case_id": "NSIR02/all_false_0",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/all_false_0",
+      "eligible": false,
+      "before_hash": "e5d93e38de120378e369fcd4b2a8c30eefdf964ee1d467bc54af9b5d675ba920",
+      "after_hash": "e5d93e38de120378e369fcd4b2a8c30eefdf964ee1d467bc54af9b5d675ba920"
+    },
+    {
+      "case_id": "NSIR02/priority_boosted",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/priority_boosted",
+      "before_hash": "7141eeaa96c5abd247db27f40d1fe71b879b31fc32f803035e5e61a171a7537c",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NSIR02\",\"SIR\",\"NSIR01.A\"]",
+      "after_hash": "7141eeaa96c5abd247db27f40d1fe71b879b31fc32f803035e5e61a171a7537c"
+    },
+    {
+      "case_id": "NSIR02/priority_plain",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/priority_plain",
+      "before_hash": "27ecb24422e93a3f42d00f0125468ae914d8a9135e57e8e694fc2b727024d7ac",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "27ecb24422e93a3f42d00f0125468ae914d8a9135e57e8e694fc2b727024d7ac"
+    },
+    {
+      "case_id": "NSIR02/A/choose",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "tradeTime",
+          "value": 1
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "justice",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NSIR02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NSIR02/A/retry",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/A/retry",
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc",
+      "after_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc",
+      "replay_receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/A/reject",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "after_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/A/reload",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/A/reload",
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc",
+      "after_hash": "7121d8bcc94299e0dec0d59a5c180be2aeaeb7b79cbca249dd5add7e66339dfc",
+      "replay_receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/A/delay",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NSIR02/B/choose",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -6
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "tax",
+          "value": 2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NSIR02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NSIR02/B/retry",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/B/retry",
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "d2f412025f127a31b8fa96cdaae094d4574f0d1a78ba440cb45e79288226ebbb",
+      "after_hash": "d2f412025f127a31b8fa96cdaae094d4574f0d1a78ba440cb45e79288226ebbb",
+      "replay_receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/B/reject",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "after_hash": "0daae70d0685067704c0bf198462509dc439d32e17012101036796d9c3edefb4",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/B/reload",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/B/reload",
+      "receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "d2f412025f127a31b8fa96cdaae094d4574f0d1a78ba440cb45e79288226ebbb",
+      "after_hash": "d2f412025f127a31b8fa96cdaae094d4574f0d1a78ba440cb45e79288226ebbb",
+      "replay_receipt_id": "[\"fixture-NSIR02\",\"SIR\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NSIR02/B/delay",
+      "status": "observed",
+      "evidence": "NSIR02.json#NSIR02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

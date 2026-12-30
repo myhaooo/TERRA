@@ -1,0 +1,502 @@
+{
+  "actor": "SIR",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "SIR_F1",
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"1-0-National\"]",
+      "received": {
+        "id": "SIR_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "SIR_F2",
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"13-13-National\"]",
+      "received": {
+        "id": "SIR_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "SIR_F4",
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"37-38-National\"]",
+      "received": {
+        "id": "SIR_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "guardNeed",
+            "n": -1,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "SIR_F6",
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"67-69-National\"]",
+      "received": {
+        "id": "SIR_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "tradeRiskBP": -1600,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "SIR_F1",
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"1-0-National\"]",
+      "received": {
+        "id": "SIR_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "SIR_F3",
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"13-13-National\"]",
+      "received": {
+        "id": "SIR_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "SIR_F5",
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"37-38-National\"]",
+      "received": {
+        "id": "SIR_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "justice",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "SIR_F6",
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"67-69-National\"]",
+      "received": {
+        "id": "SIR_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "tradeRiskBP": -1600,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T106/SIR_F1/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F1/complete",
+      "completed": true,
+      "focus_id": "SIR_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "SIR_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F2/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/complete",
+      "completed": true,
+      "focus_id": "SIR_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIR_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F1",
+      "before_hash": "34fddd42cbae4f0fd5527958f018e18194805e85480c38240e2af9231efe44cc",
+      "after_hash": "34fddd42cbae4f0fd5527958f018e18194805e85480c38240e2af9231efe44cc"
+    },
+    {
+      "case_id": "T106/SIR_F2/exclusive/SIR_F3",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F2/exclusive/SIR_F3",
+      "eligible": false,
+      "reason": "互斥 SIR_F2",
+      "before_hash": "dfeacd36e41759e6888447c6d6163d0989096fb55035b67ee450e3c77177d27d",
+      "after_hash": "dfeacd36e41759e6888447c6d6163d0989096fb55035b67ee450e3c77177d27d"
+    },
+    {
+      "case_id": "T106/SIR_F3/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/complete",
+      "completed": true,
+      "focus_id": "SIR_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIR_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F1",
+      "before_hash": "be87b7d6d015cb41c9a310de412da0ae3c8e21b0a5b3654db7d7e68024b6dcf0",
+      "after_hash": "be87b7d6d015cb41c9a310de412da0ae3c8e21b0a5b3654db7d7e68024b6dcf0"
+    },
+    {
+      "case_id": "T106/SIR_F3/exclusive/SIR_F2",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F3/exclusive/SIR_F2",
+      "eligible": false,
+      "reason": "互斥 SIR_F3",
+      "before_hash": "2e75ace15bd3828f6385b173a9401c01f7b98fb3fdcb5f0983b41f824d2680cb",
+      "after_hash": "2e75ace15bd3828f6385b173a9401c01f7b98fb3fdcb5f0983b41f824d2680cb"
+    },
+    {
+      "case_id": "T106/SIR_F4/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F4/complete",
+      "completed": true,
+      "focus_id": "SIR_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIR_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "guardNeed": -1
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-2\",\"SIR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "guardNeed",
+          "n": -1,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T106/SIR_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F2",
+      "before_hash": "e4f37fe64d05b218b534f81897e61388d3fd5672c7d4c35e0a0bafe68f666f86",
+      "after_hash": "e4f37fe64d05b218b534f81897e61388d3fd5672c7d4c35e0a0bafe68f666f86"
+    },
+    {
+      "case_id": "T106/SIR_F5/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F5/complete",
+      "completed": true,
+      "focus_id": "SIR_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIR_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "justice": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "justice",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T106/SIR_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIR_F3",
+      "before_hash": "b9f0aa85a3f902e2144804d01b04ebb04b03f3e54180817ed0992a6f76b9238e",
+      "after_hash": "b9f0aa85a3f902e2144804d01b04ebb04b03f3e54180817ed0992a6f76b9238e"
+    },
+    {
+      "case_id": "T106/SIR_F6/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F6/complete",
+      "completed": true,
+      "focus_id": "SIR_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "SIR_F6.done",
+      "effects": {
+        "tradeRiskBP": -1600,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIR-3\",\"SIR\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T106/SIR_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 SIR_F4 或 SIR_F5",
+      "before_hash": "a4ed9adba48bb37e216b9d7925fda3b870c9cab26e66d1d0336c9b62ba550409",
+      "after_hash": "a4ed9adba48bb37e216b9d7925fda3b870c9cab26e66d1d0336c9b62ba550409"
+    },
+    {
+      "case_id": "T106/SIR_T1/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T1/complete",
+      "completed": true,
+      "tech_id": "SIR_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "SIR_T1"
+    },
+    {
+      "case_id": "T106/SIR_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "3ff5b7a7c5b359fe09cda2849dbcdaf80a5e20a02dd0154bf37165cb3148c3ac",
+      "after_hash": "3ff5b7a7c5b359fe09cda2849dbcdaf80a5e20a02dd0154bf37165cb3148c3ac"
+    },
+    {
+      "case_id": "T106/SIR_T2/complete",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T2/complete",
+      "completed": true,
+      "tech_id": "SIR_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "SIR_T2"
+    },
+    {
+      "case_id": "T106/SIR_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T106-national.json#SIR_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 SIR_T1、T03",
+      "before_hash": "faec0688b516c13322b9dbc560df7511ff3964cdd329e67e4a8fb70c94dc1ab5",
+      "after_hash": "faec0688b516c13322b9dbc560df7511ff3964cdd329e67e4a8fb70c94dc1ab5"
+    },
+    {
+      "case_id": "T106/ability/active",
+      "status": "observed",
+      "evidence": "T106-national.json#ability/active",
+      "active": true,
+      "stat": "attackBP",
+      "observed_bonus": 1600,
+      "context": {
+        "city": true
+      },
+      "condition": "urban"
+    },
+    {
+      "case_id": "T106/ability/inactive",
+      "status": "observed",
+      "evidence": "T106-national.json#ability/inactive",
+      "active": false,
+      "stat": "attackBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "urban"
+    },
+    {
+      "case_id": "T106/start/1096",
+      "status": "observed",
+      "evidence": "T106-national.json#start/1096",
+      "seat": "SIR01",
+      "station": "SIR01",
+      "starting_unit": "SPEC_SIR",
+      "focus": "SIR_F1",
+      "objective_visible": true,
+      "goal": "在三座城间建立可跨家族执行的契约",
+      "roster_ids": [
+        "SIR_O1",
+        "SIR_O2"
+      ],
+      "roles": [
+        {
+          "id": "SIR_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "SIR_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "SIR_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "daec50c6befcc3107d37ff1957c432d3ca3fd2b7b73f0b3268143793bff26ac5"
+    },
+    {
+      "case_id": "T106/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T106-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIR-0\",\"SIR\",\"1-0-National\"]",
+      "route": {
+        "city": "SIR01",
+        "target": "DSIR09",
+        "roads": [
+          "XR0160",
+          "XR0466",
+          "XR0102",
+          "XR0968"
+        ],
+        "distance": 46
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-SIR-0\",\"SIR\",\"9-9-National\"]",
+        "turn": 9,
+        "quantity": 1,
+        "receiver": "DSIR09"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "d99bd3ff921bfa85a63f17cc11795af540220fecdc013ca04345213570f7b42f"
+    },
+    {
+      "case_id": "T106/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T106-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIR-1\",\"SIR\",\"1-0-National\"]",
+      "route": {
+        "city": "SIR01",
+        "target": "DSIR09",
+        "roads": [
+          "XR0160",
+          "XR0466",
+          "XR0102",
+          "XR0968"
+        ],
+        "distance": 46
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "d2909d046258e7367c4eb83fa4f8f5a070e8f8fc0411b2bd70a808cbdddf61c4"
+    }
+  ]
+}

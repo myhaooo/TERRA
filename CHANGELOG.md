@@ -404,3 +404,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T105 · v0.1.104
 
 通过。`prepare.py` 推至 `storyCard=105`；`country-audit.mjs` 允许 `KZD_F5` `water` 交付保持 `待接水源`（与 `domain.test.mjs` T041 一致）；接入 `NKZD01–02`（`work`/`service`）并核对与 `D09` 迁移/劳役契约兼容性；`domain_ui.py` 与 `v8-run.mjs` 接入 `T105`（`KZD53`）与 `NKZD01: 'KZD-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 677/677 通过，独立证据见 `evidence/T105-run01/`。下一卡 T106。回退基准：commit `bade653`（T104 v0.1.103）。
+
+## T106 · v0.1.105
+
+通过。`prepare.py` 推至 `storyCard=106`；接入叙拉古 `NSIR01–02`（`border`/`work` 规则，保持 `B15` 证人车队路径与签收兼容）并核对 `SIR_F1..6`、`SIR_T1..2`、`SIR_O1..2`、`SIR01` 与 `SPEC_SIR`（`urban`）；`domain_ui.py` 与 `v8-run.mjs` 接入 `T106` 与 `NSIR01: 'SIR-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 686/686 通过，独立证据见 `evidence/T106-run01/`。下一卡 T107。回退基准：commit `d7c9207`（T105 v0.1.104）。

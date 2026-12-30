@@ -1,0 +1,1572 @@
+{
+  "card": "T106",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 60,
+  "cases": [
+    {
+      "case_id": "T106/SIR_F1/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F1",
+        "definition": {
+          "id": "SIR_F1",
+          "nation": "SIR",
+          "name": "七丘听案",
+          "description": "确认谈判席位。通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "SIR_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "SIR_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F2/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F2",
+        "definition": {
+          "id": "SIR_F2",
+          "nation": "SIR",
+          "name": "家族联保",
+          "description": "家族签订相互担保书，违约人将失去仓站通用钥匙。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SIR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SIR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "SIR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "SIR_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F2/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SIR_F2",
+        "definition": {
+          "id": "SIR_F2",
+          "nation": "SIR",
+          "name": "家族联保",
+          "description": "家族签订相互担保书，违约人将失去仓站通用钥匙。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SIR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SIR_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "SIR_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F2/exclusive/SIR_F3",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "SIR_F2",
+        "try": "SIR_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F3/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F3",
+        "definition": {
+          "id": "SIR_F3",
+          "nation": "SIR",
+          "name": "独立法庭",
+          "description": "将运输纠纷交给巡回法庭，证人抵达前暂缓追债。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SIR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SIR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "SIR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "SIR_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F3/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SIR_F3",
+        "definition": {
+          "id": "SIR_F3",
+          "nation": "SIR",
+          "name": "独立法庭",
+          "description": "将运输纠纷交给巡回法庭，证人抵达前暂缓追债。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "SIR_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "SIR_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "SIR_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F3/exclusive/SIR_F2",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "SIR_F3",
+        "try": "SIR_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F4/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F4",
+        "definition": {
+          "id": "SIR_F4",
+          "nation": "SIR",
+          "name": "分区巡防",
+          "description": "公证护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，七丘巡回法庭登记守备需求 -1。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SIR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "SIR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "guardNeed": -1
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "SIR_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "guardNeed": -1
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F4/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SIR_F4",
+        "definition": {
+          "id": "SIR_F4",
+          "nation": "SIR",
+          "name": "分区巡防",
+          "description": "公证护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，七丘巡回法庭登记守备需求 -1。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SIR_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "SIR_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "guardNeed": -1
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F5/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F5",
+        "definition": {
+          "id": "SIR_F5",
+          "nation": "SIR",
+          "name": "证人保护",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，七丘巡回法庭登记司法信任 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SIR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "SIR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "justice": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "SIR_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "justice": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F5/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SIR_F5",
+        "definition": {
+          "id": "SIR_F5",
+          "nation": "SIR",
+          "name": "证人保护",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，七丘巡回法庭登记司法信任 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "SIR_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "SIR_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "justice": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_F6/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "SIR_F6",
+        "definition": {
+          "id": "SIR_F6",
+          "nation": "SIR",
+          "name": "城市通行法",
+          "description": "把前一阶段的承诺兑现。在三座城间建立可跨家族执行的契约。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "SIR_F4",
+            "SIR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "tradeRiskBP": -1600,
+            "stability": 4
+          },
+          "setsFlag": "SIR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "SIR_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "SIR_F6.done",
+        "effects": {
+          "tradeRiskBP": -1600,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_F6/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "SIR_F6",
+        "definition": {
+          "id": "SIR_F6",
+          "nation": "SIR",
+          "name": "城市通行法",
+          "description": "把前一阶段的承诺兑现。在三座城间建立可跨家族执行的契约。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "SIR_F4",
+            "SIR_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "tradeRiskBP": -1600,
+            "stability": 4
+          },
+          "setsFlag": "SIR_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_T1/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "SIR_T1",
+          "name": "封缄证词",
+          "nation": "SIR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "公证护卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "SIR_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_T1/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "SIR_T1",
+          "name": "封缄证词",
+          "nation": "SIR",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "公证护卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/SIR_T2/complete",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "SIR_T2",
+          "name": "城内测距",
+          "nation": "SIR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "SIR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "公证护卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "SIR_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T106/SIR_T2/missing_prereq",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "SIR_T2",
+          "name": "城内测距",
+          "nation": "SIR",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "SIR_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "公证护卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T106/ability/active",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_SIR",
+        "condition": "urban",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "attackBP",
+        "observed_bonus": 1600
+      }
+    },
+    {
+      "case_id": "T106/ability/inactive",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_SIR",
+        "condition": "urban",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "attackBP",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T106/start/1096",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "SIR",
+        "canonical_start": {
+          "map": 1096,
+          "id": "SIR",
+          "name": "叙拉古",
+          "seat": "SIR01",
+          "cityCount": 29,
+          "population": 2004000,
+          "workers": 841680,
+          "workforce": {
+            "farm": 121691,
+            "extract": 143988,
+            "factory": 186309,
+            "build": 81208,
+            "trade": 87120,
+            "military": 64371,
+            "free": 156993
+          },
+          "treasury": 225,
+          "pp": 59,
+          "stability": 55,
+          "researchSlots": 4,
+          "buildings": {
+            "CIV": 45,
+            "MIL": 20,
+            "MILL": 17,
+            "REFINE": 19,
+            "YARD": 0,
+            "DEPOT": 19,
+            "CLINIC": 14,
+            "LAB": 3
+          },
+          "stocks": {
+            "food": 832,
+            "timber": 290,
+            "iron": 290,
+            "steel": 176,
+            "ore": 290,
+            "energy": 328,
+            "supply": 404,
+            "gear": 176,
+            "med": 76
+          },
+          "maxCivilIP": 180,
+          "maxMilitaryIP": 60,
+          "taxBase": 117.01,
+          "strengthIndex": 133.0,
+          "specialty": [
+            "food",
+            "timber"
+          ],
+          "startingUnit": "SPEC_SIR",
+          "focus": "SIR_F1"
+        },
+        "objective": {
+          "label": "在三座城间建立可跨家族执行的契约",
+          "how": "同一条可执行契约覆盖不同家族管理的三座城",
+          "allGte": {
+            "contractCities": 3
+          }
+        },
+        "roster_candidates": [
+          "SIR_O1",
+          "SIR_O2"
+        ],
+        "officers": [
+          {
+            "id": "SIR_O1",
+            "name": "莉维娅",
+            "nation": "SIR",
+            "period": 1096,
+            "organization": "七丘巡回法庭",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_SIR",
+              "BOW"
+            ],
+            "trait": "分区巡防",
+            "skill": {
+              "name": "封缄证词",
+              "when": "urban",
+              "stat": "attackBP",
+              "value": 800,
+              "cooldown": 6,
+              "text": "城址格或停稳的行城格。攻击+8%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "莉维娅在七丘巡回法庭负责指挥。家族签订相互担保书，违约人将失去仓站通用钥匙。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "SIR_O2",
+            "name": "彼得罗",
+            "nation": "SIR",
+            "period": 1096,
+            "organization": "七丘巡回法庭",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_SIR",
+              "TRUCK"
+            ],
+            "trait": "证人保护",
+            "skill": {
+              "name": "城内测距",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "SIR_F1",
+            "bio": "彼得罗在七丘巡回法庭负责后勤。将运输纠纷交给巡回法庭，证人抵达前暂缓追债。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "SIR01",
+        "starting_unit": "SPEC_SIR",
+        "focus": "SIR_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "SIR_O1",
+          "SIR_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T106/fulfillment/clear",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T106/fulfillment/blocked",
+      "nation": "SIR",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/before",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/inside",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/rule_false",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/wrong_map",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/wrong_phase",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/already_chosen",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/after",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/all_false_0",
+      "event_id": "NSIR01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "foreignContact",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR01/A/choose",
+      "event_id": "NSIR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSIR01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSIR01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NSIR02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NSIR01/A/retry",
+      "event_id": "NSIR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/A/reject",
+      "event_id": "NSIR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/A/reload",
+      "event_id": "NSIR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/A/delay",
+      "event_id": "NSIR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/B/choose",
+      "event_id": "NSIR01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSIR01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSIR01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NSIR01/B/retry",
+      "event_id": "NSIR01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/B/reject",
+      "event_id": "NSIR01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/B/reload",
+      "event_id": "NSIR01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR01/B/delay",
+      "event_id": "NSIR01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/before",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/inside",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/rule_false",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/wrong_map",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/wrong_phase",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/already_chosen",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/after",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/all_false_0",
+      "event_id": "NSIR02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NSIR02/priority_boosted",
+      "event_id": "NSIR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NSIR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NSIR02/priority_plain",
+      "event_id": "NSIR02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NSIR01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NSIR02/A/choose",
+      "event_id": "NSIR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSIR02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSIR02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NSIR02/A/retry",
+      "event_id": "NSIR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/A/reject",
+      "event_id": "NSIR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/A/reload",
+      "event_id": "NSIR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/A/delay",
+      "event_id": "NSIR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/B/choose",
+      "event_id": "NSIR02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NSIR02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NSIR02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NSIR02/B/retry",
+      "event_id": "NSIR02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/B/reject",
+      "event_id": "NSIR02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/B/reload",
+      "event_id": "NSIR02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NSIR02/B/delay",
+      "event_id": "NSIR02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NSIR02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

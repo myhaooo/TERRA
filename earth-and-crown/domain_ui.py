@@ -1222,3 +1222,15 @@ elif card=='T105':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('KZD',1096,'KZD53','NKZD01',10,'A')
+
+elif card=='T106':
+    national_open('SIR',1096,'SIR01')
+    assert not p.locator('#event-NSIR01-A').count()
+    show('focus')
+    click('#focus-SIR_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('SIR',1096,'SIR01','NSIR01',10,'A')
