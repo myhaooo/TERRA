@@ -3,7 +3,19 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
-import tempfile,shutil,sys,json
+import tempfile,shutil,sys,json,os
+def find_chromium():
+    env=os.environ.get('EAC_CHROMIUM')
+    if env and Path(env).is_file():return env
+    found=shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome')
+    if found:return found
+    for candidate in (
+        r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+        r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+        '/usr/bin/chromium',
+    ):
+        if Path(candidate).is_file():return candidate
+    return '/usr/bin/chromium'
 old=Path(sys.argv[1]) if len(sys.argv)>1 else Path('../shared/downloads/大地与冠冕_v0.1.14.html')
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -12,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
         shutil.copyfile(src,Path(tmp)/(name+'.html'))
     server=ThreadingHTTPServer(('127.0.0.1',0),lambda *a,**kw:Quiet(*a,directory=tmp,**kw))
     Thread(target=server.serve_forever,daemon=True).start()
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=pw.chromium.launch(executable_path=find_chromium(),args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1024,'height':768},has_touch=True)
     p.set_default_timeout(4200)
     url=f'http://127.0.0.1:{server.server_port}/'

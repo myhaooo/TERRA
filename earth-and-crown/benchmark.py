@@ -4,7 +4,19 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
 from statistics import median
 from pathlib import Path
-import sys,tempfile,shutil
+import os,shutil,sys,tempfile
+def find_chromium():
+    env=os.environ.get('EAC_CHROMIUM')
+    if env and Path(env).is_file():return env
+    found=shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome')
+    if found:return found
+    for candidate in (
+        r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+        r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+        '/usr/bin/chromium',
+    ):
+        if Path(candidate).is_file():return candidate
+    return '/usr/bin/chromium'
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 def stats(v):
@@ -14,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     shutil.copyfile(src,Path(tmp)/'test.html')
     server=ThreadingHTTPServer(('127.0.0.1',0),lambda *a,**kw:Quiet(*a,directory=tmp,**kw))
     Thread(target=server.serve_forever,daemon=True).start()
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=find_chromium(),args=['--no-sandbox'])
     cold=[];warm=[]
     for i in range(5):
         p=b.new_page(viewport={'width':1280,'height':800})

@@ -103,8 +103,8 @@ function checkReferences(root, counts) {
 function runChecks(root, report) {
   for (const script of ['validate.py', 'check_schema.py']) {
     const file = spec + '/' + script
-    const result = spawnSync(process.env.PYTHON || 'python', ['-I', '-B', join(root, file)], {
-      cwd: root, encoding:'utf8'
+    const result = spawnSync(process.env.PYTHON || 'python', ['-B', join(root, file)], {
+      cwd: root, encoding:'utf8', env: {...process.env, PYTHONUTF8: '1'}
     })
     if (result.status !== 0) invalid(file, '$', result.error?.message || result.stderr.trim() || '检查失败')
     report.checks[script] = script === 'validate.py' ? 'OK' : result.stdout.trim()

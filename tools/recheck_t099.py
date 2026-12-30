@@ -13,7 +13,7 @@ qa=root/'evidence'/name
 rel='../evidence/'+name
 tests=[
  ('T099_0.log',['node','--test','--test-name-pattern=T099','country-cards.test.mjs']),
- ('ui99_0.log',['npm','run','build']),
+ ('ui99_0.log',[shutil.which('npm') or 'npm','run','build']),
  ('ui99_1.log',[sys.executable,'-B','domain_ui.py','T099']),
  ('verify99_0.log',['node','v8-run.mjs',rel,'T099']),
  ('verify99_1.log',[sys.executable,'-B','verify-v8.py',rel,'T099'])]
@@ -26,7 +26,7 @@ qa.mkdir(parents=True)
 for suffix in ('audit.json','full.json','task.md'):
     f='T099-'+suffix
     shutil.copy2(root/'scratch/v8'/f,qa/f)
-env={**os.environ,'EAC_RELEASE_DIR':str(qa/'samples'),'NO_COLOR':'1'}
+env={**os.environ,'EAC_RELEASE_DIR':str(qa/'samples'),'NO_COLOR':'1','PYTHONUTF8':'1'}
 data={'card':'T099','source_sha256':{},'steps':[],'status':'INCOMPLETE'}
 for p in sorted(app.rglob('*')):
     if p.is_file() and not p.is_symlink() and not set(p.relative_to(app).parts)&{'dist','__pycache__','node_modules','.git'}:

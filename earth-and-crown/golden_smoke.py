@@ -35,11 +35,11 @@ if make:
         save()
         data=load_snapshot()
         assert data['turn']==turn and data['seed']==year and data['actor']==actor
-        with path.open('x',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False,indent=2)
+        with path.open('x',encoding='utf-8') as f:json.dump(data,f,ensure_ascii=False,indent=2)
 run('golden')
 for year,actor,site,cover,turn in cases*2:
     path=folder/f'{year}-{actor}.json'
-    original=json.loads(path.read_text())
+    original=json.loads(path.read_text(encoding='utf-8'))
     click('#files');p.set_input_files('#import',path)
     p.wait_for_selector('#saves',state='hidden')
     assert get('#city')==site and '第 '+str(turn)+' 回合' in get('#turn-info')
@@ -60,5 +60,5 @@ for year,actor,site,cover,turn in cases*2:
         assert '待卸车' in get('#dispatches')
         turns(1);click('[data-action=Receive]');assert '累计签收 3' in get('#freight-summary')
     click('#freight-close')
-    assert json.loads(path.read_text())==original
+    assert json.loads(path.read_text(encoding='utf-8'))==original
 ok('T023 golden x 4')

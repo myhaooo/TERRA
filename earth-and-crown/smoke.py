@@ -1,16 +1,28 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json
+import json,os,shutil
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
+def find_chromium():
+ env=os.environ.get('EAC_CHROMIUM')
+ if env and Path(env).is_file():return env
+ found=shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome')
+ if found:return found
+ for candidate in (
+  r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+  r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+  '/usr/bin/chromium',
+ ):
+  if Path(candidate).is_file():return candidate
+ return '/usr/bin/chromium'
 server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/dist/大地与冠冕.html'
-data=json.load(open('atlas.json'))
+data=json.load(open('atlas.json',encoding='utf-8'))
 table=Path('content/v7/polities.json')
-polities={n['id']: n for n in json.loads(table.read_text())} if table.exists() else {}
+polities={n['id']: n for n in json.loads(table.read_text(encoding='utf-8'))} if table.exists() else {}
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=find_chromium(),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':1366,'height':820})
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))

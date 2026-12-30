@@ -277,7 +277,7 @@ if card in ['T080','T094']:
         if p.is_visible('#stock-panel'):click('#stock-panel form button')
         click('#files')
         with p.expect_download() as d:click('#export')
-        payload=json.loads(d.value.path().read_text())
+        payload=json.loads(d.value.path().read_text(encoding='utf-8'))
         if os.environ.get('EAC_RELEASE_DIR'):
             d.value.save_as(Path(os.environ['EAC_RELEASE_DIR'])/filename)
         click('#saves form button')

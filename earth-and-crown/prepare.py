@@ -140,7 +140,7 @@ for key in towerKeys+diplomacyKeys:
 lastOperationCard=78
 eventOps={}
 for card in range(57,lastOperationCard+1):
-    task=next(pack.glob(f'10*/tasks/T{card:03}.md')).read_text()
+    task=next(pack.glob(f'10*/tasks/T{card:03}.md')).read_text(encoding='utf-8')
     for key in task.split('仅查')[1].split('。')[0].strip().split('、'):
         entry=index[key]
         targets={}
@@ -159,7 +159,7 @@ import re
 national={}
 politics=next(pack.glob('07_*'))
 for i in range(99,storyCard+1):
-    task=next(pack.glob(f'10*/tasks/T{i:03}.md')).read_text()
+    task=next(pack.glob(f'10*/tasks/T{i:03}.md')).read_text(encoding='utf-8')
     nation=re.search(r'SPEC_([A-Z]{3})',task).group(1)
     keys=list(dict.fromkeys(re.findall(r'N[A-Z]{3}\d{2}',task)))
     data=read(politics/f'by_country/{nation}.json')

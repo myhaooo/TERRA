@@ -55,7 +55,7 @@ for year,actor,city,seed in [(1029,'GAU','G4',1029),(1096,'YEN','YEN63',1096)]:
         launch(year,actor,city,seed)
         data=read_save()
         assert [data[k] for k in ['turn','map','actor','seed']]==[6,year,actor,seed]
-        with path.open('x') as f:json.dump(data,f,ensure_ascii=False,indent=2)
+        with path.open('x',encoding='utf-8') as f:json.dump(data,f,ensure_ascii=False,indent=2)
     original=path.read_bytes()
     p.set_viewport_size({'width':1024,'height':768})
     restore(path);expected=check(actor,city)
