@@ -1258,3 +1258,15 @@ elif card=='T108':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('IBR',1096,'IBR07','NIBR01',10,'A')
+
+elif card=='T109':
+    national_open('RIM',1096,'RIM01')
+    assert not p.locator('#event-NRIM01-A').count()
+    show('focus')
+    click('#focus-RIM_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('RIM',1096,'RIM01','NRIM01',10,'A')

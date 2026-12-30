@@ -87,3 +87,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T108 · 伊比利亚（海岸提灯队）
 
 定向 12 项（`country-cards.test.mjs` 含 `NIBR01–03` 双案、`NIBR01.B` `survey('SEA2')` 测绘与旧海岸历史过滤断言、国策 `IBR_F1..6`/专研 `IBR_T1..2`/军官 `IBR_O1..2`/开局驻地 `IBR07`、`SPEC_IBR` `coast` 专长与通畅/封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NIBR01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NIBR01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 707/707 通过（独立证据见 `evidence/T108-run01/`）。浏览器 UI 实测（`domain_ui.py T108`）：1096 伊比利亚（`IBR07`）核验 `IBR_F1` / `IBR_F2` 启用与前置限制、军官任免、专研与 `SPEC_IBR` 专长及国家目标显示；开局启动 `IBR_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NIBR01` 窗口，确认 `NIBR01.A`（`tradeTime 1`、`intel 4`、6 回合后 `reserve 1`）与 `NIBR01.B`（`energy -3`、`survey['SEA2']`、6 回合后 `intel 2`）预览与选项均可用，导出 `IBR-10.json` 后执行 `NIBR01.A` 并存档刷新推进一回合确认 `已决 NIBR01.A` 持久留存且不可重复提交。
+
+### T109 · 雷姆必拓（矿道工兵）
+
+定向 11 项（`country-cards.test.mjs` 含 `NRIM01–03` 双案、国策 `RIM_F1..6`/专研 `RIM_T1..2`/军官 `RIM_O1..2`/开局驻地 `RIM01`、`SPEC_RIM` `repair_rail` 专长与通畅/封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NRIM01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NRIM01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 718/718 通过（独立证据见 `evidence/T109-run01/`）。浏览器 UI 实测（`domain_ui.py T109`）：1096 雷姆必拓（`RIM01`）核验 `RIM_F1` / `RIM_F2` 启用与前置限制、军官任免、专研与 `SPEC_RIM` 专长及国家目标显示；开局启动 `RIM_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NRIM01` 窗口，确认 `NRIM01.A`（`cash -4`、`tradeTime -1`、6 回合后 `goodwill 2`）与 `NRIM01.B`（`pp -3`、`stability 4`、6 回合后 `archive 2`）预览与选项均可用，导出 `RIM-10.json` 后执行 `NRIM01.A` 并存档刷新推进一回合确认 `已决 NRIM01.A` 持久留存且不可重复提交。同步核对 `NRIM01–03` 与 `B18`/`D10` 矿路调度互不干扰。

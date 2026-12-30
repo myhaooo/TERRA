@@ -416,3 +416,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T108 · v0.1.107
 
 通过。`prepare.py` 推至 `storyCard=108`；接入伊比利亚 `NIBR01–03`（`service`/`merchant` 规则）并在 `country-cards.test.mjs` 增补 `NIBR01.B` `survey('SEA2')` 仅完成勘察不附带航标/协定及 `B02`/`D01..02` 历史过滤断言；`domain_ui.py` 与 `v8-run.mjs` 接入 `T108` 与 `NIBR01: 'IBR-10'`。定向 12 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 707/707 通过，独立证据见 `evidence/T108-run01/`。下一卡 T109。回退基准：commit `749dfd4`（T107 v0.1.106）。
+
+## T109 · v0.1.108
+
+通过。`prepare.py` 推至 `storyCard=109`；接入雷姆必拓 `NRIM01–03`（`border`/`work` 规则，兼容 `B18`/`D10` 矿路调度）并核对 `RIM_F1..6`、`RIM_T1..2`、`RIM_O1..2`、`RIM01` 与 `SPEC_RIM`（`repair_rail`）；`domain_ui.py` 与 `v8-run.mjs` 接入 `T109` 与 `NRIM01: 'RIM-10'`。定向 11 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 718/718 通过，独立证据见 `evidence/T109-run01/`。下一卡 T110。回退基准：commit `34bcd4d`（T108 v0.1.107）。

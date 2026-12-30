@@ -1,0 +1,405 @@
+[
+  {
+    "id": "NRIM01",
+    "card": "T109",
+    "title": "里程表归零",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM04",
+        "name": "奥古斯塔",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "至少一个可联系的外部主体",
+    "system": "外交/外部联系",
+    "normalProbePlan": "按正常外交/贸易接触系统核合法可联系主体，不直接操作外国。",
+    "domainReadsRequired": "foreignContact, visibility permission and legal relation",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NRIM01.A",
+        "text": "重测路段",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NRIM02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NRIM01.B",
+        "text": "工会调解",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NRIM02"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NRIM02",
+    "card": "T109",
+    "title": "井下联络",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM09",
+        "name": "芒特艾萨",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NRIM01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 31,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NRIM02.A",
+        "text": "试建通话点",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NRIM02.B",
+        "text": "暂停掘进",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": -5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NRIM03",
+    "card": "T109",
+    "title": "结算日推迟",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM01",
+        "name": "终极大铁屯",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 31,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NRIM03.A",
+        "text": "用现金结算",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NRIM03.B",
+        "text": "建立跨城承兑",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

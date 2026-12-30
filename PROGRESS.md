@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T108 · v0.1.107
+# 《泰拉：帝国时代》当前交接 · T109 · v0.1.108
 
-原工程 earth-and-crown。下一项 T109。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T110。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -531,3 +531,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T108 · v0.1.107
 
 通过（M4 首卡）。IBR 伊比利亚 `NIBR01–03`（1096，`service` 与 `merchant`；实测 `NIBR01.B` `survey('SEA2')` 仅登记测绘且不授予航标/航行协定，`NIBR03.B` `water -1` 与 `1096` 旧海岸历史过滤保持隔离）、国策 `IBR_F1..6`/专研 `IBR_T1..2`/军官 `IBR_O1..2`/开局驻地 `IBR07`、`SPEC_IBR`（`coast`）专长、通畅与封路履约及 `domain_ui.py T108`（导出 `IBR-10.json`）通过。定向 12 项、原验收 78/78、V8 审阅 4/4（`NIBR01–03` + `NIBR01-normal`）、全量 `npm test` 707/707 通过。独立证据见 `evidence/T108-run01/`。下一卡 T109。回退基准：commit `749dfd4`（T107 v0.1.106）。
+
+## T109 · v0.1.108
+
+通过。RIM 雷姆必拓 `NRIM01–03`（1096，`border` 外部联系与 `work` 民用产线检查，兼容 `B18`/`D10` 矿路调度）、国策 `RIM_F1..6`/专研 `RIM_T1..2`/军官 `RIM_O1..2`/开局驻地 `RIM01`、`SPEC_RIM`（`repair_rail`）专长、通畅与封路履约及 `domain_ui.py T109`（导出 `RIM-10.json`）通过。定向 11 项、原验收 78/78、V8 审阅 4/4（`NRIM01–03` + `NRIM01-normal`）、全量 `npm test` 718/718 通过。独立证据见 `evidence/T109-run01/`。下一卡 T110。回退基准：commit `34bcd4d`（T108 v0.1.107）。

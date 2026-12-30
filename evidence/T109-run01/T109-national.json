@@ -1,0 +1,501 @@
+{
+  "actor": "RIM",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "RIM_F1",
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"1-0-National\"]",
+      "received": {
+        "id": "RIM_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "RIM_F2",
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"13-13-National\"]",
+      "received": {
+        "id": "RIM_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "RIM_F4",
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"37-38-National\"]",
+      "received": {
+        "id": "RIM_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "steel",
+            "n": 5,
+            "status": "入库 RIM03"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "RIM_F6",
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"67-69-National\"]",
+      "received": {
+        "id": "RIM_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "mineBP": 1250,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "RIM_F1",
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"1-0-National\"]",
+      "received": {
+        "id": "RIM_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "RIM_F3",
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"13-13-National\"]",
+      "received": {
+        "id": "RIM_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "RIM_F5",
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"37-38-National\"]",
+      "received": {
+        "id": "RIM_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "shelter",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "RIM_F6",
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"67-69-National\"]",
+      "received": {
+        "id": "RIM_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "mineBP": 1250,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T109/RIM_F1/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F1/complete",
+      "completed": true,
+      "focus_id": "RIM_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "RIM_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F2/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/complete",
+      "completed": true,
+      "focus_id": "RIM_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "RIM_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F1",
+      "before_hash": "6c7cafa608ae7010d8d663811a9c4db2498c7d30b99ce44e66333b1a62c77835",
+      "after_hash": "6c7cafa608ae7010d8d663811a9c4db2498c7d30b99ce44e66333b1a62c77835"
+    },
+    {
+      "case_id": "T109/RIM_F2/exclusive/RIM_F3",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/exclusive/RIM_F3",
+      "eligible": false,
+      "reason": "互斥 RIM_F2",
+      "before_hash": "bfc0e9389b55f9b8146c6456bc1bfc21b648b5dd65f4076cd6a6b941d65a9ccc",
+      "after_hash": "bfc0e9389b55f9b8146c6456bc1bfc21b648b5dd65f4076cd6a6b941d65a9ccc"
+    },
+    {
+      "case_id": "T109/RIM_F3/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/complete",
+      "completed": true,
+      "focus_id": "RIM_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "RIM_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F1",
+      "before_hash": "aa3f9fea781fb959696909ac1359a59e30e84fc274b2eb8d1b4252568fe562d8",
+      "after_hash": "aa3f9fea781fb959696909ac1359a59e30e84fc274b2eb8d1b4252568fe562d8"
+    },
+    {
+      "case_id": "T109/RIM_F3/exclusive/RIM_F2",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/exclusive/RIM_F2",
+      "eligible": false,
+      "reason": "互斥 RIM_F3",
+      "before_hash": "8ef7f58085083c75877f0b0a20edc6d931dfb750cdae0f15b122301a1853b11b",
+      "after_hash": "8ef7f58085083c75877f0b0a20edc6d931dfb750cdae0f15b122301a1853b11b"
+    },
+    {
+      "case_id": "T109/RIM_F4/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F4/complete",
+      "completed": true,
+      "focus_id": "RIM_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "RIM_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "steel": 5
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "steel",
+          "n": 5,
+          "status": "入库 RIM03"
+        }
+      ]
+    },
+    {
+      "case_id": "T109/RIM_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F2",
+      "before_hash": "97e1bee5430603c2042a27529f58db00334ac6b7b88f07a55fb810d8260001ed",
+      "after_hash": "97e1bee5430603c2042a27529f58db00334ac6b7b88f07a55fb810d8260001ed"
+    },
+    {
+      "case_id": "T109/RIM_F5/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F5/complete",
+      "completed": true,
+      "focus_id": "RIM_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "RIM_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "shelter": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "shelter",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T109/RIM_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F3",
+      "before_hash": "978364bda4f3babb97dc6eb13b8b8cea3d15dad606f5cc43657180e0cd419de7",
+      "after_hash": "978364bda4f3babb97dc6eb13b8b8cea3d15dad606f5cc43657180e0cd419de7"
+    },
+    {
+      "case_id": "T109/RIM_F6/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F6/complete",
+      "completed": true,
+      "focus_id": "RIM_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "RIM_F6.done",
+      "effects": {
+        "mineBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 RIM_F4 或 RIM_F5",
+      "before_hash": "fa7cfbd510dd37d93e0fde76299269298eb8a24e6a328dc18e0e90825eb3122e",
+      "after_hash": "fa7cfbd510dd37d93e0fde76299269298eb8a24e6a328dc18e0e90825eb3122e"
+    },
+    {
+      "case_id": "T109/RIM_T1/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T1/complete",
+      "completed": true,
+      "tech_id": "RIM_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "RIM_T1"
+    },
+    {
+      "case_id": "T109/RIM_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "93a808b33856f00e9b6de868f9e7dac8feccec8aa443da4005f0dfb9d1db5117",
+      "after_hash": "93a808b33856f00e9b6de868f9e7dac8feccec8aa443da4005f0dfb9d1db5117"
+    },
+    {
+      "case_id": "T109/RIM_T2/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T2/complete",
+      "completed": true,
+      "tech_id": "RIM_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "RIM_T2"
+    },
+    {
+      "case_id": "T109/RIM_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 RIM_T1、T03",
+      "before_hash": "766abff34fdcd1ecbfb9aebbda519bfe68078e1566abfd2a6e2220e306aeff48",
+      "after_hash": "766abff34fdcd1ecbfb9aebbda519bfe68078e1566abfd2a6e2220e306aeff48"
+    },
+    {
+      "case_id": "T109/ability/active",
+      "status": "observed",
+      "evidence": "T109-national.json#ability/active",
+      "active": true,
+      "stat": "repairBP",
+      "observed_bonus": 3000,
+      "context": {
+        "repairing": true,
+        "railDamage": true
+      },
+      "condition": "repair_rail"
+    },
+    {
+      "case_id": "T109/ability/inactive",
+      "status": "observed",
+      "evidence": "T109-national.json#ability/inactive",
+      "active": false,
+      "stat": "repairBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "repair_rail"
+    },
+    {
+      "case_id": "T109/start/1096",
+      "status": "observed",
+      "evidence": "T109-national.json#start/1096",
+      "seat": "RIM01",
+      "station": "RIM01",
+      "starting_unit": "SPEC_RIM",
+      "focus": "RIM_F1",
+      "objective_visible": true,
+      "goal": "维持矿工安置和两条独立的矿材供应链",
+      "roster_ids": [
+        "RIM_O1",
+        "RIM_O2"
+      ],
+      "roles": [
+        {
+          "id": "RIM_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "RIM_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "RIM_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "ed61d10518bb9121f5a8230c5cb23558d16fa75df553570458db6031f9163abe"
+    },
+    {
+      "case_id": "T109/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T109-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-RIM-0\",\"RIM\",\"1-0-National\"]",
+      "route": {
+        "city": "RIM01",
+        "target": "DRIM07",
+        "roads": [
+          "XR0652",
+          "XR0307",
+          "XR0988"
+        ],
+        "distance": 62
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-RIM-0\",\"RIM\",\"12-12-National\"]",
+        "turn": 12,
+        "quantity": 1,
+        "receiver": "DRIM07"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "66969d01db112689bb65629445908a0ad8f85c82b12aed05565d1e1946b059f6"
+    },
+    {
+      "case_id": "T109/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T109-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-RIM-1\",\"RIM\",\"1-0-National\"]",
+      "route": {
+        "city": "RIM01",
+        "target": "DRIM07",
+        "roads": [
+          "XR0652",
+          "XR0307",
+          "XR0988"
+        ],
+        "distance": 62
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "3b0217b76785011a2e2ded4de826ad40cf12d89e44528002ba2c62e3bc3bfad9"
+    }
+  ]
+}

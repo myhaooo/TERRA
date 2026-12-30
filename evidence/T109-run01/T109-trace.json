@@ -1,0 +1,1124 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.108",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T109/RIM_F1/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F1/complete",
+      "completed": true,
+      "focus_id": "RIM_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "RIM_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F2/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/complete",
+      "completed": true,
+      "focus_id": "RIM_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "RIM_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F1",
+      "before_hash": "6c7cafa608ae7010d8d663811a9c4db2498c7d30b99ce44e66333b1a62c77835",
+      "after_hash": "6c7cafa608ae7010d8d663811a9c4db2498c7d30b99ce44e66333b1a62c77835"
+    },
+    {
+      "case_id": "T109/RIM_F2/exclusive/RIM_F3",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F2/exclusive/RIM_F3",
+      "eligible": false,
+      "reason": "互斥 RIM_F2",
+      "before_hash": "bfc0e9389b55f9b8146c6456bc1bfc21b648b5dd65f4076cd6a6b941d65a9ccc",
+      "after_hash": "bfc0e9389b55f9b8146c6456bc1bfc21b648b5dd65f4076cd6a6b941d65a9ccc"
+    },
+    {
+      "case_id": "T109/RIM_F3/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/complete",
+      "completed": true,
+      "focus_id": "RIM_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "RIM_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F1",
+      "before_hash": "aa3f9fea781fb959696909ac1359a59e30e84fc274b2eb8d1b4252568fe562d8",
+      "after_hash": "aa3f9fea781fb959696909ac1359a59e30e84fc274b2eb8d1b4252568fe562d8"
+    },
+    {
+      "case_id": "T109/RIM_F3/exclusive/RIM_F2",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F3/exclusive/RIM_F2",
+      "eligible": false,
+      "reason": "互斥 RIM_F3",
+      "before_hash": "8ef7f58085083c75877f0b0a20edc6d931dfb750cdae0f15b122301a1853b11b",
+      "after_hash": "8ef7f58085083c75877f0b0a20edc6d931dfb750cdae0f15b122301a1853b11b"
+    },
+    {
+      "case_id": "T109/RIM_F4/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F4/complete",
+      "completed": true,
+      "focus_id": "RIM_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "RIM_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "steel": 5
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-2\",\"RIM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "steel",
+          "n": 5,
+          "status": "入库 RIM03"
+        }
+      ]
+    },
+    {
+      "case_id": "T109/RIM_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F2",
+      "before_hash": "97e1bee5430603c2042a27529f58db00334ac6b7b88f07a55fb810d8260001ed",
+      "after_hash": "97e1bee5430603c2042a27529f58db00334ac6b7b88f07a55fb810d8260001ed"
+    },
+    {
+      "case_id": "T109/RIM_F5/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F5/complete",
+      "completed": true,
+      "focus_id": "RIM_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "RIM_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "shelter": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "shelter",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T109/RIM_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 RIM_F3",
+      "before_hash": "978364bda4f3babb97dc6eb13b8b8cea3d15dad606f5cc43657180e0cd419de7",
+      "after_hash": "978364bda4f3babb97dc6eb13b8b8cea3d15dad606f5cc43657180e0cd419de7"
+    },
+    {
+      "case_id": "T109/RIM_F6/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F6/complete",
+      "completed": true,
+      "focus_id": "RIM_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "RIM_F6.done",
+      "effects": {
+        "mineBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-RIM-3\",\"RIM\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T109/RIM_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 RIM_F4 或 RIM_F5",
+      "before_hash": "fa7cfbd510dd37d93e0fde76299269298eb8a24e6a328dc18e0e90825eb3122e",
+      "after_hash": "fa7cfbd510dd37d93e0fde76299269298eb8a24e6a328dc18e0e90825eb3122e"
+    },
+    {
+      "case_id": "T109/RIM_T1/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T1/complete",
+      "completed": true,
+      "tech_id": "RIM_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "RIM_T1"
+    },
+    {
+      "case_id": "T109/RIM_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "93a808b33856f00e9b6de868f9e7dac8feccec8aa443da4005f0dfb9d1db5117",
+      "after_hash": "93a808b33856f00e9b6de868f9e7dac8feccec8aa443da4005f0dfb9d1db5117"
+    },
+    {
+      "case_id": "T109/RIM_T2/complete",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T2/complete",
+      "completed": true,
+      "tech_id": "RIM_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "RIM_T2"
+    },
+    {
+      "case_id": "T109/RIM_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T109-national.json#RIM_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 RIM_T1、T03",
+      "before_hash": "766abff34fdcd1ecbfb9aebbda519bfe68078e1566abfd2a6e2220e306aeff48",
+      "after_hash": "766abff34fdcd1ecbfb9aebbda519bfe68078e1566abfd2a6e2220e306aeff48"
+    },
+    {
+      "case_id": "T109/ability/active",
+      "status": "observed",
+      "evidence": "T109-national.json#ability/active",
+      "active": true,
+      "stat": "repairBP",
+      "observed_bonus": 3000,
+      "context": {
+        "repairing": true,
+        "railDamage": true
+      },
+      "condition": "repair_rail"
+    },
+    {
+      "case_id": "T109/ability/inactive",
+      "status": "observed",
+      "evidence": "T109-national.json#ability/inactive",
+      "active": false,
+      "stat": "repairBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "repair_rail"
+    },
+    {
+      "case_id": "T109/start/1096",
+      "status": "observed",
+      "evidence": "T109-national.json#start/1096",
+      "seat": "RIM01",
+      "station": "RIM01",
+      "starting_unit": "SPEC_RIM",
+      "focus": "RIM_F1",
+      "objective_visible": true,
+      "goal": "维持矿工安置和两条独立的矿材供应链",
+      "roster_ids": [
+        "RIM_O1",
+        "RIM_O2"
+      ],
+      "roles": [
+        {
+          "id": "RIM_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "RIM_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "RIM_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "ed61d10518bb9121f5a8230c5cb23558d16fa75df553570458db6031f9163abe"
+    },
+    {
+      "case_id": "T109/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T109-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-RIM-0\",\"RIM\",\"1-0-National\"]",
+      "route": {
+        "city": "RIM01",
+        "target": "DRIM07",
+        "roads": [
+          "XR0652",
+          "XR0307",
+          "XR0988"
+        ],
+        "distance": 62
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-RIM-0\",\"RIM\",\"12-12-National\"]",
+        "turn": 12,
+        "quantity": 1,
+        "receiver": "DRIM07"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "66969d01db112689bb65629445908a0ad8f85c82b12aed05565d1e1946b059f6"
+    },
+    {
+      "case_id": "T109/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T109-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-RIM-1\",\"RIM\",\"1-0-National\"]",
+      "route": {
+        "city": "RIM01",
+        "target": "DRIM07",
+        "roads": [
+          "XR0652",
+          "XR0307",
+          "XR0988"
+        ],
+        "distance": 62
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "3b0217b76785011a2e2ded4de826ad40cf12d89e44528002ba2c62e3bc3bfad9"
+    },
+    {
+      "case_id": "NRIM01/before",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/before",
+      "eligible": false,
+      "before_hash": "53dd0acee5b6b25627bc85bc6f8776d4eebe318d947782934df937be6ce1f2f1",
+      "after_hash": "53dd0acee5b6b25627bc85bc6f8776d4eebe318d947782934df937be6ce1f2f1"
+    },
+    {
+      "case_id": "NRIM01/inside",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/inside",
+      "eligible": true,
+      "before_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "after_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598"
+    },
+    {
+      "case_id": "NRIM01/rule_false",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/rule_false",
+      "eligible": false,
+      "before_hash": "68c01df5198a4619aae0ec09b4d97465314252cf7fc3facf0b3c196cea583176",
+      "after_hash": "68c01df5198a4619aae0ec09b4d97465314252cf7fc3facf0b3c196cea583176"
+    },
+    {
+      "case_id": "NRIM01/wrong_map",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/wrong_map",
+      "eligible": false,
+      "before_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927",
+      "after_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927"
+    },
+    {
+      "case_id": "NRIM01/wrong_phase",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/wrong_phase",
+      "eligible": false,
+      "before_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "after_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598"
+    },
+    {
+      "case_id": "NRIM01/already_chosen",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/already_chosen",
+      "eligible": false,
+      "before_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a",
+      "after_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a"
+    },
+    {
+      "case_id": "NRIM01/after",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/after",
+      "eligible": false,
+      "before_hash": "5096f9906258d62d61788d01cf1807d62e08941eeef61898e01e040b2c4b5840",
+      "after_hash": "5096f9906258d62d61788d01cf1807d62e08941eeef61898e01e040b2c4b5840"
+    },
+    {
+      "case_id": "NRIM01/all_false_0",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/all_false_0",
+      "eligible": false,
+      "before_hash": "70a149bd4cf3bcc038d66980e17996d3e230792767a85b708f8160232e2decd7",
+      "after_hash": "70a149bd4cf3bcc038d66980e17996d3e230792767a85b708f8160232e2decd7"
+    },
+    {
+      "case_id": "NRIM01/A/choose",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "tradeTime",
+          "value": -1
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "goodwill",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NRIM02"
+      ]
+    },
+    {
+      "case_id": "NRIM01/A/retry",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/A/retry",
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a",
+      "after_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a",
+      "replay_receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/A/reject",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "after_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/A/reload",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/A/reload",
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a",
+      "after_hash": "816d498725dd718aea20e942e7e122edd68e5e499f21ab775ce85f0a9aa3706a",
+      "replay_receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/A/delay",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "goodwill",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NRIM01/B/choose",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "stability",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "archive",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NRIM01/B/retry",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/B/retry",
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "8e630e011d3c127e461ddb61d4ec4cfca6a0041460b15fa03ddbbdea95ff7c10",
+      "after_hash": "8e630e011d3c127e461ddb61d4ec4cfca6a0041460b15fa03ddbbdea95ff7c10",
+      "replay_receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/B/reject",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "after_hash": "da4c207f2fb7e58483046fa07a39196ec81a1c9190fff0901859ffd6a62d9598",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/B/reload",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/B/reload",
+      "receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "8e630e011d3c127e461ddb61d4ec4cfca6a0041460b15fa03ddbbdea95ff7c10",
+      "after_hash": "8e630e011d3c127e461ddb61d4ec4cfca6a0041460b15fa03ddbbdea95ff7c10",
+      "replay_receipt_id": "[\"fixture-NRIM01\",\"RIM\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM01/B/delay",
+      "status": "observed",
+      "evidence": "NRIM01.json#NRIM01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "archive",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NRIM02/before",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/before",
+      "eligible": false,
+      "before_hash": "8bba37ab052b01e1466b8cd1322d8d1639b170650b07d0b78cbe38480b0be230",
+      "after_hash": "8bba37ab052b01e1466b8cd1322d8d1639b170650b07d0b78cbe38480b0be230"
+    },
+    {
+      "case_id": "NRIM02/inside",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/inside",
+      "eligible": true,
+      "before_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "after_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd"
+    },
+    {
+      "case_id": "NRIM02/rule_false",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/rule_false",
+      "eligible": false,
+      "before_hash": "c128791e5195590909fbb013bd845956bb19a4c311e74cd03c9107488d15cc50",
+      "after_hash": "c128791e5195590909fbb013bd845956bb19a4c311e74cd03c9107488d15cc50"
+    },
+    {
+      "case_id": "NRIM02/wrong_map",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/wrong_map",
+      "eligible": false,
+      "before_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927",
+      "after_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927"
+    },
+    {
+      "case_id": "NRIM02/wrong_phase",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/wrong_phase",
+      "eligible": false,
+      "before_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "after_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd"
+    },
+    {
+      "case_id": "NRIM02/already_chosen",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/already_chosen",
+      "eligible": false,
+      "before_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1",
+      "after_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1"
+    },
+    {
+      "case_id": "NRIM02/after",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/after",
+      "eligible": false,
+      "before_hash": "cb959023fae2e76702e463342228c87ee20cbd8f76b8e0a828a085c8b28f1509",
+      "after_hash": "cb959023fae2e76702e463342228c87ee20cbd8f76b8e0a828a085c8b28f1509"
+    },
+    {
+      "case_id": "NRIM02/all_false_0",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/all_false_0",
+      "eligible": false,
+      "before_hash": "df0fa32352401cccbb1fe12792aab9243d5216c5ac68cbfc6b3596951ebbde98",
+      "after_hash": "df0fa32352401cccbb1fe12792aab9243d5216c5ac68cbfc6b3596951ebbde98"
+    },
+    {
+      "case_id": "NRIM02/priority_boosted",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/priority_boosted",
+      "before_hash": "68035e1b97685a4b0fc99329ea496826e99860514effa904837b8db325913d69",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NRIM02\",\"RIM\",\"NRIM01.A\"]",
+      "after_hash": "68035e1b97685a4b0fc99329ea496826e99860514effa904837b8db325913d69"
+    },
+    {
+      "case_id": "NRIM02/priority_plain",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/priority_plain",
+      "before_hash": "d14b0bc6c75be0faf3ad786671c09b82062f11afa6d9a9904187dda12ddda8d4",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "d14b0bc6c75be0faf3ad786671c09b82062f11afa6d9a9904187dda12ddda8d4"
+    },
+    {
+      "case_id": "NRIM02/A/choose",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "steel",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "intel",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NRIM02/A/retry",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/A/retry",
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1",
+      "after_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1",
+      "replay_receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/A/reject",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "after_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/A/reload",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/A/reload",
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1",
+      "after_hash": "3b1b67544a66d3f55450b48ae3bea6fa87c96e696877cd0a8e3adeda364371d1",
+      "replay_receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/A/delay",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NRIM02/B/choose",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "risk",
+          "value": -5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NRIM02/B/retry",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/B/retry",
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "b1081b6a1f751dca698b5061749952f2bf3d3b9cbe6a2775c929fd6fc005d161",
+      "after_hash": "b1081b6a1f751dca698b5061749952f2bf3d3b9cbe6a2775c929fd6fc005d161",
+      "replay_receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/B/reject",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "after_hash": "4d91eebe4472663ecf61360a6ddfb81d0451066b670e0ed8988ac0eb16fe4cfd",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/B/reload",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/B/reload",
+      "receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "b1081b6a1f751dca698b5061749952f2bf3d3b9cbe6a2775c929fd6fc005d161",
+      "after_hash": "b1081b6a1f751dca698b5061749952f2bf3d3b9cbe6a2775c929fd6fc005d161",
+      "replay_receipt_id": "[\"fixture-NRIM02\",\"RIM\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM02/B/delay",
+      "status": "observed",
+      "evidence": "NRIM02.json#NRIM02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NRIM03/before",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/before",
+      "eligible": false,
+      "before_hash": "b67c0b868fd4eae5f429d60ad87b32aa555da5d1d5f0b2c7708df32f42c29d44",
+      "after_hash": "b67c0b868fd4eae5f429d60ad87b32aa555da5d1d5f0b2c7708df32f42c29d44"
+    },
+    {
+      "case_id": "NRIM03/inside",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/inside",
+      "eligible": true,
+      "before_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "after_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28"
+    },
+    {
+      "case_id": "NRIM03/rule_false",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/rule_false",
+      "eligible": false,
+      "before_hash": "2de93ca9f1f58077dace3e102602532f93ee38a25a762c52128876c4a026c809",
+      "after_hash": "2de93ca9f1f58077dace3e102602532f93ee38a25a762c52128876c4a026c809"
+    },
+    {
+      "case_id": "NRIM03/wrong_map",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/wrong_map",
+      "eligible": false,
+      "before_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927",
+      "after_hash": "1c617274a76a8da80bf6ab2212e2f89de9d2dc9068187f2b7adee593f335f927"
+    },
+    {
+      "case_id": "NRIM03/wrong_phase",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/wrong_phase",
+      "eligible": false,
+      "before_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "after_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28"
+    },
+    {
+      "case_id": "NRIM03/already_chosen",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/already_chosen",
+      "eligible": false,
+      "before_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff",
+      "after_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff"
+    },
+    {
+      "case_id": "NRIM03/after",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/after",
+      "eligible": false,
+      "before_hash": "7c841f09ceddfb25c9e6078c25dc13f88e5ca99a1b34fa2683a16a867bf4ffae",
+      "after_hash": "7c841f09ceddfb25c9e6078c25dc13f88e5ca99a1b34fa2683a16a867bf4ffae"
+    },
+    {
+      "case_id": "NRIM03/all_false_0",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/all_false_0",
+      "eligible": false,
+      "before_hash": "f93e4bca18e4d77610c1419ce47773a552219e1bff57af29d0803695f56a8262",
+      "after_hash": "f93e4bca18e4d77610c1419ce47773a552219e1bff57af29d0803695f56a8262"
+    },
+    {
+      "case_id": "NRIM03/A/choose",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -6
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "loyalty",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM03",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NRIM03/A/retry",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/A/retry",
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff",
+      "after_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff",
+      "replay_receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/A/reject",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "after_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/A/reload",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/A/reload",
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff",
+      "after_hash": "9302803fb4fda9d2deb9ac8fbd7269162779125613d297725eed19391b4dd1ff",
+      "replay_receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/A/delay",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NRIM03/B/choose",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "credit",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NRIM03",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NRIM03/B/retry",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/B/retry",
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "ce86f3dec17277adbf3fb0f39534eec31e0028992a95241d60da74abcab2183d",
+      "after_hash": "ce86f3dec17277adbf3fb0f39534eec31e0028992a95241d60da74abcab2183d",
+      "replay_receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/B/reject",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "after_hash": "5f94d0292ecbfc8187c2cdcc626d653911e934a5f69d34b373f58979d8fc9c28",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/B/reload",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/B/reload",
+      "receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "ce86f3dec17277adbf3fb0f39534eec31e0028992a95241d60da74abcab2183d",
+      "after_hash": "ce86f3dec17277adbf3fb0f39534eec31e0028992a95241d60da74abcab2183d",
+      "replay_receipt_id": "[\"fixture-NRIM03\",\"RIM\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NRIM03/B/delay",
+      "status": "observed",
+      "evidence": "NRIM03.json#NRIM03/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}
