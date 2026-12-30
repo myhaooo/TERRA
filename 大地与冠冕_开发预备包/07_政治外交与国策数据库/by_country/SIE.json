@@ -1,0 +1,274 @@
+{
+  "polity": {
+    "id": "SIE",
+    "name": "汐斯塔",
+    "factions": "独立城邦、居民与巡演商户",
+    "system": "内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+    "objective": "疏散时不给未搬走的家庭重复计税",
+    "era": [
+      1096
+    ],
+    "source": "G-SIE",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "SIE",
+    "weights": {
+      "military": 14,
+      "economy": 49,
+      "diplomacy": 37
+    },
+    "goal": "疏散时不给未搬走的家庭重复计税",
+    "priority": "火山疏散队",
+    "technology": [
+      "SIE_T1",
+      "SIE_T2"
+    ],
+    "preferredBranch": "SIE_F3",
+    "riskCeiling": 0.38,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "SIE_F1",
+      "nation": "SIE",
+      "name": "黑曜石账本",
+      "description": "确认谈判席位。内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "SIE_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIE_F2",
+      "nation": "SIE",
+      "name": "全城撤移",
+      "description": "按同一时刻清空演出区和旧街，救援车辆先用主干道。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SIE_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SIE_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "SIE_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIE_F3",
+      "nation": "SIE",
+      "name": "分片安置",
+      "description": "旅店认领分区名单，住户凭单据办理迁出。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SIE_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SIE_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "SIE_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIE_F4",
+      "nation": "SIE",
+      "name": "应急调度权",
+      "description": "火山疏散队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，居民迁移处登记救助批次 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SIE_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "SIE_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "rescue": 3
+      }
+    },
+    {
+      "id": "SIE_F5",
+      "nation": "SIE",
+      "name": "旅店互助",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，居民迁移处登记床位批次 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SIE_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "SIE_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "beds": 4
+      }
+    },
+    {
+      "id": "SIE_F6",
+      "nation": "SIE",
+      "name": "归还旧地契",
+      "description": "把前一阶段的承诺兑现。疏散时不给未搬走的家庭重复计税。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "SIE_F4",
+        "SIE_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "rescue": 4,
+        "stability": 4
+      },
+      "setsFlag": "SIE_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "SIE_T1",
+      "name": "热流观测",
+      "nation": "SIE",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "火山疏散队的训练周期缩短 12%。"
+    },
+    {
+      "id": "SIE_T2",
+      "name": "舞台快拆",
+      "nation": "SIE",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "SIE_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "火山疏散队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_SIE",
+    "name": "火山疏散队",
+    "nation": "SIE",
+    "ap": 5,
+    "range": 2,
+    "attack": 0,
+    "defense": 8,
+    "resist": 12,
+    "hp": 68,
+    "train": 8,
+    "labor": 240,
+    "cost": 7,
+    "equipment": "EQ_MED",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "MED",
+    "ability": {
+      "condition": "disaster",
+      "stat": "recoveryBP",
+      "bonus": 4000
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "SIE",
+      "name": "汐斯塔",
+      "seat": "SIE01",
+      "cityCount": 3,
+      "population": 389000,
+      "workers": 163380,
+      "workforce": {
+        "farm": 28101,
+        "extract": 31789,
+        "factory": 29127,
+        "build": 15123,
+        "trade": 17551,
+        "military": 11856,
+        "free": 29833
+      },
+      "treasury": 96,
+      "pp": 65,
+      "stability": 70,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 6,
+        "MIL": 2,
+        "MILL": 2,
+        "REFINE": 2,
+        "YARD": 0,
+        "DEPOT": 3,
+        "CLINIC": 3,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 160,
+        "timber": 43,
+        "iron": 43,
+        "steel": 25,
+        "ore": 43,
+        "energy": 49,
+        "supply": 61,
+        "gear": 25,
+        "med": 12
+      },
+      "maxCivilIP": 24,
+      "maxMilitaryIP": 6,
+      "taxBase": 21.06,
+      "strengthIndex": 42.4,
+      "specialty": [
+        "food",
+        "ore"
+      ],
+      "startingUnit": "SPEC_SIE",
+      "focus": "SIE_F1"
+    }
+  ]
+}

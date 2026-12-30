@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · relations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "embargo": {
+        "type": "boolean"
+      },
+      "issue": {
+        "type": "string"
+      },
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "militaryTransit": {
+        "type": "boolean"
+      },
+      "parties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "uniqueItems": true
+      },
+      "relation": {
+        "type": "integer"
+      },
+      "tariffBP": {
+        "type": "integer"
+      },
+      "war": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "embargo",
+      "issue",
+      "map",
+      "militaryTransit",
+      "parties",
+      "relation",
+      "tariffBP",
+      "war"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

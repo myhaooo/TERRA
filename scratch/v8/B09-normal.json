@@ -1,0 +1,2158 @@
+{
+  "eventId": "B09",
+  "mode": "normal",
+  "engineBuild": "v0.1.93",
+  "evidenceRefs": [
+    "samples/URS-12.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "URS",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "URS",
+    "phase": "interrupt",
+    "year": 1096,
+    "month": 12,
+    "turn": 12,
+    "modernStartTurn": 12,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 7,
+      "coreDetached": 1,
+      "powered": 1,
+      "headingToLungmen": 1,
+      "alertHours": 36,
+      "crisisActive": 1
+    },
+    "placeIds": [
+      "URS07",
+      "YEN02"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "URS",
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 7,
+          "coreDetached": 1,
+          "powered": 1,
+          "headingToLungmen": 1,
+          "alertHours": 36,
+          "crisisActive": 1
+        },
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.URS07",
+        "value": {
+          "food": 23,
+          "timber": 18,
+          "iron": 17,
+          "steel": 11,
+          "ore": 17,
+          "energy": 17,
+          "supply": 23,
+          "gear": 11,
+          "med": 4
+        },
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.URS07",
+        "value": null,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "freight.moves.URS07.phase",
+        "value": "driving",
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.URS07.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.YEN02",
+        "value": null,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.YEN02",
+        "value": null,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.537665702402592,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.537665702402592,
+          "events": [],
+          "roads": []
+        },
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/URS-12.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+    "afterProbeHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+    "noMutationEvidenceRefs": [
+      "samples/URS-12.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "interrupt",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b48ab19a294cfda59f72683b6a0fad9bf349fd03403388ddf98551cd00eb9c4b",
+      "afterProbeHash": "b48ab19a294cfda59f72683b6a0fad9bf349fd03403388ddf98551cd00eb9c4b",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+      "afterProbeHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1095,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "212dc80bf5ba7c754930a9cc4ccc457ccc30158e1293a711a037bdf465580ffe",
+      "afterProbeHash": "212dc80bf5ba7c754930a9cc4ccc457ccc30158e1293a711a037bdf465580ffe",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1098,
+      "month": 1,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "0cd3d8a10be421ec0129c5ade96c08db62050aec86d786a978e3b1a2fbc20984",
+      "afterProbeHash": "0cd3d8a10be421ec0129c5ade96c08db62050aec86d786a978e3b1a2fbc20984",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 0,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 0,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "98b3b0acb947fc1745600ce8bd9c1290498ad3b04b3d9ad336f4209f6bb3db13",
+      "afterProbeHash": "98b3b0acb947fc1745600ce8bd9c1290498ad3b04b3d9ad336f4209f6bb3db13",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "coreDetached": 0,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "coreDetached": 0,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 28,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b8f7fb30f1c80ddf443f0dabd7de4f0abf9d5e886ee0cffa55567e14ea3235c3",
+      "afterProbeHash": "b8f7fb30f1c80ddf443f0dabd7de4f0abf9d5e886ee0cffa55567e14ea3235c3",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 0,
+        "headingToLungmen": 0,
+        "alertHours": 0,
+        "crisisActive": 0
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 0,
+            "headingToLungmen": 0,
+            "alertHours": 0,
+            "crisisActive": 0
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "de8f3db1bed7c12ec5bf9179fa30287619af3e80e29038044eb80151b9e713e7",
+      "afterProbeHash": "de8f3db1bed7c12ec5bf9179fa30287619af3e80e29038044eb80151b9e713e7",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "coreDetached": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 0,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 0,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "98b3b0acb947fc1745600ce8bd9c1290498ad3b04b3d9ad336f4209f6bb3db13",
+      "afterProbeHash": "98b3b0acb947fc1745600ce8bd9c1290498ad3b04b3d9ad336f4209f6bb3db13",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "powered": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 0,
+        "headingToLungmen": 1,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 0,
+            "headingToLungmen": 1,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "7821b5489a47935eaa4fe24857a69ac044cecde180dc7ef0043183a2a8951284",
+      "afterProbeHash": "7821b5489a47935eaa4fe24857a69ac044cecde180dc7ef0043183a2a8951284",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "headingToLungmen": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 0,
+        "alertHours": 36,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 0,
+            "alertHours": 36,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "ac4f442a6e44f204acf5f5e6be1f2b1281ea1bca08ae4e7d37286c6dd5851f21",
+      "afterProbeHash": "ac4f442a6e44f204acf5f5e6be1f2b1281ea1bca08ae4e7d37286c6dd5851f21",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "alertHours": {
+      "actualValue": 35,
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "interrupt",
+      "year": 1096,
+      "month": 12,
+      "turn": 12,
+      "modernStartTurn": 12,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "coreDetached": 1,
+        "powered": 1,
+        "headingToLungmen": 1,
+        "alertHours": 35,
+        "crisisActive": 1
+      },
+      "placeIds": [
+        "URS07",
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "URS",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "coreDetached": 1,
+            "powered": 1,
+            "headingToLungmen": 1,
+            "alertHours": 35,
+            "crisisActive": 1
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.URS07",
+          "value": {
+            "food": 23,
+            "timber": 18,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 17,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.URS07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.URS07.phase",
+          "value": "driving",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.URS07.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.537665702402592,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.537665702402592,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "dd114d2bd662986741d21f5a04f72f6227df68f45fe7766b97f049e2df2ab9aa",
+      "afterProbeHash": "dd114d2bd662986741d21f5a04f72f6227df68f45fe7766b97f049e2df2ab9aa",
+      "noMutationEvidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "B09.A",
+      "samePreStateHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+      "seed": 1,
+      "selectionReceipt": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "ip",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.industryCredit + sum(civic.cities.*.factory.civil) / 1e6",
+          "before": 32,
+          "after": 24,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.URS01.factory.civil",
+              "before": 16000000,
+              "after": 8000000
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "stopCore",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            1
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.events.fields.powered",
+              "before": 1,
+              "after": 0
+            },
+            {
+              "sourcePath": "civic.events.fields.headingToLungmen",
+              "before": 1,
+              "after": 0
+            },
+            {
+              "sourcePath": "freight.moves.URS07.halted",
+              "before": "接触区处置中",
+              "after": "核心停机"
+            }
+          ],
+          "receipt": {
+            "key": "stopCore",
+            "choice": "B09.A",
+            "turn": 12,
+            "text": "核心停机，已解除冲撞航向"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B09",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B09",
+          "after": "A"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+        "afterHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "stopCore",
+          "choice": "B09.A",
+          "turn": 12,
+          "text": "核心停机，已解除冲撞航向"
+        },
+        {
+          "text": "工业额度 -8"
+        },
+        {
+          "text": "处置结束 · 城体 88% · 设施 80% · 已出发 0 人 · 外交信誉 0 · 已立跨境调查案"
+        }
+      ],
+      "watch": [
+        "D11"
+      ],
+      "actualEndStateHash": "47c5de1fb635e232ca02114857fcdd94c30571c5ebbc8a5e455c85c59b122cd5"
+    },
+    {
+      "choiceId": "B09.B",
+      "samePreStateHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+      "seed": 1,
+      "selectionReceipt": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "evacuate",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            3
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.URS07.population",
+              "before": 69042,
+              "after": 68742
+            },
+            {
+              "sourcePath": "civic.cities.URS07.workforce.free",
+              "before": 5525,
+              "after": 5399
+            },
+            {
+              "sourcePath": "civic.cities.URS07.available",
+              "before": 28997,
+              "after": 28871
+            },
+            {
+              "sourcePath": "civic.cities.URS07.departed",
+              "before": 0,
+              "after": 300
+            },
+            {
+              "sourcePath": "civic.migrations.0",
+              "before": null,
+              "after": {
+                "id": "M1",
+                "city": "URS07",
+                "target": "DURS08",
+                "count": 300,
+                "turn": 12,
+                "left": 5,
+                "wait": "",
+                "receipt": null,
+                "roads": [
+                  "XR0869"
+                ],
+                "via": "URS07",
+                "research": 0
+              }
+            },
+            {
+              "sourcePath": "freight.moves.URS07.manifest.population",
+              "before": 55200,
+              "after": 54900
+            }
+          ],
+          "receipt": {
+            "key": "evacuate",
+            "choice": "B09.B",
+            "turn": 12,
+            "text": "M1 · 核心城 → DURS08 · 300 人"
+          }
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "goodwill",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.goodwill",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.goodwill",
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B09",
+          "status": "applied",
+          "appliedTurn": 12,
+          "receiptId": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+          "evidenceRefs": [
+            "samples/URS-12.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B09",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"787113795-3935634471-3335765277-2307028134\",\"URS\",\"12-15-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+        "afterHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+        "evidenceRefs": [
+          "samples/URS-12.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "evacuate",
+          "choice": "B09.B",
+          "turn": 12,
+          "text": "M1 · 核心城 → DURS08 · 300 人"
+        },
+        {
+          "text": "信誉 +2"
+        }
+      ],
+      "watch": [
+        "D11"
+      ],
+      "crisis": {
+        "steps": [
+          {
+            "step": 1,
+            "duration": 6,
+            "hash": "51639ee75db2770ce88ef81cbf6409f983c15f5d8b898c27a35a8950ccaa166a"
+          },
+          {
+            "step": 2,
+            "duration": 6,
+            "hash": "daa1caba84555cf592a6a26301c8ac852578e07a300c4ed7bf7935d587d30bb8"
+          },
+          {
+            "step": 3,
+            "duration": 6,
+            "hash": "dbb31d973387fcab1d24e3fb10e354aa5197c3a932c41a9a9be2140da033ec22"
+          },
+          {
+            "step": 4,
+            "duration": 6,
+            "hash": "71cef1840683fea7b3549f3453ddfaf689bb0dca8dc138faa252cffedfc6ba8d"
+          },
+          {
+            "step": 5,
+            "duration": 6,
+            "hash": "ada87911dd81ded352a325d0567ea2aa8907dc76c66086509321cd741ae11e2e"
+          },
+          {
+            "step": 6,
+            "duration": 6,
+            "hash": "d0affbb42c29250b12a1c3bc4cc6cb7a05dad31186f50608c2beae5e6bba65e4"
+          }
+        ],
+        "end": {
+          "epoch": [
+            1096,
+            11,
+            1
+          ],
+          "parentTurn": 12,
+          "startOffsetHours": 126,
+          "turn": 13,
+          "offsetHours": 18,
+          "elapsedHours": 36,
+          "steps": 6,
+          "remainingHours": 0,
+          "closed": true,
+          "monthBoundaries": [
+            "1096-12"
+          ],
+          "alertHours": 36,
+          "monthKey": "1097-01",
+          "settled": [
+            {
+              "turn": 12,
+              "before": 126,
+              "hours": 18,
+              "after": 0
+            }
+          ],
+          "returnedHours": 0,
+          "interrupted": false
+        },
+        "stateHash": "d0affbb42c29250b12a1c3bc4cc6cb7a05dad31186f50608c2beae5e6bba65e4"
+      },
+      "actualEndStateHash": "d0affbb42c29250b12a1c3bc4cc6cb7a05dad31186f50608c2beae5e6bba65e4"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "URS",
+    "stateHash": "e3f37c7d3987afe9a5609220583543f1db14da9a229bb015ae5573d849d929cf",
+    "evidenceRefs": [
+      "samples/URS-12.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "e3f37c7d3987afe9a5609220583543f1db14da9a229bb015ae5573d849d929cf",
+      "afterHash": "8e28c6d19839d174b8c7d965289374b7236ec5c7293beb86ac1ad7d62d65d36e",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "8e28c6d19839d174b8c7d965289374b7236ec5c7293beb86ac1ad7d62d65d36e",
+      "afterHash": "c358de42c59f65fdb83068b9c47f238ce9a52c318224a1ac061811304044be16",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "c358de42c59f65fdb83068b9c47f238ce9a52c318224a1ac061811304044be16",
+      "afterHash": "2ee25530167aa62b81973afbd537e8dd2f029b50d46bd0d3b704ad945f28a887",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "2ee25530167aa62b81973afbd537e8dd2f029b50d46bd0d3b704ad945f28a887",
+      "afterHash": "ad674cf203eb7752977a9f6f012d68f36e33483d640bb5314a78d7f196e3fdad",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "ad674cf203eb7752977a9f6f012d68f36e33483d640bb5314a78d7f196e3fdad",
+      "afterHash": "dc9e5009374e730eead1dc9892b6fc04f681e021f3e153a437fef396d0b6148d",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "dc9e5009374e730eead1dc9892b6fc04f681e021f3e153a437fef396d0b6148d",
+      "afterHash": "6b0124229b8a1b066ef688dbdf7228fd3d15e9d64c748ed75f83588fd06127fc",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "6b0124229b8a1b066ef688dbdf7228fd3d15e9d64c748ed75f83588fd06127fc",
+      "afterHash": "10a6bef8728c3c60f6c1912a88674497519424b13457f1f730e8e29b5fa078da",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 5,
+      "beforeHash": "10a6bef8728c3c60f6c1912a88674497519424b13457f1f730e8e29b5fa078da",
+      "afterHash": "20e84df4fc7fad61151dba7c163bf04af921ff20c0a0337344363478ad593a03",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "20e84df4fc7fad61151dba7c163bf04af921ff20c0a0337344363478ad593a03",
+      "afterHash": "351e0eec3d11bc35e8714d1dcfa81fde765b37c2c20539e97d92410916385631",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "351e0eec3d11bc35e8714d1dcfa81fde765b37c2c20539e97d92410916385631",
+      "afterHash": "3be4a0aa40ef0bdb9eb8e807adb8c3cf21b970eefdeee6eefdaa10887745748d",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "3be4a0aa40ef0bdb9eb8e807adb8c3cf21b970eefdeee6eefdaa10887745748d",
+      "afterHash": "c14845b290f442174df9986cd5784a3c287aee7edc14d53f6b2f08a05845c919",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "c14845b290f442174df9986cd5784a3c287aee7edc14d53f6b2f08a05845c919",
+      "afterHash": "3742638a4413e45bef2f2201d22abca3d0d8f0324759e02275db77222511aeb0",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "3742638a4413e45bef2f2201d22abca3d0d8f0324759e02275db77222511aeb0",
+      "afterHash": "ebf7b19bd75c20c448cf07f467a661d8d61473469a2860190b0829784fd2098e",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 11,
+      "beforeHash": "ebf7b19bd75c20c448cf07f467a661d8d61473469a2860190b0829784fd2098e",
+      "afterHash": "a7e55cd738db9be2ae85601e2575ae192e1aa84f4430d3a8f9ae69afa5fbdb3f",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 12,
+      "beforeHash": "a7e55cd738db9be2ae85601e2575ae192e1aa84f4430d3a8f9ae69afa5fbdb3f",
+      "afterHash": "bfad7c9ec928b8757edee8c5f7f2cc9ff187a822ec41f29e9d51177c8cedee0d",
+      "evidenceRefs": [
+        "samples/URS-12.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

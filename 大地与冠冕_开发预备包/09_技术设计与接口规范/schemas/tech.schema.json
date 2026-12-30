@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · tech",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "branch": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effect": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minYear": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "*",
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "turns": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "branch",
+      "description",
+      "effect",
+      "id",
+      "minYear",
+      "name",
+      "nation",
+      "requires",
+      "turns"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

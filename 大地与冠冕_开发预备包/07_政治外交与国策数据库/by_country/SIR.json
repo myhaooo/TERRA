@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "SIR",
+    "name": "叙拉古",
+    "factions": "家族、城市与独立法庭",
+    "system": "通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+    "objective": "在三座城间建立可跨家族执行的契约",
+    "era": [
+      1096
+    ],
+    "source": "G-SIR",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "SIR",
+    "weights": {
+      "military": 26,
+      "economy": 33,
+      "diplomacy": 41
+    },
+    "goal": "在三座城间建立可跨家族执行的契约",
+    "priority": "公证护卫",
+    "technology": [
+      "SIR_T1",
+      "SIR_T2"
+    ],
+    "preferredBranch": "SIR_F3",
+    "riskCeiling": 0.5,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "SIR_F1",
+      "nation": "SIR",
+      "name": "七丘听案",
+      "description": "确认谈判席位。通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "SIR_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIR_F2",
+      "nation": "SIR",
+      "name": "家族联保",
+      "description": "家族签订相互担保书，违约人将失去仓站通用钥匙。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SIR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SIR_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "SIR_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIR_F3",
+      "nation": "SIR",
+      "name": "独立法庭",
+      "description": "将运输纠纷交给巡回法庭，证人抵达前暂缓追债。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SIR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SIR_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "SIR_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SIR_F4",
+      "nation": "SIR",
+      "name": "分区巡防",
+      "description": "公证护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，七丘巡回法庭登记守备需求 -1。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SIR_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "SIR_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "guardNeed": -1
+      }
+    },
+    {
+      "id": "SIR_F5",
+      "nation": "SIR",
+      "name": "证人保护",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，七丘巡回法庭登记司法信任 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SIR_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "SIR_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "justice": 4
+      }
+    },
+    {
+      "id": "SIR_F6",
+      "nation": "SIR",
+      "name": "城市通行法",
+      "description": "把前一阶段的承诺兑现。在三座城间建立可跨家族执行的契约。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "SIR_F4",
+        "SIR_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "tradeRiskBP": -1600,
+        "stability": 4
+      },
+      "setsFlag": "SIR_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "SIR_T1",
+      "name": "封缄证词",
+      "nation": "SIR",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "公证护卫的训练周期缩短 12%。"
+    },
+    {
+      "id": "SIR_T2",
+      "name": "城内测距",
+      "nation": "SIR",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "SIR_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "公证护卫满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_SIR",
+    "name": "公证护卫",
+    "nation": "SIR",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "urban",
+      "stat": "attackBP",
+      "bonus": 1600
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "SIR",
+      "name": "叙拉古",
+      "seat": "SIR01",
+      "cityCount": 19,
+      "population": 2004000,
+      "workers": 841680,
+      "workforce": {
+        "farm": 121691,
+        "extract": 143988,
+        "factory": 186309,
+        "build": 81208,
+        "trade": 87120,
+        "military": 64371,
+        "free": 156993
+      },
+      "treasury": 225,
+      "pp": 59,
+      "stability": 55,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 45,
+        "MIL": 20,
+        "MILL": 17,
+        "REFINE": 19,
+        "YARD": 0,
+        "DEPOT": 19,
+        "CLINIC": 14,
+        "LAB": 3
+      },
+      "stocks": {
+        "food": 832,
+        "timber": 290,
+        "iron": 290,
+        "steel": 176,
+        "ore": 290,
+        "energy": 328,
+        "supply": 404,
+        "gear": 176,
+        "med": 76
+      },
+      "maxCivilIP": 180,
+      "maxMilitaryIP": 60,
+      "taxBase": 117.01,
+      "strengthIndex": 133.0,
+      "specialty": [
+        "food",
+        "timber"
+      ],
+      "startingUnit": "SPEC_SIR",
+      "focus": "SIR_F1"
+    }
+  ]
+}

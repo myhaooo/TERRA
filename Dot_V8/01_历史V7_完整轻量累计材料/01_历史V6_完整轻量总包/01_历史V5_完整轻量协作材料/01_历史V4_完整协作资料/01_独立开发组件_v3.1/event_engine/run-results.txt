@@ -1,0 +1,227 @@
+{
+  "source_sha256": {
+    "events.json": "dd56811d54be3931a035998d322865eef6e372c670ed645183bbcbdf69e40cc4",
+    "choice_vectors.json": "cb8565e216c4fe82ebeef53999fe7f1e9e01fc383527727e398c52c8c3b58298",
+    "predicates.json": "bcba887b7e0790eb68b64d25c7ac7a03303d0bbc63c508d8dd3624e40be61498",
+    "event_commands.json": "88dacbeb0da6db7dd90271d07b8ecc775806e7dab6fdd183ff85f60cf5f3a16a",
+    "operation_index.json": "4ff0f00eb239b2f1fe272e4101f5b832f4905176d923e79a7d6dcea46c701a8f",
+    "stat_registry.json": "b2225bb5ea52b6b4f9c433ea497120ae6a0e906d332bd2e7b0b018f25a919480"
+  },
+  "events": 172,
+  "choices": 344,
+  "commands": 132,
+  "cards": {
+    "T054": [
+      "shield",
+      "breakTower",
+      "pulse",
+      "towerOff",
+      "repairTower",
+      "link"
+    ],
+    "T055": [
+      "winterLinkLoss",
+      "civilWarn",
+      "militaryLink"
+    ],
+    "T056": [
+      "war",
+      "requestPass",
+      "aid",
+      "openCorridor",
+      "civilPass",
+      "proposeCease"
+    ],
+    "T057": [
+      "exchangePOW",
+      "jointDefence",
+      "referendum",
+      "proposePass",
+      "guarantee",
+      "withdraw"
+    ],
+    "T058": [
+      "arbitration",
+      "defencePact",
+      "recognise",
+      "proposeAid",
+      "rename",
+      "deferRename"
+    ],
+    "T059": [
+      "stopCore",
+      "supervisedTrade",
+      "trialPass",
+      "vote",
+      "summitDelay",
+      "medTreaty"
+    ],
+    "T060": [
+      "removeTax",
+      "hearingDelay",
+      "tunnelContact"
+    ],
+    "T061": [
+      "dispatch",
+      "cargo",
+      "supplyFirst",
+      "medOnly",
+      "evacTrucks",
+      "supplyRoad"
+    ],
+    "T062": [
+      "grainDelay",
+      "armsDelay",
+      "bookCargo",
+      "truckLock",
+      "capacity",
+      "moveMachine"
+    ],
+    "T063": [
+      "moveNow",
+      "deliverOre",
+      "packLock",
+      "escort",
+      "reroute",
+      "landConvoy"
+    ],
+    "T064": [
+      "tradeStop",
+      "trainStop"
+    ],
+    "T065": [
+      "move",
+      "evacuate",
+      "resettleDelay",
+      "evacuateWorkers",
+      "pauseCity",
+      "restartDelay"
+    ],
+    "T066": [
+      "repairShip",
+      "tow",
+      "relocate",
+      "moveCivilians",
+      "split",
+      "repairCity"
+    ],
+    "T067": [
+      "dock",
+      "convertTow",
+      "repatriate",
+      "register",
+      "demobilize",
+      "bedsLock"
+    ],
+    "T068": [
+      "mobilizeTowns"
+    ],
+    "T069": [
+      "setGate",
+      "gateBoost",
+      "scoutRoute",
+      "clearPass",
+      "closeGate",
+      "lightOnly"
+    ],
+    "T070": [
+      "speedLimit",
+      "checkpointOff",
+      "gateRaise",
+      "openCheckpoint",
+      "sealRoute",
+      "openTrail"
+    ],
+    "T071": [
+      "taxLoss",
+      "factoryStop",
+      "repairWalls",
+      "savePlans",
+      "freezeRepair",
+      "assignEng"
+    ],
+    "T072": [
+      "restoreFarm",
+      "restoreWorkshop",
+      "savePlates",
+      "keepDepot",
+      "laborLock",
+      "dismantle"
+    ],
+    "T073": [
+      "convertBarracks",
+      "audit",
+      "auditNext",
+      "noNewTax",
+      "freezeOrder",
+      "recoverPlant"
+    ],
+    "T074": [
+      "restoreRights",
+      "shareHeat",
+      "modules",
+      "mineStop",
+      "lockFood"
+    ],
+    "T075": [
+      "militia",
+      "protectConvoy",
+      "orderSouth",
+      "sightBoth",
+      "restCav",
+      "lockGuard"
+    ],
+    "T076": [
+      "vision",
+      "boostNorth",
+      "reserveDelay",
+      "recall",
+      "armGuard",
+      "sendMessengers"
+    ],
+    "T077": [
+      "frostShield",
+      "withdrawPhases",
+      "hireGuard",
+      "searchFleet",
+      "guardDepot",
+      "recoverIfLost"
+    ],
+    "T078": [
+      "clearOutposts",
+      "survey",
+      "scoutsLock",
+      "requireMedical"
+    ]
+  }
+}
+✔ all V7 source records and 25 card command mappings validate (52.234198ms)
+✔ A01 window inclusive, wrong map, phase, actor and predicate deny (51.701711ms)
+✔ A01 same receipt and opposite option rejection; follow-up only observed (27.033602ms)
+✔ B09 month, interrupt, power and all structured gates (19.661116ms)
+✔ missing handler: observed but not offered, selection fails closed (20.457123ms)
+✔ A02 rollback when command rejects after delta (21.950615ms)
+✔ A02 insufficient warehouse inventory (23.585437ms)
+✔ late command exception rolls back first domain mutation (49.523451ms)
+✔ A04 numeric delay, reload, retry and exactly once (41.057378ms)
+✔ A08 staggered delta effects fire separately; late catch-up only once (34.716446ms)
+✔ expiry archives after boundary, not before; no automatic choice (23.08736ms)
+✔ relative modern window does not use absolute turn (14.67857ms)
+✔ history or actual prior decision, not follow-up observation (22.007056ms)
+✔ national choice flag boosts priority and missing field denies (16.293436ms)
+✔ arrival A17 cannot settle merely from elapsed turn or wrong token (16.464278ms)
+✔ arrival missing correlation rolls back transaction (15.934868ms)
+✔ bad/mismatched source vectors and final unknown command rejected (23.305448ms)
+✔ domain validation mandatory and writer must produce real readback (42.584647ms)
+✔ expiry cannot archive other map; calendar event date not numeric window (14.676281ms)
+✔ missing stat adapter means future delta choice is not offered (18.633034ms)
+✔ all six actual arrival vectors use independent arrival correlations with test adapter (15.804573ms)
+✔ tampered pending due rejected, no early settlement (15.030562ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 800.79978

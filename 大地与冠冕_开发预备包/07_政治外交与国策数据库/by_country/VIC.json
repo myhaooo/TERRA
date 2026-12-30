@@ -1,0 +1,330 @@
+{
+  "polity": {
+    "id": "VIC",
+    "name": "维多利亚",
+    "factions": "公爵、议会、工业郡",
+    "system": "伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "objective": "争取三个郡的税收与共同调度许可",
+    "era": [
+      1029,
+      1096
+    ],
+    "source": "G-VIC",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "VIC",
+    "weights": {
+      "military": 42,
+      "economy": 36,
+      "diplomacy": 22
+    },
+    "goal": "争取三个郡的税收与共同调度许可",
+    "priority": "蒸汽装甲卫队",
+    "technology": [
+      "VIC_T1",
+      "VIC_T2"
+    ],
+    "preferredBranch": "VIC_F2",
+    "riskCeiling": 0.66,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "VIC_F1",
+      "nation": "VIC",
+      "name": "议会复会",
+      "description": "确认谈判席位。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "VIC_F1.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "VIC_F2",
+      "nation": "VIC",
+      "name": "公爵造舰令",
+      "description": "公爵掌握船台，舰艇优先入坞，小厂的民用修理档期随之推迟。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "VIC_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "VIC_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "VIC_F2.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "VIC_F3",
+      "nation": "VIC",
+      "name": "郡县预算权",
+      "description": "工业郡自行招标，议会要逐郡争取铁路调度权。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "VIC_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "VIC_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "VIC_F3.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "VIC_F4",
+      "nation": "VIC",
+      "name": "舰队护航",
+      "description": "蒸汽装甲卫队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，工业郡联运署登记维修储备 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "VIC_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "VIC_F4.done",
+      "minYear": 1029,
+      "onComplete": {
+        "repair": 4
+      }
+    },
+    {
+      "id": "VIC_F5",
+      "nation": "VIC",
+      "name": "工人代表席",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，工业郡联运署登记议会支持 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "VIC_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "VIC_F5.done",
+      "minYear": 1029,
+      "onComplete": {
+        "mandate": 3
+      }
+    },
+    {
+      "id": "VIC_F6",
+      "nation": "VIC",
+      "name": "共同防务案",
+      "description": "把前一阶段的承诺兑现。争取三个郡的税收与共同调度许可。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "VIC_F4",
+        "VIC_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "repairBP": 1250,
+        "stability": 4
+      },
+      "setsFlag": "VIC_F6.done",
+      "minYear": 1029,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "VIC_T1",
+      "name": "分段锅炉",
+      "nation": "VIC",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1029,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "蒸汽装甲卫队的训练周期缩短 12%。"
+    },
+    {
+      "id": "VIC_T2",
+      "name": "舰台快修",
+      "nation": "VIC",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1029,
+      "requires": [
+        "VIC_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "蒸汽装甲卫队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_VIC",
+    "name": "蒸汽装甲卫队",
+    "nation": "VIC",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "adjacent_factory",
+      "stat": "defenseBP",
+      "bonus": 2100
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "VIC",
+      "name": "维多利亚",
+      "seat": "VIC01",
+      "cityCount": 38,
+      "population": 3908000,
+      "workers": 1641360,
+      "workforce": {
+        "farm": 211850,
+        "extract": 258978,
+        "factory": 403316,
+        "build": 162004,
+        "trade": 166263,
+        "military": 129166,
+        "free": 309783
+      },
+      "treasury": 390,
+      "pp": 55,
+      "stability": 43,
+      "researchSlots": 5,
+      "buildings": {
+        "CIV": 116,
+        "MIL": 59,
+        "MILL": 38,
+        "REFINE": 38,
+        "YARD": 1,
+        "DEPOT": 38,
+        "CLINIC": 28,
+        "LAB": 20
+      },
+      "stocks": {
+        "food": 1632,
+        "timber": 629,
+        "iron": 629,
+        "steel": 401,
+        "ore": 629,
+        "energy": 705,
+        "supply": 857,
+        "gear": 401,
+        "med": 152
+      },
+      "maxCivilIP": 464,
+      "maxMilitaryIP": 177,
+      "taxBase": 234.42,
+      "strengthIndex": 289.3,
+      "specialty": [
+        "iron",
+        "timber"
+      ],
+      "startingUnit": "SPEC_VIC",
+      "focus": "VIC_F1"
+    },
+    {
+      "map": 1029,
+      "id": "VIC",
+      "name": "维多利亚",
+      "seat": "V1",
+      "cityCount": 60,
+      "population": 5502000,
+      "workers": 2310840,
+      "workforce": {
+        "farm": 413197,
+        "extract": 463109,
+        "factory": 387233,
+        "build": 211650,
+        "trade": 250484,
+        "military": 165431,
+        "free": 419736
+      },
+      "treasury": 395,
+      "pp": 50,
+      "stability": 65,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 111,
+        "MIL": 45,
+        "MILL": 44,
+        "REFINE": 54,
+        "YARD": 2,
+        "DEPOT": 60,
+        "CLINIC": 38,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 2320,
+        "timber": 850,
+        "iron": 850,
+        "steel": 490,
+        "ore": 850,
+        "energy": 970,
+        "supply": 1210,
+        "gear": 490,
+        "med": 240
+      },
+      "maxCivilIP": 444,
+      "maxMilitaryIP": 135,
+      "taxBase": 301.48,
+      "strengthIndex": 296.6,
+      "specialty": [
+        "iron",
+        "timber"
+      ],
+      "startingUnit": "SPEC_VIC",
+      "focus": "VIC_F1"
+    }
+  ]
+}

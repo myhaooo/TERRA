@@ -1,0 +1,825 @@
+[
+  {
+    "id": "A31",
+    "card": "T088",
+    "title": "普利茅斯的夜班",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V3",
+        "name": "利物浦",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "V30",
+        "name": "赫尔",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "B7",
+        "name": "普利茅斯",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        56,
+        116
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "本方已经参战或仍处于交战状态",
+    "system": "外交/历史状态",
+    "normalProbePlan": "使用真实模拟的既定关系或事件分支；不要人工改外交状态以冒充正常触发。",
+    "domainReadsRequired": "diplomatic relations; declared status",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "delayed outcome - scheduled is not settled",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "A31.A",
+        "text": "花四工业把驿道扩到八运量，用时八回合",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 8,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B7",
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A31",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T069"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A31.B",
+        "text": "拆分车队，经两条山道分别送达",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "split",
+            "args": [
+              "B6",
+              "B7"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A31",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T066"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "阵地易手时停止施工，剩余预算退还一半。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A32",
+    "card": "T088",
+    "title": "半副履带",
+    "scenario": 1029,
+    "nation": "GAU",
+    "actorLabel": "高卢",
+    "placeRefs": [
+      {
+        "id": "G36",
+        "name": "蒙贝利亚尔",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "G4",
+        "name": "兰斯",
+        "region": "GAU",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "G33",
+        "name": "图尔",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        59,
+        118
+      ],
+      "rule": "moving",
+      "condition": "相关行城已启程且未接驳",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "相关行城已启程且未接驳",
+    "system": "迁城/接驳",
+    "normalProbePlan": "给本国已合法具备迁移能力城市正常安排迁城；开始与抵达各观测一次。",
+    "domainReadsRequired": "mobile entity movement status; docking receipts",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "G1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "delayed outcome - scheduled is not settled",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "A32.A",
+        "text": "停靠四回合，花两工业检修，恢复正常速度。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "pauseCity",
+            "args": [
+              "G4",
+              4
+            ]
+          },
+          {
+            "after": 4,
+            "op": "command",
+            "key": "repairCity",
+            "args": [
+              "G4"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A32",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065",
+          "T066"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A32.B",
+        "text": "继续走，每回合只走一格，等救援牵引",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "speedLimit",
+            "args": [
+              "G4",
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A32",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "由真实坐标更新抵达时间，停靠地承担安置。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A33",
+    "card": "T088",
+    "title": "风箱和呼吸器",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L28",
+        "name": "巴登",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "L34",
+        "name": "克林根塔尔",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "L4",
+        "name": "维谢海姆",
+        "region": "LEI",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        62,
+        120
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "所列区域任一关键库存不足六回合用量",
+    "system": "经济/库存",
+    "normalProbePlan": "真实生产/民用消费改变实际库存，计算所列区域的供需比；库存充足作反例。",
+    "domainReadsRequired": "local stock and actual period consumption",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {
+        "stockKeys": [
+          "energy",
+          "food",
+          "gear",
+          "iron",
+          "med",
+          "ore",
+          "steel",
+          "supply",
+          "timber"
+        ],
+        "note": "国家库存不能代替局部使用量"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "A33.A",
+        "text": "医舍安置上限加二，工坊停四回合",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A33",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T071"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A33.B",
+        "text": "优先修复移动工坊，送一批病患到邻区",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "restoreWorkshop",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A33",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065",
+          "T072"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "没有医疗通行权时只能留院排队，不能越境直送。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A34",
+    "card": "T088",
+    "title": "一炉两用",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U29",
+        "name": "马格尼托哥尔斯克",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "U4",
+        "name": "图利斯卡亚",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "U8",
+        "name": "雅罗斯拉夫尔",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        65,
+        120
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "本方已经参战或仍处于交战状态",
+    "system": "外交/历史状态",
+    "normalProbePlan": "使用真实模拟的既定关系或事件分支；不要人工改外交状态以冒充正常触发。",
+    "domainReadsRequired": "diplomatic relations; declared status",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "A34.A",
+        "text": "留三工业修复城体，炮厂交付延后六回合",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "repairCity",
+            "args": [
+              "local"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "armsDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A34",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T062",
+          "T066"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A34.B",
+        "text": "先装备一队守军，行城停靠四回合",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "armGuard",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "dock",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A34",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T067",
+          "T076"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "按实际工厂控制权交付，失守则暂停履约。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A35",
+    "card": "T088",
+    "title": "熄灯表决",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V32",
+        "name": "曼彻斯特",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "V38",
+        "name": "卡迪夫",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "V18",
+        "name": "吉布森",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        70,
+        126
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "所列区域任一关键库存不足六回合用量",
+    "system": "经济/库存",
+    "normalProbePlan": "真实生产/民用消费改变实际库存，计算所列区域的供需比；库存充足作反例。",
+    "domainReadsRequired": "local stock and actual period consumption",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {
+        "stockKeys": [
+          "energy",
+          "food",
+          "gear",
+          "iron",
+          "med",
+          "ore",
+          "steel",
+          "supply",
+          "timber"
+        ],
+        "note": "国家库存不能代替局部使用量"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "A35.A",
+        "text": "实行轮班，两个月工业月产各减二，稳定加十",
+        "expectedEffects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 10
+          },
+          {
+            "op": "flag",
+            "key": "choice.A35",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A35.B",
+        "text": "调军工储备付补贴，花五资金维持产量",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A35",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "未履约时工厂停三回合，军需合同信誉下降。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A36",
+    "card": "T088",
+    "title": "印刷机还在转",
+    "scenario": 1029,
+    "nation": "GAU",
+    "actorLabel": "高卢",
+    "placeRefs": [
+      {
+        "id": "G21",
+        "name": "巴约讷",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "G37",
+        "name": "奥尔良",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "G1",
+        "name": "林贡斯",
+        "region": "GAU",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        75,
+        132
+      ],
+      "rule": "coalition",
+      "condition": "至少两国与高卢交战且所列边城之一断供",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "至少两国与高卢交战且所列边城之一断供",
+    "system": "外交/供应",
+    "normalProbePlan": "按真实政治和供应局势推进，等待两个条件同时成立；不控制对方国家。",
+    "domainReadsRequired": "relation states; cut border-city supplies",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "G1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "arrival is actual receipt, not elapsed time",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "A36.A",
+        "text": "派出两队信使，抵达后澄清三地军情",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sendMessengers",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "intel",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A36",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T076"
+        ],
+        "followUpObserve": [
+          "C05"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "A36.B",
+        "text": "优先转移印版，后续可在外地发行债券",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "savePlates",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A36",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T072"
+        ],
+        "followUpObserve": [
+          "C05"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "C05"
+    ],
+    "afterText": "按信使抵达时的真实城况更新，不发送过期捷报。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

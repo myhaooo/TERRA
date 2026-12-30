@@ -1,0 +1,205 @@
+{
+  "status": "RISK_REGISTER_NOT_CLAIMED_BUGS",
+  "items": [
+    {
+      "id": "R01",
+      "priority": "P0",
+      "risk": "事件重复资源或部分扣款",
+      "currentEvidence": "T086 A24修复自报；旧A06/A12等已报告处理",
+      "gate": "同对象失败后状态一致、真实回执唯一、库存与订单守恒",
+      "route": "实际质量检测器+T088–117",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R02",
+      "priority": "P0",
+      "risk": "延迟效果提前或重复",
+      "currentEvidence": "A26 57至59回合报告通过，其余未逐回执核",
+      "gate": "due-1/due/due+1+重载，失败不白送奖励",
+      "route": "事件审计+长期回放",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R03",
+      "priority": "P0",
+      "risk": "当前源码与保存点不可独立读取",
+      "currentEvidence": "T087复核包在原任务内，资料空间未确认",
+      "gate": "真实ZIP可解压、有源码/测试/进度/存档和回退，校验哈希",
+      "route": "先导出实际复核包",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R04",
+      "priority": "P0",
+      "risk": "单玩家控制权泄露/AI作弊",
+      "currentEvidence": "原硬约束，实际新扩展未跑",
+      "gate": "本阵营合法命令成功；其他阵营直接操作拒绝，AI同规则",
+      "route": "T119–123/T135",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R05",
+      "priority": "P0",
+      "risk": "编年史、报刊重复效果或泄密",
+      "currentEvidence": "V5设计投影、未实装核",
+      "gate": "同factID只读；权限、事实、传闻、秘密区分",
+      "route": "T118/T123/T134",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R06",
+      "priority": "P0",
+      "risk": "城市移动造成资源人口复制或穿越",
+      "currentEvidence": "四档速度自报、真实扩大网络未跑",
+      "gate": "每剧本图合法；旧址/在途/新址守恒，封道取消延期及保存恢复",
+      "route": "V7路线审计+V8 L01",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R07",
+      "priority": "P0",
+      "risk": "存档不可恢复或跨档污染",
+      "currentEvidence": "旧档和新档回放自报",
+      "gate": "旧新两剧本真实导入、继续、导出、重载、断点一致；失败保留原档",
+      "route": "T124–137最终工具",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R08",
+      "priority": "P0",
+      "risk": "未经授权素材被错误启用",
+      "currentEvidence": "新原画均参考链接",
+      "gate": "可分发资产有许可、正确身份/年代、离线回退",
+      "route": "人物与全美术审计",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R09",
+      "priority": "P1",
+      "risk": "事件只能人工造条件才触发",
+      "currentEvidence": "T087区分fixture与正常演示，剩全盘未核",
+      "gate": "当前原卡逐项正常开局及前置路径或罕见解释，不能fixture等同自然",
+      "route": "V8可玩性审计",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R10",
+      "priority": "P1",
+      "risk": "国策同质化或只改数值",
+      "currentEvidence": "旧V7 F1-F5 95效果同构风险，真实代码可能已改",
+      "gate": "同seed国策分叉真实产业生产/科研/民众成本，差异可追踪",
+      "route": "V8 L03/T099–117",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R11",
+      "priority": "P1",
+      "risk": "系统之间因果薄弱",
+      "currentEvidence": "T087 A24/A26已有局部实际联动；全局未核",
+      "gate": "18链同seed真实前后差异、回执、不同解决方式、长期关闭",
+      "route": "V8链审计",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R12",
+      "priority": "P1",
+      "risk": "人口/医疗/家庭影响与真实服务脱节",
+      "currentEvidence": "T048药品与床位自报，地方联动待核",
+      "gate": "真实人口/在途/服务容量/照护/就业/财政守恒",
+      "route": "V8 L05/L06",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R13",
+      "priority": "P1",
+      "risk": "性能在扩容后退化",
+      "currentEvidence": "旧121.5/194.2ms等波动，T087 29.59ms样本",
+      "gate": "同设备同基线至少5次并记录p95/峰值，地图和月份不删玩法",
+      "route": "T124–126/质量检测器",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R14",
+      "priority": "P1",
+      "risk": "现有低迁城覆盖，新200城及68/70路网未验证",
+      "currentEvidence": "预备包10/0路线；实际新版未知",
+      "gate": "实际图导出，至少2合法可达泊位、备用疏散、全网容量及类型边界",
+      "route": "V8城名与V7路线审计",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R15",
+      "priority": "P1",
+      "risk": "原著身份、年代、国别误配",
+      "currentEvidence": "角色/城市考据有明确缺口",
+      "gate": "原著证据优先；旧ID、城名异名、出场年份、组织归属校验",
+      "route": "原著人物与地理",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R16",
+      "priority": "P1",
+      "risk": "事件数量与实际可玩深度脱节",
+      "currentEvidence": "累计677目标，505候选未接入",
+      "gate": "按可绑定接口分批启用；真实代价/后续/季度复盘闭环，互斥、冷却",
+      "route": "V5/V6/V7候选门槛",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R17",
+      "priority": "P1",
+      "risk": "长期AI和经济趋同或崩溃",
+      "currentEvidence": "90回合报告通过，100/300/500未完整核",
+      "gate": "不同国家/策略独立公平AI，真实城市/就业/债务/医疗不崩",
+      "route": "V5长局及V8链",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R18",
+      "priority": "P1",
+      "risk": "真实iPad不可操作",
+      "currentEvidence": "明确未测",
+      "gate": "两个剧本、地图/事件/迁城/读档/触屏字号及点击实际通过",
+      "route": "最终实机",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R19",
+      "priority": "P2",
+      "risk": "视觉不统一、错误事件插画",
+      "currentEvidence": "V6、V7素材提案未进游戏",
+      "gate": "42槽/头像/CG/城市主题一致，合法缺图回退；真实图核验",
+      "route": "全美术V7",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    },
+    {
+      "id": "R20",
+      "priority": "P2",
+      "risk": "用户无法理解复杂规则或结果",
+      "currentEvidence": "初阶/高级两层设计",
+      "gate": "首10回合正常开局、实际按钮解释和因果跳转，真实试玩",
+      "route": "T122–123/T136",
+      "status": "OPEN_UNVERIFIED",
+      "actualGameIndependentStatus": "NOT_RUN"
+    }
+  ]
+}

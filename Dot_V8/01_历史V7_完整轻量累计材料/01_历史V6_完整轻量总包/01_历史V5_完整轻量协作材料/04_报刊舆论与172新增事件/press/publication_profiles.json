@@ -1,0 +1,657 @@
+{
+  "status": "design_not_integrated",
+  "rules": "媒体和时代合法性须核本体，报刊名称可配置，原作名称不证明开局可用。所有条目默认未启用；每条新闻源为真游戏回执。",
+  "profiles": [
+    {
+      "countryId": "URS",
+      "candidateScenario": 1029,
+      "topics": "取暖、粮食、工业省、行省、工人及居民",
+      "outlets": [
+        {
+          "outletId": "OUT_URS_1029_O01",
+          "name": "北境公示",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_URS_1029_O02",
+          "name": "行省信报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "URS",
+      "candidateScenario": 1096,
+      "topics": "取暖、粮食、工业省、行省、工人及居民",
+      "outlets": [
+        {
+          "outletId": "OUT_URS_1096_O01",
+          "name": "白桦树下",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_URS_1096_C01",
+          "name": "圣骏堡公报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://wiki.biligame.com/arknights/时间啊，向前！/战时新闻委员会",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        },
+        {
+          "outletId": "OUT_URS_1096_C02",
+          "name": "今日评论",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://wiki.biligame.com/arknights/时间啊，向前！/战时新闻委员会",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation",
+          "possibleLaterAlias": {
+            "name": "求真报",
+            "sourceRef": "https://wiki.biligame.com/arknights/时间啊，向前！/战时新闻委员会",
+            "unlockCondition": "actual eligible date and game branch; never forced"
+          }
+        },
+        {
+          "outletId": "OUT_URS_1096_C03",
+          "name": "基尔萨宁乡土报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://wiki.biligame.com/arknights/时间啊，向前！/战时新闻委员会",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        },
+        {
+          "outletId": "OUT_URS_1096_C04",
+          "name": "乌萨斯军锋报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://wiki.biligame.com/arknights/时间啊，向前！/战时新闻委员会",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "KAZ",
+      "candidateScenario": 1096,
+      "topics": "赛事合同、城市接驳、公共服务",
+      "outlets": [
+        {
+          "outletId": "OUT_KAZ_1096_O01",
+          "name": "骑士领公议",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_KAZ_1096_C01",
+          "name": "四城竞技报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://prts.wiki/w/长夜临光/信息端口",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        },
+        {
+          "outletId": "OUT_KAZ_1096_C02",
+          "name": "中央新闻报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://prts.wiki/w/长夜临光/信息端口",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        },
+        {
+          "outletId": "OUT_KAZ_1096_C03",
+          "name": "红酒报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://prts.wiki/w/长夜临光/信息端口",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "VIC",
+      "candidateScenario": 1029,
+      "topics": "公爵领、中央协调、工业与交通",
+      "outlets": [
+        {
+          "outletId": "OUT_VIC_1029_O01",
+          "name": "王领公报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_VIC_1029_O02",
+          "name": "郡议会纪要",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "VIC",
+      "candidateScenario": 1096,
+      "topics": "公爵领、中央协调、工业与交通",
+      "outlets": [
+        {
+          "outletId": "OUT_VIC_1096_O01",
+          "name": "伦蒂尼姆民情录",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_VIC_1096_O02",
+          "name": "郡工纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_VIC_1096_O03",
+          "name": "封邑与市场",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "LEI",
+      "candidateScenario": 1029,
+      "topics": "塔网、贵族与自治、文化教育",
+      "outlets": [
+        {
+          "outletId": "OUT_LEI_1029_O01",
+          "name": "高塔公示",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_LEI_1029_O02",
+          "name": "选帝侯议事录",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "LEI",
+      "candidateScenario": 1096,
+      "topics": "塔网、贵族与自治、文化教育",
+      "outlets": [
+        {
+          "outletId": "OUT_LEI_1096_O01",
+          "name": "金律札记",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_LEI_1096_O02",
+          "name": "塔下工坊",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_LEI_1096_O03",
+          "name": "旋律周刊",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "YEN",
+      "candidateScenario": 1096,
+      "topics": "农业、灾报、税权、贸易",
+      "outlets": [
+        {
+          "outletId": "OUT_YEN_1096_O01",
+          "name": "炎地公文纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_YEN_1096_O02",
+          "name": "百工简报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_YEN_1096_O03",
+          "name": "驿路见闻",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "HIG",
+      "candidateScenario": 1096,
+      "topics": "两地授权、文化、灾情、贸易",
+      "outlets": [
+        {
+          "outletId": "OUT_HIG_1096_O01",
+          "name": "两院纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_HIG_1096_O02",
+          "name": "海风信札",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_HIG_1096_C01",
+          "name": "灵异报",
+          "sourceType": "canon_name_only",
+          "sourceRef": "https://prts.wiki/w/泰拉记事",
+          "activeFrom": null,
+          "activation": "date and jurisdiction unverified; no default activation"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "KZD",
+      "candidateScenario": 1096,
+      "topics": "居住、迁徙、重建、工坊、水与医疗",
+      "outlets": [
+        {
+          "outletId": "OUT_KZD_1096_O01",
+          "name": "归途简报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_KZD_1096_O02",
+          "name": "新居记",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_KZD_1096_O03",
+          "name": "工坊传声",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "SIR",
+      "candidateScenario": 1096,
+      "topics": "公共授权、家族与城市、贸易合同及司法",
+      "outlets": [
+        {
+          "outletId": "OUT_SIR_1096_O01",
+          "name": "城邦纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SIR_1096_O02",
+          "name": "庭审通报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SIR_1096_O03",
+          "name": "街角周刊",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "LAT",
+      "candidateScenario": 1096,
+      "topics": "公共服务、公证、信使",
+      "outlets": [
+        {
+          "outletId": "OUT_LAT_1096_O01",
+          "name": "拉特兰公示",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_LAT_1096_O02",
+          "name": "公证纪要",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_LAT_1096_O03",
+          "name": "长钟之下",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "IBR",
+      "candidateScenario": 1096,
+      "topics": "海岸、港路、搜救、医疗与重建",
+      "outlets": [
+        {
+          "outletId": "OUT_IBR_1096_O01",
+          "name": "海岬通讯",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_IBR_1096_O02",
+          "name": "沿岸民事录",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_IBR_1096_O03",
+          "name": "复港纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "RIM",
+      "candidateScenario": 1096,
+      "topics": "矿业劳动、工坊、供给、安全",
+      "outlets": [
+        {
+          "outletId": "OUT_RIM_1096_O01",
+          "name": "矿镇工讯",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_RIM_1096_O02",
+          "name": "地表纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_RIM_1096_O03",
+          "name": "矿业安全简报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "SAR",
+      "candidateScenario": 1096,
+      "topics": "水土、商旅、地区治理、公务",
+      "outlets": [
+        {
+          "outletId": "OUT_SAR_1096_O01",
+          "name": "王酋公议录",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SAR_1096_O02",
+          "name": "绿洲信札",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SAR_1096_O03",
+          "name": "雨林与河",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "MIN",
+      "candidateScenario": 1096,
+      "topics": "自治、学术、农业与建设",
+      "outlets": [
+        {
+          "outletId": "OUT_MIN_1096_O01",
+          "name": "城邦公议",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_MIN_1096_O02",
+          "name": "神殿纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_MIN_1096_O03",
+          "name": "雅集周刊",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "SIE",
+      "candidateScenario": 1096,
+      "topics": "旅游、灾报、安置与商业",
+      "outlets": [
+        {
+          "outletId": "OUT_SIE_1096_O01",
+          "name": "火山与海岸",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SIE_1096_O02",
+          "name": "市民热线",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SIE_1096_O03",
+          "name": "新居纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "BOL",
+      "candidateScenario": 1096,
+      "topics": "地区行政、交通、贸易与利益",
+      "outlets": [
+        {
+          "outletId": "OUT_BOL_1096_O01",
+          "name": "地方议事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_BOL_1096_O02",
+          "name": "山谷工讯",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_BOL_1096_O03",
+          "name": "居民周报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "COL",
+      "candidateScenario": 1096,
+      "topics": "科研、工业、边疆、就业",
+      "outlets": [
+        {
+          "outletId": "OUT_COL_1096_O01",
+          "name": "拓荒者记事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_COL_1096_O02",
+          "name": "城际商情",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_COL_1096_O03",
+          "name": "研究与公共事务",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "KJE",
+      "candidateScenario": 1096,
+      "topics": "三族、贸易、传统、开放与保护",
+      "outlets": [
+        {
+          "outletId": "OUT_KJE_1096_O01",
+          "name": "雪境纪事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_KJE_1096_O02",
+          "name": "三族议事录",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_KJE_1096_O03",
+          "name": "山径商讯",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "SAM",
+      "candidateScenario": 1096,
+      "topics": "部族、信使、生态、互助",
+      "outlets": [
+        {
+          "outletId": "OUT_SAM_1096_O01",
+          "name": "林际记事",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SAM_1096_O02",
+          "name": "冬季口述簿",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_SAM_1096_O03",
+          "name": "远行见闻",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    },
+    {
+      "countryId": "GAU",
+      "candidateScenario": 1029,
+      "topics": "历史城市财政、学术与公共服务",
+      "outlets": [
+        {
+          "outletId": "OUT_GAU_1029_O01",
+          "name": "高卢宫廷纪要",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_GAU_1029_O02",
+          "name": "诸城商报",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        },
+        {
+          "outletId": "OUT_GAU_1029_O03",
+          "name": "民生札记",
+          "sourceType": "original",
+          "activeFrom": null,
+          "activation": "after era/actual local media capability verified"
+        }
+      ],
+      "defaultEnabled": false
+    }
+  ]
+}

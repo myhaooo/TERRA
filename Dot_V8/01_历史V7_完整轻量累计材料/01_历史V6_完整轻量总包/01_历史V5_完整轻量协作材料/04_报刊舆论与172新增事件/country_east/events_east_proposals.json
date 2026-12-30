@@ -1,0 +1,3860 @@
+{
+  "version": "EXPE.proposal.v1",
+  "status": "DESIGN_NOT_INTEGRATED",
+  "sources": {
+    "V7_SHA256": "d137fa0a7c2bc3252640ee858215a5ba645445db48163853b1d4e2c119297c69",
+    "lore_archive": "26-11-27-15-06-12-14016618",
+    "prior_research": "2026-12-27 泰拉原著考据第一轮 L01–L30；候选中的所有本地archive路径均机器校验存在，主题来自此前重点考据/标题灵感及本次定向关键字核读，不声称全篇逐字精读。"
+  },
+  "counts": {
+    "YEN": 7,
+    "HIG": 6,
+    "KZD": 7,
+    "RIM": 6,
+    "SAR": 6,
+    "SIE": 7,
+    "BOL": 6,
+    "COL": 7,
+    "KJE": 7,
+    "SAM": 6
+  },
+  "total": 65,
+  "choices": 130,
+  "events": [
+    {
+      "id": "EXPE_YEN_01",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "禾畴何处安",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/32.怀黍离/03.赴大荒(下).txt",
+        "priorResearch": "L07",
+        "theme": "农业地块、灾害与移动工程",
+        "interpretationLimit": "后期剧情作设计线索，不预设1096工程完成"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "有移动地块或农业城，未来2季有灾害风险且固定田产>0",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "拨款分期改造可动地块；停用部分田产1季"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留固定田并采购应急粮；承担额外运输与风险"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "工程/农业、城市模块与固定地产独立记账",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回合验收实际竣工；未完时不能计新田产",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "禾畴何处安"
+      },
+      "acceptance": {
+        "specific": "同一地块不能同时产两次粮；延期与灾后恢复",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_02",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "百灶旧砖",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/50.辞岁行/11.双飞燕(下).txt",
+        "priorResearch": "L06",
+        "theme": "城体改造与工程",
+        "interpretationLimit": "后期剧情作设计线索，不预设百灶未来史"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "大型改造计划已立项，历史遗产与工务预算相争",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "把遗存另行存档并建设保留区；占用工程席位"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "加速居民模块接驳；文化群体信任下降"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "工务队列、保护地、地方文化",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回复核工务及文化听证；失败不虚增城块",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "百灶旧砖"
+      },
+      "acceptance": {
+        "specific": "未竣工不切移动状态；固定遗迹始终独立",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_03",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "两印一纸",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/故事集/06.此地之外/04.信仰号街车.txt",
+        "priorResearch": "L19",
+        "theme": "跨境经营依赖通行许可",
+        "interpretationLimit": "龙门权限由原V7设定/当前引擎核验，故事仅运输主题"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "龙门或独立地方权限城市跨中央税关，实际合法货运等待>=2回合",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "协商互认双方许可；费用与期限公开"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "走普通双重核验；多等2回合但保留地方权限"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "贸易许可证、关税归属、订单",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应结一次；许可失效重新验",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "两印一纸"
+      },
+      "acceptance": {
+        "specific": "合法通行而非中央吞并地方，库存和税只记一次",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_04",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "浑水告示",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/09.画中人/10.一日之祸.txt",
+        "priorResearch": "L23",
+        "theme": "灾后污染与小镇生活",
+        "interpretationLimit": "主题线索，不复现故事"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "天灾后居民区水质风险高且医疗未满",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "临时拨付净水及医疗物资；减少其他财政预算"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "暂停受污染区生产并安置居民；运输成本上升"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "区域供水/污染、劳力、诊所",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际医疗、供水恢复记录",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "浑水告示"
+      },
+      "acceptance": {
+        "specific": "无资源不获治疗；报纸只发布已核实状态",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_05",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "三候粮价",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/万顷_char_4119_wanqin.txt",
+        "priorResearch": "L07",
+        "theme": "耐源石耕种与粮食产业",
+        "interpretationLimit": "粮价和国策为原创游戏机制"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "粮食覆盖率<1.5月且上下游市场价格差>15%",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "跨区协定调粮，支付运费及预留价格"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "启动地方公仓限量配给，减少商业库存"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "粮食市场、货运、地方信任",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应检查实际签收和价格，失败退款/结账",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "三候粮价"
+      },
+      "acceptance": {
+        "specific": "进口与公仓不可重复生成；居民与库存分账",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_06",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "雨图新墨",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/月禾_char_343_tknogi.txt",
+        "priorResearch": "L22",
+        "theme": "信使与观测可信度",
+        "interpretationLimit": "跨国比较线索，不输入东国制度或人物"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "某区域预测缺测且科研槽有合法空位，信使覆盖不足",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "投入观测项目与信使培训；占科研槽"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "先购买已核实邻区预警；周期费用且仅合同范围"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "科研、预警来源与覆盖、外交合同",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应观测可用才更新置信",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雨图新墨"
+      },
+      "acceptance": {
+        "specific": "绝不凭空全图预知；保存后继续科研进度",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_YEN_07",
+      "nation": "YEN",
+      "era": [
+        1096
+      ],
+      "title": "乡约与城籍",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/50.辞岁行/11.双飞燕(下).txt",
+        "priorResearch": "L06",
+        "theme": "城市改造与居民影响",
+        "interpretationLimit": "户籍为原创抽象行政模型"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "迁居民到城市模块，住房缺口>5%且地方信任低于国均值",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "批准分期落籍并建公共服务；需资金人力"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "签临时户籍和返乡承诺；少量费用且权限有期限"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "人口/住房、行政身份、公共服务",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应考察就业、居住及合法身份",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "乡约与城籍"
+      },
+      "acceptance": {
+        "specific": "在途不算居民；临时户籍到期不抹除人口",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T103",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_01",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "两方的潮期",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/绮良_char_478_kirara.txt",
+        "priorResearch": "L08",
+        "theme": "东国小型移动城与商业环境",
+        "interpretationLimit": "双边授权参照原V7 NHIG01；不声称双印为原著条款"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "双方政治权力均存在，同一跨区商货合同需不同许可",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "提出限期互认；分摊签发费，须双方批准"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "分别办理两套许可；运输延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "授权域、跨区贸易、税",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应审批；任何撤销即恢复各自权限",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "两方的潮期"
+      },
+      "acceptance": {
+        "specific": "未批准不生效；互认不能转移主权",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_02",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "小城的春汛",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/绮良_char_478_kirara.txt",
+        "priorResearch": "L08",
+        "theme": "小型移动城市",
+        "interpretationLimit": "灾害数值和接驳周期参照实际游戏配置"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "小型移动城当前停泊、预警风险升高且站点有容量",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "小城依法提早迁移；真实能源及接驳费用"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "原地暂保公共服务，储备后备撤离位；面临预警变化"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "移动城市与灾害、公用设施",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "至实际接驳时评估服务恢复",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "小城的春汛"
+      },
+      "acceptance": {
+        "specific": "小城时间按规格；无授权不可进入他区",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_03",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "寻常夕潮",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员密录/月禾_寻常夕阳.txt",
+        "priorResearch": "L22",
+        "theme": "传统信使/地方文化主题",
+        "interpretationLimit": "预警的具体事件为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "传统信使递交高风险预报，邻近现代观测置信较低",
+        "cooldownTurnsProposal": 12,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "组织双方交叉确认；花费观察与通信经费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "立即发出不确定预警；商业停摆成本可能增加"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "预警证据、信使和公开消息",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "2回应测验证；更正之前报道而非抹掉",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "寻常夕潮"
+      },
+      "acceptance": {
+        "specific": "未确认预警有标签；不能提前取得真实灾害结果",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_04",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "旧港新票",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/故事集/06.此地之外/04.信仰号街车.txt",
+        "priorResearch": "L19",
+        "theme": "合法商货跨境",
+        "interpretationLimit": "跨区双权依据V7，不属于原著命名"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "合法双向路线存在，地方商业收入跌且通行许可即将到期",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "续短期互惠协议；明确费用及到期"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "优先小城本地订单；放弃跨区收益"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "贸易、制造、地方预算",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应对照真实订单交付及收入",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "旧港新票"
+      },
+      "acceptance": {
+        "specific": "合同撤销不预支利润；双方账本一致",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_05",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "两历一册",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/绮良_char_478_kirara.txt",
+        "priorResearch": "L08",
+        "theme": "东国地方生活与文化",
+        "interpretationLimit": "双历和课程纯原创地区机制"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "同一地区公共学校使用两种地方历法，文化信任差距>10点",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "共同维护校本与翻译；月经费增加"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保障地方教学自治；行政互认额外成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "文化教育、单位财政维护",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应课程开设及公共资金使用",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "两历一册"
+      },
+      "acceptance": {
+        "specific": "仅授课后结算，不把文化差异简化为人口损失",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_HIG_06",
+      "nation": "HIG",
+      "era": [
+        1096
+      ],
+      "title": "雨后工艺所",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/绮良_char_478_kirara.txt",
+        "priorResearch": "L08",
+        "theme": "小城生活和生产",
+        "interpretationLimit": "维修队列为原创游戏机制"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "小城灾后工具损耗且有效工坊产能不足",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "公共工坊接受维修预约；占用技工与精料"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "与邻城购买维修服务；支付运费合同溢价"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "维修队列、真实工人和贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应工坊/签收成功才恢复设备",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雨后工艺所"
+      },
+      "acceptance": {
+        "specific": "工坊满负荷不可再接单；不双扣材料",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T104",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_01",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "故乡的门厅",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/16.阴影显现(下).txt",
+        "priorResearch": "L09",
+        "theme": "卡兹戴尔的移动城市",
+        "interpretationLimit": "居民回归条款结合V7 NKZD02，非原著法令"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "流散居民提出回归请求且本地空住房不足",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "分批接收，投建房屋；先保留在途名单"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "签临时接待协议，先组织远地安置；承担长期支出"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "人口/住房、协议、行政身份",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应到达后重算劳力与医疗需求",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "故乡的门厅"
+      },
+      "acceptance": {
+        "specific": "在途/居住分离，无人口复制",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_02",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "灯火尚存",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/16.阴影显现(下).txt",
+        "priorResearch": "L09",
+        "theme": "移动城治理和资源约束",
+        "interpretationLimit": "不强制剧情结局"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "移动核心城公共能源覆盖低于1.5月，已授权工坊同时请求电力",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "优先居民及医疗供能，工坊延后"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "维持最低民生供能并分期工坊供电；需能源预留及限额"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "电网与实际生产、诊所",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应供应与就业变化，断供应暂停",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "灯火尚存"
+      },
+      "acceptance": {
+        "specific": "总拨配不超实际供能，医疗与工业不得重复领取",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_03",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "未署名的归途",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/23.灵魂尽头.txt",
+        "priorResearch": "L09",
+        "theme": "流散、离别和家园主题",
+        "interpretationLimit": "合同/技工回流依据 V7 NKZD02"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "外部服务合同合法终结，有技工回流申请且实际运力不足",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "安排合法运输及复岗计划；花费货运资源"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "支付过渡生活费、等待后续合法班次；回流延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "合同、迁徙、工人名册",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应按签收/抵达登记人口",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "未署名的归途"
+      },
+      "acceptance": {
+        "specific": "合同结束不是人口即时增加；未抵达不计生产",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_04",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "共同的炉台",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/02.宏伟愿景(上).txt",
+        "priorResearch": "L09",
+        "theme": "重建和社会愿景",
+        "interpretationLimit": "外援合同为原创选择"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方社区缺基础材料且外援合同可用",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "公开验收公益重建订单，接受审计；资金预留"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "自行生产，延迟一季且占工坊产能"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "援助验收、建设队列",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应验收真实工程/披露差错",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "共同的炉台"
+      },
+      "acceptance": {
+        "specific": "签收时货物与资金只一次结算",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_05",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "姓名簿的空格",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/04.命途何在(上).txt",
+        "priorResearch": "L09",
+        "theme": "社区身份与归属主题",
+        "interpretationLimit": "登记规则为原创，不固定真实人物"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "同一家庭存在身份登记缺口且需分配工作与住所",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "临时登记并人工复核；行政开支"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "逐件核验后登记；保障物资不受影响，工作延后"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "唯一身份键、人口与保障",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应合法核验完成后激活权限",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "姓名簿的空格"
+      },
+      "acceptance": {
+        "specific": "未登记不得取消基本保障；避免重复身份",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_06",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "重建听证会",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/02.宏伟愿景(上).txt",
+        "priorResearch": "L09",
+        "theme": "重建和治理选择主题",
+        "interpretationLimit": "地方程序为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "公共工程连续两季延期、地方信任下降",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "举办地方听证重新排序未完工程；已支付成本不退款"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留既有排期，补偿受延期影响居民；支出上升"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "工务项目、地方治理、财政账",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应核实际完工与承诺",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "重建听证会"
+      },
+      "acceptance": {
+        "specific": "不能仅凭旗标增加信任，项目状态真实",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KZD_07",
+      "nation": "KZD",
+      "era": [
+        1096
+      ],
+      "title": "无声的诊室",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/34.巴别塔/08.在疲惫中苏醒.txt",
+        "priorResearch": "L27",
+        "theme": "社区生计及恢复的题名灵感",
+        "interpretationLimit": "医疗制度依据当前游戏"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "诊所待诊>床位，感染者就业与公共服务受阻",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "购买药品并扩充合规诊疗；资金与运输"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "与邻区签转诊合作，提供合法运力；恢复时间更久"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "医疗队列、劳动力、跨区许可",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际接诊人数与待诊清单",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "无声的诊室"
+      },
+      "acceptance": {
+        "specific": "病人无双重归属，未治疗者无疗效",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T105",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_01",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "地表与深处",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/莱伊_char_4117_ray.txt",
+        "priorResearch": "L15",
+        "theme": "矿区、荒野地理和灾害风险",
+        "interpretationLimit": "固定矿井/模块配置由当前游戏核验"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "固定矿井产量下降、灾害预警与移动基地可用",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "暂停高风险矿井，迁移可动生产模块；失一季产量"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "分期降低开采并加强检查；持续维护费且风险"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "固定矿井/移动基地、产值、天灾",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应按设施真实位置重新开采",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "地表与深处"
+      },
+      "acceptance": {
+        "specific": "移动模块不搬走矿脉；记录实际损耗",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_02",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "井下的时钟",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/莱恩哈特_char_373_lionhd.txt",
+        "priorResearch": "L15",
+        "theme": "井下作业、灾害研究",
+        "interpretationLimit": "维修规则为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "维护积欠>两个月应付额且检修订单未满",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "优先检修，暂减产并派工"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "维持低负荷生产，同时签延迟检修合同；成本溢价"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "矿井持续维护、产工和预算",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际维修进度，不达标暂停",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "井下的时钟"
+      },
+      "acceptance": {
+        "specific": "待检修不能凭旗标恢复满产",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_03",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "车轮之外",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/故事集/06.此地之外/04.信仰号街车.txt",
+        "priorResearch": "L19",
+        "theme": "合法跨区物流主题",
+        "interpretationLimit": "铁路维护来自V7配置，不强行开放"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "铁路积压>2回合，临时授权可改道且已备资源",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "按现有合法容量分流矿物；提高单位运费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "等待铁路修复，先存矿；仓储与旧订单延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "铁路队列、仓储、订单",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际到货和订单签收",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "车轮之外"
+      },
+      "acceptance": {
+        "specific": "路线失效重新核验；不复制货品",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_04",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "盲盒之外",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/故事集/06.此地之外/05.盲盒旅途.txt",
+        "priorResearch": "L21",
+        "theme": "天灾、撤离、能源及接驳",
+        "interpretationLimit": "只借机制，不复制故事"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "此前预警可靠度下降、矿区及居民区设施服务负荷接近上限",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "投资信使站与交叉观测；需能源和训练"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "建立本地公开预警值守；占本地劳力且不扩情报范围"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "预警、科研或训练、地方组织",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应观测记录可信才更新预测",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "盲盒之外"
+      },
+      "acceptance": {
+        "specific": "不能无成本生成情报；无先验覆盖不发新闻",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_05",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "另一种矿石税",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/莱伊_char_4117_ray.txt",
+        "priorResearch": "L15",
+        "theme": "移动矿业与区域产业",
+        "interpretationLimit": "具体税制原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "矿区地方预算赤字且经营者需维护补贴",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "合法特许收益分成，签维保义务；中央收入减少"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "按现有税率保留，公共维护自拨预算；财政压力"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "税账、合同与维护",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应验实际履约才确认分成",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "另一种矿石税"
+      },
+      "acceptance": {
+        "specific": "授权区唯一扣税；收入基于真实销售",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_RIM_06",
+      "nation": "RIM",
+      "era": [
+        1096
+      ],
+      "title": "地穴诊疗站",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员密录/莱恩哈特_暗境求生.txt",
+        "priorResearch": "L15",
+        "theme": "矿业安全与劳力保障主题",
+        "interpretationLimit": "非真实职业安全技术指导；仅游戏抽象指标"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地下作业后当地医疗容量不足，运输可预约",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "储备药品并扩充诊室；用工与资金增加"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "合法安排转诊，支付运费并损失短期劳力"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "医疗资源、医疗转运、劳动人口",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应核医疗队列及实际抵达",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "地穴诊疗站"
+      },
+      "acceptance": {
+        "specific": "患者不能同时占两床；无药不消费不存在库存",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T109",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_01",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "绿洲的契约",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/07.生息演算/01.沙中之火/00.沙中之火.txt",
+        "priorResearch": "L22/L28",
+        "theme": "沙区生存与水资源主题",
+        "interpretationLimit": "演算的假设不作为历史；水权机制参照原V7 NSAR01"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "两地合法用水需求超公共供水，运输订单在等待",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "按既有地方权利签限期配额；经营者承担费用"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "先满足居民最低保障，延后商用订单；影响贸易"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "水权/公共服务、地方授权与贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应核供水量、履约及投诉",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "绿洲的契约"
+      },
+      "acceptance": {
+        "specific": "不创建额外水量；同一水量不同时分配",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_02",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "驿站之外",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/07.生息演算/02.沙洲遗闻/01.初来乍到.txt",
+        "priorResearch": "L19",
+        "theme": "沙洲地理与聚落题材",
+        "interpretationLimit": "合法路线来自实际游戏，非特定剧情"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "沙地合法路线受天气阻断、另一已认可路线仍可达",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "切换到合规路线并支付实际服务费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "在原地等待天气许可，维持仓储生活成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "合法路线、运力、货物",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际签收或明确失效",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "驿站之外"
+      },
+      "acceptance": {
+        "specific": "不通行即不得到货；在途只记一次",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_03",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "各有所学",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/06.密林悍将归来/10.各有所长(上).txt",
+        "priorResearch": "L28",
+        "theme": "部族、雨林、地方技艺",
+        "interpretationLimit": "雨林不等同沙区"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "雨林社区具地方技艺、外来工程项目需当地同意",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "共同制定工程与培训计划，付咨询费且留本地自主权"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "调整工程范围避免占用争议地点；产能增长延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "地方许可、培训、建设",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应校验课程与工程实际完成",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "各有所学"
+      },
+      "acceptance": {
+        "specific": "不能用雨林通用规则取代沙漠地区",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_04",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "水印的另一端",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/07.生息演算/02.沙洲遗闻/02.见证往昔.txt",
+        "priorResearch": "L28",
+        "theme": "地方组织题名灵感",
+        "interpretationLimit": "税权参照原V7，不声称具体原著制度"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方与中央同时申报同一笔商贸税，订单未结",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "通过合法协议确定税权与分账；需谈判周期"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "退回待确认税单，暂缓签收；资金留预留"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "财政权限、合同、结算",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应一次清结税单",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "水印的另一端"
+      },
+      "acceptance": {
+        "specific": "唯一订单ID；无重复征税或退款",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_05",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "雨林学馆",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/06.密林悍将归来/10.各有所长(上).txt",
+        "priorResearch": "L28",
+        "theme": "地方技艺与社区差异",
+        "interpretationLimit": "学校为原创机制"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "某地方工艺学校有招生需求但公共经费不足",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "共同资助实习与本地文化课程；占科研/培训预算"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "设定短期巡回课程与资助名额；覆盖有限"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "教育、劳动力技能、地方文化",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应按结业人数及有效技能生效",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雨林学馆"
+      },
+      "acceptance": {
+        "specific": "不通过课程生成劳动力；守固定人口数",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAR_06",
+      "nation": "SAR",
+      "era": [
+        1096
+      ],
+      "title": "雨季以后",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/07.生息演算/01.沙中之火/00.沙中之火.txt",
+        "priorResearch": "L23",
+        "theme": "干旱与居民保障主题",
+        "interpretationLimit": "各地现状来自动态数据"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "雨林或绿洲水风险高，居民争用医疗及农业资源",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "优先公开分派应急资源，暂停部分生产"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "计划合法跨区购买并设公开等待名单；运输成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "公共保障、医疗、农业、贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应真实供给及未达标区",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雨季以后"
+      },
+      "acceptance": {
+        "specific": "实际资源不足时排队；消息准确区分供给承诺和到货",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T110",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_01",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "晴天未至",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/19.晴天.txt",
+        "priorResearch": "L12",
+        "theme": "汐斯塔火山风险与城市",
+        "interpretationLimit": "后期迁城不能倒灌1096，动态规划分支"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "固定旧城火山风险升高且可选新址，尚未形成合法新城",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "提交分期迁城工程，冻结部分旅游预算"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "强化原址临时预警与保险，继续现有合法经营但承担风险"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "建城/规划、预警、旅游与预算",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应真实项目阶段及风险",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "晴天未至"
+      },
+      "acceptance": {
+        "specific": "1096不可自动存在后期新城；迁移须竣工许可",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_02",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "舞台最后一盏灯",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/19.晴天.txt",
+        "priorResearch": "L12/L21",
+        "theme": "灾害与城市生活",
+        "interpretationLimit": "舞台/能源冲突来自V7 NSIE01及机制提案"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "灾害预警升级，活动场地占用公共能源，居民需求缺口",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "终止当期演出并退票，预留居民电能"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留缩减版活动，明确预警与安全容量；牺牲票房"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "活动预算、电网、公众信任",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应票务实际退款、供电恢复",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "舞台最后一盏灯"
+      },
+      "acceptance": {
+        "specific": "同票不能退款两次；不可无能耗",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_03",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "旧址的椅子",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/19.晴天.txt",
+        "priorResearch": "L12",
+        "theme": "旧城与新城主题",
+        "interpretationLimit": "仅合法迁城以后才能触发"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "合法完成居民迁入后，旧址资产与未结合同仍在",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "设受保护的可访问遗址，限定公共维护"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "清算部分旧设施并将合法净款用于新城；文化争议"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "资产所有/遗址、债务、公共预算",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应旧址实际资产和居民归属",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "旧址的椅子"
+      },
+      "acceptance": {
+        "specific": "居民不重复；新旧地点收入唯一",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_04",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "尚未装船的箱子",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/08.一个水手出海了(上).txt",
+        "priorResearch": "L30",
+        "theme": "海滨城市与航运题名灵感",
+        "interpretationLimit": "停航由实际引擎规则驱动"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "港口货运在途、火山预警导致停航且合同到期",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "与对方签延长，转运到合法替代港；支付运费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "取消未发运部分，按合同退款；到货部分保留"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "船运限制、合同、账本",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应停航重核泊位与履约",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "尚未装船的箱子"
+      },
+      "acceptance": {
+        "specific": "海运许可与陆路分开；在途不重复付款",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_05",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "竞标日",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/01.到站旁.txt",
+        "priorResearch": "L25",
+        "theme": "商业及公共利益（整部活动商务竞标主题）",
+        "interpretationLimit": "此场景名仅作为活动定位，不声称逐条竞标机制"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "物流中心可依法建设且至少两份方案有公开条件",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "公开居民利益与服务容量评审；决策延时"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "采取限定期的临时仓储合作，减少前期建设；收益较少"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "项目竞标、公共利益及合同",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应按实际工程和合同验收",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "竞标日"
+      },
+      "acceptance": {
+        "specific": "胜出供应商不凭空生成运力",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_06",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "一封返程票",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/19.晴天.txt",
+        "priorResearch": "L12",
+        "theme": "居民迁移与灾害",
+        "interpretationLimit": "游客和户籍区分为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "迁城演练后游客和常住人群登记混杂，安置容量不足",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "分开登记游客行程和居民住房需求，付款加班"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "优先处理已合法提交返程订单，居民安置仍按法定队列；延期"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "人口/暂住身份、住房和返程合同",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应真实抵达与退票",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "一封返程票"
+      },
+      "acceptance": {
+        "specific": "游客不计迁入户籍人口；唯一名册和票ID",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SIE_07",
+      "nation": "SIE",
+      "era": [
+        1096
+      ],
+      "title": "岛外的借款人",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/28.火山旅梦/01.到站旁.txt",
+        "priorResearch": "L25/L30",
+        "theme": "城市发展与商业题材",
+        "interpretationLimit": "公共融资为原创模型"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "城市迁移工程账务超预算且有外部合法融资选择",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "接受限期融资及交付条件，持续披露债务"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "缩减非必要工程，延后一期；避免新增债务但失收入"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "财政债务、工程进度、贸易伙伴",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应真实债务还款和竣工",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "岛外的借款人"
+      },
+      "acceptance": {
+        "specific": "负债非收入；不将抵押产权偷换主权",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T112",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_01",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "三份收据",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/13.多索雷斯假日/01.不期而遇.txt",
+        "priorResearch": "L28/L30",
+        "theme": "多索雷斯与玻利瓦尔的联系",
+        "interpretationLimit": "多税单机制依据 V7 NBOL02，后续活动不预置1096"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "同一城市出现多个权力方各自申报贸易税，运输订单未签收",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "召开地方协调并签一次性税额分账协议；谈判费用"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "暂存税款等待合法归属裁决；商单延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "多辖区权限、货运、城市财政",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应仅按确认结果释放税款",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "三份收据"
+      },
+      "acceptance": {
+        "specific": "不得将驻防视为税权；不超订单实收",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_02",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "海边的账簿",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/13.多索雷斯假日/04.首轮竞赛(上).txt",
+        "priorResearch": "L25",
+        "theme": "商业活动与比赛题材",
+        "interpretationLimit": "商业活动仅在玩家已开启的真实城市"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "多索雷斯或合法商业城市举办活动、财政风险积累且服务短缺",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "投资公共服务与居民维护，降低商业活动容量"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "维持限量活动并提取专项收入保障服务；仍有风险"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "旅游商业、公共设施、实际税基",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应服务及合法活动净收入",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "海边的账簿"
+      },
+      "acceptance": {
+        "specific": "门票无活动不计利；不得无基础设施开活动",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_03",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "担保缺席",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员密录/杜宾_在玻利瓦尔以外.txt",
+        "priorResearch": "L30",
+        "theme": "跨地区身份题名灵感",
+        "interpretationLimit": "担保人结合原V7 NBOL02"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方贸易合同到期而担保方权限失效",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "与合格新担保人重新核验签署，延期费用"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "按合同结清未履约部分，释放预留；承担违约影响"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "合同、信任、合法地方主体",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应核签收/取消",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "担保缺席"
+      },
+      "acceptance": {
+        "specific": "无权担保不生效；退款一次",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_04",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "港口的中立章",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/13.多索雷斯假日/01.不期而遇.txt",
+        "priorResearch": "L28/L30",
+        "theme": "城市与国家权力差异主题",
+        "interpretationLimit": "通行与中立章为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "多方辖区同港口出现合法民用货运通行争议",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "提出货运用途明确的临时互认，不授权其他活动"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "按现行通行权分流和仓储；更高成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "港口与通行权限、贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应审每单合法用途及签收",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "港口的中立章"
+      },
+      "acceptance": {
+        "specific": "中立许可不转移控制权；不开放未许可路线",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_05",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "采访后的数字",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/13.多索雷斯假日/01.不期而遇.txt",
+        "priorResearch": "L28",
+        "theme": "地方政治与公共生活题材",
+        "interpretationLimit": "采访及舆情完全原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "国内版面报称地方财政变化且至少有两项可核账凭证",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "授权查阅公共收支和纠错，花行政时间"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "仅发布当前已公开资料与待核部分，不判定未证指控"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "报纸事件、公共账本、地方信誉",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应若材料核实发更正；无证不扣收益",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "采访后的数字"
+      },
+      "acceptance": {
+        "specific": "同一事实同一事件ID，不能凭新闻扣实际资金",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_BOL_06",
+      "nation": "BOL",
+      "era": [
+        1096
+      ],
+      "title": "学徒的第二门课",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员密录/杜宾_在玻利瓦尔以外.txt",
+        "priorResearch": "L28",
+        "theme": "身份与生计题名灵感",
+        "interpretationLimit": "培训/资助原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "城市重建需技工且居民培训缺席率高",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "公共实习补贴与受审单位，限制名额及预算"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "资助通学/住宿，不直接提供工位；较慢就业改善"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "教育、人口劳力、建设",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应按结业与实际受雇统计",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "学徒的第二门课"
+      },
+      "acceptance": {
+        "specific": "同人不同时全职工程和培训；不无中生技能",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T113",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_01",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "负荷表一栏",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/承曦格雷伊_char_1027_greyy2.txt",
+        "priorResearch": "L24/L26",
+        "theme": "民用源石能源与研究",
+        "interpretationLimit": "电网预约以V7 NCOL01为入口"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "研究机构和民生电网的真实预约超负载",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "先保居民与公共服务电力，延迟试验"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "设限额与分期供应研项，并购买合法外部能源"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "电力账、科研、公共财政",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应项目仅供电时进展",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "负荷表一栏"
+      },
+      "acceptance": {
+        "specific": "同一能源不双占；科研不凭空完成",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_02",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "拓荒地契",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/29.不义之财/13.猎人之夜(上).txt",
+        "priorResearch": "L16",
+        "theme": "过渡开拓聚落与产业",
+        "interpretationLimit": "项目升级规则原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "合法拓荒地块居民/企业提出升级申请，真实住房或服务尚不足",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "先投入公共设施和污治，延期升级"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "批准有限期限试运行，收取维护担保并限制新增居民"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "地块分类、住房服务、污染账",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应只有满足标准才升级成城",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "拓荒地契"
+      },
+      "acceptance": {
+        "specific": "过渡聚落不自动等于移动城；ID不重复",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_03",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "星辰之议",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/26.孤星/24.推开未来之门.txt",
+        "priorResearch": "L26",
+        "theme": "科研愿景与公共责任主题",
+        "interpretationLimit": "后期科技不提前解锁"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "重大科研立项已具备时代前置，科研资金与公共伦理审查发生冲突",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "分阶段审阅真实可公开成果和风险；占科研周期"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "设经费和规模上限、仅批准低风险子项目；成果更有限"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "科研机构、财政、公共沟通",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应按真实成果完成和投入结算",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "星辰之议"
+      },
+      "acceptance": {
+        "specific": "不提前解锁后期科技；数据版本正确",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_04",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "美梦的醒来",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/20.绿野幻梦/13.挣脱美梦(上).txt",
+        "priorResearch": "L26",
+        "theme": "科研伦理与参与者主题",
+        "interpretationLimit": "只抽象授权与治理，非剧情复现"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "试验项目授权参与名单缺失或公共申诉增加",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "暂停有关程序补清授权并保障退出；资金工期损失"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留不涉及争议的研究部分，取消未授权部分并核损"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "研究权限、医疗、经费、舆情",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应审查记录恢复符合法律流程",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "美梦的醒来"
+      },
+      "acceptance": {
+        "specific": "未知参与状态拒绝操作；纯研究不直接加人口或福利",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_05",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "十五城的信函",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/响石_char_4214_cairn.txt",
+        "priorResearch": "L03",
+        "theme": "后期移动城金融账户信息",
+        "interpretationLimit": "不能把15写成1096初值数字"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "有多个真实移动城账户发生跨城付款结算延迟",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "建立合法兼容接口与对账周期；财政和维护费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留原账本方式，人工结清积压；手续延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "唯一账本/城市实体、贸易、支付",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应审同合同同回执",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "十五城的信函"
+      },
+      "acceptance": {
+        "specific": "十五城为后来叙事线索而非1096固定初值；不重复汇款",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_06",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "荒野的售后",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/29.不义之财/13.猎人之夜(上).txt",
+        "priorResearch": "L16/L25",
+        "theme": "拓荒及过渡地区产业",
+        "interpretationLimit": "售后担保为原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "拓荒工程完成后污染或服务维护不达合同指标",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "按合法担保索取实际修复服务、暂缓尾款"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "从公共预算修复必要民生，保留合法追偿记录"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "建设售后、污染维护及合同",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应付尾款只在收货与验收后",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "荒野的售后"
+      },
+      "acceptance": {
+        "specific": "索赔不凭空增现金；债务与建设费分开",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_COL_07",
+      "nation": "COL",
+      "era": [
+        1096
+      ],
+      "title": "科普版的空白",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/26.孤星/24.推开未来之门.txt",
+        "priorResearch": "L26",
+        "theme": "科研成果和社会影响主题",
+        "interpretationLimit": "新闻规则为原创且不强制科技"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "前期研究经审可公开，居民需要理解实际公共收益",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "发布普通说明与已确认结果，投入科普服务"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "先公开预算和进度，技术成果按许可延后；更少即时内容"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "报纸/科研公开状态、财政",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应更正与公众反馈；未完成不宣称已突破",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "科普版的空白"
+      },
+      "acceptance": {
+        "specific": "不可泄露未授权阵营数据；报纸无实装不改账",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T114",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_01",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "雪路的三枚签",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/15.风雪过境/03.入乡随俗.txt",
+        "priorResearch": "L11/L28",
+        "theme": "山地地方治理与文化题材",
+        "interpretationLimit": "多方许可基于 V7 NKJE01，非原著条文"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方工程需多个合法主体批准，山地路线有维护缺口",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "逐方谈判共同维护预算，支出与权利书面"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "缩小首期工程，只走已同意区；收益延后"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "地方治理、建设授权、山地通路",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应工程竣工和实际通行恢复",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雪路的三枚签"
+      },
+      "acceptance": {
+        "specific": "未经许可不得建；地方所有权不转移",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_02",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "候车大厅以外",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/31.银心湖列车/12.登山铁道.txt",
+        "priorResearch": "L11",
+        "theme": "山地铁路题名与交通",
+        "interpretationLimit": "后期线路不可预设已开"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "已合法开放的交通站点预约超载，居民就医与商运相争",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "保障民用与医疗预约，货运延期"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "签替代合法班次，增加真实运费以维持部分商业"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "运输容量、医疗订单、贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际到达与签收",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "候车大厅以外"
+      },
+      "acceptance": {
+        "specific": "所有容量来自真实车站；1096新线路须实际建成",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_03",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "风雪账单",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/银灰_char_172_svrash.txt",
+        "priorResearch": "L11",
+        "theme": "特殊高地地理及风险差异",
+        "interpretationLimit": "供给与封山为游戏条件"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "长期封山天气导致地方居民供给低于最低覆盖",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "调用合规公共储备，优先居民和能源"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "与已有合法贸易伙伴预约应急货运；承担高成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "天气路权、仓储与财政",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应到货/未到明确原因",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "风雪账单"
+      },
+      "acceptance": {
+        "specific": "未到货不得计居民消费；不能转为无限资源",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_04",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "入乡的议席",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/15.风雪过境/03.入乡随俗.txt",
+        "priorResearch": "L28",
+        "theme": "地方文化与政治协调题材",
+        "interpretationLimit": "听证程序原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方文化信任低且中央工程舆论分歧",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "设地方听证与项目范围确认，延迟工程"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "仅进行已获授权的维护事项，暂缓扩建；长期容量不足"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "地方议事、公共建设、舆情",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应审获许可项目与具体信任来源",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "入乡的议席"
+      },
+      "acceptance": {
+        "specific": "地方制度不强套单模板；未付成本不获益",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_05",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "旧山不远行",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/干员档案/银灰_char_172_svrash.txt",
+        "priorResearch": "L11",
+        "theme": "险峻地形、较少天灾及固定聚落",
+        "interpretationLimit": "坚持固定城原著例外"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "固定山城接到通用移动城改造请求，但结构/许可不成立",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "否决移动化，投资避难所和固定补给；财政花费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "资助合规外缘站点的预研，待科技与审批；无即时容量收益"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "固定聚落、科研与基础设施",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应仅科研实际完成才更新可建条件",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "旧山不远行"
+      },
+      "acceptance": {
+        "specific": "固定城不凭一案变为移城；原著例外",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_06",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "山下的账本",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/31.银心湖列车/12.登山铁道.txt",
+        "priorResearch": "L11/L28",
+        "theme": "铁路建设主题",
+        "interpretationLimit": "外部合同与自治约束原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方物流建设获得外部潜在资金，自治权限不清",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "签限定项目合作，明确回报/责任与地方权限"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "采用地方公共预算缩小工程，保留自主权；工期延长"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "合法合同、地方财政、建设",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应按实际验收确认资产与债务",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "山下的账本"
+      },
+      "acceptance": {
+        "specific": "外部合作不转移控制权；不能凭签约出现设施",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_KJE_07",
+      "nation": "KJE",
+      "era": [
+        1096
+      ],
+      "title": "节后的钟声",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/支线/15.风雪过境/03.入乡随俗.txt",
+        "priorResearch": "L28",
+        "theme": "节庆地方文化题名灵感",
+        "interpretationLimit": "财务版面原创"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地方节庆结束且公共预算有可追溯结余或赤字",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "公布实际收支并提案下次限额，必要补偿维护费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留各地独立账册并安排复核，短期不再扩节庆"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "财政审计、地方文化、报纸",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应核验收支和不同地方评价",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "节后的钟声"
+      },
+      "acceptance": {
+        "specific": "媒体意见不直接生成资源；账本独立",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T115",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_01",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "过期的坐标",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/迷途所见/01.失败的科考记录.txt",
+        "priorResearch": "L22/L29",
+        "theme": "科考数据与不确定性",
+        "interpretationLimit": "非无条件历史；不模拟原故事超常结果"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "已知观测最后更新时间过旧且通路预报不确定性超阈值",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "组织合法向导复核并支付服务费；暂停新运单"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "只保留现有已确认路线，缩减供应计划；商业成本"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "观测情报、路线许可、货运",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实测信息才更新区域知识",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "过期的坐标"
+      },
+      "acceptance": {
+        "specific": "未知不可全知；不允许原图自动透露新状态",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_02",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "雪林里的预约",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/00.序章.txt",
+        "priorResearch": "L22/L29",
+        "theme": "探索与向导题材",
+        "interpretationLimit": "现有 V7 NSAM01 的观测过期概念"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "多个合法村落请求同一向导服务，当前可用人员不足",
+        "cooldownTurnsProposal": 24,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "按居民保障优先预约，商旅延迟"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "出资培训后备向导、暂不扩远路线；占工时"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "向导名册、培训、通行和地方物资",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应按实际结业或路线完成清账",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "雪林里的预约"
+      },
+      "acceptance": {
+        "specific": "同一人不能同时履约两个项目；未经确认路线不可用",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_03",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "留在营地的书",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/迷途所见/01.失败的科考记录.txt",
+        "priorResearch": "L29",
+        "theme": "记录的不确定和考据",
+        "interpretationLimit": "不同假设不作真实历史"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "科考队归来，研究资料有未知或矛盾且经费有限",
+        "cooldownTurnsProposal": 36,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "复核样本及记录、仅发布已证实结论；占科研槽"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保存未核实档案，优先民生预算；后续研究延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "科研档案、知识可见性、财政",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "12回应核研究状态与后续可复查条目",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "留在营地的书"
+      },
+      "acceptance": {
+        "specific": "集成战略假设不等于真实历史；未知保留为未知",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_04",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "不同的树影",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/迷途所见/06.盲目的先知.txt",
+        "priorResearch": "L22",
+        "theme": "观察与预示题名灵感",
+        "interpretationLimit": "不能将模拟/传言当实际灾害证据"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "两地向导记录预警置信冲突，地方信任有差异",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "会同当地知识提供者和观测员验证；服务费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "发布各自置信区间并暂停风险较高的运输；收入降低"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "信使预警、新闻披露与贸易",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "3回应比较新观测、需要时更正报道",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "不同的树影"
+      },
+      "acceptance": {
+        "specific": "不借冲突自动指责任一群体；无数据不发精确信息",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_05",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "冬日的药箱",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/迷途所见/02.求援信.txt",
+        "priorResearch": "L22/L29",
+        "theme": "偏远地救助主题",
+        "interpretationLimit": "抽象医疗调度，不复现结局"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "偏远合法社区医疗需求上升且物资路线受阻",
+        "cooldownTurnsProposal": 18,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "用真实公共储备与现有可达运输；影响其他仓储"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "公开排队并向已授权外部合作方订药；到货慢"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "医疗运输、公共仓储、地方信任",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "6回应实际签收和诊室处理",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "冬日的药箱"
+      },
+      "acceptance": {
+        "specific": "不生成药品或人口增益；失败合同清理",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    },
+    {
+      "id": "EXPE_SAM_06",
+      "nation": "SAM",
+      "era": [
+        1096
+      ],
+      "title": "没有终点的年册",
+      "nameBasis": "原创事件名，可能呼应所列原著题名；不作为原著关卡名证据",
+      "lorePointer": {
+        "archive": "HX0922/ark_story 26-11-27-15-06-12-14016618",
+        "entry": "剧情一览/特殊/06.集成战略/03.探索者的银凇止境/探索者档案/05.没有终点的小径_Part I.txt",
+        "priorResearch": "L29",
+        "theme": "探索记录题名灵感",
+        "interpretationLimit": "多称地名是原创的数据治理事件"
+      },
+      "trigger": {
+        "required": "玩家所选国家或合法AI角色＋实际当前1096剧本；状态变化后才检测；阈值为可校准提案，不得新造字段或虚构设施",
+        "predicateSemantics": "地区档案中出现重复地点名称、地图坐标尚不充分且历史条目待核",
+        "cooldownTurnsProposal": 48,
+        "dedupeScope": "eventId+countryId+authorizedRegionIdOrContractId+episodeId"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "labelAndTradeoff": "建立唯一地点ID并保留当地多称，核地理；调查费"
+        },
+        {
+          "id": "B",
+          "labelAndTradeoff": "保留旧数据但标记争议，避免据此开设新路线；开发延迟"
+        }
+      ],
+      "effectsBinding": {
+        "status": "UNBOUND",
+        "semanticDomains": "地区、地图索引、知识与百科",
+        "rule": "必须逐项映射当前唯一实际状态/动作/订单入口；失败原子回滚，若需协商须实际对方批准；不存在功能时标BLOCKED；仅已发生交易或已完成事项生效；不把数值建议直接作为字段。"
+      },
+      "followUp": {
+        "check": "18回应对实测地理核验及改名兼容",
+        "rule": "该次事件的真实回执为凭；未达成按现有合同失效或延期；只允许唯一一次结清；不能自动触发无依据事件。首次状态进入条件后发布，可继续检查至合法终态。"
+      },
+      "news": {
+        "publication": "若报纸系统已接入，按授权视角读取当前已确认事件/履约状态，不能将提案、承诺写成完成，不能直接修改游戏状态。",
+        "headline": "没有终点的年册"
+      },
+      "acceptance": {
+        "specific": "多称不复制地点；未知地理不虚构归属",
+        "common": "同seed同存档A/B，复核授权、预算/资源、重复提交、拒绝路径、延时、存档重载和到期失效；如实际机制未实现则NOT_RUN/BLOCKED。不得通过空断言标绿。"
+      },
+      "dependency": {
+        "relatedOriginalCountryCard": "T116",
+        "basePrerequisites": [
+          "T083–T098原基础事件验收",
+          "相应国别卡既有原事件与相关专属机制验收",
+          "若涉及地方制度则T134；报纸若未实现只留可追溯日志"
+        ],
+        "status": "proposal_not_enabled",
+        "scope": "新增候选池、原137张卡不变；不得抢占T085/T086。"
+      }
+    }
+  ]
+}

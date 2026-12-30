@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · starting_forces",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "active": {
+        "type": "integer"
+      },
+      "fromFree": {
+        "type": "integer"
+      },
+      "fromMilitary": {
+        "type": "integer"
+      },
+      "groups": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "at",
+            "id",
+            "units"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "readyTech": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "active",
+      "fromFree",
+      "fromMilitary",
+      "groups",
+      "map",
+      "nation",
+      "readyTech"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

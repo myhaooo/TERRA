@@ -1,0 +1,721 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "c6fb0c921128ee35ccfaf9d4144839cc312ab1e36085d334a1f44cd4ad60c7ae",
+  "game_version": "v0.1.85",
+  "adapter_version": "V7.1",
+  "results": [
+    {
+      "case_id": "A19/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "69b2fa7fa7201e312982719866be5dad4a29cf2e05936018e07592b448b1d09a",
+      "after_hash": "69b2fa7fa7201e312982719866be5dad4a29cf2e05936018e07592b448b1d09a",
+      "turn": 19,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A19/before · 69b2fa7fa7201e312982719866be5dad4a29cf2e05936018e07592b448b1d09a"
+    },
+    {
+      "case_id": "A19/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "46d6e4c0819a30bad26ad5bb8aaa9ad0abe66e05ad98aedfae688c7937119a82",
+      "after_hash": "46d6e4c0819a30bad26ad5bb8aaa9ad0abe66e05ad98aedfae688c7937119a82",
+      "turn": 21,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A19/inside · 46d6e4c0819a30bad26ad5bb8aaa9ad0abe66e05ad98aedfae688c7937119a82"
+    },
+    {
+      "case_id": "A19/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "dde908514f9a2255549d9bf5e6c2f7fe987b99f47d3ebad2a213b5b4a6579296",
+      "after_hash": "dde908514f9a2255549d9bf5e6c2f7fe987b99f47d3ebad2a213b5b4a6579296",
+      "turn": 46,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A19/after · dde908514f9a2255549d9bf5e6c2f7fe987b99f47d3ebad2a213b5b4a6579296"
+    },
+    {
+      "case_id": "A19/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A19.A\",\"LEI\",\"21-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A19",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 0,
+          "after": 4,
+          "op": "command",
+          "key": "repairTower",
+          "args": [
+            "T2"
+          ]
+        }
+      ],
+      "observe": [
+        "A05",
+        "C02"
+      ],
+      "observations": [],
+      "turn": 21,
+      "evidence": "node story-trace.mjs · A19/A/choose · [\"V7-case-A19.A\",\"LEI\",\"21-0-National\"]"
+    },
+    {
+      "case_id": "A19/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A19.B\",\"LEI\",\"21-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "link",
+          "args": [
+            "T5",
+            "T8",
+            8
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A19",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [
+        "A05",
+        "C02"
+      ],
+      "observations": [
+        {
+          "turn": 21,
+          "choice": "A19.B",
+          "key": "link",
+          "text": "T5 至 T8 临时接通，至第 28 回合"
+        }
+      ],
+      "turn": 21,
+      "evidence": "node story-trace.mjs · A19/B/choose · [\"V7-case-A19.B\",\"LEI\",\"21-0-National\"]"
+    },
+    {
+      "case_id": "A20/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "3f0a387a8651be7ce2ebc585dd741894c62bf095025542703fb4563e90821a1f",
+      "after_hash": "3f0a387a8651be7ce2ebc585dd741894c62bf095025542703fb4563e90821a1f",
+      "turn": 25,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A20/before · 3f0a387a8651be7ce2ebc585dd741894c62bf095025542703fb4563e90821a1f"
+    },
+    {
+      "case_id": "A20/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "eec5afe75c65def1ef749e38781a9da0143520b74f93cbb0461f141b554c0966",
+      "after_hash": "eec5afe75c65def1ef749e38781a9da0143520b74f93cbb0461f141b554c0966",
+      "turn": 36,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A20/inside · eec5afe75c65def1ef749e38781a9da0143520b74f93cbb0461f141b554c0966"
+    },
+    {
+      "case_id": "A20/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "f3043b24386f0e90333ceb121b198b6cd42401ef26784d2d242c29183bf442ed",
+      "after_hash": "f3043b24386f0e90333ceb121b198b6cd42401ef26784d2d242c29183bf442ed",
+      "turn": 56,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A20/after · f3043b24386f0e90333ceb121b198b6cd42401ef26784d2d242c29183bf442ed"
+    },
+    {
+      "case_id": "A20/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A20.A\",\"GAU\",\"36-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A20",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 6,
+          "op": "delta",
+          "key": "shelter",
+          "value": 2
+        }
+      ],
+      "observe": [
+        "C06"
+      ],
+      "observations": [
+        {
+          "text": "资金 -4"
+        }
+      ],
+      "turn": 36,
+      "evidence": "node story-trace.mjs · A20/A/choose · [\"V7-case-A20.A\",\"GAU\",\"36-0-National\"]"
+    },
+    {
+      "case_id": "A20/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A20.B\",\"GAU\",\"36-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "evacTrucks",
+          "args": [
+            2
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A20",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [
+        "C06"
+      ],
+      "observations": [
+        {
+          "key": "evacTrucks",
+          "choice": "A20.B",
+          "turn": 36,
+          "text": "调派车辆 2 辆，迁移批次 M1"
+        }
+      ],
+      "turn": 36,
+      "evidence": "node story-trace.mjs · A20/B/choose · [\"V7-case-A20.B\",\"GAU\",\"36-0-National\"]"
+    },
+    {
+      "case_id": "A21/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "4c8169fd6fb25bd2c7e9ae37c693bdd0f6e04bfcd41defb8cc02f8f5fea30c8c",
+      "after_hash": "4c8169fd6fb25bd2c7e9ae37c693bdd0f6e04bfcd41defb8cc02f8f5fea30c8c",
+      "turn": 27,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A21/before · 4c8169fd6fb25bd2c7e9ae37c693bdd0f6e04bfcd41defb8cc02f8f5fea30c8c"
+    },
+    {
+      "case_id": "A21/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "a53a13f67fc00d2656752495d1d841d166c9a648f6f3c11174db57b8592da0e9",
+      "after_hash": "a53a13f67fc00d2656752495d1d841d166c9a648f6f3c11174db57b8592da0e9",
+      "turn": 42,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A21/inside · a53a13f67fc00d2656752495d1d841d166c9a648f6f3c11174db57b8592da0e9"
+    },
+    {
+      "case_id": "A21/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "846a99746215041a744e0ba671f0cfa1005660f2d3b738c8a095545a3e6649a5",
+      "after_hash": "846a99746215041a744e0ba671f0cfa1005660f2d3b738c8a095545a3e6649a5",
+      "turn": 59,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A21/after · 846a99746215041a744e0ba671f0cfa1005660f2d3b738c8a095545a3e6649a5"
+    },
+    {
+      "case_id": "A21/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A21.A\",\"VIC\",\"42-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "lockGuard",
+          "args": [
+            12
+          ]
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "mandate",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A21",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [
+        "A06"
+      ],
+      "observations": [
+        {
+          "key": "lockGuard",
+          "choice": "A21.A",
+          "turn": 42,
+          "text": "VIC1 驻守至第 54 回合"
+        },
+        {
+          "text": "议会支持 +3"
+        }
+      ],
+      "turn": 42,
+      "evidence": "node story-trace.mjs · A21/A/choose · [\"V7-case-A21.A\",\"VIC\",\"42-0-National\"]"
+    },
+    {
+      "case_id": "A21/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A21.B\",\"VIC\",\"42-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "medOnly",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A21",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [
+        "A06"
+      ],
+      "observations": [
+        {
+          "key": "medOnly",
+          "choice": "A21.B",
+          "turn": 42,
+          "text": "指定站点仅限医疗物资，违约军运将被拦截"
+        },
+        {
+          "text": "信誉 +2"
+        }
+      ],
+      "turn": 42,
+      "evidence": "node story-trace.mjs · A21/B/choose · [\"V7-case-A21.B\",\"VIC\",\"42-0-National\"]"
+    },
+    {
+      "case_id": "A22/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "c24ac9612856212c355102d01ca8907d96748551f6956630a62050cbb0c1e6bb",
+      "after_hash": "c24ac9612856212c355102d01ca8907d96748551f6956630a62050cbb0c1e6bb",
+      "turn": 29,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A22/before · c24ac9612856212c355102d01ca8907d96748551f6956630a62050cbb0c1e6bb"
+    },
+    {
+      "case_id": "A22/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "5701a479efdca70d86b5e192a4f1d6ad43216f5df8eb75307a0dfe68ee1e5d10",
+      "after_hash": "5701a479efdca70d86b5e192a4f1d6ad43216f5df8eb75307a0dfe68ee1e5d10",
+      "turn": 34,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A22/inside · 5701a479efdca70d86b5e192a4f1d6ad43216f5df8eb75307a0dfe68ee1e5d10"
+    },
+    {
+      "case_id": "A22/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "bd775a2f374fa6b7147f133bfce6f84b95a848ac2d00d164012866892a835a2e",
+      "after_hash": "bd775a2f374fa6b7147f133bfce6f84b95a848ac2d00d164012866892a835a2e",
+      "turn": 63,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A22/after · bd775a2f374fa6b7147f133bfce6f84b95a848ac2d00d164012866892a835a2e"
+    },
+    {
+      "case_id": "A22/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A22.A\",\"URS\",\"34-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A22",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 4,
+          "op": "command",
+          "key": "clearPass",
+          "args": [
+            "P2"
+          ]
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "text": "工业额度 -2"
+        }
+      ],
+      "turn": 34,
+      "evidence": "node story-trace.mjs · A22/A/choose · [\"V7-case-A22.A\",\"URS\",\"34-0-National\"]"
+    },
+    {
+      "case_id": "A22/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A22.B\",\"URS\",\"34-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "clearPass",
+          "args": [
+            "P3"
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A22",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "clearPass",
+          "choice": "A22.B",
+          "turn": 34,
+          "text": "P3 清雪，六回合内维持山口通行"
+        }
+      ],
+      "turn": 34,
+      "evidence": "node story-trace.mjs · A22/B/choose · [\"V7-case-A22.B\",\"URS\",\"34-0-National\"]"
+    },
+    {
+      "case_id": "A23/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "3eff0a73d8eebd55b4265108a2a397b03b09f65d2f98f03ab35df06432a9ebc1",
+      "after_hash": "3eff0a73d8eebd55b4265108a2a397b03b09f65d2f98f03ab35df06432a9ebc1",
+      "turn": 30,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A23/before · 3eff0a73d8eebd55b4265108a2a397b03b09f65d2f98f03ab35df06432a9ebc1"
+    },
+    {
+      "case_id": "A23/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "762f9693133de4b4d35edf25be0ebfefaa96e340f9d91021da6b7078d07ed426",
+      "after_hash": "762f9693133de4b4d35edf25be0ebfefaa96e340f9d91021da6b7078d07ed426",
+      "turn": 50,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A23/inside · 762f9693133de4b4d35edf25be0ebfefaa96e340f9d91021da6b7078d07ed426"
+    },
+    {
+      "case_id": "A23/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "6fd8fd4beb8dc50bf4db64a6be927026afd18bbd87f0708ebe5e2a2c2af8dd6d",
+      "after_hash": "6fd8fd4beb8dc50bf4db64a6be927026afd18bbd87f0708ebe5e2a2c2af8dd6d",
+      "turn": 76,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A23/after · 6fd8fd4beb8dc50bf4db64a6be927026afd18bbd87f0708ebe5e2a2c2af8dd6d"
+    },
+    {
+      "case_id": "A23/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A23.A\",\"VIC\",\"50-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "factoryStop",
+          "args": [
+            12
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A23",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 12,
+          "op": "command",
+          "key": "repairShip",
+          "args": [
+            1
+          ]
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "key": "factoryStop",
+          "choice": "A23.A",
+          "turn": 50,
+          "text": "V1 停工 12 回合"
+        }
+      ],
+      "turn": 50,
+      "evidence": "node story-trace.mjs · A23/A/choose · [\"V7-case-A23.A\",\"VIC\",\"50-0-National\"]"
+    },
+    {
+      "case_id": "A23/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A23.B\",\"VIC\",\"50-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "tow",
+          "args": [
+            2
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A23",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "tow",
+          "choice": "A23.B",
+          "turn": 50,
+          "text": "动用 2 辆牵引车改道 S1"
+        }
+      ],
+      "turn": 50,
+      "evidence": "node story-trace.mjs · A23/B/choose · [\"V7-case-A23.B\",\"VIC\",\"50-0-National\"]"
+    },
+    {
+      "case_id": "A24/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "5cb6f0cf0f41129542a4ba58361e6df6e90a0c4a2861e2b4ed40686b195ba42a",
+      "after_hash": "5cb6f0cf0f41129542a4ba58361e6df6e90a0c4a2861e2b4ed40686b195ba42a",
+      "turn": 32,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A24/before · 5cb6f0cf0f41129542a4ba58361e6df6e90a0c4a2861e2b4ed40686b195ba42a"
+    },
+    {
+      "case_id": "A24/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "b577026f300140deb2116b60cf2961d97bd9f3c6962b19194ce57e8a1c98eaba",
+      "after_hash": "b577026f300140deb2116b60cf2961d97bd9f3c6962b19194ce57e8a1c98eaba",
+      "turn": 38,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A24/inside · b577026f300140deb2116b60cf2961d97bd9f3c6962b19194ce57e8a1c98eaba"
+    },
+    {
+      "case_id": "A24/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "eb043dfd7c6e360881e053b6883a97628edee338b649543cddafa848360808cc",
+      "after_hash": "eb043dfd7c6e360881e053b6883a97628edee338b649543cddafa848360808cc",
+      "turn": 85,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A24/after · eb043dfd7c6e360881e053b6883a97628edee338b649543cddafa848360808cc"
+    },
+    {
+      "case_id": "A24/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A24.A\",\"GAU\",\"38-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "assignEng",
+          "args": [
+            2
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A24",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 6,
+          "op": "delta",
+          "key": "monthlyIP",
+          "value": 4
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "key": "assignEng",
+          "choice": "A24.A",
+          "turn": 38,
+          "text": "工程队 2 支，含地方工程人员 0 人，占用六回合"
+        }
+      ],
+      "turn": 38,
+      "evidence": "node story-trace.mjs · A24/A/choose · [\"V7-case-A24.A\",\"GAU\",\"38-0-National\"]"
+    },
+    {
+      "case_id": "A24/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A24.B\",\"GAU\",\"38-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -8
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": 6
+        },
+        {
+          "effect_index": 2,
+          "after": 0,
+          "op": "delta",
+          "key": "transportDebt",
+          "value": 1
+        },
+        {
+          "effect_index": 3,
+          "op": "flag",
+          "key": "choice.A24",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "text": "资金 -8"
+        },
+        {
+          "text": "工业额度 +6"
+        },
+        {
+          "text": "运输欠单 +1"
+        }
+      ],
+      "turn": 38,
+      "evidence": "node story-trace.mjs · A24/B/choose · [\"V7-case-A24.B\",\"GAU\",\"38-0-National\"]"
+    }
+  ]
+}

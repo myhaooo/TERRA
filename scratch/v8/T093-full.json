@@ -1,0 +1,1793 @@
+{
+  "card": "T093",
+  "tier": "full",
+  "manifest_sha256": "c6fb0c921128ee35ccfaf9d4144839cc312ab1e36085d334a1f44cd4ad60c7ae",
+  "count": 98,
+  "cases": [
+    {
+      "case_id": "B01/before",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/inside",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/rule_false",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/wrong_map",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/wrong_phase",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/already_chosen",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/after",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/all_false_0",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "surveyedVeins",
+          "op": ">=",
+          "value": 3
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/all_false_1",
+      "event_id": "B01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 1,
+        "constraint": {
+          "field": "bidders",
+          "op": ">=",
+          "value": 2
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B01/A/choose",
+      "event_id": "B01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 16
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B01/A/retry",
+      "event_id": "B01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B01/A/reject",
+      "event_id": "B01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B01/A/reload",
+      "event_id": "B01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B01/B/choose",
+      "event_id": "B01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B01/B/retry",
+      "event_id": "B01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B01/B/reject",
+      "event_id": "B01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B01/B/reload",
+      "event_id": "B01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/before",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/inside",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/rule_false",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/wrong_map",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/wrong_phase",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/already_chosen",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/after",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/all_false_0",
+      "event_id": "B02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "silence",
+          "op": "=",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B02/A/choose",
+      "event_id": "B02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "searchFleet",
+            "args": [
+              1
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "D01",
+          "D02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B02/A/retry",
+      "event_id": "B02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/A/reject",
+      "event_id": "B02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/A/reload",
+      "event_id": "B02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/B/choose",
+      "event_id": "B02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              3
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "D01",
+          "D02"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B02/B/retry",
+      "event_id": "B02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/B/reject",
+      "event_id": "B02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B02/B/reload",
+      "event_id": "B02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/before",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/inside",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/rule_false",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/wrong_map",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/wrong_phase",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/already_chosen",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/after",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/all_false_0",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "peaceTalks",
+          "op": "=",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/all_false_1",
+      "event_id": "B03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 1,
+        "constraint": {
+          "field": "modulesDue",
+          "op": ">=",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B03/A/choose",
+      "event_id": "B03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              5,
+              5
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "B05"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B03/A/retry",
+      "event_id": "B03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/A/reject",
+      "event_id": "B03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/A/reload",
+      "event_id": "B03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/B/choose",
+      "event_id": "B03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              10,
+              10,
+              5
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tension",
+            "value": 10
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "B05"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B03/B/retry",
+      "event_id": "B03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/B/reject",
+      "event_id": "B03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B03/B/reload",
+      "event_id": "B03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/before",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/inside",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/rule_false",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/wrong_map",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/wrong_phase",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/already_chosen",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/after",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/all_false_0",
+      "event_id": "B04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "willingEnvoys",
+          "op": ">=",
+          "value": 3
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B04/A/choose",
+      "event_id": "B04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -1
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B04/A/retry",
+      "event_id": "B04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/A/reject",
+      "event_id": "B04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/A/reload",
+      "event_id": "B04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/B/choose",
+      "event_id": "B04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B04/B/retry",
+      "event_id": "B04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/B/reject",
+      "event_id": "B04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B04/B/reload",
+      "event_id": "B04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B04.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/before",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/inside",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/rule_false",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/wrong_map",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/wrong_phase",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/already_chosen",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/after",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/all_false_0",
+      "event_id": "B05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "eastFrontActive",
+          "op": "=",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B05/A/choose",
+      "event_id": "B05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B05.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "recoverIfLost",
+            "args": [
+              "KAZ"
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": -1
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B05/A/retry",
+      "event_id": "B05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/A/reject",
+      "event_id": "B05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/A/reload",
+      "event_id": "B05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/B/choose",
+      "event_id": "B05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B05.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B05/B/retry",
+      "event_id": "B05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/B/reject",
+      "event_id": "B05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B05/B/reload",
+      "event_id": "B05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B05.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/before",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/inside",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/rule_false",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/wrong_map",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/wrong_phase",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/already_chosen",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/after",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/all_false_0",
+      "event_id": "B06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "conflictingOrders",
+          "op": ">=",
+          "value": 2
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "B06/A/choose",
+      "event_id": "B06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B06.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              2
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "clearOutposts",
+            "args": [
+              2
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "B06/A/retry",
+      "event_id": "B06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/A/reject",
+      "event_id": "B06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/A/reload",
+      "event_id": "B06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/B/choose",
+      "event_id": "B06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "B06.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "proposeAid",
+            "args": [
+              1
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -6
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "B06/B/retry",
+      "event_id": "B06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/B/reject",
+      "event_id": "B06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "B06/B/reload",
+      "event_id": "B06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "B06.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    }
+  ]
+}

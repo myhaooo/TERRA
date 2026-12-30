@@ -1,0 +1,146 @@
+[
+  {
+    "id": "season",
+    "title": "粮食缺口",
+    "condition": "连续两旬库存预警",
+    "choice": "购粮或轮换兵力",
+    "consequence": "运抵才增加库存",
+    "cooldown": 12
+  },
+  {
+    "id": "convoy",
+    "title": "道口积压",
+    "condition": "路口等待超过两个回合",
+    "choice": "重新分配时段或改派轻车",
+    "consequence": "车队通行后清账",
+    "cooldown": 6
+  },
+  {
+    "id": "bridge",
+    "title": "边坡垮塌",
+    "condition": "连雨且道口使用率超过八成",
+    "choice": "停运抢修或限载",
+    "consequence": "滞留队列保留到下回合",
+    "cooldown": 18
+  },
+  {
+    "id": "farm",
+    "title": "错过播种",
+    "condition": "兵力征用当地劳工超过四分之一",
+    "choice": "提前放人或动用储粮",
+    "consequence": "影响下季粮食",
+    "cooldown": 36
+  },
+  {
+    "id": "hosp",
+    "title": "医馆溢出",
+    "condition": "伤员数超过床位",
+    "choice": "换俘或增设临时病房",
+    "consequence": "复员率随床位变动",
+    "cooldown": 12
+  },
+  {
+    "id": "storm",
+    "title": "黑云改道",
+    "condition": "天灾预测带覆盖迁城队",
+    "choice": "原地加固或绕道",
+    "consequence": "只影响实际交叠地块",
+    "cooldown": 24
+  },
+  {
+    "id": "refuge",
+    "title": "旧址户籍",
+    "condition": "迁走后旧址留有居民",
+    "choice": "设站或发放路费",
+    "consequence": "户籍随实际抵达更新",
+    "cooldown": 36
+  },
+  {
+    "id": "labor",
+    "title": "收据追偿",
+    "condition": "有未清偿征用合同",
+    "choice": "还款或展期",
+    "consequence": "违约影响下次征购",
+    "cooldown": 18
+  },
+  {
+    "id": "recon",
+    "title": "商路失联",
+    "condition": "距上次观察超过十二回合",
+    "choice": "委托行商或派先遣队",
+    "consequence": "回报有时间戳",
+    "cooldown": 12
+  },
+  {
+    "id": "cliff",
+    "title": "山隘积雪",
+    "condition": "气温低且山道连续满载",
+    "choice": "出动工兵或暂停重运",
+    "consequence": "影响山口容量",
+    "cooldown": 12
+  },
+  {
+    "id": "mine",
+    "title": "深矿渗水",
+    "condition": "过量开采三个月",
+    "choice": "停井或付费排水",
+    "consequence": "以逐月累积风险结算",
+    "cooldown": 36
+  },
+  {
+    "id": "relief",
+    "title": "医疗许可",
+    "condition": "停火区出现流动伤员",
+    "choice": "放行中立车或边境交接",
+    "consequence": "约束签约方",
+    "cooldown": 24
+  },
+  {
+    "id": "charter",
+    "title": "新区自治",
+    "condition": "占领满三月且治安不稳",
+    "choice": "恢复地方议事或延长军管",
+    "consequence": "贸易税权分别记账",
+    "cooldown": 36
+  },
+  {
+    "id": "diesel",
+    "title": "底盘疲劳",
+    "condition": "本次迁行累计超过二十四格",
+    "choice": "检修或低速前进",
+    "consequence": "重置的是里程而非城史",
+    "cooldown": 12
+  },
+  {
+    "id": "renew",
+    "title": "合约到期",
+    "condition": "签约国条款还有六回合",
+    "choice": "换条件续约或撤回部队",
+    "consequence": "过境权到期须安排撤离",
+    "cooldown": 18
+  },
+  {
+    "id": "census",
+    "title": "军籍复核",
+    "condition": "同一地区连续两个季度征兵",
+    "choice": "转为工役或减免征用",
+    "consequence": "更新下个季度人口",
+    "cooldown": 36
+  },
+  {
+    "id": "rebuild",
+    "title": "废墟工坊",
+    "condition": "战后仓储和工坊受损",
+    "choice": "重建或搬迁产业",
+    "consequence": "重建耗时随工兵数量变化",
+    "cooldown": 24
+  },
+  {
+    "id": "succession",
+    "title": "指挥权交接",
+    "condition": "军官长期受伤或届满",
+    "choice": "由副官接任或调回老将",
+    "consequence": "保留军团资历与历史命令",
+    "cooldown": 36
+  }
+]

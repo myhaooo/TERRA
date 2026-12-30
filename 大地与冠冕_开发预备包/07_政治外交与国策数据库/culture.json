@@ -1,0 +1,60 @@
+{
+  "policies": [
+    {
+      "id": "C01",
+      "name": "地方议事会",
+      "pp": 10,
+      "cashMonthly": 3,
+      "requires": [],
+      "trustDelta": 2,
+      "gain": {
+        "localRetentionBP": 500
+      }
+    },
+    {
+      "id": "C02",
+      "name": "双语技校",
+      "pp": 14,
+      "cashMonthly": 5,
+      "requires": [
+        "T01"
+      ],
+      "trustDelta": 1,
+      "gain": {
+        "factoryBP": 400,
+        "researchBP": 200
+      }
+    },
+    {
+      "id": "C03",
+      "name": "互认商照",
+      "pp": 12,
+      "cashMonthly": 2,
+      "requires": [
+        "T05"
+      ],
+      "trustDelta": 1,
+      "gain": {
+        "tariffCutBP": 300,
+        "relationMonthly": 1
+      }
+    },
+    {
+      "id": "C04",
+      "name": "统一征集",
+      "pp": 8,
+      "cashMonthly": 0,
+      "requires": [],
+      "trustDelta": -3,
+      "gain": {
+        "callUpBP": 1200
+      }
+    }
+  ],
+  "scope": "city",
+  "cooldown": 18,
+  "baseTrust": 50,
+  "initialProgram": null,
+  "trustMin": 0,
+  "trustMax": 100
+}

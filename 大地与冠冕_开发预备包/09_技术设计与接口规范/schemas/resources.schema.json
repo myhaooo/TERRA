@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · resources",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "canTrade": {
+        "type": "boolean"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "人员",
+          "仓储",
+          "国库",
+          "当月流量"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "usage": {
+        "type": "string"
+      },
+      "weight": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "canTrade",
+      "id",
+      "kind",
+      "name",
+      "price",
+      "usage",
+      "weight"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · starting_hierarchy",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hull": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "level": {
+              "type": "string"
+            },
+            "officers": {
+              "type": "array",
+              "items": {}
+            },
+            "strength": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "weapon": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "at",
+            "children",
+            "id",
+            "level",
+            "officers"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "map",
+      "nation",
+      "nodes"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

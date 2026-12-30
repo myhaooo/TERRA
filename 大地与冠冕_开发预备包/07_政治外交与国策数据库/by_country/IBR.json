@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "IBR",
+    "name": "伊比利亚",
+    "factions": "沿岸聚落与审判庭",
+    "system": "沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+    "objective": "完成两条复航试测并让三个港点越冬",
+    "era": [
+      1096
+    ],
+    "source": "G-IBR",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "IBR",
+    "weights": {
+      "military": 29,
+      "economy": 39,
+      "diplomacy": 32
+    },
+    "goal": "完成两条复航试测并让三个港点越冬",
+    "priority": "海岸提灯队",
+    "technology": [
+      "IBR_T1",
+      "IBR_T2"
+    ],
+    "preferredBranch": "IBR_F3",
+    "riskCeiling": 0.53,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "IBR_F1",
+      "nation": "IBR",
+      "name": "清点旧航标",
+      "description": "确认谈判席位。沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "IBR_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "IBR_F2",
+      "nation": "IBR",
+      "name": "审判庭警戒",
+      "description": "按审判庭划定的灯塔警区登记每一次归航。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "IBR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "IBR_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "IBR_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "IBR_F3",
+      "nation": "IBR",
+      "name": "港镇自救",
+      "description": "港镇自办救生会，联合为第二次试航承保。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "IBR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "IBR_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "IBR_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "IBR_F4",
+      "nation": "IBR",
+      "name": "灯塔禁区",
+      "description": "海岸提灯队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，沿岸领航队登记医疗物资 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "IBR_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "IBR_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "med": 4
+      }
+    },
+    {
+      "id": "IBR_F5",
+      "nation": "IBR",
+      "name": "试航担保",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，沿岸领航队登记信用 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "IBR_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "IBR_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "credit": 3
+      }
+    },
+    {
+      "id": "IBR_F6",
+      "nation": "IBR",
+      "name": "重排潮汐表",
+      "description": "把前一阶段的承诺兑现。完成两条复航试测并让三个港点越冬。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "IBR_F4",
+        "IBR_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "surveyTurns": -2,
+        "stability": 4
+      },
+      "setsFlag": "IBR_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "IBR_T1",
+      "name": "潮差簿",
+      "nation": "IBR",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "海岸提灯队的训练周期缩短 12%。"
+    },
+    {
+      "id": "IBR_T2",
+      "name": "雾中联络",
+      "nation": "IBR",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "IBR_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "海岸提灯队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_IBR",
+    "name": "海岸提灯队",
+    "nation": "IBR",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "coast",
+      "stat": "sight",
+      "bonus": 3
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "IBR",
+      "name": "伊比利亚",
+      "seat": "IBR07",
+      "cityCount": 19,
+      "population": 2253000,
+      "workers": 946260,
+      "workforce": {
+        "farm": 161848,
+        "extract": 183336,
+        "factory": 170121,
+        "build": 87718,
+        "trade": 101520,
+        "military": 68791,
+        "free": 172926
+      },
+      "treasury": 148,
+      "pp": 56,
+      "stability": 47,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 34,
+        "MIL": 13,
+        "MILL": 13,
+        "REFINE": 16,
+        "YARD": 0,
+        "DEPOT": 19,
+        "CLINIC": 15,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 940,
+        "timber": 266,
+        "iron": 266,
+        "steel": 152,
+        "ore": 266,
+        "energy": 304,
+        "supply": 380,
+        "gear": 152,
+        "med": 76
+      },
+      "maxCivilIP": 136,
+      "maxMilitaryIP": 39,
+      "taxBase": 124.77,
+      "strengthIndex": 109.9,
+      "specialty": [
+        "food",
+        "timber"
+      ],
+      "startingUnit": "SPEC_IBR",
+      "focus": "IBR_F1"
+    }
+  ]
+}

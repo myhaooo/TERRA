@@ -1,0 +1,43 @@
+slot|界面|用途|推荐尺寸|绑定关键|失败回退|优先级
+map-terrain|地图|地形及海岸|tile atlas|terrain_id+era|原地图|P0
+map-faction|地图|国家边界色、标识|24px+64px|countryId+era+visibility|文字国名|P0
+map-capital|地图|首府识别|24px SVG|cityId+capital|原有首府符号|P0
+map-mobile|地图|移动城市在途|24px SVG|mobileId+actualState|原城点及文字|P0
+map-station|地图|能源接驳站|24px SVG|siteId+status|通用接驳符号|P0
+map-corridor|地图|航道共享图层|canvas dynamic|routeId+capacity+status|线型+文字|P0
+map-disaster|地图|预测及实际灾害|canvas dynamic|hazardId+confidence+visible|明确未知图层|P0
+city-cover|城市|真实景观、地标|1024x576|cityId+nation+era+state|合规同文化城景|P0
+city-thumbnail|城市|列表封面|320x180|resolved city-cover|同文化候选|P0
+city-industry|城市|工业设施及建设|640x360|facilityId+type+era+state|原创工厂景观|P2
+city-hospital|城市|医疗及收容|640x360|facilityId+type+state|原创诊所场景|P2
+city-energy|城市|水电源石设施|640x360|facilityId+type+state|原创设施场景|P2
+city-housing|城市|住宅、教育、社区|640x360|regionId+buildingType+state|原创社区场景|P2
+city-travel|城市|迁城准备与接驳|1024x576|mobileId+status+era|原创移动城概念|P2
+country-banner|国家|国家识别/历史时期|960x240|countryId+era|文字国名+合法色板|P0
+country-select|开局|国别介绍|960x540|scenarioId+countryId|文化区域原创环境|P0
+leader-avatar|国家|国家领导人|192x192|personId+era+appearanceId|缺档剪影+名字|P0
+official-avatar|内政|部长与官员头像|192x192|personId+era+appearanceId|缺档剪影+名字|P0
+general-avatar|指挥官|将领头像|192x192|personId+era+appearanceId|缺档剪影+名字|P0
+person-fullart|人物详情|角色完整立绘|768x960|personId+era+appearanceId|缺档剪影+档案|P1
+person-state|人物档案|岗位/任职状态|UI dynamic|personId+actualAppointment|文字状态|P1
+researcher-avatar|科研|科研领导人|192x192|personId+era+appearanceId|缺档剪影+名字|P1
+diplomat-avatar|外交|谈判代表|192x192|personId+era+appearanceId|缺档剪影+名字|P1
+institution-logo|机构|国有、民间及文化机构|128x128|organizationId+era|机构名及通用标|P2
+event-cover|事件|与真实触发相关的情景|960x540|eventId+visualIntent+actualFact|原创主题图|P1
+event-followup|事件|结果与复盘|640x360|receiptId+actualStatus|主题中性图|P1
+event-person|事件|真实参与者|192x192|personId+era+visibility|姓名/未知|P1
+press-cover|新闻|公开事实附图|960x540|articleId+factId+visibility|新闻简报图|P1
+press-masthead|报刊|刊物识别|960x160|publicationId+era|文本刊名|P2
+chronicle-image|战史|事件档案|640x360|historyId+visible factId+era|档案图|P2
+policy-cover|国策|政策方向|640x360|policyId+actualDomain+era|原创类型场景|P2
+tech-cover|科技|科研主题|640x360|technologyId+domain+era|原创科研场景|P2
+industry-image|经济|生产设施类型|320x180|industryId+type+state|原创工业类别图|P2
+resource-art|市场|资源实物样式|128x128|resourceId+type|原有资源符号|P1
+trade-image|贸易|运输订单及市场|640x360|marketId+transportType+state|通用贸易插画|P2
+population-image|社会|居住劳工医疗文化|640x360|regionId+serviceType|原创民生主题|P2
+diplomacy-cover|外交|外交场合/协定|640x360|treatyId+actualPlace|原创会晤背景|P2
+encyclopedia-cover|百科|国家、种族、物产、地点|640x360|entryId+era+entityType|资料插图|P2
+loading-cover|载入|地区地图/世界观|1920x1080|scenarioId|原创冷色地图|P2
+main-menu|主菜单|视觉标识与背景|1920x1080|displayName+activeTheme|原创冷色UI|P0
+quarter-report|季度回顾|数据、趋势和事件|chart vector|quarterId+receipts|表格文字|P2
+save-preview|存档|剧本国家时间信息|320x180|saveId+actual state|存档摘要|P2

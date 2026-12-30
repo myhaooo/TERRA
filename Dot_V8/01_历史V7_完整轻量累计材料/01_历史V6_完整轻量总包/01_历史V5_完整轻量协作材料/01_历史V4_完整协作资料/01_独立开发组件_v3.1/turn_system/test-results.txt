@@ -1,0 +1,31 @@
+✔ V7 constants agree with six-segment clock (2.297179ms)
+✔ T005 checkpoint dates 25/162 and both eras (0.753216ms)
+✔ month-end duration and year rollover (0.527435ms)
+✔ February common/leap and Gregorian century policy (0.581364ms)
+✔ each calendar year sums actual number of days, no gaps (1.56661ms)
+✔ invalid epoch, day, turn and month rejected (0.73255ms)
+✔ exact ordered phases, months and quarters only on phase 5 (1.428347ms)
+✔ empty phase runner pure and turn changes exactly once per six phases (0.871489ms)
+✔ stream stable repeat and save-load (9.850774ms)
+✔ different seed/turn/subsystem/entity/index isolated incl extra UI draws (1.265321ms)
+✔ quote verifies real A01 split and never writes ledger/state (1.808201ms)
+✔ T006 source sample 21→12 held→9 free, one revision and receipt (0.939199ms)
+✔ double-click and recovered saved state return old receipt first (0.866143ms)
+✔ same key different body cannot overwrite receipt (0.42879ms)
+✔ new stale request, wrong map, wrong actor refused (0.389189ms)
+✔ overbooking second line atomically refuses all holds (0.580597ms)
+✔ withdraw releases all holds once; repeat after reload (1.000997ms)
+✔ all actors lock; idempotency survives phase switch; later submit blocked (1.079249ms)
+✔ locked actor cannot cancel; other actor has no permissions (0.499497ms)
+✔ trusted callbacks require explicit permission, unknown command fails, malformed reservation fails (0.365668ms)
+✔ maliciously mutable callback arguments and returned receipts do not modify inputs/state (0.679089ms)
+✔ same actor and key across games cannot cross state; identical key different actor scoped (0.436391ms)
+✔ sample handoff to economy ledger: single departure, conserved stock (0.812518ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.719677

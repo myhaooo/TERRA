@@ -1,0 +1,744 @@
+{
+  "card": "T083",
+  "tier": "smoke",
+  "manifest_sha256": "c6fb0c921128ee35ccfaf9d4144839cc312ab1e36085d334a1f44cd4ad60c7ae",
+  "count": 30,
+  "cases": [
+    {
+      "case_id": "A01/before",
+      "event_id": "A01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before",
+        "note": "第1回合前若不可构造，报告未测；不得伪造回合0"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A01/inside",
+      "event_id": "A01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A01/after",
+      "event_id": "A01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A01/A/choose",
+      "event_id": "A01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "dispatch",
+            "args": [
+              "G4",
+              8,
+              "G3",
+              2,
+              "G5",
+              2
+            ]
+          },
+          {
+            "effect_index": 1,
+            "op": "flag",
+            "key": "choice.A01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A11"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A01/B/choose",
+      "event_id": "A01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "dispatch",
+            "args": [
+              "G4",
+              4,
+              "G3",
+              4,
+              "G5",
+              4
+            ]
+          },
+          {
+            "effect_index": 1,
+            "op": "flag",
+            "key": "choice.A01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A11"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "A02/before",
+      "event_id": "A02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A02/inside",
+      "event_id": "A02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A02/after",
+      "event_id": "A02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A02/A/choose",
+      "event_id": "A02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "move",
+            "args": [
+              "L2",
+              2
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A14",
+          "A20",
+          "C06"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A02/B/choose",
+      "event_id": "A02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "shield",
+            "args": [
+              "T3",
+              1
+            ]
+          },
+          {
+            "effect_index": 1,
+            "op": "flag",
+            "key": "choice.A02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A14",
+          "A20",
+          "C06"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "A03/before",
+      "event_id": "A03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before",
+        "note": "第1回合前若不可构造，报告未测；不得伪造回合0"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A03/inside",
+      "event_id": "A03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A03/after",
+      "event_id": "A03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A03/A/choose",
+      "event_id": "A03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A05"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A03/B/choose",
+      "event_id": "A03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "breakTower",
+            "args": [
+              12
+            ]
+          },
+          {
+            "effect_index": 1,
+            "op": "flag",
+            "key": "choice.A03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A05"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "A04/before",
+      "event_id": "A04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A04/inside",
+      "event_id": "A04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A04/after",
+      "event_id": "A04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A04/A/choose",
+      "event_id": "A04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              2
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "taxLoss",
+            "args": [
+              12
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "C09"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A04/B/choose",
+      "event_id": "A04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 1,
+            "after": 6,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          }
+        ],
+        "observe": [
+          "C09"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "A05/before",
+      "event_id": "A05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A05/inside",
+      "event_id": "A05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A05/after",
+      "event_id": "A05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A05/A/choose",
+      "event_id": "A05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A05.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "pulse",
+            "args": [
+              30
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "C02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A05/B/choose",
+      "event_id": "A05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A05.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "protectConvoy",
+            "args": [
+              6
+            ]
+          },
+          {
+            "effect_index": 1,
+            "op": "flag",
+            "key": "choice.A05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "C02"
+        ],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "A06/before",
+      "event_id": "A06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A06/inside",
+      "event_id": "A06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A06/after",
+      "event_id": "A06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "A06/A/choose",
+      "event_id": "A06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A06.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "command",
+            "key": "war",
+            "args": [
+              "GAU"
+            ]
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "requestPass",
+            "args": [
+              "B6"
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A42"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "A06/B/choose",
+      "event_id": "A06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "A06.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "command",
+            "key": "aid",
+            "args": [
+              12
+            ]
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.A06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [],
+        "observe": [
+          "A42"
+        ],
+        "flag": "B"
+      }
+    }
+  ]
+}

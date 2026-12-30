@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · culture",
+  "type": "object",
+  "properties": {
+    "baseTrust": {
+      "type": "integer"
+    },
+    "cooldown": {
+      "type": "integer"
+    },
+    "initialProgram": {
+      "type": "null"
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cashMonthly": {
+            "type": "integer"
+          },
+          "gain": {
+            "type": "object",
+            "properties": {
+              "callUpBP": {
+                "type": "integer"
+              },
+              "factoryBP": {
+                "type": "integer"
+              },
+              "localRetentionBP": {
+                "type": "integer"
+              },
+              "relationMonthly": {
+                "type": "integer"
+              },
+              "researchBP": {
+                "type": "integer"
+              },
+              "tariffCutBP": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pp": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "trustDelta": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cashMonthly",
+          "gain",
+          "id",
+          "name",
+          "pp",
+          "requires",
+          "trustDelta"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "type": "string"
+    },
+    "trustMax": {
+      "type": "integer"
+    },
+    "trustMin": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "baseTrust",
+    "cooldown",
+    "initialProgram",
+    "policies",
+    "scope",
+    "trustMax",
+    "trustMin"
+  ],
+  "additionalProperties": false
+}

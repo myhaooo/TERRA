@@ -1,0 +1,836 @@
+[
+  {
+    "id": "B07",
+    "card": "T094",
+    "title": "城名与旧印",
+    "scenario": 1096,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "LEI01",
+        "name": "崔林特尔梅",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "LEI13",
+        "name": "施彤",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1077 年 9 月",
+      "rule": "courtChange",
+      "condition": "根据首都控制权和选帝侯支持核验政权变更。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1077,
+        1077
+      ],
+      "month": 9,
+      "all": [
+        {
+          "field": "newCourt",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "根据首都控制权和选帝侯支持核验政权变更。",
+    "system": "历史/政务",
+    "normalProbePlan": "读取真实首都控制与政治支持，确认符合时间才分支。",
+    "domainReadsRequired": "capital control; political support; government state",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "LEI01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "month guard independent of year",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B07.A",
+        "text": "新政权确认更名，保留旧档案。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "rename",
+            "args": [
+              "LEI01"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T058"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B07.B",
+        "text": "先安置失塔地区，重建后再更名。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "deferRename",
+            "args": [
+              "LEI01"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T058"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "只有完成新政权与改名条件才更新地名。旧存档、地契能检索两个名字。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B08",
+    "card": "T094",
+    "title": "一张通行证能带走谁",
+    "scenario": 1096,
+    "nation": "KZD",
+    "actorLabel": "卡兹戴尔",
+    "placeRefs": [
+      {
+        "id": "KZD01",
+        "name": "卡兹戴尔城",
+        "region": "KZD",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "KZD03",
+        "name": "布尔诺",
+        "region": "KZD",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1086—1094",
+      "rule": "rescueLines",
+      "condition": "城内外两条救援线同时告急。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1086,
+        1094
+      ],
+      "all": [
+        {
+          "field": "rescueRequests",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "城内外两条救援线同时告急。",
+    "system": "医疗/人口/运输",
+    "normalProbePlan": "等待两条真实救助请求同时发生，核不同对象，不能重复计一批人口。",
+    "domainReadsRequired": "distinct rescue requests",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KZD01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B08.A",
+        "text": "护送医护队出城。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065"
+        ],
+        "followUpObserve": [
+          "D09"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B08.B",
+        "text": "留下修复供水并谈判换俘。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "exchangePOW",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [
+          "D09"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D09"
+    ],
+    "afterText": "跟踪流散家庭和医疗网络。若政权和解，改写后续委托与组织关系。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B09",
+    "card": "T094",
+    "title": "三十六小时",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "切尔诺伯格",
+    "placeRefs": [
+      {
+        "id": "URS07",
+        "name": "切尔诺伯格",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "YEN02",
+        "name": "龙门",
+        "region": "YEN",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1096 年 12 月—1097 年 1 月",
+      "rule": "movingCore",
+      "condition": "仅在核心城脱离、具备动力且轨迹指向龙门时切换六个危机回合。",
+      "phase": "interrupt",
+      "priority": 100,
+      "once": true,
+      "years": [
+        1096,
+        1097
+      ],
+      "months": [
+        "1096-12",
+        "1097-01"
+      ],
+      "all": [
+        {
+          "field": "coreDetached",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "powered",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "headingToLungmen",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "alertHours",
+          "op": "=",
+          "value": 36
+        }
+      ]
+    },
+    "ruleSource": "仅在核心城脱离、具备动力且轨迹指向龙门时切换六个危机回合。",
+    "system": "迁城/危机/时钟",
+    "normalProbePlan": "在正常历史模拟中仅当真实地块状态、动力与轨迹满足条件才进入特殊时钟；不强迫危机。",
+    "domainReadsRequired": "core mobility; current movement; crisis clock",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "month guard independent of year",
+      "condition text may be stricter than basic rule/fields; resolve against original event and task",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B09.A",
+        "text": "集中工程资源停机。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -8
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "stopCore",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T059"
+        ],
+        "followUpObserve": [
+          "D11"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B09.B",
+        "text": "先清空接触区并保留交涉渠道。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065"
+        ],
+        "followUpObserve": [
+          "D11"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D11"
+    ],
+    "afterText": "分别结算城市损害、撤离和外交责任。若危机被提前解除，进入跨境调查。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B10",
+    "card": "T094",
+    "title": "雪线以内",
+    "scenario": 1096,
+    "nation": "KJE",
+    "actorLabel": "谢拉格",
+    "placeRefs": [
+      {
+        "id": "KJE01",
+        "name": "图里卡姆",
+        "region": "KJE",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "KJE02",
+        "name": "圣莫里茨",
+        "region": "KJE",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1097 年冬",
+      "rule": "councilVote",
+      "condition": "通商争论进入三族议会。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        1097
+      ],
+      "all": [
+        {
+          "field": "clanVotesPending",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "通商争论进入三族议会。",
+    "system": "地方制度/贸易",
+    "normalProbePlan": "真实商贸议题获准进入议会，核议题状态和参与资格。",
+    "domainReadsRequired": "pending council issue",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KJE01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B10.A",
+        "text": "让蔓珠院监督开放关口。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "supervisedTrade",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T059"
+        ],
+        "followUpObserve": [
+          "D07"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B10.B",
+        "text": "以限时试运换取三族投票。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "trialPass",
+            "args": [
+              18
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "vote",
+            "args": [
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T059"
+        ],
+        "followUpObserve": [
+          "D07"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D07"
+    ],
+    "afterText": "图里卡姆贸易量、三族影响与外来驻军权分别结算。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B11",
+    "card": "T094",
+    "title": "万国的空椅",
+    "scenario": 1096,
+    "nation": "LAT",
+    "actorLabel": "拉特兰",
+    "placeRefs": [
+      {
+        "id": "LAT01",
+        "name": "拉特兰城",
+        "region": "LAT",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "LAT04",
+        "name": "奥尔维耶托",
+        "region": "LAT",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1098—1099",
+      "rule": "delegatesDue",
+      "condition": "派出信使后，逐段计算通行时间。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1098,
+        1099
+      ],
+      "all": [
+        {
+          "field": "invitationsSent",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "派出信使后，逐段计算通行时间。",
+    "system": "外交/运输",
+    "normalProbePlan": "合法派出信使后结合真实行程回执，到达与迟延分开。",
+    "domainReadsRequired": "valid invitations and segment/arrival records",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "LAT01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B11.A",
+        "text": "给迟到代表保留席位，延迟签约。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "summitDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T059"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B11.B",
+        "text": "先签救援条款，保留补签渠道。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "medTreaty",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T059"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "条约只约束实际签署方，停火监督消耗拉特兰外交信誉。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B12",
+    "card": "T094",
+    "title": "看得见星空的预算",
+    "scenario": 1096,
+    "nation": "COL",
+    "actorLabel": "哥伦比亚",
+    "placeRefs": [
+      {
+        "id": "COL02",
+        "name": "特里蒙",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "COL03",
+        "name": "铸铁城",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "COL01",
+        "name": "麦克斯特区",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1097+ 项目阶段",
+      "rule": "powerBid",
+      "condition": "军方索取机密且科研机构持有足够能源。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        null
+      ],
+      "all": [
+        {
+          "field": "classifiedRequest",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "energy",
+          "op": ">=",
+          "value": 6
+        }
+      ]
+    },
+    "ruleSource": "军方索取机密且科研机构持有足够能源。",
+    "system": "科研/能源/授权",
+    "normalProbePlan": "等待合法资料请求与研究机构真实能源状态，保留许可与预算。",
+    "domainReadsRequired": "authorized request; actual research energy",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "COL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state"
+    ],
+    "choices": [
+      {
+        "id": "B12.A",
+        "text": "军费换取发射窗口。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 18
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": 12
+          },
+          {
+            "op": "flag",
+            "key": "choice.B12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "D12"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B12.B",
+        "text": "开放部分数据以维持城市供能。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -8
+          },
+          {
+            "op": "flag",
+            "key": "choice.B12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "D12"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D12"
+    ],
+    "afterText": "电网负载影响医院和工厂，研究结果改变各国航天政策。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

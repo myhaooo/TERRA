@@ -1,0 +1,14 @@
+/* 新增视觉层示例；不强制替换已有 CSS 架构。 */
+:root {
+  --terra-surface: #F4F8FA; --terra-panel: #FFFFFF;
+  --terra-map-top: #E8F3F7; --terra-map-side: #B1D0DE; --terra-map-grid: #C7DCE5;
+  --terra-ink: #172F3C; --terra-muted: #526B78;
+  --terra-line: #CEDDE4; --terra-accent: #007E95; --terra-highlight: #E6B631;
+  --terra-danger: #B6373D; --terra-shadow: 0 8px 24px rgb(32 65 80 / 10%);
+  --terra-radius: 6px; --terra-icon-size: 22px;
+}
+.terra-city-card {background:var(--terra-panel);color:var(--terra-ink);border:1px solid var(--terra-line);border-radius:var(--terra-radius);box-shadow:var(--terra-shadow);overflow:hidden}
+.terra-city-card img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.terra-icon {width:var(--terra-icon-size);height:var(--terra-icon-size);color:var(--terra-ink)}
+.terra-map-marker:is(:focus-visible,[aria-selected="true"]) {outline:2px solid var(--terra-accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.terra-map-marker,.terra-city-card{animation:none;transition:none}}

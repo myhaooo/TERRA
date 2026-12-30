@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · frontiers",
+  "type": "object",
+  "properties": {
+    "addedCells": {
+      "type": "integer"
+    },
+    "after": {
+      "type": "integer"
+    },
+    "before": {
+      "type": "integer"
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edges": {
+            "type": "integer"
+          },
+          "pair": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "previous": {
+            "type": "integer"
+          },
+          "sample": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "edges",
+          "pair",
+          "previous",
+          "sample"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "edgeCities": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "addedCells",
+    "after",
+    "before",
+    "contacts",
+    "edgeCities"
+  ],
+  "additionalProperties": false
+}

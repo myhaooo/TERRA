@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · sample_transaction",
+  "type": "object",
+  "properties": {
+    "accepted": {
+      "type": "object",
+      "properties": {
+        "free": {
+          "type": "integer"
+        },
+        "movements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string",
+                "enum": [
+                  "G3",
+                  "G4",
+                  "G5"
+                ]
+              }
+            },
+            "required": [
+              "amount",
+              "source",
+              "state",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "reserved": {
+          "type": "integer"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "stock": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "free",
+        "movements",
+        "reserved",
+        "revision",
+        "stock"
+      ],
+      "additionalProperties": false
+    },
+    "afterDeparture": {
+      "type": "object",
+      "properties": {
+        "onRoad": {
+          "type": "integer"
+        },
+        "reserved": {
+          "type": "integer"
+        },
+        "stock": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "onRoad",
+        "reserved",
+        "stock"
+      ],
+      "additionalProperties": false
+    },
+    "invariant": {
+      "type": "string"
+    },
+    "replayed": {
+      "type": "string"
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "eventId": {
+              "type": "string"
+            },
+            "option": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "eventId",
+            "option"
+          ],
+          "additionalProperties": false
+        },
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "gameId": {
+          "type": "string"
+        },
+        "idempotencyKey": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "Choose"
+          ]
+        },
+        "map": {
+          "type": "integer",
+          "enum": [
+            1029,
+            1096
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "beforeOrders"
+          ]
+        },
+        "schema": {
+          "type": "integer"
+        },
+        "turn": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "actor",
+        "body",
+        "expectedRevision",
+        "gameId",
+        "idempotencyKey",
+        "kind",
+        "map",
+        "phase",
+        "schema",
+        "turn"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "onRoad": {
+          "type": "integer"
+        },
+        "reserved": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string"
+        },
+        "stock": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "onRoad",
+        "reserved",
+        "source",
+        "stock"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "accepted",
+    "afterDeparture",
+    "invariant",
+    "replayed",
+    "request",
+    "snapshot"
+  ],
+  "additionalProperties": false
+}

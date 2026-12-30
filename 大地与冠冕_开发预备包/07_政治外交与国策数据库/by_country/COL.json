@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "COL",
+    "name": "哥伦比亚",
+    "factions": "联邦、拓荒承包商与科研机构",
+    "system": "科研、生计和军事项目竞争同一电网。拓荒必须同时负担污染和售后。",
+    "objective": "保持医院供能并完成跨地研究",
+    "era": [
+      1096
+    ],
+    "source": "G-COL",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "COL",
+    "weights": {
+      "military": 27,
+      "economy": 54,
+      "diplomacy": 19
+    },
+    "goal": "保持医院供能并完成跨地研究",
+    "priority": "拓荒机动队",
+    "technology": [
+      "COL_T1",
+      "COL_T2"
+    ],
+    "preferredBranch": "COL_F3",
+    "riskCeiling": 0.51,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "COL_F1",
+      "nation": "COL",
+      "name": "审查拓荒契",
+      "description": "确认谈判席位。科研、生计和军事项目竞争同一电网。拓荒必须同时负担污染和售后。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "COL_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "COL_F2",
+      "nation": "COL",
+      "name": "军工拨款",
+      "description": "把新拨款交给保密试验线，医院用电另列优先序。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "COL_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "COL_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "COL_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "COL_F3",
+      "nation": "COL",
+      "name": "大学联合",
+      "description": "各大学互相开放仪器，研究报告必须随下一批商车送达。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "COL_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "COL_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "COL_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "COL_F4",
+      "nation": "COL",
+      "name": "保密试验",
+      "description": "拓荒机动队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，拓荒运输署登记课题回合 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "COL_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "COL_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "study": 4
+      }
+    },
+    {
+      "id": "COL_F5",
+      "nation": "COL",
+      "name": "公开成果",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，拓荒运输署登记医疗物资 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "COL_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "COL_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "med": 4
+      }
+    },
+    {
+      "id": "COL_F6",
+      "nation": "COL",
+      "name": "特里蒙预算",
+      "description": "把前一阶段的承诺兑现。保持医院供能并完成跨地研究。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "COL_F4",
+        "COL_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "researchBP": 1250,
+        "stability": 4
+      },
+      "setsFlag": "COL_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "COL_T1",
+      "name": "边地勘测",
+      "nation": "COL",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "拓荒机动队的训练周期缩短 12%。"
+    },
+    {
+      "id": "COL_T2",
+      "name": "高负载输电",
+      "nation": "COL",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "COL_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "拓荒机动队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_COL",
+    "name": "拓荒机动队",
+    "nation": "COL",
+    "ap": 5,
+    "range": 1,
+    "attack": 18,
+    "defense": 9,
+    "resist": 5,
+    "hp": 85,
+    "train": 7,
+    "labor": 380,
+    "cost": 6,
+    "equipment": "EQ_ENG",
+    "requires": [],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "ENG",
+    "ability": {
+      "condition": "new_town",
+      "stat": "buildBP",
+      "bonus": 2500
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "COL",
+      "name": "哥伦比亚",
+      "seat": "COL01",
+      "cityCount": 30,
+      "population": 3122000,
+      "workers": 1311240,
+      "workforce": {
+        "farm": 176534,
+        "extract": 213139,
+        "factory": 310745,
+        "build": 128379,
+        "trade": 133864,
+        "military": 102147,
+        "free": 246432
+      },
+      "treasury": 395,
+      "pp": 64,
+      "stability": 69,
+      "researchSlots": 5,
+      "buildings": {
+        "CIV": 88,
+        "MIL": 47,
+        "MILL": 30,
+        "REFINE": 30,
+        "YARD": 0,
+        "DEPOT": 30,
+        "CLINIC": 21,
+        "LAB": 16
+      },
+      "stocks": {
+        "food": 1304,
+        "timber": 493,
+        "iron": 493,
+        "steel": 313,
+        "ore": 493,
+        "energy": 553,
+        "supply": 673,
+        "gear": 313,
+        "med": 120
+      },
+      "maxCivilIP": 352,
+      "maxMilitaryIP": 141,
+      "taxBase": 183.73,
+      "strengthIndex": 236.6,
+      "specialty": [
+        "iron",
+        "ore"
+      ],
+      "startingUnit": "SPEC_COL",
+      "focus": "COL_F1"
+    }
+  ]
+}

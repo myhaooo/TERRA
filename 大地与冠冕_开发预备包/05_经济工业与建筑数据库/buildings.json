@@ -1,0 +1,532 @@
+[
+  {
+    "id": "ROAD",
+    "name": "硬化道路",
+    "target": "边",
+    "cost": {
+      "cash": 6,
+      "steel": 1,
+      "timber": 2,
+      "labor": 180,
+      "ip": 4
+    },
+    "turns": 3,
+    "requires": [],
+    "effect": {
+      "roadCapacity": 3
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 10
+  },
+  {
+    "id": "RAIL",
+    "name": "干线铁路",
+    "target": "边",
+    "cost": {
+      "cash": 18,
+      "steel": 8,
+      "timber": 4,
+      "labor": 650,
+      "ip": 18
+    },
+    "turns": 9,
+    "requires": [
+      "T06"
+    ],
+    "effect": {
+      "railCapacity": 12
+    },
+    "maxLevel": 2,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 32
+  },
+  {
+    "id": "CIV",
+    "name": "民用工厂",
+    "target": "城",
+    "cost": {
+      "cash": 24,
+      "steel": 5,
+      "timber": 6,
+      "labor": 900,
+      "ip": 18
+    },
+    "turns": 12,
+    "requires": [],
+    "effect": {
+      "civilIP": 4
+    },
+    "maxLevel": 6,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 42
+  },
+  {
+    "id": "MIL",
+    "name": "军械工厂",
+    "target": "城",
+    "cost": {
+      "cash": 30,
+      "steel": 8,
+      "timber": 4,
+      "labor": 1100,
+      "ip": 24
+    },
+    "turns": 16,
+    "requires": [
+      "T03"
+    ],
+    "effect": {
+      "milIP": 3
+    },
+    "maxLevel": 5,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 52
+  },
+  {
+    "id": "MILL",
+    "name": "冶炼厂",
+    "target": "城",
+    "cost": {
+      "cash": 21,
+      "steel": 6,
+      "timber": 3,
+      "labor": 780,
+      "ip": 15
+    },
+    "turns": 12,
+    "requires": [],
+    "effect": {
+      "smeltLines": 1
+    },
+    "maxLevel": 5,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 37
+  },
+  {
+    "id": "REFINE",
+    "name": "源石精炼间",
+    "target": "城",
+    "cost": {
+      "cash": 26,
+      "steel": 6,
+      "timber": 5,
+      "labor": 920,
+      "ip": 18
+    },
+    "turns": 14,
+    "requires": [],
+    "effect": {
+      "refineLines": 1
+    },
+    "maxLevel": 5,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 46
+  },
+  {
+    "id": "YARD",
+    "name": "行城船坞",
+    "target": "城",
+    "cost": {
+      "cash": 68,
+      "steel": 21,
+      "timber": 8,
+      "labor": 2200,
+      "ip": 42
+    },
+    "turns": 36,
+    "requires": [
+      "T08"
+    ],
+    "effect": {
+      "hullRepair": 5
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 119
+  },
+  {
+    "id": "LAB",
+    "name": "科研机构",
+    "target": "城",
+    "cost": {
+      "cash": 32,
+      "steel": 6,
+      "timber": 6,
+      "labor": 850,
+      "ip": 22
+    },
+    "turns": 18,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "researchBP": 300
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 56
+  },
+  {
+    "id": "DEPOT",
+    "name": "转运仓",
+    "target": "城",
+    "cost": {
+      "cash": 10,
+      "steel": 2,
+      "timber": 5,
+      "labor": 310,
+      "ip": 8
+    },
+    "turns": 5,
+    "requires": [],
+    "effect": {
+      "storage": 80
+    },
+    "maxLevel": 5,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 18
+  },
+  {
+    "id": "FARM",
+    "name": "农垦灌溉",
+    "target": "格",
+    "cost": {
+      "cash": 8,
+      "steel": 1,
+      "timber": 3,
+      "labor": 250,
+      "ip": 5
+    },
+    "turns": 6,
+    "requires": [],
+    "effect": {
+      "foodYield": 3
+    },
+    "maxLevel": 4,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 14
+  },
+  {
+    "id": "FOREST",
+    "name": "林业站",
+    "target": "格",
+    "cost": {
+      "cash": 8,
+      "steel": 1,
+      "timber": 2,
+      "labor": 200,
+      "ip": 4
+    },
+    "turns": 5,
+    "requires": [],
+    "effect": {
+      "timberYield": 3
+    },
+    "maxLevel": 4,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 14
+  },
+  {
+    "id": "IRON",
+    "name": "铁采区",
+    "target": "格",
+    "cost": {
+      "cash": 14,
+      "steel": 4,
+      "timber": 5,
+      "labor": 500,
+      "ip": 9
+    },
+    "turns": 8,
+    "requires": [
+      "T02"
+    ],
+    "effect": {
+      "ironYield": 3
+    },
+    "maxLevel": 4,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 24
+  },
+  {
+    "id": "ORIG",
+    "name": "源石采区",
+    "target": "格",
+    "cost": {
+      "cash": 19,
+      "steel": 5,
+      "timber": 4,
+      "labor": 650,
+      "ip": 12
+    },
+    "turns": 10,
+    "requires": [
+      "T02"
+    ],
+    "effect": {
+      "oreYield": 2
+    },
+    "maxLevel": 4,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 33
+  },
+  {
+    "id": "CLINIC",
+    "name": "社区诊所",
+    "target": "城",
+    "cost": {
+      "cash": 12,
+      "steel": 2,
+      "timber": 4,
+      "labor": 400,
+      "ip": 8
+    },
+    "turns": 6,
+    "requires": [],
+    "effect": {
+      "beds": 500
+    },
+    "maxLevel": 6,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 21
+  },
+  {
+    "id": "TOWN",
+    "name": "新建城镇",
+    "target": "格",
+    "cost": {
+      "cash": 90,
+      "steel": 24,
+      "timber": 36,
+      "labor": 3500,
+      "ip": 66
+    },
+    "turns": 54,
+    "requires": [
+      "T09"
+    ],
+    "effect": {
+      "housing": 12000
+    },
+    "maxLevel": 1,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 158
+  },
+  {
+    "id": "BLOCK",
+    "name": "扩建住区",
+    "target": "城",
+    "cost": {
+      "cash": 24,
+      "steel": 5,
+      "timber": 8,
+      "labor": 800,
+      "ip": 14
+    },
+    "turns": 12,
+    "requires": [],
+    "effect": {
+      "housing": 8000
+    },
+    "maxLevel": 8,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 42
+  },
+  {
+    "id": "TRENCH",
+    "name": "战壕",
+    "target": "格",
+    "cost": {
+      "cash": 3,
+      "steel": 1,
+      "timber": 2,
+      "labor": 120,
+      "ip": 2
+    },
+    "turns": 2,
+    "requires": [],
+    "effect": {
+      "coverBP": 1000
+    },
+    "maxLevel": 2,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 5
+  },
+  {
+    "id": "BUNKER",
+    "name": "碉堡",
+    "target": "格",
+    "cost": {
+      "cash": 11,
+      "steel": 5,
+      "timber": 2,
+      "labor": 350,
+      "ip": 8
+    },
+    "turns": 7,
+    "requires": [
+      "T03"
+    ],
+    "effect": {
+      "coverBP": 1700
+    },
+    "maxLevel": 2,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 19
+  },
+  {
+    "id": "TOWER",
+    "name": "炮楼",
+    "target": "格",
+    "cost": {
+      "cash": 13,
+      "steel": 4,
+      "timber": 4,
+      "labor": 380,
+      "ip": 10
+    },
+    "turns": 8,
+    "requires": [
+      "T03"
+    ],
+    "effect": {
+      "sight": 2
+    },
+    "maxLevel": 2,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 23
+  },
+  {
+    "id": "FORT",
+    "name": "要塞工事",
+    "target": "格",
+    "cost": {
+      "cash": 22,
+      "steel": 9,
+      "timber": 4,
+      "labor": 720,
+      "ip": 21
+    },
+    "turns": 16,
+    "requires": [
+      "T10"
+    ],
+    "effect": {
+      "siegeHP": 60
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 38
+  },
+  {
+    "id": "AA",
+    "name": "防空阵地",
+    "target": "格",
+    "cost": {
+      "cash": 18,
+      "steel": 6,
+      "timber": 2,
+      "labor": 420,
+      "ip": 13
+    },
+    "turns": 10,
+    "requires": [
+      "T14"
+    ],
+    "effect": {
+      "interceptBP": 2200
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 32
+  },
+  {
+    "id": "STRIP",
+    "name": "低空起降场",
+    "target": "格",
+    "cost": {
+      "cash": 37,
+      "steel": 12,
+      "timber": 5,
+      "labor": 1050,
+      "ip": 25
+    },
+    "turns": 22,
+    "requires": [
+      "T13"
+    ],
+    "effect": {
+      "sorties": 2
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 65
+  },
+  {
+    "id": "BRIDGE",
+    "name": "工程高架道",
+    "target": "既有陆路咽喉",
+    "cost": {
+      "cash": 22,
+      "steel": 9,
+      "timber": 4,
+      "labor": 820,
+      "ip": 16
+    },
+    "turns": 14,
+    "requires": [
+      "T08"
+    ],
+    "effect": {
+      "crossCapacity": 4
+    },
+    "maxLevel": 2,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 38
+  },
+  {
+    "id": "STATION",
+    "name": "接驳站",
+    "target": "格",
+    "cost": {
+      "cash": 16,
+      "steel": 4,
+      "timber": 3,
+      "labor": 380,
+      "ip": 10
+    },
+    "turns": 8,
+    "requires": [
+      "T05"
+    ],
+    "effect": {
+      "transfers": 6
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 28
+  },
+  {
+    "id": "FILTER",
+    "name": "矿尘净化站",
+    "target": "城",
+    "cost": {
+      "cash": 18,
+      "steel": 4,
+      "timber": 3,
+      "labor": 400,
+      "ip": 11
+    },
+    "turns": 8,
+    "requires": [
+      "T04"
+    ],
+    "effect": {
+      "exposureBP": -2400
+    },
+    "maxLevel": 3,
+    "upgrade": "低一级完工、合法控制、相邻仓站连通、全部前置成立",
+    "upkeep100": 32
+  }
+]

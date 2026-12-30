@@ -1,0 +1,2515 @@
+[
+  {
+    "id": "A02",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L2",
+      "L29",
+      "T3"
+    ],
+    "title": "最后一班缆车",
+    "body": "行城接驳梯正在拆卸，候车厅里同时摆着行李和法术器材。",
+    "trigger": {
+      "window": [
+        4,
+        24
+      ],
+      "rule": "threat",
+      "condition": "目标周围十二格内出现敌军",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A02.A",
+        "text": "支付四能源护送两批人，启动四十六格迁城。另按里程支付动力。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "move",
+            "args": [
+              "L2",
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A14",
+          "A20",
+          "C06"
+        ]
+      },
+      {
+        "id": "A02.B",
+        "text": "留城，把备用谐振器送往萨尔茨堡，减免一次塔损",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "shield",
+            "args": [
+              "T3",
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A14",
+          "A20",
+          "C06"
+        ]
+      }
+    ],
+    "followUps": [
+      "A14",
+      "A20",
+      "C06"
+    ],
+    "afterText": "车站留在原址。抵达新址才能恢复移动工坊。失城改派民车。",
+    "basis": "林茨迁移",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A04",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L3",
+      "L2",
+      "L37"
+    ],
+    "title": "选帝侯的条件",
+    "body": "西线请援的信后，还附着一张独立征税清单。",
+    "trigger": {
+      "window": [
+        13,
+        24
+      ],
+      "rule": "cut",
+      "condition": "任一目标连续两回合不能接通友方仓站",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A04.A",
+        "text": "立刻动员两队民兵，割让一个区十二回合税权",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "taxLoss",
+            "args": [
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C09"
+        ]
+      },
+      {
+        "id": "A04.B",
+        "text": "延迟六回合动员，中央出三资金",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 6,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C09"
+        ]
+      }
+    ],
+    "followUps": [
+      "C09"
+    ],
+    "afterText": "若都城失守，援军去最近有补给的友城。自治条款带入议和。",
+    "basis": "选帝侯",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A05",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T1",
+      "T2",
+      "T4",
+      "T6",
+      "T8"
+    ],
+    "title": "同一个音",
+    "body": "各座高塔传来同一个音。调律师望向城外，那里同时有敌军的先遣队和等待过关的车队。",
+    "trigger": {
+      "window": [
+        25,
+        30
+      ],
+      "rule": "winter",
+      "condition": "年末雪季或冬季特报，A05 在第25回合必做条件检查",
+      "phase": "beforeOrders",
+      "priority": 100,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A05.A",
+        "text": "消耗四能源，每个合格分区打击一支可见先锋，削去其最大生命的三成",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "pulse",
+            "args": [
+              30
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C02"
+        ]
+      },
+      {
+        "id": "A05.B",
+        "text": "护住一支撤离车队六回合，免下一次瘫痪",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "protectConvoy",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C02"
+        ]
+      }
+    ],
+    "followUps": [
+      "C02"
+    ],
+    "afterText": "达不到共鸣条件则改为地方迟滞一回合。没有目标不扣能源。",
+    "basis": "共鸣",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A12",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L22",
+      "T1",
+      "L29"
+    ],
+    "title": "施泰尔的钥匙",
+    "body": "仓库连着前沿高塔，撤走燃料就得关掉吊车。",
+    "trigger": {
+      "window": [
+        3,
+        28
+      ],
+      "rule": "threat",
+      "condition": "目标周围十二格内出现敌军",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A12.A",
+        "text": "东撤四份能源，停用帕绍三回合",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "cargo",
+            "args": [
+              "energy",
+              4,
+              "east"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "towerOff",
+            "args": [
+              "T1",
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A12.B",
+        "text": "把能源留给高塔，撤走六名技工",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuateWorkers",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "塔若易手，能源归实控者。技工援助可缩短一次修复。",
+    "basis": "施泰尔",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A14",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T3",
+      "L29",
+      "L2"
+    ],
+    "title": "滞留韦尔斯的人",
+    "body": "护卫车队发现，有人留守以免追兵夺走路标。",
+    "trigger": {
+      "window": [
+        9,
+        36
+      ],
+      "rule": "moving",
+      "condition": "相关行城已启程且未接驳",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A14.A",
+        "text": "停两回合接人，多救一批工人",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "pauseCity",
+            "args": [
+              "L2",
+              2
+            ]
+          },
+          {
+            "after": 2,
+            "op": "delta",
+            "key": "rescue",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A14",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A20"
+        ]
+      },
+      {
+        "id": "A14.B",
+        "text": "按原速通行，新驻地开工晚四回合",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "restartDelay",
+            "args": [
+              "L2",
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A14",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A20"
+        ]
+      }
+    ],
+    "followUps": [
+      "A20"
+    ],
+    "afterText": "原站失守则使用绕行线。救出的工人参与建造。",
+    "basis": "车站抉择",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A15",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L27",
+      "B4",
+      "L3"
+    ],
+    "title": "贡比涅的白色路桩",
+    "body": "夜里的落石堵住了主路。山民认出了坡下的白石桩，那是旧驿道最后留下的几处路标。",
+    "trigger": {
+      "window": [
+        13,
+        40
+      ],
+      "rule": "gateThreat",
+      "condition": "目标道口六格内有敌军或收到塌方预警",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A15.A",
+        "text": "标出安全车道，四回合内容量加二",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateBoost",
+            "args": [
+              "B4",
+              2,
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A15",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A15.B",
+        "text": "掩去路标，双方侦察都减两格",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sightBoth",
+            "args": [
+              -2,
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A15",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "塌方后立即撤销便道增益，已出谷的车队继续前进。",
+    "basis": "山间便道",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A19",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T2",
+      "T4",
+      "T7"
+    ],
+    "title": "中继塔的静音期",
+    "body": "一支工程队只能在两组导管间选一处。",
+    "trigger": {
+      "window": [
+        20,
+        45
+      ],
+      "rule": "damaged",
+      "condition": "列出的塔至少一座损坏或断联",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A19.A",
+        "text": "修复班贝格，四回合后重新校准",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 4,
+            "op": "command",
+            "key": "repairTower",
+            "args": [
+              "T2"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A19",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A05",
+          "C02"
+        ]
+      },
+      {
+        "id": "A19.B",
+        "text": "给南部增设萨尔费尔登至哈勒临时接线八回合",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "link",
+            "args": [
+              "T5",
+              "T8",
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A19",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A05",
+          "C02"
+        ]
+      }
+    ],
+    "followUps": [
+      "A05",
+      "C02"
+    ],
+    "afterText": "若端点失守临时连接即失效。冬季共鸣不追溯结算。",
+    "basis": "塔网抢修",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A26",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L23",
+      "L42",
+      "L6"
+    ],
+    "title": "牧场的第二个春天",
+    "body": "避难者把牧场的篱笆拆作过冬柴火。",
+    "trigger": {
+      "window": [
+        40,
+        95
+      ],
+      "rule": "displaced",
+      "condition": "任一所列区域有待安置人口",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A26.A",
+        "text": "花两工业重修牧场，收留一批居民",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A26",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A26.B",
+        "text": "将居民送往格林登，下一季恢复草场。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "relocate",
+            "args": [
+              "L6"
+            ]
+          },
+          {
+            "after": 18,
+            "op": "command",
+            "key": "restoreFarm",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A26",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "两条路线对机动部队下一季供给产生不同影响。",
+    "basis": "借宿",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A30",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L7",
+      "L36",
+      "L13"
+    ],
+    "title": "临时法庭的长椅",
+    "body": "两个大区都要求审理同一桩征粮案。",
+    "trigger": {
+      "window": [
+        53,
+        112
+      ],
+      "rule": "cut",
+      "condition": "任一目标连续两回合不能接通友方仓站",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A30.A",
+        "text": "承认地方审判，自治加二，稳定加六",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.A30",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A30.B",
+        "text": "派中央核验队，延迟征粮三回合",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "grainDelay",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A30",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "停战后，判例决定是否偿还征粮券。",
+    "basis": "自治法庭",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A33",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L28",
+      "L34",
+      "L4"
+    ],
+    "title": "风箱和呼吸器",
+    "body": "手头的薄铜只够修一批风箱或一批呼吸器。",
+    "trigger": {
+      "window": [
+        62,
+        120
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A33.A",
+        "text": "医舍安置上限加二，工坊停四回合",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A33",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A33.B",
+        "text": "优先修复移动工坊，送一批病患到邻区",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "restoreWorkshop",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A33",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "没有医疗通行权时只能留院排队，不能越境直送。",
+    "basis": "医护",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A37",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T5",
+      "T7",
+      "T8"
+    ],
+    "title": "第二个冬天的和弦",
+    "body": "南线塔群再度结霜，工兵拿来冬季包覆方案。",
+    "trigger": {
+      "window": [
+        80,
+        120
+      ],
+      "rule": "winter",
+      "condition": "年末雪季或冬季特报，A05 在第25回合必做条件检查",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A37.A",
+        "text": "包覆两塔，付四工业，免一次凝冻",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "frostShield",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A37",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A37.B",
+        "text": "储存三能源，低温期间减少一条连线",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "winterLinkLoss",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A37",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "第一年的大共鸣不会再播，次年的塔可辅助侦察和护送。",
+    "basis": "南段",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A41",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L24",
+      "L1",
+      "L40"
+    ],
+    "title": "没有落款的手稿",
+    "body": "谱库请求把旧抄本移往一处安全的高地。",
+    "trigger": {
+      "window": [
+        103,
+        156
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A41.A",
+        "text": "护送三箱手稿，挤占一队补给车",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "bookCargo",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "truckLock",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A41",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A41.B",
+        "text": "建立两个副本点，花三工业",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "copies",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A41",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "有副本时战后修塔少花四工业。原件若在途中被夺，进入谈判。",
+    "basis": "谱库",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A45",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T4",
+      "T8",
+      "L3"
+    ],
+    "title": "被烧黑的谱架",
+    "body": "损坏的旧塔还能支持低功率通信。",
+    "trigger": {
+      "window": [
+        131,
+        159
+      ],
+      "rule": "damaged",
+      "condition": "列出的塔至少一座损坏或断联",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A45.A",
+        "text": "消耗两工业，六回合内恢复预警",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 6,
+            "op": "command",
+            "key": "repairTower",
+            "args": [
+              "T4"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A45",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A45.B",
+        "text": "完整拆解，回收四工业用于战后修缮",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "dismantle",
+            "args": [
+              "T4"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A45",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "部分恢复只能提供视野。不可触发第二次大共鸣。",
+    "basis": "复调",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C02",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T2",
+      "T4",
+      "L24"
+    ],
+    "title": "不为战争而鸣",
+    "body": "三座修院希望新塔能兼报天灾。",
+    "trigger": {
+      "window": [
+        163,
+        198
+      ],
+      "rule": "damaged",
+      "condition": "列出的塔至少一座损坏或断联",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C02.A",
+        "text": "支付六工业重建民用预警网",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "civilWarn",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C02.B",
+        "text": "优先恢复军用通信，支付三能源",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militaryLink",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "前者提供六回合避灾提前量，后者缩短军令延误。",
+    "basis": "重建塔网",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C09",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L7",
+      "L36",
+      "L13"
+    ],
+    "title": "加盖印章的借款",
+    "body": "战争中的权宜让步写进了新议案。",
+    "trigger": {
+      "window": [
+        203,
+        306
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C09.A",
+        "text": "兑现旧特权，两区各获得一票否决权",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "veto",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C09.B",
+        "text": "分三个月赎回，各付四资金",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 18,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.C09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "未曾割让税权时改为统一粮秣标准，不生成旧债。",
+    "basis": "旧特权",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B07",
+    "map": 1096,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "LEI01",
+      "LEI13"
+    ],
+    "title": "城名与旧印",
+    "body": "旧印章仍写着维杜尼亚。新政权要给首都换一个名字，地方地契却无法一夜之间全部换完。",
+    "trigger": {
+      "window": "1077 年 9 月",
+      "rule": "courtChange",
+      "condition": "根据首都控制权和选帝侯支持核验政权变更。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1077,
+        1077
+      ],
+      "month": 9,
+      "all": [
+        {
+          "field": "newCourt",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B07.A",
+        "text": "新政权确认更名，保留旧档案。",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "rename",
+            "args": [
+              "LEI01"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B07.B",
+        "text": "先安置失塔地区，重建后再更名。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "deferRename",
+            "args": [
+              "LEI01"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "只有完成新政权与改名条件才更新地名。旧存档、地契能检索两个名字。",
+    "basis": "选帝侯、法术高塔与中央",
+    "kind": "设定背景改编",
+    "sources": [
+      "G-LEI",
+      "Y"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI01",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L1"
+    ],
+    "title": "无声总谱",
+    "body": "首都要求统一各塔的校音时间。北地学生指出，同一刻他们正在发布雪崩预警。",
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "government",
+      "condition": "可支配政治点至少 12",
+      "check": {
+        "field": "pp",
+        "op": "gte",
+        "value": 12
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NLEI01.A",
+        "text": "留一拍给北地",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "mandate",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NLEI02"
+        ],
+        "receipt": "维杜尼亚的经办人已签收“留一拍给北地”的决定。"
+      },
+      {
+        "id": "NLEI01.B",
+        "text": "按总谱演奏",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "pp",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "维杜尼亚的经办人已签收“按总谱演奏”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLEI02"
+    ],
+    "afterText": "6 回合后，甲案中谈判纪要公开，乙案中使者向议事厅复命。第一案还会提高下一项关联议案的优先级。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI02",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L2"
+    ],
+    "title": "林茨寄存簿",
+    "body": "城体发动前，一名教师交来十二个贴着学生名字的琴盒。盖子下面全是本地户籍。",
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLEI02.A",
+        "text": "留给站长",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "林茨的经办人已签收“留给站长”的决定。"
+      },
+      {
+        "id": "NLEI02.B",
+        "text": "放进城心",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "林茨的经办人已签收“放进城心”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI03",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "T3"
+    ],
+    "title": "副塔的独奏",
+    "body": "萨尔茨堡只收到半段法术信号。调律师可以冒险补全，也可以把功率让给诊所。",
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NLEI03.A",
+        "text": "继续调试",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NLEI04"
+        ],
+        "receipt": "萨尔茨堡的经办人已签收“继续调试”的决定。"
+      },
+      {
+        "id": "NLEI03.B",
+        "text": "保持民用照明",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "萨尔茨堡的经办人已签收“保持民用照明”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLEI04"
+    ],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。第一案还会提高下一项关联议案的优先级。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI04",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L7"
+    ],
+    "title": "施彤的税钟",
+    "body": "地方税钟早响了一刻，过境者不得不在同一日交两份费。商队堵在市政厅门前。",
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLEI04.A",
+        "text": "退回差额",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "施彤的经办人已签收“退回差额”的决定。"
+      },
+      {
+        "id": "NLEI04.B",
+        "text": "听任领地裁决",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "施彤的经办人已签收“听任领地裁决”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI05",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L11"
+    ],
+    "title": "冬灵的七封信",
+    "body": "沃伦姆德收到周边城镇的求粮信。只有一处联络人还记得旧仓的钥匙藏在哪儿。",
+    "trigger": {
+      "window": [
+        52,
+        84
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NLEI05.A",
+        "text": "开仓轮供",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NLEI06"
+        ],
+        "receipt": "沃伦姆德的经办人已签收“开仓轮供”的决定。"
+      },
+      {
+        "id": "NLEI05.B",
+        "text": "资助本地清查",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "沃伦姆德的经办人已签收“资助本地清查”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLEI06"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI06",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L4"
+    ],
+    "title": "维谢海姆的午休",
+    "body": "乐师罢演期间，移动工坊的夜间调试反而快了一倍。坊主要求继续停演。",
+    "trigger": {
+      "window": [
+        62,
+        94
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI05",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLEI06.A",
+        "text": "延长调试",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "维谢海姆的经办人已签收“延长调试”的决定。"
+      },
+      {
+        "id": "NLEI06.B",
+        "text": "改付夜班津贴",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "维谢海姆的经办人已签收“改付夜班津贴”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI07",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L29"
+    ],
+    "title": "接驳费",
+    "body": "韦尔斯的每位乘客只能带一件行李。候车队请求把医用器材从限额中删掉。",
+    "trigger": {
+      "window": [
+        72,
+        104
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NLEI07.A",
+        "text": "豁免器材",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -1,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NLEI08"
+        ],
+        "receipt": "韦尔斯的经办人已签收“豁免器材”的决定。"
+      },
+      {
+        "id": "NLEI07.B",
+        "text": "给全车换一组拖挂",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              2,
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "韦尔斯的经办人已签收“给全车换一组拖挂”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLEI08"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI08",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L18"
+    ],
+    "title": "第三位签字人",
+    "body": "凯普拉尼的继承争议让同一份征兵令多了一名签字人。缺少他的印鉴，兵员不能过境。",
+    "trigger": {
+      "window": [
+        82,
+        114
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLEI08.A",
+        "text": "承认地方见证",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "凯普拉尼的经办人已签收“承认地方见证”的决定。"
+      },
+      {
+        "id": "NLEI08.B",
+        "text": "向首都申诉",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "凯普拉尼的经办人已签收“向首都申诉”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI09",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L22"
+    ],
+    "title": "没有领主的仓单",
+    "body": "施泰尔找到了旧领主的储备清单。领主失踪，保管人不肯把粮食交给新官。",
+    "trigger": {
+      "window": [
+        231,
+        263
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NLEI09.A",
+        "text": "由三镇共管",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI09",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NLEI10"
+        ],
+        "receipt": "施泰尔的经办人已签收“由三镇共管”的决定。"
+      },
+      {
+        "id": "NLEI09.B",
+        "text": "按市价征购",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI09",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "施泰尔的经办人已签收“按市价征购”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLEI10"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLEI10",
+    "map": 1029,
+    "nation": "LEI",
+    "actor": "莱塔尼亚",
+    "places": [
+      "L1"
+    ],
+    "title": "废墟上方的休止符",
+    "body": "乐团在封闭的高塔边演出。观众终于能听清低声部，却听不清差役宣布的宵禁。",
+    "trigger": {
+      "window": [
+        237,
+        269
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NLEI09",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLEI10.A",
+        "text": "提早散场",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI10",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "维杜尼亚的经办人已签收“提早散场”的决定。"
+      },
+      {
+        "id": "NLEI10.B",
+        "text": "做一次公开听证",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLEI10",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "维杜尼亚的经办人已签收“做一次公开听证”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "basis": "选帝侯、法术高塔与中央。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

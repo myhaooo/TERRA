@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "V7",
+  "campaignId": "544982742-3763029879-3325556622-2535741618",
+  "map": 1096,
+  "seed": 1096,
+  "epoch": [
+    1096,
+    11,
+    1
+  ],
+  "actor": "YEN",
+  "revision": 7,
+  "turn": 6,
+  "hoursUsed": 0,
+  "parent": null,
+  "cursors": {},
+  "camera": {
+    "id": "YEN01",
+    "placeId": "YEN01",
+    "cx": 432.25,
+    "cy": 242.4871130596428,
+    "zoom": 1,
+    "cover": "realm",
+    "edges": true
+  },
+  "journal": {
+    "version": 2,
+    "gameId": "544982742-3763029879-3325556622-2535741618",
+    "scenario": {
+      "map": 1096,
+      "name": "泰拉大陆",
+      "epoch": [
+        1096,
+        11,
+        1
+      ],
+      "actor": "YEN",
+      "seed": 1096
+    },
+    "requests": [
+      {
+        "schema": 6,
+        "gameId": "544982742-3763029879-3325556622-2535741618",
+        "map": 1096,
+        "actor": "YEN",
+        "kind": "Import",
+        "turn": 1,
+        "phase": "orders",
+        "expectedRevision": 0,
+        "idempotencyKey": "1-0-Import",
+        "body": {
+          "city": "YEN63",
+          "offer": "TR08",
+          "amount": 1965,
+          "until": 6
+        }
+      },
+      {
+        "schema": 6,
+        "gameId": "544982742-3763029879-3325556622-2535741618",
+        "map": 1096,
+        "actor": "YEN",
+        "kind": "ShipImport",
+        "turn": 1,
+        "phase": "orders",
+        "expectedRevision": 1,
+        "idempotencyKey": "1-1-ShipImport",
+        "body": {
+          "id": "I1"
+        }
+      }
+    ],
+    "turn": 6,
+    "history": [
+      {
+        "id": "[\"544982742-3763029879-3325556622-2535741618\",\"YEN\",\"1-0-Import\"]",
+        "actor": "YEN",
+        "kind": "Import",
+        "revision": 1,
+        "turn": 1,
+        "phase": "orders",
+        "idTrade": "I1",
+        "status": "已托管 19.65",
+        "source": "HIG02",
+        "city": "YEN63"
+      },
+      {
+        "id": "[\"544982742-3763029879-3325556622-2535741618\",\"YEN\",\"1-1-ShipImport\"]",
+        "actor": "YEN",
+        "kind": "ShipImport",
+        "revision": 2,
+        "turn": 1,
+        "phase": "orders",
+        "status": "在途",
+        "idTrade": "I1",
+        "shipments": [
+          "S1"
+        ]
+      }
+    ],
+    "freight": {
+      "shipments": [
+        {
+          "shipmentId": "S1",
+          "trade": "I1",
+          "source": "HIG02",
+          "target": "YEN63",
+          "station": "YEN63",
+          "receiver": "YEN63",
+          "created": 1,
+          "segments": [
+            {
+              "roadId": "XR0437",
+              "from": "HIG02",
+              "to": "YEN80",
+              "length": 15,
+              "capacity": 12,
+              "path": [
+                [
+                  714,
+                  127
+                ],
+                [
+                  715,
+                  127
+                ],
+                [
+                  716,
+                  127
+                ],
+                [
+                  717,
+                  127
+                ],
+                [
+                  718,
+                  127
+                ],
+                [
+                  719,
+                  127
+                ],
+                [
+                  720,
+                  127
+                ],
+                [
+                  721,
+                  127
+                ],
+                [
+                  722,
+                  128
+                ],
+                [
+                  722,
+                  129
+                ],
+                [
+                  723,
+                  129
+                ],
+                [
+                  724,
+                  129
+                ],
+                [
+                  725,
+                  129
+                ],
+                [
+                  726,
+                  129
+                ],
+                [
+                  727,
+                  129
+                ],
+                [
+                  728,
+                  130
+                ]
+              ],
+              "through": [
+                "HIG",
+                "YEN"
+              ]
+            },
+            {
+              "roadId": "XR0235",
+              "from": "YEN80",
+              "to": "YEN66",
+              "length": 15,
+              "capacity": 12,
+              "path": [
+                [
+                  728,
+                  130
+                ],
+                [
+                  727,
+                  131
+                ],
+                [
+                  727,
+                  132
+                ],
+                [
+                  726,
+                  133
+                ],
+                [
+                  726,
+                  134
+                ],
+                [
+                  725,
+                  135
+                ],
+                [
+                  726,
+                  136
+                ],
+                [
+                  726,
+                  137
+                ],
+                [
+                  727,
+                  138
+                ],
+                [
+                  727,
+                  139
+                ],
+                [
+                  728,
+                  140
+                ],
+                [
+                  728,
+                  141
+                ],
+                [
+                  729,
+                  142
+                ],
+                [
+                  729,
+                  143
+                ],
+                [
+                  730,
+                  144
+                ],
+                [
+                  730,
+                  145
+                ]
+              ],
+              "through": [
+                "YEN"
+              ]
+            },
+            {
+              "roadId": "XR0232",
+              "from": "YEN66",
+              "to": "YEN63",
+              "length": 15,
+              "capacity": 12,
+              "path": [
+                [
+                  730,
+                  145
+                ],
+                [
+                  730,
+                  146
+                ],
+                [
+                  730,
+                  147
+                ],
+                [
+                  730,
+                  148
+                ],
+                [
+                  730,
+                  149
+                ],
+                [
+                  731,
+                  150
+                ],
+                [
+                  731,
+                  151
+                ],
+                [
+                  732,
+                  152
+                ],
+                [
+                  732,
+                  153
+                ],
+                [
+                  733,
+                  154
+                ],
+                [
+                  733,
+                  155
+                ],
+                [
+                  734,
+                  156
+                ],
+                [
+                  734,
+                  157
+                ],
+                [
+                  735,
+                  158
+                ],
+                [
+                  735,
+                  159
+                ],
+                [
+                  736,
+                  160
+                ]
+              ],
+              "through": [
+                "YEN"
+              ]
+            }
+          ],
+          "distance": 45,
+          "pathIndex": 30,
+          "totalTravel": 30,
+          "weight": 5,
+          "priority": 0,
+          "cargo": "timber",
+          "batch": 1,
+          "sequence": 1,
+          "quantity": 5,
+          "mode": "road",
+          "address": "site",
+          "stage": "road",
+          "wait": "",
+          "status": "moving",
+          "receipt": null,
+          "reservation": {
+            "turn": 5,
+            "roadId": "XR0235",
+            "priority": 0,
+            "created": 1,
+            "shipmentId": "S1",
+            "quantity": 5
+          }
+        }
+      ],
+      "moves": {}
+    },
+    "systems": {
+      "weatherFrom": 1,
+      "economyFrom": 1
+    },
+    "weather": {
+      "from": 1,
+      "hits": {
+        "1096/1096/belt/579,137": {
+          "id": "1096/1096/belt",
+          "cell": [
+            579,
+            137
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/580,137": {
+          "id": "1096/1096/belt",
+          "cell": [
+            580,
+            137
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/579,138": {
+          "id": "1096/1096/belt",
+          "cell": [
+            579,
+            138
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/580,138": {
+          "id": "1096/1096/belt",
+          "cell": [
+            580,
+            138
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/581,138": {
+          "id": "1096/1096/belt",
+          "cell": [
+            581,
+            138
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/579,139": {
+          "id": "1096/1096/belt",
+          "cell": [
+            579,
+            139
+          ],
+          "turn": 5,
+          "impacts": []
+        },
+        "1096/1096/belt/580,139": {
+          "id": "1096/1096/belt",
+          "cell": [
+            580,
+            139
+          ],
+          "turn": 5,
+          "impacts": []
+        }
+      },
+      "damage": {},
+      "heating": {},
+      "cold": 0,
+      "beds": 0
+    }
+  }
+}

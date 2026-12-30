@@ -1,0 +1,226 @@
+[
+  {
+    "id": "REL",
+    "name": "改善关系",
+    "pp": 6,
+    "cash": 2,
+    "relationMin": 0,
+    "requires": "peace",
+    "negotiation": 6,
+    "onAccept": {
+      "envoy": true,
+      "relation": 8
+    },
+    "expires": 12,
+    "cooldown": 6,
+    "description": "需通使，遭驱逐只退一半经费"
+  },
+  {
+    "id": "PACT",
+    "name": "互不侵犯",
+    "pp": 16,
+    "cash": 2,
+    "relationMin": 15,
+    "requires": "peace",
+    "negotiation": 12,
+    "onAccept": {
+      "nonattack": true,
+      "relation": 8
+    },
+    "expires": 72,
+    "cooldown": 18,
+    "description": "仅限双边，违约触发担保"
+  },
+  {
+    "id": "ALLY",
+    "name": "防御同盟",
+    "pp": 28,
+    "cash": 6,
+    "relationMin": 45,
+    "requires": "peace",
+    "negotiation": 18,
+    "onAccept": {
+      "mutualDefence": true,
+      "relation": 12
+    },
+    "expires": 144,
+    "cooldown": 36,
+    "description": "只响应签约后被动受袭"
+  },
+  {
+    "id": "BARGAIN",
+    "name": "发起博弈",
+    "pp": 18,
+    "cash": 4,
+    "relationMin": -100,
+    "requires": "claim",
+    "negotiation": 18,
+    "onAccept": {
+      "play": true,
+      "relation": -6
+    },
+    "expires": 18,
+    "cooldown": 24,
+    "description": "一项主要求与至多两项次要求"
+  },
+  {
+    "id": "DEMAND",
+    "name": "提出要求",
+    "pp": 8,
+    "cash": 2,
+    "relationMin": -100,
+    "requires": "claim",
+    "negotiation": 6,
+    "onAccept": {
+      "demand": true,
+      "relation": -5
+    },
+    "expires": 6,
+    "cooldown": 12,
+    "description": "列出有争议的税权或驻防权"
+  },
+  {
+    "id": "TRADE",
+    "name": "贸易协定",
+    "pp": 12,
+    "cash": 3,
+    "relationMin": 0,
+    "requires": "peace",
+    "negotiation": 6,
+    "onAccept": {
+      "tariffCut": true,
+      "relation": 4
+    },
+    "expires": 72,
+    "cooldown": 12,
+    "description": "关税减 300 基点，保留运费"
+  },
+  {
+    "id": "AID",
+    "name": "提供军援",
+    "pp": 10,
+    "cash": 2,
+    "relationMin": -10,
+    "requires": "corridor",
+    "negotiation": 6,
+    "onAccept": {
+      "aid": true,
+      "relation": 8
+    },
+    "expires": 12,
+    "cooldown": 12,
+    "description": "签收才加信誉，战损由出资方承担"
+  },
+  {
+    "id": "BAN",
+    "name": "实施制裁",
+    "pp": 16,
+    "cash": 4,
+    "relationMin": -100,
+    "requires": "rival",
+    "negotiation": 6,
+    "onAccept": {
+      "embargo": true,
+      "relation": -18
+    },
+    "expires": 36,
+    "cooldown": 18,
+    "description": "禁止新单，处理在途货物"
+  },
+  {
+    "id": "PASS",
+    "name": "借道许可",
+    "pp": 10,
+    "cash": 3,
+    "relationMin": 10,
+    "requires": "peace",
+    "negotiation": 6,
+    "onAccept": {
+      "transit": true,
+      "relation": 3
+    },
+    "expires": 36,
+    "cooldown": 6,
+    "description": "约满后只准限期原路撤离"
+  },
+  {
+    "id": "MED",
+    "name": "医疗通行",
+    "pp": 6,
+    "cash": 1,
+    "relationMin": -100,
+    "requires": "clinic",
+    "negotiation": 3,
+    "onAccept": {
+      "rescuePass": true,
+      "relation": 4
+    },
+    "expires": 18,
+    "cooldown": 6,
+    "description": "核对车单，转运军火即中止"
+  },
+  {
+    "id": "TRUCE",
+    "name": "局部停火",
+    "pp": 12,
+    "cash": 1,
+    "relationMin": -100,
+    "requires": "war",
+    "negotiation": 6,
+    "onAccept": {
+      "ceasefire": true,
+      "relation": 8
+    },
+    "expires": 12,
+    "cooldown": 6,
+    "description": "写入实际格区，区外继续"
+  },
+  {
+    "id": "WAR",
+    "name": "宣战",
+    "pp": 30,
+    "cash": 8,
+    "relationMin": -100,
+    "requires": "failedPlay",
+    "negotiation": 1,
+    "onAccept": {
+      "war": true,
+      "relation": -35
+    },
+    "expires": 0,
+    "cooldown": 36,
+    "description": "失败博弈或剧情宣战许可"
+  },
+  {
+    "id": "PEACE",
+    "name": "议和",
+    "pp": 15,
+    "cash": 2,
+    "relationMin": -100,
+    "requires": "war",
+    "negotiation": 6,
+    "onAccept": {
+      "treaty": true,
+      "relation": 12
+    },
+    "expires": 72,
+    "cooldown": 12,
+    "description": "逐项验收赔偿与撤军"
+  },
+  {
+    "id": "GUAR",
+    "name": "自行担保",
+    "pp": 15,
+    "cash": 5,
+    "relationMin": 15,
+    "requires": "peace",
+    "negotiation": 6,
+    "onAccept": {
+      "guarantee": true,
+      "relation": 6
+    },
+    "expires": 72,
+    "cooldown": 12,
+    "description": "担保物存抵押账，同一批不得多押"
+  }
+]

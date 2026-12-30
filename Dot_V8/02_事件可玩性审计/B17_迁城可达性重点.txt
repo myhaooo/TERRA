@@ -1,0 +1,7 @@
+T095 B17 只见城印，不见城 | YEN 1096 迁城/行政/运输 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": "现代沙盘", "rule": "movedOffice", "condition": "城邦避灾后，两条驿路仍把公文送去旧址。", "phase": "afterOrders", "priority": 40, "once": true, "years": [1096, null], "all": [{"field": "cityMoved", "op": "=", "value": 1}, {"field": "oldMailRoutes", "op": ">=", "value": 2}]} 地点: 百灶(YEN01),江陵(YEN16)
+正常路径: 真实城市迁移后检查旧址与目前城体对应关系和实际邮路，不能伪造迁移。 实际证据: city moved receipt; old mail routes
+A/B: B17.A:2非标志效果,B17.B:2非标志效果
+风险: verify each explicit predicate field, including exact scope;compound condition; do not equate generic rule boolean with domain state;domain handler return not enough; verify real state/ledger 
+
+STATIC ONLY; normal and fixture actual game NOT_RUN.

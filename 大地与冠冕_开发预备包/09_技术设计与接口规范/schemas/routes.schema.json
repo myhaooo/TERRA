@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · routes",
+  "type": "object",
+  "properties": {
+    "corridors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "blocksOffRoad": {
+            "type": "boolean"
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ends": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "中转站",
+              "北境隘口",
+              "南线驿道",
+              "山间便道",
+              "转运站",
+              "重载隘口"
+            ]
+          },
+          "roadId": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "blocksOffRoad",
+          "capacity",
+          "ends",
+          "id",
+          "kind",
+          "roadId",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1
+          },
+          "stop": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "tilesPerRound": {
+            "type": "integer"
+          },
+          "via": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "length",
+          "path",
+          "stop",
+          "tilesPerRound",
+          "via"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "river": {
+      "type": "null"
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capacity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ends": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "山道",
+              "干道",
+              "支路",
+              "重载"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1
+          },
+          "rail": {
+            "type": "integer"
+          },
+          "railPlan": {
+            "type": "boolean"
+          },
+          "through": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "capacity",
+          "ends",
+          "gates",
+          "grade",
+          "id",
+          "length",
+          "path",
+          "rail",
+          "railPlan",
+          "through"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "sea": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "berths": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "days": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "berths",
+          "capacity",
+          "days",
+          "id",
+          "open",
+          "path",
+          "ports",
+          "requires"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "towers": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      }
+    }
+  },
+  "required": [
+    "moves",
+    "river",
+    "roads",
+    "sea",
+    "towers"
+  ],
+  "additionalProperties": false
+}

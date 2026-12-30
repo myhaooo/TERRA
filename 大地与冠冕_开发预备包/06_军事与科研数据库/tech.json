@@ -1,0 +1,931 @@
+[
+  {
+    "id": "T01",
+    "name": "测绘与统计",
+    "branch": "民政",
+    "turns": 12,
+    "requires": [],
+    "nation": "*",
+    "effect": {
+      "sight": 1
+    },
+    "minYear": 1029,
+    "description": "12 回合完成，侦察范围+1。"
+  },
+  {
+    "id": "T02",
+    "name": "分层采掘",
+    "branch": "矿业",
+    "turns": 18,
+    "requires": [
+      "T01"
+    ],
+    "nation": "*",
+    "effect": {
+      "mineBP": 1000
+    },
+    "minYear": 1029,
+    "description": "18 回合完成，矿材产率+10%。"
+  },
+  {
+    "id": "T03",
+    "name": "制式化装配",
+    "branch": "军事",
+    "turns": 18,
+    "requires": [
+      "T01"
+    ],
+    "nation": "*",
+    "effect": {
+      "gearBP": 800
+    },
+    "minYear": 1029,
+    "description": "18 回合完成，装备良率+8%。"
+  },
+  {
+    "id": "T04",
+    "name": "尘害监测",
+    "branch": "医疗",
+    "turns": 18,
+    "requires": [
+      "T02"
+    ],
+    "nation": "*",
+    "effect": {
+      "exposureBP": -2000
+    },
+    "minYear": 1029,
+    "description": "18 回合完成，矿尘暴露-20%。"
+  },
+  {
+    "id": "T05",
+    "name": "联运货单",
+    "branch": "经济",
+    "turns": 12,
+    "requires": [
+      "T01"
+    ],
+    "nation": "*",
+    "effect": {
+      "haulCostBP": -1200
+    },
+    "minYear": 1029,
+    "description": "12 回合完成，货运成本-12%。"
+  },
+  {
+    "id": "T06",
+    "name": "分段铺轨",
+    "branch": "基建",
+    "turns": 36,
+    "requires": [
+      "T05",
+      "T07"
+    ],
+    "nation": "*",
+    "effect": {
+      "railCapacity": 3
+    },
+    "minYear": 1070,
+    "description": "36 回合完成，铁路吞吐量+3。"
+  },
+  {
+    "id": "T07",
+    "name": "余热回收",
+    "branch": "工业",
+    "turns": 24,
+    "requires": [
+      "T02"
+    ],
+    "nation": "*",
+    "effect": {
+      "energyCostBP": -800
+    },
+    "minYear": 1029,
+    "description": "24 回合完成，工业耗能-8%。"
+  },
+  {
+    "id": "T08",
+    "name": "承重底盘",
+    "branch": "工业",
+    "turns": 36,
+    "requires": [
+      "T07",
+      "T03"
+    ],
+    "nation": "*",
+    "effect": {
+      "repairBP": 1800
+    },
+    "minYear": 1029,
+    "description": "36 回合完成，抢修速度+18%。"
+  },
+  {
+    "id": "T09",
+    "name": "预制住区",
+    "branch": "基建",
+    "turns": 24,
+    "requires": [
+      "T08",
+      "T05"
+    ],
+    "nation": "*",
+    "effect": {
+      "buildBP": 1200
+    },
+    "minYear": 1029,
+    "description": "24 回合完成，建设进度+12%。"
+  },
+  {
+    "id": "T10",
+    "name": "纵深工事",
+    "branch": "军事",
+    "turns": 24,
+    "requires": [
+      "T03"
+    ],
+    "nation": "*",
+    "effect": {
+      "coverBP": 500
+    },
+    "minYear": 1029,
+    "description": "24 回合完成，工事掩护+5%。"
+  },
+  {
+    "id": "T11",
+    "name": "术式抑制",
+    "branch": "军事",
+    "turns": 30,
+    "requires": [
+      "T04",
+      "T03"
+    ],
+    "nation": "*",
+    "effect": {
+      "artsResist": 4
+    },
+    "minYear": 1029,
+    "description": "30 回合完成，术式抗性+4。"
+  },
+  {
+    "id": "T12",
+    "name": "跨境清算",
+    "branch": "经济",
+    "turns": 24,
+    "requires": [
+      "T05"
+    ],
+    "nation": "*",
+    "effect": {
+      "tariffBP": -150
+    },
+    "minYear": 1029,
+    "description": "24 回合完成，外贸关税-1.5%。"
+  },
+  {
+    "id": "T13",
+    "name": "低空导航",
+    "branch": "空勤",
+    "turns": 30,
+    "requires": [
+      "T07",
+      "T01"
+    ],
+    "nation": "*",
+    "effect": {
+      "sortieRange": 2
+    },
+    "minYear": 1090,
+    "description": "30 回合完成，低空航程+2。"
+  },
+  {
+    "id": "T14",
+    "name": "对空观测网",
+    "branch": "空勤",
+    "turns": 24,
+    "requires": [
+      "T13",
+      "T10"
+    ],
+    "nation": "*",
+    "effect": {
+      "interceptBP": 900
+    },
+    "minYear": 1090,
+    "description": "24 回合完成，拦截概率+9%。"
+  },
+  {
+    "id": "T15",
+    "name": "机动野战救护",
+    "branch": "医疗",
+    "turns": 24,
+    "requires": [
+      "T04",
+      "T08"
+    ],
+    "nation": "*",
+    "effect": {
+      "recoveryBP": 1600
+    },
+    "minYear": 1029,
+    "description": "24 回合完成，康复速度+16%。"
+  },
+  {
+    "id": "T16",
+    "name": "联合研究所",
+    "branch": "科研",
+    "turns": 48,
+    "requires": [
+      "T12",
+      "T04"
+    ],
+    "nation": "*",
+    "effect": {
+      "slots": 1
+    },
+    "minYear": 1029,
+    "description": "48 回合完成，并行课题上限+1。"
+  },
+  {
+    "id": "T17",
+    "name": "军列优先调度",
+    "branch": "基建",
+    "turns": 24,
+    "requires": [
+      "T06",
+      "T10"
+    ],
+    "nation": "*",
+    "effect": {
+      "mobilizeBP": 1000
+    },
+    "minYear": 1070,
+    "description": "24 回合完成，动员速度+10%。"
+  },
+  {
+    "id": "T18",
+    "name": "安全推进器",
+    "branch": "工业",
+    "turns": 42,
+    "requires": [
+      "T08",
+      "T11"
+    ],
+    "nation": "*",
+    "effect": {
+      "cityEnergyBP": -1000
+    },
+    "minYear": 1029,
+    "description": "42 回合完成，行城能耗-10%。"
+  },
+  {
+    "id": "T19",
+    "name": "舰炮诸元表",
+    "branch": "军事",
+    "turns": 30,
+    "requires": [
+      "T08"
+    ],
+    "nation": "*",
+    "effect": {
+      "siegeBP": 900
+    },
+    "minYear": 1029,
+    "description": "30 回合完成，对工事伤害+9%。"
+  },
+  {
+    "id": "T20",
+    "name": "民用信号链",
+    "branch": "民政",
+    "turns": 18,
+    "requires": [
+      "T01",
+      "T04"
+    ],
+    "nation": "*",
+    "effect": {
+      "forecast": 1
+    },
+    "minYear": 1029,
+    "description": "18 回合完成，预报提前量+1。"
+  },
+  {
+    "id": "T21",
+    "name": "边贸保险",
+    "branch": "经济",
+    "turns": 18,
+    "requires": [
+      "T12"
+    ],
+    "nation": "*",
+    "effect": {
+      "tradeRiskBP": -1200
+    },
+    "minYear": 1029,
+    "description": "18 回合完成，在途风险-12%。"
+  },
+  {
+    "id": "T22",
+    "name": "联邦并网试验",
+    "branch": "科研",
+    "turns": 48,
+    "requires": [
+      "T16",
+      "T07"
+    ],
+    "nation": "*",
+    "effect": {
+      "researchBP": 750
+    },
+    "minYear": 1090,
+    "description": "48 回合完成，课题进度+7.5%。"
+  },
+  {
+    "id": "URS_T1",
+    "name": "冬运履历",
+    "nation": "URS",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1029,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "冻原戍卫的训练周期缩短 12%。"
+  },
+  {
+    "id": "URS_T2",
+    "name": "冰层预埋",
+    "nation": "URS",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1029,
+    "requires": [
+      "URS_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "冻原戍卫满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "KAZ_T1",
+    "name": "马场调簿",
+    "nation": "KAZ",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "征战骑士旗队的训练周期缩短 12%。"
+  },
+  {
+    "id": "KAZ_T2",
+    "name": "竞技铠片",
+    "nation": "KAZ",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "KAZ_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "征战骑士旗队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "VIC_T1",
+    "name": "分段锅炉",
+    "nation": "VIC",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1029,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "蒸汽装甲卫队的训练周期缩短 12%。"
+  },
+  {
+    "id": "VIC_T2",
+    "name": "舰台快修",
+    "nation": "VIC",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1029,
+    "requires": [
+      "VIC_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "蒸汽装甲卫队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "LEI_T1",
+    "name": "分音记录",
+    "nation": "LEI",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1029,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "高塔调律师的训练周期缩短 12%。"
+  },
+  {
+    "id": "LEI_T2",
+    "name": "复调中继",
+    "nation": "LEI",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1029,
+    "requires": [
+      "LEI_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "高塔调律师满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "YEN_T1",
+    "name": "天灾刻度",
+    "nation": "YEN",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "边关巡城营的训练周期缩短 12%。"
+  },
+  {
+    "id": "YEN_T2",
+    "name": "接驳章程",
+    "nation": "YEN",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "YEN_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "边关巡城营满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "HIG_T1",
+    "name": "换旗信号",
+    "nation": "HIG",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "两朝斥候的训练周期缩短 12%。"
+  },
+  {
+    "id": "HIG_T2",
+    "name": "密林驮载",
+    "nation": "HIG",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "HIG_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "两朝斥候满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "KZD_T1",
+    "name": "离散名册",
+    "nation": "KZD",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "流散护送队的训练周期缩短 12%。"
+  },
+  {
+    "id": "KZD_T2",
+    "name": "野外净水",
+    "nation": "KZD",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "KZD_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "流散护送队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "SIR_T1",
+    "name": "封缄证词",
+    "nation": "SIR",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "公证护卫的训练周期缩短 12%。"
+  },
+  {
+    "id": "SIR_T2",
+    "name": "城内测距",
+    "nation": "SIR",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "SIR_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "公证护卫满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "LAT_T1",
+    "name": "通行印鉴",
+    "nation": "LAT",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "信使护卫的训练周期缩短 12%。"
+  },
+  {
+    "id": "LAT_T2",
+    "name": "加急投递",
+    "nation": "LAT",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "LAT_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "信使护卫满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "IBR_T1",
+    "name": "潮差簿",
+    "nation": "IBR",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "海岸提灯队的训练周期缩短 12%。"
+  },
+  {
+    "id": "IBR_T2",
+    "name": "雾中联络",
+    "nation": "IBR",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "IBR_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "海岸提灯队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "RIM_T1",
+    "name": "岩层辨识",
+    "nation": "RIM",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "矿道工兵的训练周期缩短 12%。"
+  },
+  {
+    "id": "RIM_T2",
+    "name": "井下气闸",
+    "nation": "RIM",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "RIM_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "矿道工兵满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "SAR_T1",
+    "name": "井位罗盘",
+    "nation": "SAR",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "王酋驮队的训练周期缩短 12%。"
+  },
+  {
+    "id": "SAR_T2",
+    "name": "密林绞具",
+    "nation": "SAR",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "SAR_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "王酋驮队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "MIN_T1",
+    "name": "短阵交接",
+    "nation": "MIN",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "城邦盾列的训练周期缩短 12%。"
+  },
+  {
+    "id": "MIN_T2",
+    "name": "节庆征调",
+    "nation": "MIN",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "MIN_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "城邦盾列满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "SIE_T1",
+    "name": "热流观测",
+    "nation": "SIE",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "火山疏散队的训练周期缩短 12%。"
+  },
+  {
+    "id": "SIE_T2",
+    "name": "舞台快拆",
+    "nation": "SIE",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "SIE_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "火山疏散队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "BOL_T1",
+    "name": "地方辨票",
+    "nation": "BOL",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "自治民兵的训练周期缩短 12%。"
+  },
+  {
+    "id": "BOL_T2",
+    "name": "林地储粮",
+    "nation": "BOL",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "BOL_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "自治民兵满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "COL_T1",
+    "name": "边地勘测",
+    "nation": "COL",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "拓荒机动队的训练周期缩短 12%。"
+  },
+  {
+    "id": "COL_T2",
+    "name": "高负载输电",
+    "nation": "COL",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "COL_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "拓荒机动队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "KJE_T1",
+    "name": "高程换算",
+    "nation": "KJE",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "雪线接力队的训练周期缩短 12%。"
+  },
+  {
+    "id": "KJE_T2",
+    "name": "隧道通风",
+    "nation": "KJE",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "KJE_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "雪线接力队满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "SAM_T1",
+    "name": "雪痕读图",
+    "nation": "SAM",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1096,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "树痕向导的训练周期缩短 12%。"
+  },
+  {
+    "id": "SAM_T2",
+    "name": "冻夜接力",
+    "nation": "SAM",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1096,
+    "requires": [
+      "SAM_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "树痕向导满足专长条件时，专长数值提高四分之一。"
+  },
+  {
+    "id": "GAU_T1",
+    "name": "行军总表",
+    "nation": "GAU",
+    "branch": "专研",
+    "turns": 24,
+    "minYear": 1029,
+    "requires": [
+      "T01"
+    ],
+    "effect": {
+      "specialTrainBP": -1200
+    },
+    "description": "老近卫纵队的训练周期缩短 12%。"
+  },
+  {
+    "id": "GAU_T2",
+    "name": "炮车联运",
+    "nation": "GAU",
+    "branch": "专研",
+    "turns": 36,
+    "minYear": 1029,
+    "requires": [
+      "GAU_T1",
+      "T03"
+    ],
+    "effect": {
+      "specialSkillBP": 2500
+    },
+    "description": "老近卫纵队满足专长条件时，专长数值提高四分之一。"
+  }
+]

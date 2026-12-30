@@ -1,0 +1,1831 @@
+{
+  "eventId": "D09",
+  "mode": "normal",
+  "engineBuild": "v0.1.97",
+  "evidenceRefs": [
+    "samples/KZD-2.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "KZD",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "KZD",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 11,
+    "turn": 2,
+    "modernStartTurn": 2,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 2,
+      "laborContracts": 2,
+      "labourDebt": 2
+    },
+    "placeIds": [
+      "KZD04",
+      "KZD05",
+      "KZD07"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "KZD",
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 2,
+          "laborContracts": 2,
+          "labourDebt": 2
+        },
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KZD04",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KZD04",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KZD05",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KZD05",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KZD07",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KZD07",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4387,
+          "season": "秋季",
+          "temperature": 2.4439536267891526,
+          "winter": false,
+          "warning": 3,
+          "snow": 0,
+          "events": [
+            {
+              "id": "1096/1096/belt",
+              "kind": "天灾带",
+              "month": 11,
+              "segment": 5,
+              "site": "URS07",
+              "radius": 1,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "start": 5,
+              "end": 7,
+              "name": "切尔诺伯格",
+              "origin": [
+                580,
+                138
+              ],
+              "confidence": 67.59272264386527,
+              "center": [
+                580,
+                138
+              ],
+              "last": [
+                582,
+                138
+              ]
+            }
+          ],
+          "roads": []
+        },
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.migrations",
+        "value": [
+          {
+            "id": "M1",
+            "city": "KZD51",
+            "target": "KZD52",
+            "left": 4,
+            "receipt": null
+          },
+          {
+            "id": "M2",
+            "city": "KZD53",
+            "target": "KZD52",
+            "left": 2,
+            "receipt": null
+          }
+        ],
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/KZD-2.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+    "afterProbeHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+    "noMutationEvidenceRefs": [
+      "samples/KZD-2.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 2,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 2,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a2d45601aea8df458607184122c5abc0cb87551072fd1c2f91a4f6b0bfef73a5",
+      "afterProbeHash": "a2d45601aea8df458607184122c5abc0cb87551072fd1c2f91a4f6b0bfef73a5",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 2,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 2,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            },
+            {
+              "id": "M2",
+              "city": "KZD53",
+              "target": "KZD52",
+              "left": 2,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+      "afterProbeHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "afterOrders",
+      "year": 1095,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 2,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 2,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            },
+            {
+              "id": "M2",
+              "city": "KZD53",
+              "target": "KZD52",
+              "left": 2,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "5bd7c7ce172ddd3608a7e321c4cf10105daa7133e97e4547726d0f1e6b26e8a5",
+      "afterProbeHash": "5bd7c7ce172ddd3608a7e321c4cf10105daa7133e97e4547726d0f1e6b26e8a5",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 1,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 1,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            },
+            {
+              "id": "M2",
+              "city": "KZD53",
+              "target": "KZD52",
+              "left": 2,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e73fe3046341be99623fbdc4a096dcd3c1d2e85b84a139767be02259f19c31d5",
+      "afterProbeHash": "e73fe3046341be99623fbdc4a096dcd3c1d2e85b84a139767be02259f19c31d5",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 1,
+        "labourDebt": 1
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 1,
+            "labourDebt": 1
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "18fbb1ff0c72fc7c80ea977dfef7ebe491d03a9123718440cc1e0c291efd3b5b",
+      "afterProbeHash": "18fbb1ff0c72fc7c80ea977dfef7ebe491d03a9123718440cc1e0c291efd3b5b",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 2,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 2,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            },
+            {
+              "id": "M2",
+              "city": "KZD53",
+              "target": "KZD52",
+              "left": 2,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "9d38352917a1ce60bb637d9d994c4e13378e688b8414315f3cc3c2387ec2add3",
+      "afterProbeHash": "9d38352917a1ce60bb637d9d994c4e13378e688b8414315f3cc3c2387ec2add3",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "laborContracts": {
+      "actualValue": 1,
+      "scenario": 1096,
+      "nation": "KZD",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 2,
+        "laborContracts": 1,
+        "labourDebt": 2
+      },
+      "placeIds": [
+        "KZD04",
+        "KZD05",
+        "KZD07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KZD",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 2,
+            "laborContracts": 1,
+            "labourDebt": 2
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD05",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KZD07",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.migrations",
+          "value": [
+            {
+              "id": "M1",
+              "city": "KZD51",
+              "target": "KZD52",
+              "left": 4,
+              "receipt": null
+            },
+            {
+              "id": "M2",
+              "city": "KZD53",
+              "target": "KZD52",
+              "left": 2,
+              "receipt": null
+            }
+          ],
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e73fe3046341be99623fbdc4a096dcd3c1d2e85b84a139767be02259f19c31d5",
+      "afterProbeHash": "e73fe3046341be99623fbdc4a096dcd3c1d2e85b84a139767be02259f19c31d5",
+      "noMutationEvidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "D09.A",
+      "samePreStateHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+      "seed": 1,
+      "selectionReceipt": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+      "effects": [
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "autonomy",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.autonomy",
+          "before": 0,
+          "after": 3,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "autonomy": 3
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "op": "flag",
+          "key": "choice.D09",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.D09",
+          "after": "A"
+        },
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "cash",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.treasury / 100",
+          "before": 95.06,
+          "after": 93.06,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.treasury",
+              "before": 9506,
+              "after": 9306
+            },
+            {
+              "sourcePath": "civic.finance.entries.0",
+              "before": null,
+              "after": {
+                "turn": 8,
+                "city": "KZD51",
+                "amount": -200,
+                "reason": "D09.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "cash",
+          "status": "applied",
+          "appliedTurn": 14,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.treasury / 100",
+          "before": 78.11,
+          "after": 76.11,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.treasury",
+              "before": 7811,
+              "after": 7611
+            },
+            {
+              "sourcePath": "civic.finance.entries.0",
+              "before": null,
+              "after": {
+                "turn": 14,
+                "city": "KZD51",
+                "amount": -200,
+                "reason": "D09.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "delta",
+          "key": "cash",
+          "status": "applied",
+          "appliedTurn": 20,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.treasury / 100",
+          "before": 61.16,
+          "after": 59.16,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.treasury",
+              "before": 6116,
+              "after": 5916
+            },
+            {
+              "sourcePath": "civic.finance.entries.0",
+              "before": null,
+              "after": {
+                "turn": 20,
+                "city": "KZD51",
+                "amount": -200,
+                "reason": "D09.A"
+              }
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+        "afterHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "按实到安置人口补充维修班，待报到 200 人"
+        },
+        {
+          "text": "自治 +3"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "824e574496f2d9b5c910bb089b61f61b6e635230a702c675ca871d8f0509c909",
+        "reloadedHash": "824e574496f2d9b5c910bb089b61f61b6e635230a702c675ca871d8f0509c909",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 7,
+            "hash": "780fe7962e2010a0330f43763ff424a1ab4cf11238364fac3bd278cf7287cfa6",
+            "settlements": [
+              {
+                "index": 0,
+                "at": 8
+              },
+              {
+                "index": 1,
+                "at": 14
+              },
+              {
+                "index": 2,
+                "at": 20
+              }
+            ]
+          },
+          {
+            "turn": 13,
+            "hash": "ef2c5614a8723a0ffc660a614e85b854aaa7d1ccee6c717d823fb1e614351378",
+            "settlements": [
+              {
+                "index": 0,
+                "at": 8,
+                "done": 8,
+                "wait": null
+              },
+              {
+                "index": 1,
+                "at": 14
+              },
+              {
+                "index": 2,
+                "at": 20
+              }
+            ]
+          },
+          {
+            "turn": 19,
+            "hash": "d4a81dca7c4da341f13a89f77ce1be19eb399733d92a3d14d2267ef79a614d15",
+            "settlements": [
+              {
+                "index": 0,
+                "at": 8,
+                "done": 8,
+                "wait": null
+              },
+              {
+                "index": 1,
+                "at": 14,
+                "done": 14,
+                "wait": null
+              },
+              {
+                "index": 2,
+                "at": 20
+              }
+            ]
+          },
+          {
+            "turn": 20,
+            "hash": "84b91257a9948209c08110d5536f62c4693680acb79e0d5964f265842827291e",
+            "settlements": [
+              {
+                "index": 0,
+                "at": 8,
+                "done": 8,
+                "wait": null
+              },
+              {
+                "index": 1,
+                "at": 14,
+                "done": 14,
+                "wait": null
+              },
+              {
+                "index": 2,
+                "at": 20,
+                "done": 20,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "824e574496f2d9b5c910bb089b61f61b6e635230a702c675ca871d8f0509c909"
+    },
+    {
+      "choiceId": "D09.B",
+      "samePreStateHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+      "seed": 1,
+      "selectionReceipt": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "escort",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            1
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "freight.shipments.0.priority",
+              "before": 1,
+              "after": 2
+            },
+            {
+              "sourcePath": "freight.shipments.0.escort",
+              "before": null,
+              "after": "D09.B"
+            }
+          ],
+          "receipt": {
+            "key": "escort",
+            "choice": "D09.B",
+            "turn": 2,
+            "text": "护送 S1，提升通行优先级"
+          }
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "labourDebt",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.labourDebt",
+          "before": 2,
+          "after": 0,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.events.fields.labourDebt",
+              "before": 2,
+              "after": 0
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "labourDebt": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.D09",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+          "evidenceRefs": [
+            "samples/KZD-2.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.D09",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"4257141218-1487183504-173267880-1959886122\",\"KZD\",\"2-4-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+        "afterHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+        "evidenceRefs": [
+          "samples/KZD-2.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "escort",
+          "choice": "D09.B",
+          "turn": 2,
+          "text": "护送 S1，提升通行优先级"
+        },
+        {
+          "text": "按实到安置人口补充维修班，待报到 200 人"
+        },
+        {
+          "text": "劳役债 -2"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "5f8b46b6e312c181fd8ef652d6252d9bb6e8debc56b77565192cacbe0975ea6a"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "KZD",
+    "stateHash": "cf81a9a41a84b5c6d715e9798de9c453634bdd5ed1bd81089f6fa83a2180daa3",
+    "evidenceRefs": [
+      "samples/KZD-2.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "cf81a9a41a84b5c6d715e9798de9c453634bdd5ed1bd81089f6fa83a2180daa3",
+      "afterHash": "b4f2cdfd533a9cfe0021efa776bf0ef90f17a085f4ef10c08cff0518e914c27a",
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "b4f2cdfd533a9cfe0021efa776bf0ef90f17a085f4ef10c08cff0518e914c27a",
+      "afterHash": "62b2639927ccde499eca342eba8c5cb17b23ad1aa7bbf4551711c4ffd8bb858f",
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "62b2639927ccde499eca342eba8c5cb17b23ad1aa7bbf4551711c4ffd8bb858f",
+      "afterHash": "f1bff539970a845469d54eddce0dac5acd908e87ba689cf2d7cfabc1d67923d2",
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "f1bff539970a845469d54eddce0dac5acd908e87ba689cf2d7cfabc1d67923d2",
+      "afterHash": "1cbd13f31e7c8e500f9538e97b130b7b86a656dc916094a57a8623c694e9983f",
+      "evidenceRefs": [
+        "samples/KZD-2.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · events",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "actor": {
+        "type": "string",
+        "minLength": 1
+      },
+      "afterText": {
+        "type": "string"
+      },
+      "basis": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string",
+        "minLength": 1
+      },
+      "choices": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "aiWeight": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "after": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "op": {
+                    "type": "string",
+                    "enum": [
+                      "command",
+                      "delta",
+                      "flag"
+                    ]
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "after",
+                  "key",
+                  "op"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "op": {
+                          "const": "flag"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "op": {
+                          "const": "delta"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "op": {
+                          "const": "command"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "args"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "followUps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receipt": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "aiWeight",
+            "effects",
+            "followUps",
+            "id",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "expiry": {
+        "type": "string"
+      },
+      "followUps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "原创支线",
+          "设定背景改编"
+        ]
+      },
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "places": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "trigger": {
+        "type": "object",
+        "properties": {
+          "all": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "value": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "field",
+                "op",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "boostIf": {
+            "type": "object",
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "is": {
+                "type": "string"
+              },
+              "priorityPlus": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "flag",
+              "is",
+              "priorityPlus"
+            ],
+            "additionalProperties": false
+          },
+          "check": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "gte"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "field",
+              "op",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "clock": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historyOrDecision": {
+            "type": "string"
+          },
+          "month": {
+            "type": "integer"
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "once": {
+            "type": "boolean"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "afterOrders",
+              "beforeOrders",
+              "interrupt"
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "window": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 1
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "condition",
+          "once",
+          "phase",
+          "priority",
+          "rule",
+          "window"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "actor",
+      "afterText",
+      "basis",
+      "body",
+      "choices",
+      "expiry",
+      "followUps",
+      "id",
+      "kind",
+      "map",
+      "nation",
+      "places",
+      "sources",
+      "title",
+      "trigger"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

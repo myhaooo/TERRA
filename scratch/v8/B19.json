@@ -1,0 +1,1523 @@
+{
+  "eventId": "B19",
+  "mode": "fixture",
+  "engineBuild": "v0.1.95",
+  "evidenceRefs": [
+    "story-scenes.mjs#B19",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "SAR",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "SAR",
+    "phase": "afterOrders",
+    "year": 1038,
+    "month": 5,
+    "turn": 1,
+    "modernStartTurn": 1,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "successionVacant": 1,
+      "garrisons": 1,
+      "activeFormations": 4
+    },
+    "placeIds": [
+      "SAR09",
+      "MIN01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "SAR",
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "successionVacant": 1,
+          "garrisons": 1,
+          "activeFormations": 4
+        },
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.SAR09",
+        "value": null,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.SAR09",
+        "value": null,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.MIN01",
+        "value": null,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.MIN01",
+        "value": null,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4153,
+          "season": "春季",
+          "temperature": 14.003941514296457,
+          "winter": false,
+          "warning": 3,
+          "snow": 0,
+          "events": [],
+          "roads": []
+        },
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "story-scenes.mjs#B19",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+    "afterProbeHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+    "noMutationEvidenceRefs": [
+      "story-scenes.mjs#B19",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bbc130e6da4f0d8363acf369abe48465bab32596c9fc18fcc55ee31cd345f351",
+      "afterProbeHash": "bbc130e6da4f0d8363acf369abe48465bab32596c9fc18fcc55ee31cd345f351",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "beforeOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+      "afterProbeHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1037,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "1b6d1e8135848c58b58c06e75833c6d4b16910a654f113a0d591343a7f202cfd",
+      "afterProbeHash": "1b6d1e8135848c58b58c06e75833c6d4b16910a654f113a0d591343a7f202cfd",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1039,
+      "month": 1,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "1eca60f8c7aedb88c3cfac952a135461a1edbfd92a79b9cc2f0a2ce4e92b34eb",
+      "afterProbeHash": "1eca60f8c7aedb88c3cfac952a135461a1edbfd92a79b9cc2f0a2ce4e92b34eb",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 0,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 0,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "efe0ee195fadb3cd08199cbcdd2ad4526f448006dae99643493cc807b21c2fe2",
+      "afterProbeHash": "efe0ee195fadb3cd08199cbcdd2ad4526f448006dae99643493cc807b21c2fe2",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 0,
+        "garrisons": 1
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 0,
+            "garrisons": 1
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "826bdb64b49cadbf1d37b3ba533d45927edff6e96832f6758ae6ff660711ec62",
+      "afterProbeHash": "826bdb64b49cadbf1d37b3ba533d45927edff6e96832f6758ae6ff660711ec62",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "86594746abd1cd26fc7edad0a521cdf8ec7834b73cfb8c2e8c68bdb6dd18b8fb",
+      "afterProbeHash": "86594746abd1cd26fc7edad0a521cdf8ec7834b73cfb8c2e8c68bdb6dd18b8fb",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "successionVacant": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 0,
+        "garrisons": 1,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 0,
+            "garrisons": 1,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "efe0ee195fadb3cd08199cbcdd2ad4526f448006dae99643493cc807b21c2fe2",
+      "afterProbeHash": "efe0ee195fadb3cd08199cbcdd2ad4526f448006dae99643493cc807b21c2fe2",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "garrisons": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "SAR",
+      "phase": "afterOrders",
+      "year": 1038,
+      "month": 5,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "successionVacant": 1,
+        "garrisons": 0,
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "SAR09",
+        "MIN01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAR",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "successionVacant": 1,
+            "garrisons": 0,
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAR09",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.MIN01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4153,
+            "season": "春季",
+            "temperature": 14.003941514296457,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "223a0794cfedd401de72d3e0629e72f2c5acaecdf5e980e285e7bea9846487d6",
+      "afterProbeHash": "223a0794cfedd401de72d3e0629e72f2c5acaecdf5e980e285e7bea9846487d6",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "B19.A",
+      "samePreStateHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "withdraw",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            2
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.forces.groups.0.order",
+              "before": null,
+              "after": {
+                "stance": "retreat",
+                "path": [
+                  [
+                    218,
+                    388
+                  ],
+                  [
+                    217,
+                    387
+                  ],
+                  [
+                    217,
+                    386
+                  ],
+                  [
+                    216,
+                    385
+                  ],
+                  [
+                    216,
+                    384
+                  ],
+                  [
+                    215,
+                    383
+                  ],
+                  [
+                    215,
+                    382
+                  ],
+                  [
+                    214,
+                    381
+                  ],
+                  [
+                    213,
+                    381
+                  ],
+                  [
+                    213,
+                    380
+                  ],
+                  [
+                    212,
+                    379
+                  ],
+                  [
+                    212,
+                    378
+                  ],
+                  [
+                    211,
+                    377
+                  ],
+                  [
+                    211,
+                    376
+                  ],
+                  [
+                    210,
+                    375
+                  ]
+                ],
+                "waypoints": [
+                  [
+                    210,
+                    375
+                  ]
+                ],
+                "created": 1,
+                "deadline": 1,
+                "minimum": 0
+              }
+            },
+            {
+              "sourcePath": "civic.forces.groups.0.status",
+              "before": null,
+              "after": "撤退中"
+            },
+            {
+              "sourcePath": "civic.forces.groups.1.order",
+              "before": null,
+              "after": {
+                "stance": "retreat",
+                "path": [
+                  [
+                    181,
+                    360
+                  ],
+                  [
+                    180,
+                    360
+                  ],
+                  [
+                    179,
+                    360
+                  ],
+                  [
+                    178,
+                    360
+                  ],
+                  [
+                    177,
+                    361
+                  ],
+                  [
+                    177,
+                    362
+                  ],
+                  [
+                    176,
+                    362
+                  ],
+                  [
+                    175,
+                    362
+                  ],
+                  [
+                    174,
+                    362
+                  ],
+                  [
+                    173,
+                    362
+                  ],
+                  [
+                    172,
+                    362
+                  ],
+                  [
+                    171,
+                    362
+                  ],
+                  [
+                    170,
+                    362
+                  ],
+                  [
+                    169,
+                    362
+                  ],
+                  [
+                    168,
+                    362
+                  ],
+                  [
+                    167,
+                    363
+                  ],
+                  [
+                    167,
+                    364
+                  ],
+                  [
+                    166,
+                    365
+                  ]
+                ],
+                "waypoints": [
+                  [
+                    166,
+                    365
+                  ]
+                ],
+                "created": 1,
+                "deadline": 1,
+                "minimum": 0
+              }
+            },
+            {
+              "sourcePath": "civic.forces.groups.1.status",
+              "before": null,
+              "after": "撤退中"
+            }
+          ],
+          "receipt": {
+            "key": "withdraw",
+            "choice": "B19.A",
+            "turn": 1,
+            "text": "撤退命令已下达 SAR1、SAR2"
+          }
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "mandate",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "average(civic.gov.support)",
+          "before": 50,
+          "after": 53,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.support.0",
+              "before": 50,
+              "after": 53
+            },
+            {
+              "sourcePath": "civic.gov.support.1",
+              "before": 50,
+              "after": 53
+            },
+            {
+              "sourcePath": "civic.gov.support.2",
+              "before": 50,
+              "after": 53
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B19",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B19",
+          "after": "A"
+        }
+      ],
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+        "afterHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "withdraw",
+          "choice": "B19.A",
+          "turn": 1,
+          "text": "撤退命令已下达 SAR1、SAR2"
+        },
+        {
+          "text": "驻军核查 · SAR1 撤出 15 格、SAR2 撤出 18 格"
+        },
+        {
+          "text": "议会支持 +3"
+        }
+      ],
+      "watch": [
+        "B20",
+        "D03"
+      ],
+      "actualEndStateHash": "ee09a465cbcb419e79d8808ec7a8b8526749fa38c825f6f196b49d3a32c28832"
+    },
+    {
+      "choiceId": "B19.B",
+      "samePreStateHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "guardDepot",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            1
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.SAR03.guardUntil",
+              "before": null,
+              "after": 2
+            },
+            {
+              "sourcePath": "civic.forces.groups.0.lockUntil",
+              "before": null,
+              "after": 2
+            },
+            {
+              "sourcePath": "civic.forces.groups.0.status",
+              "before": null,
+              "after": "SAR03 粮仓留守 · SAR1"
+            }
+          ],
+          "receipt": {
+            "key": "guardDepot",
+            "choice": "B19.B",
+            "turn": 1,
+            "text": "SAR03 粮仓留守 · SAR1"
+          }
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "loyalty",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.loyalty",
+          "before": 5,
+          "after": 7,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "loyalty": 7
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B19",
+          "status": "applied",
+          "appliedTurn": 1,
+          "receiptId": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#B19",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B19",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "story-scenes.mjs#B19",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-B19\",\"SAR\",\"1-0-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+        "afterHash": "bbf20a42818a5848e2d771b5c86f0eab8fefb10ac2927709befc3e68917e1132",
+        "evidenceRefs": [
+          "story-scenes.mjs#B19",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "guardDepot",
+          "choice": "B19.B",
+          "turn": 1,
+          "text": "SAR03 粮仓留守 · SAR1"
+        },
+        {
+          "text": "驻军核查 · SAR03 余粮 52"
+        },
+        {
+          "text": "忠诚 +2"
+        }
+      ],
+      "watch": [
+        "B20",
+        "D03"
+      ],
+      "actualEndStateHash": "08f398e850394062c53190821f3031bebc01c1a807f77eafb882ff3b56178fdf"
+    }
+  ],
+  "fixtureSetupDescription": "Controlled B19 opening in story-scenes.mjs, then actual engine and replay",
+  "fixtureSetupEvidenceRefs": [
+    "story-scenes.mjs#B19",
+    "v8-evidence.mjs#context"
+  ]
+}

@@ -1,0 +1,1294 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "c6fb0c921128ee35ccfaf9d4144839cc312ab1e36085d334a1f44cd4ad60c7ae",
+  "game_version": "v0.1.87",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "A31/before",
+      "status": "observed",
+      "evidence": "A31.json#A31/before",
+      "eligible": false,
+      "before_hash": "0927c47a5147bc4eaabedaf75b88d3e575e2fef01a998cb6c2293121dc691c13",
+      "after_hash": "0927c47a5147bc4eaabedaf75b88d3e575e2fef01a998cb6c2293121dc691c13"
+    },
+    {
+      "case_id": "A31/inside",
+      "status": "observed",
+      "evidence": "A31.json#A31/inside",
+      "eligible": true,
+      "before_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "after_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774"
+    },
+    {
+      "case_id": "A31/rule_false",
+      "status": "observed",
+      "evidence": "A31.json#A31/rule_false",
+      "eligible": false,
+      "before_hash": "95e162243ca0a1ec6865ed40f3f5f17b339b795d4dc46cafd305d7575e4bca76",
+      "after_hash": "95e162243ca0a1ec6865ed40f3f5f17b339b795d4dc46cafd305d7575e4bca76"
+    },
+    {
+      "case_id": "A31/wrong_map",
+      "status": "observed",
+      "evidence": "A31.json#A31/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A31/wrong_phase",
+      "status": "observed",
+      "evidence": "A31.json#A31/wrong_phase",
+      "eligible": false,
+      "before_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "after_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774"
+    },
+    {
+      "case_id": "A31/already_chosen",
+      "status": "observed",
+      "evidence": "A31.json#A31/already_chosen",
+      "eligible": false,
+      "before_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4",
+      "after_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4"
+    },
+    {
+      "case_id": "A31/after",
+      "status": "observed",
+      "evidence": "A31.json#A31/after",
+      "eligible": false,
+      "before_hash": "d916da8bd392ae4b5da73cfd1a67a5658d8d0991c55800065289ccb88802df9d",
+      "after_hash": "d916da8bd392ae4b5da73cfd1a67a5658d8d0991c55800065289ccb88802df9d"
+    },
+    {
+      "case_id": "A31/A/choose",
+      "status": "observed",
+      "evidence": "A31.json#A31/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A31",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 8,
+          "op": "command",
+          "key": "setGate",
+          "args": [
+            "B7",
+            8
+          ]
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "A31/A/retry",
+      "status": "observed",
+      "evidence": "A31.json#A31/A/retry",
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "accepted": true,
+      "before_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4",
+      "after_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4",
+      "replay_receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A31/A/reject",
+      "status": "observed",
+      "evidence": "A31.json#A31/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "after_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A31/A/reload",
+      "status": "observed",
+      "evidence": "A31.json#A31/A/reload",
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "accepted": true,
+      "before_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4",
+      "after_hash": "c7316c2e4d4a7eb4fbd05d22bb459c119d0b26a0f13a2f1be3a68de57eb3f7a4",
+      "replay_receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A31/A/delay",
+      "status": "observed",
+      "evidence": "A31.json#A31/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 8,
+          "op": "command",
+          "key": "setGate",
+          "args": [
+            "B7",
+            8
+          ]
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "A31/B/choose",
+      "status": "observed",
+      "evidence": "A31.json#A31/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "split",
+          "args": [
+            "B6",
+            "B7"
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A31",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A31/B/retry",
+      "status": "observed",
+      "evidence": "A31.json#A31/B/retry",
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "accepted": true,
+      "before_hash": "e27bb3ea4ee4cabf33997decbb1ce0da60dbf8f124c030bbc492cb5df427caef",
+      "after_hash": "e27bb3ea4ee4cabf33997decbb1ce0da60dbf8f124c030bbc492cb5df427caef",
+      "replay_receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A31/B/reject",
+      "status": "observed",
+      "evidence": "A31.json#A31/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "after_hash": "0a05d0a4f827c1ef395e001d99007c14c3b77a1fdc8b50edc75eec1742f60774",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A31/B/reload",
+      "status": "observed",
+      "evidence": "A31.json#A31/B/reload",
+      "receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "accepted": true,
+      "before_hash": "e27bb3ea4ee4cabf33997decbb1ce0da60dbf8f124c030bbc492cb5df427caef",
+      "after_hash": "e27bb3ea4ee4cabf33997decbb1ce0da60dbf8f124c030bbc492cb5df427caef",
+      "replay_receipt_id": "[\"fixture-A31\",\"VIC\",\"79-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/before",
+      "status": "observed",
+      "evidence": "A32.json#A32/before",
+      "eligible": false,
+      "before_hash": "17c8c1fc002fdde5a1d29bd7da6b87cb569f9f179db4a7771c2a8e1ddb694fc5",
+      "after_hash": "17c8c1fc002fdde5a1d29bd7da6b87cb569f9f179db4a7771c2a8e1ddb694fc5"
+    },
+    {
+      "case_id": "A32/inside",
+      "status": "observed",
+      "evidence": "A32.json#A32/inside",
+      "eligible": true,
+      "before_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "after_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1"
+    },
+    {
+      "case_id": "A32/rule_false",
+      "status": "observed",
+      "evidence": "A32.json#A32/rule_false",
+      "eligible": false,
+      "before_hash": "e2b54c6a73e176ed73eb01d1ba429070e2b16e74d1d9b2b747c3421b35344685",
+      "after_hash": "e2b54c6a73e176ed73eb01d1ba429070e2b16e74d1d9b2b747c3421b35344685"
+    },
+    {
+      "case_id": "A32/wrong_map",
+      "status": "observed",
+      "evidence": "A32.json#A32/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A32/wrong_phase",
+      "status": "observed",
+      "evidence": "A32.json#A32/wrong_phase",
+      "eligible": false,
+      "before_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "after_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1"
+    },
+    {
+      "case_id": "A32/already_chosen",
+      "status": "observed",
+      "evidence": "A32.json#A32/already_chosen",
+      "eligible": false,
+      "before_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d",
+      "after_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d"
+    },
+    {
+      "case_id": "A32/after",
+      "status": "observed",
+      "evidence": "A32.json#A32/after",
+      "eligible": false,
+      "before_hash": "dd34292146446015bcc99ceeb4c0f165ec64953f6ca1a39b3f901ceefe68ad33",
+      "after_hash": "dd34292146446015bcc99ceeb4c0f165ec64953f6ca1a39b3f901ceefe68ad33"
+    },
+    {
+      "case_id": "A32/A/choose",
+      "status": "observed",
+      "evidence": "A32.json#A32/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "pauseCity",
+          "args": [
+            "G4",
+            4
+          ]
+        },
+        {
+          "effect_index": 3,
+          "op": "flag",
+          "key": "choice.A32",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 2,
+          "after": 4,
+          "op": "command",
+          "key": "repairCity",
+          "args": [
+            "G4"
+          ]
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "A32/A/retry",
+      "status": "observed",
+      "evidence": "A32.json#A32/A/retry",
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d",
+      "after_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d",
+      "replay_receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/A/reject",
+      "status": "observed",
+      "evidence": "A32.json#A32/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "after_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/A/reload",
+      "status": "observed",
+      "evidence": "A32.json#A32/A/reload",
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d",
+      "after_hash": "f98450fe8a5d85a253dc3600e19769e6503854d17477702d0bc682c3553e069d",
+      "replay_receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/A/delay",
+      "status": "observed",
+      "evidence": "A32.json#A32/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 2,
+          "after": 4,
+          "op": "command",
+          "key": "repairCity",
+          "args": [
+            "G4"
+          ]
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "A32/B/choose",
+      "status": "observed",
+      "evidence": "A32.json#A32/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "speedLimit",
+          "args": [
+            "G4",
+            1
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A32",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A32/B/retry",
+      "status": "observed",
+      "evidence": "A32.json#A32/B/retry",
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "b1c85eac134bdcd6ac7dbde38c5180c22bb342d920f3b88751eb04286e409fda",
+      "after_hash": "b1c85eac134bdcd6ac7dbde38c5180c22bb342d920f3b88751eb04286e409fda",
+      "replay_receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/B/reject",
+      "status": "observed",
+      "evidence": "A32.json#A32/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "after_hash": "123d1aa1cd4b5b05a57e7c5be2c692f3864d2c25eed6697abecc91f085d5a7d1",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A32/B/reload",
+      "status": "observed",
+      "evidence": "A32.json#A32/B/reload",
+      "receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "b1c85eac134bdcd6ac7dbde38c5180c22bb342d920f3b88751eb04286e409fda",
+      "after_hash": "b1c85eac134bdcd6ac7dbde38c5180c22bb342d920f3b88751eb04286e409fda",
+      "replay_receipt_id": "[\"fixture-A32\",\"GAU\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/before",
+      "status": "observed",
+      "evidence": "A33.json#A33/before",
+      "eligible": false,
+      "before_hash": "43075178eadc93fe5f51cfcb6287fb8ed69ddb8152d917630efceff26c1176a5",
+      "after_hash": "43075178eadc93fe5f51cfcb6287fb8ed69ddb8152d917630efceff26c1176a5"
+    },
+    {
+      "case_id": "A33/inside",
+      "status": "observed",
+      "evidence": "A33.json#A33/inside",
+      "eligible": true,
+      "before_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "after_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1"
+    },
+    {
+      "case_id": "A33/rule_false",
+      "status": "observed",
+      "evidence": "A33.json#A33/rule_false",
+      "eligible": false,
+      "before_hash": "73078f2cec5747099f9bdffa210430a39e8fe997ba51061573172b1b8b97b924",
+      "after_hash": "73078f2cec5747099f9bdffa210430a39e8fe997ba51061573172b1b8b97b924"
+    },
+    {
+      "case_id": "A33/wrong_map",
+      "status": "observed",
+      "evidence": "A33.json#A33/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A33/wrong_phase",
+      "status": "observed",
+      "evidence": "A33.json#A33/wrong_phase",
+      "eligible": false,
+      "before_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "after_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1"
+    },
+    {
+      "case_id": "A33/already_chosen",
+      "status": "observed",
+      "evidence": "A33.json#A33/already_chosen",
+      "eligible": false,
+      "before_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456",
+      "after_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456"
+    },
+    {
+      "case_id": "A33/after",
+      "status": "observed",
+      "evidence": "A33.json#A33/after",
+      "eligible": false,
+      "before_hash": "5603e7bd77bbb881fa14b739a84352ba822e8c7bdfe1c98d47eb55a5f6750bf0",
+      "after_hash": "5603e7bd77bbb881fa14b739a84352ba822e8c7bdfe1c98d47eb55a5f6750bf0"
+    },
+    {
+      "case_id": "A33/A/choose",
+      "status": "observed",
+      "evidence": "A33.json#A33/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "shelter",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "factoryStop",
+          "args": [
+            4
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A33",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A33/A/retry",
+      "status": "observed",
+      "evidence": "A33.json#A33/A/retry",
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "accepted": true,
+      "before_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456",
+      "after_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456",
+      "replay_receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/A/reject",
+      "status": "observed",
+      "evidence": "A33.json#A33/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "after_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/A/reload",
+      "status": "observed",
+      "evidence": "A33.json#A33/A/reload",
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "accepted": true,
+      "before_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456",
+      "after_hash": "d16949b2d873063203b69a215ec12c68f02ff006e88c40d2b9d6d1527ad94456",
+      "replay_receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/B/choose",
+      "status": "observed",
+      "evidence": "A33.json#A33/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "restoreWorkshop",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "evacuate",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A33",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A33/B/retry",
+      "status": "observed",
+      "evidence": "A33.json#A33/B/retry",
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "accepted": true,
+      "before_hash": "fbc445e331c738dc4a3eb3faf6dccf1a60c2437c80a6ffaf79486f47117fa11e",
+      "after_hash": "fbc445e331c738dc4a3eb3faf6dccf1a60c2437c80a6ffaf79486f47117fa11e",
+      "replay_receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/B/reject",
+      "status": "observed",
+      "evidence": "A33.json#A33/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "after_hash": "8957adb5e57763cda8ef8621e65acc5b2077e4d0af5926d90281ad757a67e3d1",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A33/B/reload",
+      "status": "observed",
+      "evidence": "A33.json#A33/B/reload",
+      "receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "accepted": true,
+      "before_hash": "fbc445e331c738dc4a3eb3faf6dccf1a60c2437c80a6ffaf79486f47117fa11e",
+      "after_hash": "fbc445e331c738dc4a3eb3faf6dccf1a60c2437c80a6ffaf79486f47117fa11e",
+      "replay_receipt_id": "[\"fixture-A33\",\"LEI\",\"86-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/before",
+      "status": "observed",
+      "evidence": "A34.json#A34/before",
+      "eligible": false,
+      "before_hash": "baf3c0385f84adab0ec7109c8653238238e72de56804c5c23cc4a6dc694f9e10",
+      "after_hash": "baf3c0385f84adab0ec7109c8653238238e72de56804c5c23cc4a6dc694f9e10"
+    },
+    {
+      "case_id": "A34/inside",
+      "status": "observed",
+      "evidence": "A34.json#A34/inside",
+      "eligible": true,
+      "before_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "after_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05"
+    },
+    {
+      "case_id": "A34/rule_false",
+      "status": "observed",
+      "evidence": "A34.json#A34/rule_false",
+      "eligible": false,
+      "before_hash": "a134f505fe2534e0e889ab19366f0fbf3f0167b3af9ff64e8958719d7cbc557a",
+      "after_hash": "a134f505fe2534e0e889ab19366f0fbf3f0167b3af9ff64e8958719d7cbc557a"
+    },
+    {
+      "case_id": "A34/wrong_map",
+      "status": "observed",
+      "evidence": "A34.json#A34/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A34/wrong_phase",
+      "status": "observed",
+      "evidence": "A34.json#A34/wrong_phase",
+      "eligible": false,
+      "before_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "after_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05"
+    },
+    {
+      "case_id": "A34/already_chosen",
+      "status": "observed",
+      "evidence": "A34.json#A34/already_chosen",
+      "eligible": false,
+      "before_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36",
+      "after_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36"
+    },
+    {
+      "case_id": "A34/after",
+      "status": "observed",
+      "evidence": "A34.json#A34/after",
+      "eligible": false,
+      "before_hash": "e269e9e3123113b7a6bb38a5e189e4d6231436de1c2132c84d3c70fff9b24b6e",
+      "after_hash": "e269e9e3123113b7a6bb38a5e189e4d6231436de1c2132c84d3c70fff9b24b6e"
+    },
+    {
+      "case_id": "A34/A/choose",
+      "status": "observed",
+      "evidence": "A34.json#A34/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "repairCity",
+          "args": [
+            "local"
+          ]
+        },
+        {
+          "effect_index": 2,
+          "after": 0,
+          "op": "command",
+          "key": "armsDelay",
+          "args": [
+            6
+          ]
+        },
+        {
+          "effect_index": 3,
+          "op": "flag",
+          "key": "choice.A34",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A34/A/retry",
+      "status": "observed",
+      "evidence": "A34.json#A34/A/retry",
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36",
+      "after_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36",
+      "replay_receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/A/reject",
+      "status": "observed",
+      "evidence": "A34.json#A34/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "after_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/A/reload",
+      "status": "observed",
+      "evidence": "A34.json#A34/A/reload",
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36",
+      "after_hash": "605362d44111c9cad23c556e534468fa269837f99f71d94c7e36aed53909ba36",
+      "replay_receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/B/choose",
+      "status": "observed",
+      "evidence": "A34.json#A34/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "gear",
+          "value": -1
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "armGuard",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 2,
+          "after": 0,
+          "op": "command",
+          "key": "dock",
+          "args": [
+            4
+          ]
+        },
+        {
+          "effect_index": 3,
+          "op": "flag",
+          "key": "choice.A34",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A34/B/retry",
+      "status": "observed",
+      "evidence": "A34.json#A34/B/retry",
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "fd031ad5d694b4c1fb356c167e6eb343666b613ae3680ae6b6e72de6c373d5ce",
+      "after_hash": "fd031ad5d694b4c1fb356c167e6eb343666b613ae3680ae6b6e72de6c373d5ce",
+      "replay_receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/B/reject",
+      "status": "observed",
+      "evidence": "A34.json#A34/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "after_hash": "7564b4db0ebdeb56d235df458005869a4f0352e84e06caab330324fab65cab05",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A34/B/reload",
+      "status": "observed",
+      "evidence": "A34.json#A34/B/reload",
+      "receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "accepted": true,
+      "before_hash": "fd031ad5d694b4c1fb356c167e6eb343666b613ae3680ae6b6e72de6c373d5ce",
+      "after_hash": "fd031ad5d694b4c1fb356c167e6eb343666b613ae3680ae6b6e72de6c373d5ce",
+      "replay_receipt_id": "[\"fixture-A34\",\"URS\",\"85-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/before",
+      "status": "observed",
+      "evidence": "A35.json#A35/before",
+      "eligible": false,
+      "before_hash": "c0634d4c0b5944d5db148360b6ebbaa314ad7a721fb8abdcd497d77cc0298795",
+      "after_hash": "c0634d4c0b5944d5db148360b6ebbaa314ad7a721fb8abdcd497d77cc0298795"
+    },
+    {
+      "case_id": "A35/inside",
+      "status": "observed",
+      "evidence": "A35.json#A35/inside",
+      "eligible": true,
+      "before_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "after_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787"
+    },
+    {
+      "case_id": "A35/rule_false",
+      "status": "observed",
+      "evidence": "A35.json#A35/rule_false",
+      "eligible": false,
+      "before_hash": "08d3aaea19eda1cdf16179bd7866ec3873fe5d0abb9a7bb667933b5b260de0e8",
+      "after_hash": "08d3aaea19eda1cdf16179bd7866ec3873fe5d0abb9a7bb667933b5b260de0e8"
+    },
+    {
+      "case_id": "A35/wrong_map",
+      "status": "observed",
+      "evidence": "A35.json#A35/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A35/wrong_phase",
+      "status": "observed",
+      "evidence": "A35.json#A35/wrong_phase",
+      "eligible": false,
+      "before_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "after_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787"
+    },
+    {
+      "case_id": "A35/already_chosen",
+      "status": "observed",
+      "evidence": "A35.json#A35/already_chosen",
+      "eligible": false,
+      "before_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816",
+      "after_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816"
+    },
+    {
+      "case_id": "A35/after",
+      "status": "observed",
+      "evidence": "A35.json#A35/after",
+      "eligible": false,
+      "before_hash": "4c23434f199050a288bbe4114f40249b177f635b8875f7bc6efcc47fa9baac28",
+      "after_hash": "4c23434f199050a288bbe4114f40249b177f635b8875f7bc6efcc47fa9baac28"
+    },
+    {
+      "case_id": "A35/A/choose",
+      "status": "observed",
+      "evidence": "A35.json#A35/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 2,
+          "after": 0,
+          "op": "delta",
+          "key": "stability",
+          "value": 10
+        },
+        {
+          "effect_index": 3,
+          "op": "flag",
+          "key": "choice.A35",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 0,
+          "after": 6,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 12,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "A35/A/retry",
+      "status": "observed",
+      "evidence": "A35.json#A35/A/retry",
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "accepted": true,
+      "before_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816",
+      "after_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816",
+      "replay_receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/A/reject",
+      "status": "observed",
+      "evidence": "A35.json#A35/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "after_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/A/reload",
+      "status": "observed",
+      "evidence": "A35.json#A35/A/reload",
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "accepted": true,
+      "before_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816",
+      "after_hash": "1da5d45d0b812db83fd6d0f8372d92e67a7fc2d04bc3b1b637e76ac547e38816",
+      "replay_receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/A/delay",
+      "status": "observed",
+      "evidence": "A35.json#A35/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 0,
+          "after": 6,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 12,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 2,
+      "applied_again": 0
+    },
+    {
+      "case_id": "A35/B/choose",
+      "status": "observed",
+      "evidence": "A35.json#A35/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "loyalty",
+          "value": 2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A35",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": []
+    },
+    {
+      "case_id": "A35/B/retry",
+      "status": "observed",
+      "evidence": "A35.json#A35/B/retry",
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "accepted": true,
+      "before_hash": "edd4a42fd131f20d4ecd17612f2a42fa1353d908641dfa5ff68c379c83acf5b8",
+      "after_hash": "edd4a42fd131f20d4ecd17612f2a42fa1353d908641dfa5ff68c379c83acf5b8",
+      "replay_receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/B/reject",
+      "status": "observed",
+      "evidence": "A35.json#A35/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "after_hash": "b147e5b83ca85fe383c3d08e4e3817da7917037847d314bbfdb8a1dfb6c53787",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A35/B/reload",
+      "status": "observed",
+      "evidence": "A35.json#A35/B/reload",
+      "receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "accepted": true,
+      "before_hash": "edd4a42fd131f20d4ecd17612f2a42fa1353d908641dfa5ff68c379c83acf5b8",
+      "after_hash": "edd4a42fd131f20d4ecd17612f2a42fa1353d908641dfa5ff68c379c83acf5b8",
+      "replay_receipt_id": "[\"fixture-A35\",\"VIC\",\"91-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/before",
+      "status": "observed",
+      "evidence": "A36.json#A36/before",
+      "eligible": false,
+      "before_hash": "7e64532969b9e27fd7cd51f4bab52c043d87f5af5bcc6deea5633f28989e74a5",
+      "after_hash": "7e64532969b9e27fd7cd51f4bab52c043d87f5af5bcc6deea5633f28989e74a5"
+    },
+    {
+      "case_id": "A36/inside",
+      "status": "observed",
+      "evidence": "A36.json#A36/inside",
+      "eligible": true,
+      "before_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "after_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3"
+    },
+    {
+      "case_id": "A36/rule_false",
+      "status": "observed",
+      "evidence": "A36.json#A36/rule_false",
+      "eligible": false,
+      "before_hash": "c8d105a78bd9d485eace9fa5af7641dae46b8fdc65e660150c1e16c5fc049325",
+      "after_hash": "c8d105a78bd9d485eace9fa5af7641dae46b8fdc65e660150c1e16c5fc049325"
+    },
+    {
+      "case_id": "A36/wrong_map",
+      "status": "observed",
+      "evidence": "A36.json#A36/wrong_map",
+      "eligible": false,
+      "before_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9",
+      "after_hash": "fcf4ec481a63a707d7ebbbb8fd43279fb9c58de2596f6931a1de8f6af522daf9"
+    },
+    {
+      "case_id": "A36/wrong_phase",
+      "status": "observed",
+      "evidence": "A36.json#A36/wrong_phase",
+      "eligible": false,
+      "before_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "after_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3"
+    },
+    {
+      "case_id": "A36/already_chosen",
+      "status": "observed",
+      "evidence": "A36.json#A36/already_chosen",
+      "eligible": false,
+      "before_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83",
+      "after_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83"
+    },
+    {
+      "case_id": "A36/after",
+      "status": "observed",
+      "evidence": "A36.json#A36/after",
+      "eligible": false,
+      "before_hash": "dbee3b2105a6cbb11459fa24320bac91b4e187e20a3abe05e6eccbcd2ef5bee6",
+      "after_hash": "dbee3b2105a6cbb11459fa24320bac91b4e187e20a3abe05e6eccbcd2ef5bee6"
+    },
+    {
+      "case_id": "A36/A/choose",
+      "status": "observed",
+      "evidence": "A36.json#A36/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "sendMessengers",
+          "args": [
+            2
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A36",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": "arrival",
+          "op": "delta",
+          "key": "intel",
+          "value": 3
+        }
+      ],
+      "observe": [
+        "C05"
+      ]
+    },
+    {
+      "case_id": "A36/A/retry",
+      "status": "observed",
+      "evidence": "A36.json#A36/A/retry",
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "accepted": true,
+      "before_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83",
+      "after_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83",
+      "replay_receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/A/reject",
+      "status": "observed",
+      "evidence": "A36.json#A36/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "after_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/A/reload",
+      "status": "observed",
+      "evidence": "A36.json#A36/A/reload",
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "accepted": true,
+      "before_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83",
+      "after_hash": "a54d3b1a88f1cfc2ff0256b54b25982cc108b5e2e6e6fcdb773e7c6eab47ab83",
+      "replay_receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/A/delay",
+      "status": "observed",
+      "evidence": "A36.json#A36/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": "arrival",
+          "op": "delta",
+          "key": "intel",
+          "value": 3
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "A36/B/choose",
+      "status": "observed",
+      "evidence": "A36.json#A36/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "savePlates",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "credit",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A36",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [
+        "C05"
+      ]
+    },
+    {
+      "case_id": "A36/B/retry",
+      "status": "observed",
+      "evidence": "A36.json#A36/B/retry",
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "accepted": true,
+      "before_hash": "b30f6b2b1266bd6cd7d750789389d1bf0c034023b39179ce0f9ec1bcc7c80c9a",
+      "after_hash": "b30f6b2b1266bd6cd7d750789389d1bf0c034023b39179ce0f9ec1bcc7c80c9a",
+      "replay_receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/B/reject",
+      "status": "observed",
+      "evidence": "A36.json#A36/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "after_hash": "06e8af1a5d52e02407f17a6f74a0d0c8b6a35ce87d2a84dbc489094fbeb5cbd3",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "A36/B/reload",
+      "status": "observed",
+      "evidence": "A36.json#A36/B/reload",
+      "receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "accepted": true,
+      "before_hash": "b30f6b2b1266bd6cd7d750789389d1bf0c034023b39179ce0f9ec1bcc7c80c9a",
+      "after_hash": "b30f6b2b1266bd6cd7d750789389d1bf0c034023b39179ce0f9ec1bcc7c80c9a",
+      "replay_receipt_id": "[\"fixture-A36\",\"GAU\",\"97-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    }
+  ]
+}

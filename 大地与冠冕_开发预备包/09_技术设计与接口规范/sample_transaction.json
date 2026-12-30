@@ -1,0 +1,56 @@
+{
+  "request": {
+    "schema": 6,
+    "map": 1029,
+    "gameId": "example",
+    "expectedRevision": 8,
+    "turn": 1,
+    "phase": "beforeOrders",
+    "actor": "GAU",
+    "kind": "Choose",
+    "idempotencyKey": "example/A01/1",
+    "body": {
+      "eventId": "A01",
+      "option": "A01.A"
+    }
+  },
+  "snapshot": {
+    "source": "G4",
+    "stock": 21,
+    "reserved": 0,
+    "onRoad": 0
+  },
+  "accepted": {
+    "revision": 9,
+    "movements": [
+      {
+        "source": "G4",
+        "target": "G4",
+        "amount": 8,
+        "state": "reserved"
+      },
+      {
+        "source": "G4",
+        "target": "G3",
+        "amount": 2,
+        "state": "reserved"
+      },
+      {
+        "source": "G4",
+        "target": "G5",
+        "amount": 2,
+        "state": "reserved"
+      }
+    ],
+    "stock": 21,
+    "reserved": 12,
+    "free": 9
+  },
+  "afterDeparture": {
+    "stock": 9,
+    "reserved": 0,
+    "onRoad": 12
+  },
+  "invariant": "stock + onRoad + receipts = 21",
+  "replayed": "same receipt and no second departure"
+}

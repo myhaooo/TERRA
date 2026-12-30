@@ -1,0 +1,186 @@
+{
+  "build": "DEMO-NOT-GAME",
+  "status": "SYNTHETIC_FIXTURE_ONLY_REAL_GAME_NOT_RUN",
+  "counts": {
+    "WARN": 16
+  },
+  "sections": {
+    "replay": {
+      "SYNTHETIC_FIXTURE_MATCH": 1
+    },
+    "ledger": {
+      "SYNTHETIC_FIXTURE_CHECKED": 1
+    },
+    "outcomes": {
+      "SYNTHETIC_FIXTURE_CHECKED": 1
+    },
+    "releaseGates": {
+      "Q01": "NOT_RUN",
+      "Q02": "NOT_RUN",
+      "Q03": "NOT_RUN",
+      "Q04": "NOT_RUN",
+      "Q05": "NOT_RUN",
+      "Q06": "NOT_RUN",
+      "Q07": "NOT_RUN",
+      "Q08": "NOT_RUN",
+      "Q09": "NOT_RUN",
+      "Q10": "NOT_RUN",
+      "Q11": "NOT_RUN",
+      "Q12": "NOT_RUN",
+      "Q13": "NOT_RUN",
+      "Q14": "NOT_RUN",
+      "Q15": "NOT_RUN",
+      "Q16": "NOT_RUN"
+    },
+    "performance": [
+      {
+        "scenario": "DEMO",
+        "mode": "SYNTHETIC_FIXTURE",
+        "isolation": "ISOLATED",
+        "n": 3,
+        "p50": 8,
+        "p95": 12,
+        "max": 12
+      }
+    ],
+    "progress": {
+      "declaredCompleted": 0,
+      "declaredOriginalTotal": 137,
+      "digestVerifiedReportedCardPasses": 0,
+      "missingReportedEvidence": [],
+      "checkpoint": null,
+      "note": "Digest verification of reports is not independent verification of completed cards. Candidate extensions never counted."
+    }
+  },
+  "findings": [
+    {
+      "risk": "GATE-Q01",
+      "severity": "WARN",
+      "message": "same-seed continuous/reload state replay",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q02",
+      "severity": "WARN",
+      "message": "ledger conservation + receipt idempotence",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q03",
+      "severity": "WARN",
+      "message": "A24 debit/reward/transport debt settlement",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q04",
+      "severity": "WARN",
+      "message": "delayed commitment actual effect, no duplicate outcome",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q05",
+      "severity": "WARN",
+      "message": "low-resource/invalid authority/duplicate rollback",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q06",
+      "severity": "WARN",
+      "message": "original and new event natural-play reachability",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q07",
+      "severity": "WARN",
+      "message": "both maps and cross-era identity continuity",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q08",
+      "severity": "WARN",
+      "message": "old-save compatibility and round-trip replay",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q09",
+      "severity": "WARN",
+      "message": "single-faction authorization, other-faction AI",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q10",
+      "severity": "WARN",
+      "message": "migration and transport actual route safety",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q11",
+      "severity": "WARN",
+      "message": "100/300/500-turn long-run and economic balance",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q12",
+      "severity": "WARN",
+      "message": "isolated month-end performance budget",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q13",
+      "severity": "WARN",
+      "message": "actual iPad interaction (physical device)",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q14",
+      "severity": "WARN",
+      "message": "source/progress/test/save delivery and restore",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q15",
+      "severity": "WARN",
+      "message": "visual identity/era, asset rights, missing-image fallback",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "risk": "GATE-Q16",
+      "severity": "WARN",
+      "message": "cross-system causal outcome and quarterly settlement",
+      "detail": {
+        "status": "NOT_RUN"
+      }
+    }
+  ],
+  "limitations": "Only checks supplied export consistency, evidence hashes and reported coverage; cannot authenticate gameplay provenance or prove export complete. Actual source and real iPad not run by Dot."
+}

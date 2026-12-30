@@ -1,0 +1,274 @@
+{
+  "polity": {
+    "id": "KJE",
+    "name": "谢拉格",
+    "factions": "三族、蔓珠院、喀兰贸易",
+    "system": "高海拔使接力站很重要。工程许可需要地方政治而非纯粹投资。",
+    "objective": "三方均保有份额时完成通道试运",
+    "era": [
+      1096
+    ],
+    "source": "G-KJE",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "KJE",
+    "weights": {
+      "military": 18,
+      "economy": 39,
+      "diplomacy": 43
+    },
+    "goal": "三方均保有份额时完成通道试运",
+    "priority": "雪线接力队",
+    "technology": [
+      "KJE_T1",
+      "KJE_T2"
+    ],
+    "preferredBranch": "KJE_F3",
+    "riskCeiling": 0.42,
+    "supplyReserve": 8
+  },
+  "nationalFocus": [
+    {
+      "id": "KJE_F1",
+      "nation": "KJE",
+      "name": "三族商议",
+      "description": "确认谈判席位。高海拔使接力站很重要。工程许可需要地方政治而非纯粹投资。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "KJE_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KJE_F2",
+      "nation": "KJE",
+      "name": "商路快建",
+      "description": "引入外部垫款压缩工期，冬季试车的损失要共同承担。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "KJE_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "KJE_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "KJE_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KJE_F3",
+      "nation": "KJE",
+      "name": "保守试运",
+      "description": "各家分季表决，先让一列空车通过全程。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "KJE_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "KJE_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "KJE_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KJE_F4",
+      "nation": "KJE",
+      "name": "外部融资",
+      "description": "雪线接力队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，山路合资署登记钢铁 +5。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "KJE_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "KJE_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "steel": 5
+      }
+    },
+    {
+      "id": "KJE_F5",
+      "nation": "KJE",
+      "name": "节令投票",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，山路合资署登记信誉 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "KJE_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "KJE_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "goodwill": 3
+      }
+    },
+    {
+      "id": "KJE_F6",
+      "nation": "KJE",
+      "name": "共同持股",
+      "description": "把前一阶段的承诺兑现。三方均保有份额时完成通道试运。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "KJE_F4",
+        "KJE_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "railCapacity": 3,
+        "stability": 4
+      },
+      "setsFlag": "KJE_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "KJE_T1",
+      "name": "高程换算",
+      "nation": "KJE",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "雪线接力队的训练周期缩短 12%。"
+    },
+    {
+      "id": "KJE_T2",
+      "name": "隧道通风",
+      "nation": "KJE",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "KJE_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "雪线接力队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_KJE",
+    "name": "雪线接力队",
+    "nation": "KJE",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 5,
+    "resist": 0,
+    "hp": 65,
+    "train": 6,
+    "labor": 110,
+    "cost": 6,
+    "equipment": "EQ_TRUCK",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "TRUCK",
+    "ability": {
+      "condition": "mountain",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "KJE",
+      "name": "谢拉格",
+      "seat": "KJE01",
+      "cityCount": 5,
+      "population": 272000,
+      "workers": 114240,
+      "workforce": {
+        "farm": 18764,
+        "extract": 21469,
+        "factory": 21756,
+        "build": 10700,
+        "trade": 12145,
+        "military": 8415,
+        "free": 20991
+      },
+      "treasury": 140,
+      "pp": 61,
+      "stability": 59,
+      "researchSlots": 2,
+      "buildings": {
+        "CIV": 7,
+        "MIL": 2,
+        "MILL": 1,
+        "REFINE": 4,
+        "YARD": 0,
+        "DEPOT": 5,
+        "CLINIC": 2,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 112,
+        "timber": 68,
+        "iron": 68,
+        "steel": 38,
+        "ore": 68,
+        "energy": 78,
+        "supply": 98,
+        "gear": 38,
+        "med": 20
+      },
+      "maxCivilIP": 28,
+      "maxMilitaryIP": 6,
+      "taxBase": 19.68,
+      "strengthIndex": 35.7,
+      "specialty": [
+        "ore",
+        "timber"
+      ],
+      "startingUnit": "SPEC_KJE",
+      "focus": "KJE_F1"
+    }
+  ]
+}

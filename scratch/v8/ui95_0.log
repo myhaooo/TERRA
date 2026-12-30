@@ -1,0 +1,18 @@
+
+> earth-and-crown@0.1.93 build
+> tsc --noEmit && vite build && node offline.mjs
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 125 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    15.58 kB │ gzip:   5.78 kB
+dist/assets/index-CFeDbHtn.css     19.94 kB │ gzip:   5.62 kB
+dist/assets/index-CMLaCEHz.js   6,316.93 kB │ gzip: 874.09 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.73s

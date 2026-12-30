@@ -1,0 +1,552 @@
+{
+  "actor": "URS",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "URS_F1",
+      "receipt": "[\"path-URS-2\",\"URS\",\"1-0-National\"]",
+      "received": {
+        "id": "URS_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "URS_F2",
+      "receipt": "[\"path-URS-2\",\"URS\",\"13-13-National\"]",
+      "received": {
+        "id": "URS_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "URS_F4",
+      "receipt": "[\"path-URS-2\",\"URS\",\"37-38-National\"]",
+      "received": {
+        "id": "URS_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "heat",
+            "n": 2,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "URS_F6",
+      "receipt": "[\"path-URS-2\",\"URS\",\"67-69-National\"]",
+      "received": {
+        "id": "URS_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "winterCostBP": -1400,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "URS_F1",
+      "receipt": "[\"path-URS-3\",\"URS\",\"1-0-National\"]",
+      "received": {
+        "id": "URS_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "URS_F3",
+      "receipt": "[\"path-URS-3\",\"URS\",\"13-13-National\"]",
+      "received": {
+        "id": "URS_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "URS_F5",
+      "receipt": "[\"path-URS-3\",\"URS\",\"37-38-National\"]",
+      "received": {
+        "id": "URS_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "repair",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "URS_F6",
+      "receipt": "[\"path-URS-3\",\"URS\",\"67-69-National\"]",
+      "received": {
+        "id": "URS_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "winterCostBP": -1400,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T099/URS_F1/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F1/complete",
+      "completed": true,
+      "focus_id": "URS_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "URS_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F2/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/complete",
+      "completed": true,
+      "focus_id": "URS_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "URS_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-2\",\"URS\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F1",
+      "before_hash": "4aae62f09e75a559fdde0070f65385f1ff86ac332137e7a625d7c724e4e40f27",
+      "after_hash": "4aae62f09e75a559fdde0070f65385f1ff86ac332137e7a625d7c724e4e40f27"
+    },
+    {
+      "case_id": "T099/URS_F2/exclusive/URS_F3",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/exclusive/URS_F3",
+      "eligible": false,
+      "reason": "互斥 URS_F2",
+      "before_hash": "619dd548ed888bd15d3c34c4bed0ce0c3a133700dd5f70adfabe5cf41c0d4f88",
+      "after_hash": "619dd548ed888bd15d3c34c4bed0ce0c3a133700dd5f70adfabe5cf41c0d4f88"
+    },
+    {
+      "case_id": "T099/URS_F3/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/complete",
+      "completed": true,
+      "focus_id": "URS_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "URS_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F1",
+      "before_hash": "0ed18b8fe3f64d4653b92281daef91bd84d0f573651f0f8e81a695237f1a5ad0",
+      "after_hash": "0ed18b8fe3f64d4653b92281daef91bd84d0f573651f0f8e81a695237f1a5ad0"
+    },
+    {
+      "case_id": "T099/URS_F3/exclusive/URS_F2",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/exclusive/URS_F2",
+      "eligible": false,
+      "reason": "互斥 URS_F3",
+      "before_hash": "6c3e4ea8900fb1362481bb75242cf16063546759b9f422bbe6c2811026dc0660",
+      "after_hash": "6c3e4ea8900fb1362481bb75242cf16063546759b9f422bbe6c2811026dc0660"
+    },
+    {
+      "case_id": "T099/URS_F4/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F4/complete",
+      "completed": true,
+      "focus_id": "URS_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "URS_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "heat": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-URS-2\",\"URS\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "heat",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T099/URS_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F2",
+      "before_hash": "d40d46daa80f738614850d675ffb64e2ed6f7127182a7398d09bdb9b422bb186",
+      "after_hash": "d40d46daa80f738614850d675ffb64e2ed6f7127182a7398d09bdb9b422bb186"
+    },
+    {
+      "case_id": "T099/URS_F5/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F5/complete",
+      "completed": true,
+      "focus_id": "URS_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "URS_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "repair": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "repair",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T099/URS_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F3",
+      "before_hash": "c43dff17a239951e11d65a3b87491d4dc6e83ceca93fda2b79fcd449f1d4ef4c",
+      "after_hash": "c43dff17a239951e11d65a3b87491d4dc6e83ceca93fda2b79fcd449f1d4ef4c"
+    },
+    {
+      "case_id": "T099/URS_F6/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F6/complete",
+      "completed": true,
+      "focus_id": "URS_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "URS_F6.done",
+      "effects": {
+        "winterCostBP": -1400,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 URS_F4 或 URS_F5",
+      "before_hash": "b2533ceaede82f28f5331bafe9323f0763449ffa2b2c7c668f2e20d9be5528ab",
+      "after_hash": "b2533ceaede82f28f5331bafe9323f0763449ffa2b2c7c668f2e20d9be5528ab"
+    },
+    {
+      "case_id": "T099/URS_T1/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T1/complete",
+      "completed": true,
+      "tech_id": "URS_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "URS_T1"
+    },
+    {
+      "case_id": "T099/URS_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "bcd7fcc0759af07f4ce652c2c1d6584c29c6ef756ed0be10b6c196982e5dc79d",
+      "after_hash": "bcd7fcc0759af07f4ce652c2c1d6584c29c6ef756ed0be10b6c196982e5dc79d"
+    },
+    {
+      "case_id": "T099/URS_T2/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T2/complete",
+      "completed": true,
+      "tech_id": "URS_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "URS_T2"
+    },
+    {
+      "case_id": "T099/URS_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 URS_T1、T03",
+      "before_hash": "4680e8875f2d7913a189e694f7ca9dff39f6f4c3d22d8eccc1e14654814ed8b7",
+      "after_hash": "4680e8875f2d7913a189e694f7ca9dff39f6f4c3d22d8eccc1e14654814ed8b7"
+    },
+    {
+      "case_id": "T099/ability/active",
+      "status": "observed",
+      "evidence": "T099-national.json#ability/active",
+      "active": true,
+      "stat": "ap",
+      "observed_bonus": 2,
+      "context": {
+        "terrain": "i"
+      },
+      "condition": "snow"
+    },
+    {
+      "case_id": "T099/ability/inactive",
+      "status": "observed",
+      "evidence": "T099-national.json#ability/inactive",
+      "active": false,
+      "stat": "ap",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "snow"
+    },
+    {
+      "case_id": "T099/start/1096",
+      "status": "observed",
+      "evidence": "T099-national.json#start/1096",
+      "seat": "URS01",
+      "station": "URS01",
+      "starting_unit": "SPEC_URS",
+      "focus": "URS_F1",
+      "objective_visible": true,
+      "goal": "圣骏堡的动力与工业省之间保留两条补给链",
+      "roster_ids": [
+        "URS_O5",
+        "URS_O6"
+      ],
+      "roles": [
+        {
+          "id": "URS_O5",
+          "period": 1096,
+          "role": "指挥兼运输",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O6",
+          "period": 1096,
+          "role": "医务",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "b99ef83eb8132a309bbe37e7198a4f74a209ee58ba9de94e4082ac73b9e2c2b5"
+    },
+    {
+      "case_id": "T099/start/1029",
+      "status": "observed",
+      "evidence": "T099-national.json#start/1029",
+      "seat": "U1",
+      "station": "U2",
+      "starting_unit": "SPEC_URS",
+      "focus": "URS_F1",
+      "objective_visible": true,
+      "goal": "换防完成或军需合同履约两次",
+      "roster_ids": [
+        "URS_O1",
+        "URS_O2",
+        "URS_O3",
+        "URS_O4"
+      ],
+      "roles": [
+        {
+          "id": "URS_O1",
+          "period": 1029,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O2",
+          "period": 1029,
+          "role": "后勤",
+          "unlock": "URS_F1",
+          "available": false
+        },
+        {
+          "id": "URS_O3",
+          "period": 1029,
+          "role": "工务",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O4",
+          "period": 1029,
+          "role": "侦察",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "3eff08803c386ac5d5df11d6b53c1889cb82028d561b39fdddbd0f5c8f26c676"
+    },
+    {
+      "case_id": "T099/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T099-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-URS-0\",\"URS\",\"1-0-National\"]",
+      "route": {
+        "city": "URS01",
+        "target": "DURS06",
+        "roads": [
+          "XR0599",
+          "XR0378",
+          "XR0395",
+          "XR0628",
+          "XR0867"
+        ],
+        "distance": 94
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-URS-0\",\"URS\",\"17-17-National\"]",
+        "turn": 17,
+        "quantity": 1,
+        "receiver": "DURS06"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "064c645f5e2ffa91d1d9363f7abb84e1fce4615fead915090b2f0d9221f7917f"
+    },
+    {
+      "case_id": "T099/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T099-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-URS-1\",\"URS\",\"1-0-National\"]",
+      "route": {
+        "city": "URS01",
+        "target": "DURS06",
+        "roads": [
+          "XR0599",
+          "XR0378",
+          "XR0395",
+          "XR0628",
+          "XR0867"
+        ],
+        "distance": 94
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "e2ab647c1b03c9fd430b05047a26b0d9b18169d870c628b09f2ebcb06067441b"
+    }
+  ]
+}

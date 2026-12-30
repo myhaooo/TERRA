@@ -1,0 +1,5508 @@
+{
+  "version": "D82.countryProfiles.v1",
+  "status": "design_data_not_integrated",
+  "sourceZipSha256": "d137fa0a7c2bc3252640ee858215a5ba645445db48163853b1d4e2c119297c69",
+  "sourceCoverage": "原V7 19政区、各自政策/国策/AI/事件与开局数据；此前已交付原著研究Lxx；没有访问最新T056实际源代码，不是实装检验，也不重复121人物名单。",
+  "counts": {
+    "countries": 19,
+    "countryEraHooks": 22,
+    "actualEventHooks": 21,
+    "manualFixtureHooks": 1,
+    "axes": 57,
+    "proposalChoices": 114,
+    "existingFocusNodesRead": 114,
+    "sharedEffectTemplateFocusPositions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "sourceNotes": {
+    "originalV7": "国家及行动主体.md、sources.json、polities.json、by_country/*.json；链接为既有资料索引，未重新独立网页核验。",
+    "loreIds": "此前《泰拉原著考据_第一轮全量索引与设计依据.txt》中 L01–L30。行政层级和路径标签为拟议设计，不自动属于正典。",
+    "factualBoundary": "名称和初始属性来自原V7，不代表最新Codex实际状态。所有建议参数和冲突均为原创可配置草案。"
+  },
+  "sharedChoiceContract": {
+    "referenceUse": "复用现行法律或文化程序为映射线索，不代表取代现有制度或叠加其数值。两方案同一ID时可由既有条件/国策分支决定，无法区分则先仅选一方案。",
+    "scope": "authorized_jurisdiction_or_funded_activity_only",
+    "expectedOracle": [
+      "未授权/无资金/前置失败：状态、账本、授权范围不变",
+      "资格满足并实际服务/履约：收益与成本同步真实入账并可追溯",
+      "保存加载/重复提交：不得重复获得政策收益或重复扣款",
+      "许可失效/活动结束/未支付维持成本：临时收益停止；合法已完成成果不倒扣"
+    ],
+    "effectBindings": "UNBOUND: 只有核对现有实装effect registry及合法scope后才能映射；未实现指标仍标BLOCKED，不可把文字当有效果。"
+  },
+  "controlRules": [
+    "只在既有对应国家扩展任务或系统已接通时读取此国数据；当前T056不新增任务，不改F1–F6或旧事件/存档ID。",
+    "按固定seed对比同一国家的A/B分支，保持其余条件一致；三维每轴最多选择一项候选，既有法律互斥、持有期、政治点、文化经费、AI和国家玩家权限规则优先。",
+    "这些方案不是六个独立新国策，不强制扩大任务清单；优先替换模板化效果为与国家特色系统相匹配的既有实现或复用配置。未存在对应实装接口则BLOCKED并记原卡号。",
+    "BP=万分比，500即+5%；POINT=指标点，CASH=V7资金建议单位。所有值为试调建议、不能当作当前注册效果字段；点数要先识别流量或存量，文化信任变化只在真实一次性/周期事务，不能每回合无限叠加。",
+    "加成仅作用于所有权/权限/位置/活动已确认的实际实例或合法资金流；同指标既有国策、部长、文化等总效果必须统一体系计算，避免累加与乘数混杂；建议可额外限制相对裸基数±15%，若既有平衡规则已有上限则遵循现行，不全局改动旧版。",
+    "如某候选参照民品优先P09但目标是民用重工业/维修/基础设施，不计军事产能；两候选同参照ID并不代表要新增互斥槽。",
+    "历史1029优先复用已存在国策和事件，现代行政/文化候选默认不反填1029。对历史机制做实际证据核实后才可按era显式开关启用。",
+    "AI、玩家共用条件与扣款逻辑；AI不能操作未获授权城市。决策UI展示收益、代价、期限、停止原因和对应实际变化。",
+    "零业务/零供应不能制造收益：运输到货后入账、能源真实消耗、工人/人口不复制、税和合同只记一次；未验证效果不伪造通过。"
+  ],
+  "countries": [
+    {
+      "countryId": "URS",
+      "name": "乌萨斯",
+      "eras": [
+        1029,
+        1096
+      ],
+      "sourceId": "G-URS",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "乌萨斯地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/乌萨斯",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L23",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "皇帝、集团军与工业省",
+        "system": "北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+        "objective": "圣骏堡的动力与工业省之间保留两条补给链",
+        "adminRoleModelProposal": [
+          "中央",
+          "行省/工业省",
+          "城市及取暖站"
+        ],
+        "mainConflict": "中央集中冬季供给或省级民生自治",
+        "startData": [
+          {
+            "map": 1029,
+            "seat": "U1",
+            "specialty": [
+              "iron",
+              "ore"
+            ],
+            "cityCount": 60,
+            "researchSlots": 4
+          },
+          {
+            "map": 1096,
+            "seat": "URS01",
+            "specialty": [
+              "iron",
+              "ore"
+            ],
+            "cityCount": 40,
+            "researchSlots": 5
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "URS_F1",
+            "name": "边军点验",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "URS_F2",
+            "name": "北境常备令",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "URS_F3",
+            "name": "矿区轮值会",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "URS_F4",
+            "name": "东线留营",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "heat": 2
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "URS_F5",
+            "name": "省仓共保",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "repair": 3
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "URS_F6",
+            "name": "边防总巡阅",
+            "effects": {
+              "winterCostBP": -1400,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1029
+          }
+        ],
+        "existingPreferredBranch": "URS_F2"
+      },
+      "eraConstraint": "1029与1096统治制度、领土和人物不同；现代矿工议事不得无条件回填1029。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "A34",
+          "title": "一炉两用",
+          "map": 1029,
+          "originalWindow": [
+            65,
+            120
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        },
+        {
+          "id": "NURS06",
+          "title": "布列斯克的白名单",
+          "map": 1096,
+          "originalWindow": [
+            50,
+            110
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_URS_GA",
+              "label": "中央冬运配额",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "省城和冬运站至少有一条合法可达货运链；资金、能源足额",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际领取取暖配额的城市冬季能源支出率",
+                  "delta": -500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "省级稳定",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "缺供暖时实际折减，不把调度授权等同所有权",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_URS_GB",
+              "label": "省仓自治",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方财政承诺已登记且中央账本允许留成",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地居民服务支出效率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "地方消费、税负必须分账；中央资金不足触发复议",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_URS_IA",
+              "label": "北境产业保全",
+              "policyReferenceId": "P12",
+              "policyReferenceName": "矿业特许",
+              "eligibilityText": "矿点可开采且有有效运单，已预留诊所能源",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际输送到厂矿材有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当地污染压力",
+                  "delta": 2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "无运力不加全国库存；开采污染按实际量算",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_URS_IB",
+              "label": "民品和冬装工坊",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "工人、原料和电力已实际分配且保留取暖",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民用加工有效产出率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月固定财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "没有生产不触发奖励，不能消去已存在重工业投入",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_URS_CA",
+              "label": "地方工业代表席",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "工人代表席已成立；经费支付",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央政治点月净流量",
+                  "delta": -1,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "政策未支付则无信任增益",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_URS_CB",
+              "label": "双语技校及救济",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "技校经费、教师和工人名册有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地工人培训完成速率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "培训需耗时，不能瞬间增加劳动人口",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "KAZ",
+      "name": "卡西米尔",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-KAZ",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "卡西米尔地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/卡西米尔",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L04",
+        "L18",
+        "L27"
+      ],
+      "baselineGameDesign": {
+        "factions": "征战骑士、监正会、商业联合会",
+        "system": "骑士的出征期与竞技合同相撞。赛事承办收入能换取运输，但失约影响下季。",
+        "objective": "在不挤空边防的情况下保住两份撤离合同",
+        "adminRoleModelProposal": [
+          "监正会",
+          "骑士领与商会",
+          "移动核心城/参与城体"
+        ],
+        "mainConflict": "赛事合同收入、居民权益与城市组合物流",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "KAZ01",
+            "specialty": [
+              "food",
+              "iron"
+            ],
+            "cityCount": 16,
+            "researchSlots": 4
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "KAZ_F1",
+            "name": "重查授衔册",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KAZ_F2",
+            "name": "远征轮班",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KAZ_F3",
+            "name": "赞助上限",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KAZ_F4",
+            "name": "边地护旗",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "reserve": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KAZ_F5",
+            "name": "巡回义赛",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "credit": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KAZ_F6",
+            "name": "骑士领公议",
+            "effects": {
+              "mobilizeBP": 1250,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "KAZ_F2"
+      },
+      "eraConstraint": "1096采用年代正确的骑士领和赛事组织；不强制后续赛事日期。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KAZ_GA",
+              "label": "监正会公共合约",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "官方审查有效、许可及资金可追溯",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "履约处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当地自治信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "商会合约不得覆盖公权",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KAZ_GB",
+              "label": "商会/地方共同账册",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "商会及居民双方签署、履约检查启用",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法合约收入实收率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得用赞助虚增现金，只有交付才能入账",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KAZ_IA",
+              "label": "赛事枢纽交通",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "赛事实际举办，参与城合法接驳且仍有备用运输空间",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "赛事服务有效产出率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "民生运输可用运力",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "组合城只记一次收入与人口，不动用不存在的运力",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KAZ_IB",
+              "label": "多城分散工坊",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "市场有订单、分城有效供能且居民接驳完成",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民品加工有效产出率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "赛事合同净收益率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "分散加工降风险而非无条件全面领先",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KAZ_CA",
+              "label": "骑士领公共医疗",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "诊所有床位和医疗物资，实际接纳感染者",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不把不同身份混同：居民、骑士与感染状态分别统计",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KAZ_CB",
+              "label": "商照互认和竞技信誉",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "合同依法经营且本期无未解决违约",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际合约货物通关效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "政策月支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "发生违约先结算信用、暂停收益；没有货物不能加现金",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "VIC",
+      "name": "维多利亚",
+      "eras": [
+        1029,
+        1096
+      ],
+      "sourceId": "G-VIC",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "维多利亚地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/维多利亚",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L17",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "公爵、议会、工业郡",
+        "system": "伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+        "objective": "争取三个郡的税收与共同调度许可",
+        "adminRoleModelProposal": [
+          "王权或其合法继承/中央",
+          "公爵封邑与行政郡并行",
+          "城市"
+        ],
+        "mainConflict": "中央法理、地方封邑、郡税和工业资产实控分离",
+        "startData": [
+          {
+            "map": 1029,
+            "seat": "V1",
+            "specialty": [
+              "iron",
+              "timber"
+            ],
+            "cityCount": 60,
+            "researchSlots": 4
+          },
+          {
+            "map": 1096,
+            "seat": "VIC01",
+            "specialty": [
+              "iron",
+              "timber"
+            ],
+            "cityCount": 38,
+            "researchSlots": 5
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "VIC_F1",
+            "name": "议会复会",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "VIC_F2",
+            "name": "公爵造舰令",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "VIC_F3",
+            "name": "郡县预算权",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "VIC_F4",
+            "name": "舰队护航",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "repair": 4
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "VIC_F5",
+            "name": "工人代表席",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "mandate": 3
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "VIC_F6",
+            "name": "共同防务案",
+            "effects": {
+              "repairBP": 1250,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1029
+          }
+        ],
+        "existingPreferredBranch": "VIC_F2"
+      },
+      "eraConstraint": "1029与1096的王权状态不同；公爵、伦蒂尼姆政府及阵营正统不得预设为同一。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "A06",
+          "title": "议会里的运费单",
+          "map": 1029,
+          "originalWindow": [
+            31,
+            66
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        },
+        {
+          "id": "NVIC05",
+          "title": "伦蒂尼姆的空座",
+          "map": 1096,
+          "originalWindow": [
+            42,
+            102
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_VIC_GA",
+              "label": "中央共同预算",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "地方拨款与调度许可均已确认，账本无重复税",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "已同意行政郡中央实收税率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "未同意郡的地方信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不接管尚未签署郡县税权；援助和外交共用扣款",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_VIC_GB",
+              "label": "郡县预算议会",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方代表有效、留成税制可用",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "依法维修项目资金使用效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "合法所有权与占领者独立",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_VIC_IA",
+              "label": "重工业共同采购",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "已设有工坊、订单、订金、原料与合法供能",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "依法履约重工业有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "民品可用产能",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "民品缺乏时明确展示机会成本；不是新增军事生产机制",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_VIC_IB",
+              "label": "民生工厂与铁路维修",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "维修有真实资源和工人数额，市场有实际订单",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "基础设施实际维修效率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得无材料恢复设施，禁止与原F3重复叠加",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_VIC_CA",
+              "label": "工业郡公共听证",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "议会及地方合法组织都可参与",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "政策月支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "地方政治认同和国家稳定不是同一数值",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_VIC_CB",
+              "label": "职业工坊教育",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "学校、材料及师资存在且开课",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "本地培训有效完成率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "完成后才分配工人；旧档恢复后不可重复完成",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "LEI",
+      "name": "莱塔尼亚",
+      "eras": [
+        1029,
+        1096
+      ],
+      "sourceId": "G-LEI",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "莱塔尼亚地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/莱塔尼亚",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L21",
+        "L24",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "选帝侯、法术高塔与中央",
+        "system": "调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+        "objective": "保住一组冗余塔路和三处可征税治所",
+        "adminRoleModelProposal": [
+          "中央",
+          "选帝侯领与贵族塔区",
+          "城市/公共设施"
+        ],
+        "mainConflict": "中央塔网调度与地方自治资源分配",
+        "startData": [
+          {
+            "map": 1029,
+            "seat": "L1",
+            "specialty": [
+              "ore",
+              "timber"
+            ],
+            "cityCount": 60,
+            "researchSlots": 3
+          },
+          {
+            "map": 1096,
+            "seat": "LEI01",
+            "specialty": [
+              "ore",
+              "timber"
+            ],
+            "cityCount": 30,
+            "researchSlots": 4
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "LEI_F1",
+            "name": "校订总谱",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "LEI_F2",
+            "name": "宫廷共鸣",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "LEI_F3",
+            "name": "选帝侯自治",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "LEI_F4",
+            "name": "集中调谐",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "energy": 6
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "LEI_F5",
+            "name": "地区合奏",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "forecast": 1
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "LEI_F6",
+            "name": "金律听证会",
+            "effects": {
+              "towerPowerBP": 1250,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1029
+          }
+        ],
+        "existingPreferredBranch": "LEI_F3"
+      },
+      "eraConstraint": "1029巫王时代与现代双子等政治状态不能混用；人物另遵121候选表。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "A19",
+          "title": "中继塔的静音期",
+          "map": 1029,
+          "originalWindow": [
+            20,
+            45
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        },
+        {
+          "id": null,
+          "title": "1096手动验收夹具（非新增事件）",
+          "map": 1096,
+          "originalWindow": null,
+          "use": "原V7 LEI国别事件中1096仅B07历史1077年; NLEI01–10实际map=1029，不把它们误用到1096。以LEI现行国策和塔网的合法测试夹具验收，若后续真实事件已有新增则采用实际ID。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LEI_GA",
+              "label": "中央公共塔网调度",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "授权、真实供能与运行中的塔节点存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实接入城市调度有效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "未同意塔区地方信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "缺供能时不能通过加成制造电量",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_LEI_GB",
+              "label": "选帝侯区域协约",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "有地方授权、实际存在合作塔区",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "本地供能维护效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得把地方族自治直接换成国家所有权",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LEI_IA",
+              "label": "高塔维修供应",
+              "policyReferenceId": "P12",
+              "policyReferenceName": "矿业特许",
+              "eligibilityText": "维护材料、工作人员与维修安排有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实塔网维护完成率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "失塔、供能断链、迁城时暂停；不免费修复",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_LEI_IB",
+              "label": "地区工艺与轻工业",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "供电满足民用订单，地方工坊有人力",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民用工坊有效产出率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "塔网备用维保额度",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "单一能源账本，不可重复占用电力",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LEI_CA",
+              "label": "公共音乐与文化教育",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "学校或文化活动实付经费且具备参与者",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不把音乐信任转换成源石或任意法术数值",
+              "availability": "modern_1096_only_pending_history_check"
+            },
+            {
+              "proposalId": "D82_LEI_CB",
+              "label": "领地听证协调",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "地方议事体与中央实际签署协议",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "跨区契约履约效率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央月政治点净流量",
+                  "delta": -1,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "履约只在有效协议及双方参与下变化",
+              "availability": "modern_1096_only_pending_history_check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "YEN",
+      "name": "炎",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-YEN",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "炎地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/炎",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L01",
+        "L06",
+        "L07",
+        "L23",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "中央、地方总督与天灾应对机构",
+        "system": "龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+        "objective": "让两批灾民完成安置，保持两条边贸线",
+        "adminRoleModelProposal": [
+          "中央",
+          "各地地方官署与地方权力",
+          "独立权限城市/移动及固定地块"
+        ],
+        "mainConflict": "中央统筹天灾、地方自治和农业/商贸",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "YEN01",
+            "specialty": [
+              "food",
+              "ore"
+            ],
+            "cityCount": 43,
+            "researchSlots": 5
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "YEN_F1",
+            "name": "百灶会审",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "YEN_F2",
+            "name": "边镇都督令",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "YEN_F3",
+            "name": "地方便宜权",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "YEN_F4",
+            "name": "北道戍粮",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "intel": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "YEN_F5",
+            "name": "驿递通票",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "rescue": 2
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "YEN_F6",
+            "name": "诸城联防",
+            "effects": {
+              "forecast": 2,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "YEN_F3"
+      },
+      "eraConstraint": "龙门权限另记；大荒改造按时间线，不强制1096整城已经移动。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NYEN01",
+          "title": "龙门的双份关文",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_YEN_GA",
+              "label": "中央天灾通报协同",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "地方依法接受通报且有可用信使/站点",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际送达预警覆盖率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能虚构预警准确度；未覆盖城市不获加成",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_YEN_GB",
+              "label": "地方权责协定",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方批准并保证最低公共服务",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "地方公共服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "龙门等机构实际签署，不等同中央账户直接控制",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_YEN_IA",
+              "label": "耐源石农业试验",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "有真实试验田、科研、投入与污染数据",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "经验证地块实际粮食产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "政策月支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未完成试验与不适合地块不加成",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_YEN_IB",
+              "label": "城市地块与驿站工坊",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "移动地块实际停泊接驳，原料、人力和订单存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民品有效产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月固定财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "迁城拆分期降为零；固定农田不能随城移动",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_YEN_CA",
+              "label": "地方学额和双语技校",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "学额拨付且师资真实到位",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "地方培训有效完成率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "B24历史事件不重播；新增计划从1096条件触发",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_YEN_CB",
+              "label": "边地互认与商照",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "地方和外部伙伴同意，许可证有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法跨区货运通关效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不替代主权或正常关税，权限失效必须停用",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "HIG",
+      "name": "东",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-HIG",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "东地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/东",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L08",
+        "L22",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "南北政权与地方家族",
+        "system": "面对外敌可以临时联合。危机后对军令的双重承认会失效。",
+        "objective": "统一两个方向的守备时刻表并保留自治承诺",
+        "adminRoleModelProposal": [
+          "南北政治权力",
+          "地方家族",
+          "不同规模城市"
+        ],
+        "mainConflict": "南北协调和地方家族自治；传统信使与商业",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "HIG01",
+            "specialty": [
+              "timber",
+              "food"
+            ],
+            "cityCount": 19,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "HIG_F1",
+            "name": "互送国书",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "HIG_F2",
+            "name": "边军共印",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "HIG_F3",
+            "name": "诸家自守",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "HIG_F4",
+            "name": "联合军奉行",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "reserve": 2
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "HIG_F5",
+            "name": "定期互市",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "autonomy": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "HIG_F6",
+            "name": "南北误报公约",
+            "effects": {
+              "jointTurns": 18,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "HIG_F2"
+      },
+      "eraConstraint": "不把现实日本历史制度直接写为原著；双方同意才共享授权。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NHIG01",
+          "title": "两把门钥",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_HIG_GA",
+              "label": "两方共同文书",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "南北双方的授权、资金和期限匹配",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法合作事项审批效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月政治点净流量",
+                  "delta": -1,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "任一方撤回立即恢复独立权限",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_HIG_GB",
+              "label": "地方家族议定",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方自治承诺明确且无重叠收费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不因一方指令就修改另一方状态",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_HIG_IA",
+              "label": "沿线商工共同订单",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "合法合同及双向货运路线存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际履约民品产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "关闭路线禁止虚拟交付",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_HIG_IB",
+              "label": "小型接驳站维护",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "真正存在的小型移动城市/地块及维修材料",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地接驳维修效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "可用民品投资额度",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不自动将所有聚落标为移动",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_HIG_CA",
+              "label": "传统灾巡协作",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "地方信使有效且信任已登记",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实预警送达覆盖率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得凭空提供全图情报",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_HIG_CB",
+              "label": "跨区域商照",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "两方互认经营执照或外部协议合法",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际商货通关效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "协议到期即恢复旧值",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "KZD",
+      "name": "卡兹戴尔",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-KZD",
+      "sourcePointer": {
+        "kind": "地理索引",
+        "title": "地理一览与行政图交叉查 卡兹戴尔",
+        "url": "https://prts.wiki/w/泰拉大典:地理",
+        "usage": "查阅目录与年表，未据此核定单格"
+      },
+      "supportFromPriorLoreReport": [
+        "L09",
+        "L21",
+        "L23",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "军事委员会、流散社群与重建者",
+        "system": "海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+        "objective": "让三批流散人员获得住处并维持供水",
+        "adminRoleModelProposal": [
+          "实际执政机构",
+          "流散社群及自治工坊",
+          "移动核心城和其他聚落"
+        ],
+        "mainConflict": "归乡人口、公共供水、劳动力与重建",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "KZD01",
+            "specialty": [
+              "ore",
+              "iron"
+            ],
+            "cityCount": 8,
+            "researchSlots": 2
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "KZD_F1",
+            "name": "重开归乡簿",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KZD_F2",
+            "name": "王庭军约",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KZD_F3",
+            "name": "自治工坊",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KZD_F4",
+            "name": "城外集结",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "supply": 7
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KZD_F5",
+            "name": "赎契议事",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "water": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KZD_F6",
+            "name": "旧址重建会",
+            "effects": {
+              "housing": 3000,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "KZD_F2"
+      },
+      "eraConstraint": "1096人物任职和政治主体须遵时代表，特蕾西娅不能无条件出现。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NKZD02",
+          "title": "没有落款的归途",
+          "map": 1096,
+          "originalWindow": [
+            18,
+            78
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KZD_GA",
+              "label": "中央登记和安置",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "实际到达人员、住房、饮水库存与登记身份存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "可完成安置事务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "无住房或未到达人员不得算已安置",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KZD_GB",
+              "label": "自治工坊共议",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方工坊有自治许可、实际在地人员",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地公共服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "同一归乡人员只能登记一次",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KZD_IA",
+              "label": "供水与城市修复",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "有效工人、材料、真实供水设施或可用现有机制",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际公共设施修复率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当期工坊投资额度",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "尚无供水实装则记blocked，不伪造资源",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KZD_IB",
+              "label": "自治工坊修配业",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "居民有合法就业，工坊订单和原料真实",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民用加工有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得从海外和本地同时计同一劳工",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KZD_CA",
+              "label": "归乡人员身份互认",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "有合法身份登记和住所分配流程",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未真正返回不增加人口",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KZD_CB",
+              "label": "技工培训互助",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "有真实合格师资及学校支出",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "现有工人培训完成率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "培训完才可升级，不额外复制工人",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "SIR",
+      "name": "叙拉古",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-SIR",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "叙拉古地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/叙拉古",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L05",
+        "L25",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "家族、城市与独立法庭",
+        "system": "通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+        "objective": "在三座城间建立可跨家族执行的契约",
+        "adminRoleModelProposal": [
+          "家族",
+          "城市治理及法庭",
+          "城市及移动核心"
+        ],
+        "mainConflict": "家族契约和公共城市法律、贸易信用",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "SIR01",
+            "specialty": [
+              "food",
+              "timber"
+            ],
+            "cityCount": 19,
+            "researchSlots": 4
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "SIR_F1",
+            "name": "七丘听案",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIR_F2",
+            "name": "家族联保",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIR_F3",
+            "name": "独立法庭",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIR_F4",
+            "name": "分区巡防",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "guardNeed": -1
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SIR_F5",
+            "name": "证人保护",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "justice": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SIR_F6",
+            "name": "城市通行法",
+            "effects": {
+              "tradeRiskBP": -1600,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "SIR_F3"
+      },
+      "eraConstraint": "1096不能提前建立1099后新沃尔西尼；不直接将后期管理法做开局常量。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NSIR01",
+          "title": "沃尔西尼的陪审席",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIR_GA",
+              "label": "公开城市契约",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "独立司法/公开契约具执行授权",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际跨家族合法契约履约率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "只有实际交付后算履约",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIR_GB",
+              "label": "家族联保网络",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "双方家族承认且担保有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地合法商货通行效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "未加入的地区信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "仅对签署线路有效，防止全城免费通行",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIR_IA",
+              "label": "城市公共物流",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "城市与货站确有接驳许可且货物已预留",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "依法完成的民品物流处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能重复预留或计入货物",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIR_IB",
+              "label": "家族工坊竞争",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "订单、资金及公认经营许可有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民用加工有效产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "契约违约风险",
+                  "delta": 200,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "优势随真实交付，不另生产虚拟库存",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIR_CA",
+              "label": "证人保护与合法调解",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "有真实司法程序并支付保护经费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能直接等同司法裁决、仅改变服务体验",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIR_CB",
+              "label": "互认商票",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "商照在两个城市有效，合法维修订单",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法转运手续效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "许可失效立即停止",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "LAT",
+      "name": "拉特兰",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-LAT",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "拉特兰地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/拉特兰",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L19",
+        "L20",
+        "L29",
+        "L30"
+      ],
+      "baselineGameDesign": {
+        "factions": "教宗厅、公证与信使网络",
+        "system": "小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+        "objective": "促成两份有实际交付的中立协议",
+        "adminRoleModelProposal": [
+          "教宗厅",
+          "公证与信使机构",
+          "城市和公共设施"
+        ],
+        "mainConflict": "中立信用、跨境消息、救援容量",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "LAT01",
+            "specialty": [
+              "ore",
+              "food"
+            ],
+            "cityCount": 4,
+            "researchSlots": 4
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "LAT_F1",
+            "name": "召集代表",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "LAT_F2",
+            "name": "武装护信",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "LAT_F3",
+            "name": "中立见证",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "LAT_F4",
+            "name": "跨境专车",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "intel": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "LAT_F5",
+            "name": "救援仲裁",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "goodwill": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "LAT_F6",
+            "name": "万国议席",
+            "effects": {
+              "goodwill": 8,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "LAT_F3"
+      },
+      "eraConstraint": "不预设1098后国际组织已经成立；公证不等于外国治权。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NLAT01",
+          "title": "封蜡上的裂纹",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LAT_GA",
+              "label": "公共仲裁机构",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "至少双方授权、合同及实际交付条款存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "已签约争议处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "中立信用只根据实际履约更新",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_LAT_GB",
+              "label": "地方公证分理",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "分理点有上级授权和独立账本",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "本地合法审批效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -250,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "无权代表外部国家",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LAT_IA",
+              "label": "信使补给枢纽",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "有合法线路、经费和所需运输安排",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际消息/货物处理效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不自动放行受限国境",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_LAT_IB",
+              "label": "避难民生设施",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "住房、诊所/物资真实存在并实际接收",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "公共服务使用效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不创造床位，不增加未到达人口",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_LAT_CA",
+              "label": "庇护名册互认",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "地方登记、救援许可和住房真实",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "同一身份不重复",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_LAT_CB",
+              "label": "跨境公证培训",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "有实际师资与培训支出",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "工作培训有效完成率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能替代对方授权",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "IBR",
+      "name": "伊比利亚",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-IBR",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "伊比利亚地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/伊比利亚",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L13",
+        "L23",
+        "L29"
+      ],
+      "baselineGameDesign": {
+        "factions": "沿岸聚落与审判庭",
+        "system": "沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+        "objective": "完成两条复航试测并让三个港点越冬",
+        "adminRoleModelProposal": [
+          "审判庭",
+          "港镇自治",
+          "灯塔与沿岸聚落"
+        ],
+        "mainConflict": "海岸公共安全、淡水及恢复航运",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "IBR07",
+            "specialty": [
+              "food",
+              "timber"
+            ],
+            "cityCount": 19,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "IBR_F1",
+            "name": "清点旧航标",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "IBR_F2",
+            "name": "审判庭警戒",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "IBR_F3",
+            "name": "港镇自救",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "IBR_F4",
+            "name": "灯塔禁区",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "med": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "IBR_F5",
+            "name": "试航担保",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "credit": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "IBR_F6",
+            "name": "重排潮汐表",
+            "effects": {
+              "surveyTurns": -2,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "IBR_F3"
+      },
+      "eraConstraint": "黄金时代与大静谧之后分开；1096不默认恢复海上线路。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NIBR01",
+          "title": "格兰法洛回声",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_IBR_GA",
+              "label": "沿岸公共审查",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "沿岸授权和有效预警记录，已控制实际设施",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "海岸公共信息处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当地自治信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未恢复航线不能开放",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_IBR_GB",
+              "label": "港镇自治救济",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "港镇实际登记且有饮水、食品分配计划",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地居民服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "救济物资必须实交付",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_IBR_IA",
+              "label": "沿岸淡水和修复",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "有明确设施、维修材料与地方人员",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际公共设施恢复效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "海港不因修复就自动开放",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_IBR_IB",
+              "label": "灯塔维护与陆路商贸",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "灯塔真实维护且陆路许可有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法陆路运输处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "民生设施投资额度",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "旧海路保持闭合，除真实合法后续试航",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_IBR_CA",
+              "label": "港镇医疗与避险教育",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "诊所、预警信息、教育经费都真实",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "避险不能让未知灾情全图可见",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_IBR_CB",
+              "label": "沿岸登记与地方议事",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "港镇居民代表席及实际公共会议",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不把渔业人口当作自动流入",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "RIM",
+      "name": "雷姆必拓",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-RIM",
+      "sourcePointer": {
+        "kind": "地理索引",
+        "title": "地理一览与行政图交叉查 雷姆必拓",
+        "url": "https://prts.wiki/w/泰拉大典:地理",
+        "usage": "查阅目录与年表，未据此核定单格"
+      },
+      "supportFromPriorLoreReport": [
+        "L15",
+        "L21",
+        "L23"
+      ],
+      "baselineGameDesign": {
+        "factions": "矿业联合与运输合同",
+        "system": "深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+        "objective": "维持矿工安置和两条独立的矿材供应链",
+        "adminRoleModelProposal": [
+          "矿业联合",
+          "矿井/公社",
+          "交通站点和地表移动设施"
+        ],
+        "mainConflict": "开采效率、矿工健康、矿区迁移以及运输结算",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "RIM01",
+            "specialty": [
+              "ore",
+              "iron"
+            ],
+            "cityCount": 17,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "RIM_F1",
+            "name": "重估矿契",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "RIM_F2",
+            "name": "集中井权",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "RIM_F3",
+            "name": "矿工公社",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "RIM_F4",
+            "name": "干路扩载",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "steel": 5
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "RIM_F5",
+            "name": "联合救生",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "shelter": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "RIM_F6",
+            "name": "地底协商",
+            "effects": {
+              "mineBP": 1250,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "RIM_F3"
+      },
+      "eraConstraint": "固定矿井和可迁矿业设施分别处理；历史勘探事件不能倒置。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NRIM01",
+          "title": "里程表归零",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_RIM_GA",
+              "label": "统一矿契",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "矿权、契约和实际开采量已登记",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "依法实收采矿收入率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当地工人信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不卖未开采矿石",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_RIM_GB",
+              "label": "矿工公社参与",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "公社和企业均同意、地方留成账本有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地服务支出效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能直接改变全部矿业所有权",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_RIM_IA",
+              "label": "矿井维护与运输",
+              "policyReferenceId": "P12",
+              "policyReferenceName": "矿业特许",
+              "eligibilityText": "已占用实际工人、能源、矿井与有效铁路",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际输送到站矿材产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "矿区污染压力",
+                  "delta": 2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "矿石只经真实运输入库",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_RIM_IB",
+              "label": "可迁矿业配套工坊",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "可移动设施已合法接驳且维保材料齐备",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际工坊维护效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "固定矿井不迁移、不重复产出",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_RIM_CA",
+              "label": "工伤救济与登记",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "真实工伤名册、诊所床位及本期经费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能通过立法使患者自动康复",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_RIM_CB",
+              "label": "井下职业学校",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "真实学员与老师且学校付款",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "本地培训完成率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "工人培训不增人口、不跨井重复登记",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "SAR",
+      "name": "萨尔贡",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-SAR",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "萨尔贡地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/萨尔贡",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L22",
+        "L23",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "万王之王、帕夏、王酋与独立聚居地",
+        "system": "绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+        "objective": "取得三枚有效地方路印，贯通一条不靠驻军的商路",
+        "adminRoleModelProposal": [
+          "万王之王",
+          "帕夏/王酋",
+          "绿洲雨林地方社区"
+        ],
+        "mainConflict": "水权、地方印信、路线合法与地域差别",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "SAR03",
+            "specialty": [
+              "ore",
+              "food"
+            ],
+            "cityCount": 22,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "SAR_F1",
+            "name": "清点诸印",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAR_F2",
+            "name": "帕夏征用",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAR_F3",
+            "name": "王酋水盟",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAR_F4",
+            "name": "行都储备",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "water": 5
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SAR_F5",
+            "name": "共井约章",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "tradeLicense": 2
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SAR_F6",
+            "name": "交接商队",
+            "effects": {
+              "desertCapacity": 4,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "SAR_F3"
+      },
+      "eraConstraint": "具体封邑名与等级只用校年数据；水井不能无条件控制周边所有人口。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NSAR01",
+          "title": "行都的水印",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAR_GA",
+              "label": "通路登记与中央会审",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "实际合法过境、各段地方印信齐全",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "已许可路线审批效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "未签署地方文化信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未经同意不得穿越",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAR_GB",
+              "label": "地方水权共议",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "当地水权各方签署且有实际供水数据",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "地方用水服务效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未有城市供水接口时blocked",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAR_IA",
+              "label": "绿洲灌溉维护",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "实际土地、供水、投入和维护队伍存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "适合农业地块有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "沙地与雨林按实际水土，不普遍加成",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAR_IB",
+              "label": "雨林商货接驳",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "向导、地方许可、合法货源及运单存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际合法商货到达率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "地方许可拒签则停止",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAR_CA",
+              "label": "共井议事",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "地方社区到场、公共记录完整",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不得把地区差异强制同化",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAR_CB",
+              "label": "双向商照通行",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "地方印信和商照在双方有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法贸易手续效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不是在无路区自动创造道路",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "MIN",
+      "name": "米诺斯",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-MIN",
+      "sourcePointer": {
+        "kind": "地理索引",
+        "title": "地理一览与行政图交叉查 米诺斯",
+        "url": "https://prts.wiki/w/泰拉大典:地理",
+        "usage": "查阅目录与年表，未据此核定单格"
+      },
+      "supportFromPriorLoreReport": [
+        "L10",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "城邦议事与神殿网络",
+        "system": "各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+        "objective": "让三个城邦自愿共防，保持粮仓",
+        "adminRoleModelProposal": [
+          "各城邦",
+          "城邦议事",
+          "固定神殿和移动核心城/周边聚落"
+        ],
+        "mainConflict": "城邦共同承诺、粮仓与传统文化",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "MIN01",
+            "specialty": [
+              "food",
+              "iron"
+            ],
+            "cityCount": 11,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "MIN_F1",
+            "name": "神殿议事",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "MIN_F2",
+            "name": "城邦军团",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "MIN_F3",
+            "name": "自治盟誓",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "MIN_F4",
+            "name": "驻防轮替",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "reserve": 2
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "MIN_F5",
+            "name": "市集联保",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "food": 8
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "MIN_F6",
+            "name": "复国誓书",
+            "effects": {
+              "foodYield": 3,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "MIN_F2"
+      },
+      "eraConstraint": "移动化与古神殿地点分开；1039旧事件不得1096重演。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NMIN01",
+          "title": "钟声之后开仓",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_MIN_GA",
+              "label": "共同议定会",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "有三个或实际足量授权城邦，约定期限有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "共同预算事务效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月政治点净流量",
+                  "delta": -1,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "每城的财政与自治必须各自确认",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_MIN_GB",
+              "label": "自治盟议与地方开仓",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "城市投票实际通过且粮仓有现货",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "地方粮食救济效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "禁止空仓开出粮食",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_MIN_IA",
+              "label": "城邦粮仓和农田",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "当前生产土地、水源、劳动力和仓储齐全",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际适种农业有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "神殿固定土地不随移动城迁走",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_MIN_IB",
+              "label": "联合工坊按份额分配",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "协议明确、订单和各地原料存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际民用加工产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "公共份额不得重复领取",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_MIN_CA",
+              "label": "神殿和节庆公共议事",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "当地独立批准、活动有经费及场地",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "节庆不能视为强制全体接受",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_MIN_CB",
+              "label": "双语技校及贸易教育",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "学校与本地师资实付经费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地培训完成率",
+                  "delta": 400,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "建设和研究不得无成本完成",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "SIE",
+      "name": "汐斯塔",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-SIE",
+      "sourcePointer": {
+        "kind": "地理索引",
+        "title": "地理一览与行政图交叉查 汐斯塔",
+        "url": "https://prts.wiki/w/泰拉大典:地理",
+        "usage": "查阅目录与年表，未据此核定单格"
+      },
+      "supportFromPriorLoreReport": [
+        "L12",
+        "L25",
+        "L30"
+      ],
+      "baselineGameDesign": {
+        "factions": "独立城邦、居民与巡演商户",
+        "system": "内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+        "objective": "疏散时不给未搬走的家庭重复计税",
+        "adminRoleModelProposal": [
+          "独立城邦",
+          "居民代表及商户",
+          "旧固定城/后续新城与地权"
+        ],
+        "mainConflict": "火山风险、旅游收入和居民迁移",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "SIE01",
+            "specialty": [
+              "food",
+              "ore"
+            ],
+            "cityCount": 3,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "SIE_F1",
+            "name": "黑曜石账本",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIE_F2",
+            "name": "全城撤移",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIE_F3",
+            "name": "分片安置",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SIE_F4",
+            "name": "应急调度权",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "rescue": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SIE_F5",
+            "name": "旅店互助",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "beds": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SIE_F6",
+            "name": "归还旧地契",
+            "effects": {
+              "rescue": 4,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "SIE_F3"
+      },
+      "eraConstraint": "1096旧城固定，1097后迁移依合法条件；固定城不能直接驶离。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NSIE01",
+          "title": "最后一场彩排",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIE_GA",
+              "label": "居民搬迁预算",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "已有真实可建接收地、预算授权和居民登记",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际接收安置效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "尚无新城时应解决住房准备，不直接移动旧城",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIE_GB",
+              "label": "地方住户留成",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "有合法产权和地方同意、税账完整",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际当地公共服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "同一居民或产权不重复记税",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIE_IA",
+              "label": "旅游业与商户互保",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "安全通行、旅游服务营业且实际消费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实服务产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "灾害应急预留投资额度",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "预警达停业阈值，收益归零而非忽视风险",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIE_IB",
+              "label": "接收区基础设施预备",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "后续建设可行，材料、工人和资金已到位",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法建设效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不提前生成新城市或移除旧城",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SIE_CA",
+              "label": "居民协商与地契登记",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "迁出、迁入、未迁户状态及身份真实",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不重复发补偿",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SIE_CB",
+              "label": "商户和外地伙伴互认",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "合法商户执照、边境票据有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "贸易手续效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "火山或路线关闭则不能交易",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "BOL",
+      "name": "玻利瓦尔",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-BOL",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "玻利瓦尔地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/玻利瓦尔",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L25",
+        "L28",
+        "L30"
+      ],
+      "baselineGameDesign": {
+        "factions": "辛嘉斯系、外来担保者与地方自治",
+        "system": "多方税单争夺同一批货，海关归属跟驻防分开。",
+        "objective": "消除两处重复征税并保障地方财政",
+        "adminRoleModelProposal": [
+          "多个争夺权力主体",
+          "地方自治城市",
+          "海关和驻防权限分离"
+        ],
+        "mainConflict": "多方税票、外部担保及市政合法性",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "BOL01",
+            "specialty": [
+              "timber",
+              "food"
+            ],
+            "cityCount": 11,
+            "researchSlots": 3
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "BOL_F1",
+            "name": "清点三份税单",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "BOL_F2",
+            "name": "外部担保",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "BOL_F3",
+            "name": "自治同盟",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "BOL_F4",
+            "name": "进口配额",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "credit": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "BOL_F5",
+            "name": "地方清算",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "justice": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "BOL_F6",
+            "name": "多索雷斯协定",
+            "effects": {
+              "taxLeakBP": -1500,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "BOL_F2"
+      },
+      "eraConstraint": "不以一方自称代表全国；多索雷斯机构 DOS 仅按授权。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NBOL02",
+          "title": "拉乌尼达的担保人",
+          "map": 1096,
+          "originalWindow": [
+            18,
+            78
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_BOL_GA",
+              "label": "共同海关核验",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "当前各收税主体合法权限和既有票据可核验",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法税收手续处理效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "同一货物不得重复税",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_BOL_GB",
+              "label": "地方自治清算",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方与各方有效协议、清算账本存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际地方财政结算效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能让地方协议自动获得世袭或全国法理",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_BOL_IA",
+              "label": "贸易加工与公共采购",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "有实际合法货源、当地工人与订单",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法民品加工产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能把外部担保当现金实收",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_BOL_IB",
+              "label": "分散公共维修网络",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "材料、道路权限、维修工程与劳工已实际登记",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实公共维修效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "民用投资额度",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "地方占有和中央权利不同",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_BOL_CA",
+              "label": "市民代表和税票申诉",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "合法地方代表、税票可追溯",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能自动清空历史税债",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_BOL_CB",
+              "label": "跨城市商照清算",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "各实际主体互认且持照货物有真实运单",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法通关手续效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未签署一方不获加成",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "COL",
+      "name": "哥伦比亚",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-COL",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "哥伦比亚地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/哥伦比亚",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L03",
+        "L16",
+        "L18",
+        "L24",
+        "L26"
+      ],
+      "baselineGameDesign": {
+        "factions": "联邦、拓荒承包商与科研机构",
+        "system": "科研、生计和军事项目竞争同一电网。拓荒必须同时负担污染和售后。",
+        "objective": "保持医院供能并完成跨地研究",
+        "adminRoleModelProposal": [
+          "联邦",
+          "拓荒承包商、科研机构",
+          "成熟城市、过渡地区与聚落"
+        ],
+        "mainConflict": "拓荒、科研伦理、医院能源竞争",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "COL01",
+            "specialty": [
+              "iron",
+              "ore"
+            ],
+            "cityCount": 30,
+            "researchSlots": 5
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "COL_F1",
+            "name": "审查拓荒契",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "COL_F2",
+            "name": "军工拨款",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "COL_F3",
+            "name": "大学联合",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "COL_F4",
+            "name": "保密试验",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "study": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "COL_F5",
+            "name": "公开成果",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "med": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "COL_F6",
+            "name": "特里蒙预算",
+            "effects": {
+              "researchBP": 1250,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "COL_F3"
+      },
+      "eraConstraint": "现代时间线按现有数据；未验证项目不允许提前解锁，过渡聚落不能立即变成熟城市。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NCOL01",
+          "title": "特里蒙的负荷表",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_COL_GA",
+              "label": "科研及拓荒审查",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "实际项目有许可、环境监测和审计经费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法项目审查效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不以审查为无条件产出加成",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_COL_GB",
+              "label": "地方法人与服务契约",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "联邦和地方明确税务、许可及售后公共责任",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地公共服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未登记承包商不得建城",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_COL_IA",
+              "label": "公共科研能源配额",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "医院最低供电满足、实验室已建且科研投入支付",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际科研进展效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "医院断电或研究未开工即暂停；不得额外生成科研槽",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_COL_IB",
+              "label": "过渡地区民用加工",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "真实市场订单、劳工和电力余量",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地民用加工产出率",
+                  "delta": 600,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "科研可用投资额度",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不开工不增长产值",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_COL_CA",
+              "label": "公开研究及居民说明",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "真实项目成果公开且伦理听证支出已支付",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能为未完成项目发信用",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_COL_CB",
+              "label": "大学与技校的工人培训",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "真实学校、师资、学员与资金",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "培训完成率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "新技术需满足科研前置和时代",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "KJE",
+      "name": "谢拉格",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-KJE",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "谢拉格地理、历史与制度",
+        "url": "https://prts.wiki/w/泰拉大典:地理/谢拉格",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L11",
+        "L22",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "三族、蔓珠院、喀兰贸易",
+        "system": "高海拔使接力站很重要。工程许可需要地方政治而非纯粹投资。",
+        "objective": "三方均保有份额时完成通道试运",
+        "adminRoleModelProposal": [
+          "三族共议",
+          "蔓珠院及贸易组织",
+          "固定山地聚落"
+        ],
+        "mainConflict": "高地通商收益、传统及共同许可",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "KJE01",
+            "specialty": [
+              "ore",
+              "timber"
+            ],
+            "cityCount": 5,
+            "researchSlots": 2
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "KJE_F1",
+            "name": "三族商议",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KJE_F2",
+            "name": "商路快建",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KJE_F3",
+            "name": "保守试运",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "KJE_F4",
+            "name": "外部融资",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "steel": 5
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KJE_F5",
+            "name": "节令投票",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "goodwill": 3
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "KJE_F6",
+            "name": "共同持股",
+            "effects": {
+              "railCapacity": 3,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "KJE_F3"
+      },
+      "eraConstraint": "1096不强行赋全城移动功能；后续通商事件以日期及条件为准。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NKJE01",
+          "title": "图里卡姆的三枚章",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KJE_GA",
+              "label": "三族共同事务",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "三方授权存在且记录各自份额",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "共同议定事务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "缺任一方则不能执行授权要求三方的事务",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KJE_GB",
+              "label": "地方事务留成",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "三方同意地方保留事务且权责清晰",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地公共服务效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不可凭一族命令转移另族份额",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KJE_IA",
+              "label": "接力交通与通商",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "有实际地方工程许可、道路和材料",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实商货中转效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 3,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "无许可不施工，雪封时暂停",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KJE_IB",
+              "label": "山地民生与工坊",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "真实适耕地或工坊有劳力、投入",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地公共设施恢复效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "通商投资额度",
+                  "delta": -350,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不伪造山地粮食与能源",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_KJE_CA",
+              "label": "节令议事",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "三族自治认可、文化活动实际举办",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "活动仅影响其实际信任范围",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_KJE_CB",
+              "label": "互认通商许可",
+              "policyReferenceId": "C03",
+              "policyReferenceName": "互认商照",
+              "eligibilityText": "三方对具体商路互认且外部许可证有效",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "合法通行手续效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "冬季关闭条件优先",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "SAM",
+      "name": "萨米",
+      "eras": [
+        1096
+      ],
+      "sourceId": "G-SAM",
+      "sourcePointer": {
+        "kind": "地理索引",
+        "title": "地理一览与行政图交叉查 萨米",
+        "url": "https://prts.wiki/w/泰拉大典:地理",
+        "usage": "查阅目录与年表，未据此核定单格"
+      },
+      "supportFromPriorLoreReport": [
+        "L22",
+        "L29"
+      ],
+      "baselineGameDesign": {
+        "factions": "部族、雪祀与北地向导",
+        "system": "不确定性来自观测过期。向导能保存撤退线，长期驻军会挤占补给。",
+        "objective": "让两线哨报按期回传并撤出失联队伍",
+        "adminRoleModelProposal": [
+          "部族",
+          "雪祀与地方向导",
+          "观察点及聚落"
+        ],
+        "mainConflict": "观测信息滞后、地方认同和人员救援",
+        "startData": [
+          {
+            "map": 1096,
+            "seat": "SAM01",
+            "specialty": [
+              "timber",
+              "ore"
+            ],
+            "cityCount": 4,
+            "researchSlots": 2
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "SAM_F1",
+            "name": "召集见证人",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAM_F2",
+            "name": "封锁北地",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAM_F3",
+            "name": "向导共巡",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1096
+          },
+          {
+            "id": "SAM_F4",
+            "name": "冰原退路",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "intel": 4
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SAM_F5",
+            "name": "观察名册",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "rescue": 2
+            },
+            "minYear": 1096
+          },
+          {
+            "id": "SAM_F6",
+            "name": "续燃篝火",
+            "effects": {
+              "intelAge": -3,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1096
+          }
+        ],
+        "existingPreferredBranch": "SAM_F3"
+      },
+      "eraConstraint": "不把地方部落强制改成省制；不可自动确认未知北地。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "NSAM01",
+          "title": "树影缺一格",
+          "map": 1096,
+          "originalWindow": [
+            10,
+            70
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAM_GA",
+              "label": "共同观测名册",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "各地方同意共享观测并有真实送达记录",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "已观察区域信息更新效率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "未观测区域保持未知",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAM_GB",
+              "label": "部族自治救助协议",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "各参与者和聚落协议真实有效、救援所需物资在位",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地救援处理效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -250,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不增加不存在的救援队",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAM_IA",
+              "label": "补给接力与避寒设施",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "合法可达路线、能源与维修材料齐全",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "真实公共设施维护完成率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "没有路线或设施就无法加成",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAM_IB",
+              "label": "地方工坊与粮食保全",
+              "policyReferenceId": "P11",
+              "policyReferenceName": "复垦基金",
+              "eligibilityText": "真实安全聚落、适种地块以及投入存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地民用加工有效产出率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "冻土地区依实际生产条件",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_SAM_CA",
+              "label": "雪祀听证与信使协作",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "参与部族认可并有实际观察及救援",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不通过信任直接揭示未知格",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_SAM_CB",
+              "label": "向导培训和观测交流",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "已有合法向导、培训时长及经费",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "培养完成效率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "培养完成后才可参与",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "GAU",
+      "name": "高卢",
+      "eras": [
+        1029
+      ],
+      "sourceId": "G-GAU",
+      "sourcePointer": {
+        "kind": "社区地理",
+        "title": "高卢、林贡斯和战后遗产",
+        "url": "https://prts.wiki/w/泰拉大典:地理/高卢",
+        "usage": "研究参照"
+      },
+      "supportFromPriorLoreReport": [
+        "L24",
+        "L28"
+      ],
+      "baselineGameDesign": {
+        "factions": "皇室、军团与产业债权人",
+        "system": "林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+        "objective": "保全林贡斯或在流亡时保全设备与合法性",
+        "adminRoleModelProposal": [
+          "皇室中央",
+          "产业与地方债权",
+          "城市和工业区"
+        ],
+        "mainConflict": "预征、工业保全、债务及战后合法性",
+        "startData": [
+          {
+            "map": 1029,
+            "seat": "G1",
+            "specialty": [
+              "iron",
+              "food"
+            ],
+            "cityCount": 60,
+            "researchSlots": 4
+          }
+        ],
+        "existingFocusNodes": [
+          {
+            "id": "GAU_F1",
+            "name": "林贡斯动员",
+            "effects": {
+              "pp": 8,
+              "stability": 2
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "GAU_F2",
+            "name": "三年预征",
+            "effects": {
+              "milIPBP": 1200,
+              "stability": -5
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "GAU_F3",
+            "name": "城市担保",
+            "effects": {
+              "civilIPBP": 900,
+              "monthlyPP": -1
+            },
+            "onComplete": {},
+            "minYear": 1029
+          },
+          {
+            "id": "GAU_F4",
+            "name": "东线总攻",
+            "effects": {
+              "mobilizeBP": 1500,
+              "upkeepBP": 800
+            },
+            "onComplete": {
+              "supply": 8
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "GAU_F5",
+            "name": "保全工坊",
+            "effects": {
+              "infectionStress": -8,
+              "goodwill": 4
+            },
+            "onComplete": {
+              "credit": 4
+            },
+            "minYear": 1029
+          },
+          {
+            "id": "GAU_F6",
+            "name": "帝国存续案",
+            "effects": {
+              "debtRateBP": -50,
+              "stability": 4
+            },
+            "onComplete": {},
+            "minYear": 1029
+          }
+        ],
+        "existingPreferredBranch": "GAU_F2"
+      },
+      "eraConstraint": "仅1029；战后流亡为历史/条件分支，1096不可凭此直接恢复高卢。",
+      "integrationState": "proposal_not_enabled",
+      "existingEventHooks": [
+        {
+          "id": "A08",
+          "title": "一座城的两份抵押",
+          "map": 1029,
+          "originalWindow": [
+            67,
+            138
+          ],
+          "use": "复用既有事件作为前置测试入口；不修改事件触发、选择ID或结果、不强制重播。"
+        }
+      ],
+      "axes": [
+        {
+          "id": "G",
+          "name": "行政治理",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_GAU_GA",
+              "label": "中央预征与还款名册",
+              "policyReferenceId": "P06",
+              "policyReferenceName": "统一征收",
+              "eligibilityText": "依法登记征税、当前债务及还款安排",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": -2,
+                  "unit": "POINT",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "重复预征不能超额生成税收",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_GAU_GB",
+              "label": "城市担保与财政保留",
+              "policyReferenceId": "P05",
+              "policyReferenceName": "地方留成",
+              "eligibilityText": "地方债权人批准且抵押权不冲突",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实付城市维修资金使用效率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "中央实收税率",
+                  "delta": -300,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "一城不得用同一资产重复抵押",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "name": "产业发展",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_GAU_IA",
+              "label": "工业机床保全",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "真实设备、工人、能源与合法转移目的地存在",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "实际生产设备可用率",
+                  "delta": 500,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "当期市场投入额度",
+                  "delta": -400,
+                  "unit": "BP",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "设备转移时原地不能继续产出",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_GAU_IB",
+              "label": "地方民品供给",
+              "policyReferenceId": "P09",
+              "policyReferenceName": "民品优先",
+              "eligibilityText": "民品订单、原料、公共运输和工人齐备",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "民品加工有效产出率",
+                  "delta": 550,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "选择机会成本明确；不能消除债务",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "文化社会",
+          "mode": "alternative_candidates_do_not_stack",
+          "choices": [
+            {
+              "proposalId": "D82_GAU_CA",
+              "label": "城市身份证明与救济",
+              "policyReferenceId": "C01",
+              "policyReferenceName": "地方议事会",
+              "eligibilityText": "合法名册、真实居民及公共费用已支付",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "当地文化信任",
+                  "delta": 3,
+                  "unit": "POINT",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "不能自动创造流亡政权领土",
+              "availability": "country_era_and_existing_dependencies"
+            },
+            {
+              "proposalId": "D82_GAU_CB",
+              "label": "跨地工人技校",
+              "policyReferenceId": "C02",
+              "policyReferenceName": "双语技校",
+              "eligibilityText": "实际接收地学校、学员与师资",
+              "proposalEffects": [
+                {
+                  "semanticMetric": "培训完成速率",
+                  "delta": 450,
+                  "unit": "BP",
+                  "effectRole": "benefit"
+                },
+                {
+                  "semanticMetric": "月财政支出",
+                  "delta": 2,
+                  "unit": "CASH",
+                  "effectRole": "tradeoff"
+                }
+              ],
+              "stopOrPrevent": "合法迁移后才登记，不重复计工人",
+              "availability": "country_era_and_existing_dependencies"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

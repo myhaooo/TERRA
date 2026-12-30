@@ -1,0 +1,17 @@
+校验摘要
+- 全体172个新候选ID和原标题唯一，且与原V7的172个ID/标题无冲突；各有两案，共344个新增决策候选。若全部接入则原+新344事件/688案，当前不是已实现数字。
+- 125个国别候选：19国各6或7；35个通用、12个报刊响应。东部65事件引用40个真实档案路径、已核路径存在；西部60事件引用56个不同真实回忆元数据记录，核原V7事件国别和对应时代。精确名称核验与路径存在不是每条正典含义或时代的充分证明。
+- 129个真实原作题名经过元数据核验、独立ID和名称均唯一；35条通用+12条报纸候选提供47个互不重复的可选真实题名，与旧V7标题无冲突。替换显示名不改变ID；只在主题确实适合并核对其他新事件名称后用，不自动全部替换。
+- 22国/时代候选出版配置、19国、66媒体ID与1可能更名；全部预设不启用，真实存在性/日期需复核。16条游戏验收尚未运行。
+- 路由测试实际通过：--lint；URS筛选9条（7国别+2针对该国新闻），COL筛选8条（7国别+1新闻），KAZ --titles筛选6条题名；通用另用GENERAL、报刊另用PRESS完整分组。全部数据无旧工程修改；缺实际源码，所以本包不能声称运行测试通过。
+- 来源：剧情公开社区快照、国服元数据镜像与官网公告/社区活动档案，均见lore与titles；不包含原著正文。
+命令：
+python select_expansion.py LIST
+python select_expansion.py URS
+python select_expansion.py EXPE_YEN_01
+python select_expansion.py GENERAL
+python select_expansion.py PRESS
+python select_expansion.py KAZ --titles
+python select_expansion.py LST027 --titles
+python select_expansion.py --lint
+单国筛选只输出本国明确映射，不把ANY通用候选全塞入；需要通用情境时单独筛读。原始提案阈值/数值均为建议，并非已注册的效果属性或硬编码需求。编辑器与本体实际接入后才运行同seed/同基准档A/B、拒绝/重入/回滚/延迟/读档用例。

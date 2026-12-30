@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "LAT",
+    "name": "拉特兰",
+    "factions": "教宗厅、公证与信使网络",
+    "system": "小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+    "objective": "促成两份有实际交付的中立协议",
+    "era": [
+      1096
+    ],
+    "source": "G-LAT",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "LAT",
+    "weights": {
+      "military": 18,
+      "economy": 29,
+      "diplomacy": 53
+    },
+    "goal": "促成两份有实际交付的中立协议",
+    "priority": "信使护卫",
+    "technology": [
+      "LAT_T1",
+      "LAT_T2"
+    ],
+    "preferredBranch": "LAT_F3",
+    "riskCeiling": 0.42,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "LAT_F1",
+      "nation": "LAT",
+      "name": "召集代表",
+      "description": "确认谈判席位。小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "LAT_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "LAT_F2",
+      "nation": "LAT",
+      "name": "武装护信",
+      "description": "给携带停战文本的信使配武装随员，过境时要另行申报。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "LAT_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "LAT_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "LAT_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "LAT_F3",
+      "nation": "LAT",
+      "name": "中立见证",
+      "description": "公证人以中立身份查验药物和伤员清单。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "LAT_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "LAT_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "LAT_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "LAT_F4",
+      "nation": "LAT",
+      "name": "跨境专车",
+      "description": "信使护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，公证传递处登记情报 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "LAT_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "LAT_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "intel": 4
+      }
+    },
+    {
+      "id": "LAT_F5",
+      "nation": "LAT",
+      "name": "救援仲裁",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，公证传递处登记信誉 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "LAT_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "LAT_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "goodwill": 3
+      }
+    },
+    {
+      "id": "LAT_F6",
+      "nation": "LAT",
+      "name": "万国议席",
+      "description": "把前一阶段的承诺兑现。促成两份有实际交付的中立协议。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "LAT_F4",
+        "LAT_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "goodwill": 8,
+        "stability": 4
+      },
+      "setsFlag": "LAT_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "LAT_T1",
+      "name": "通行印鉴",
+      "nation": "LAT",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "信使护卫的训练周期缩短 12%。"
+    },
+    {
+      "id": "LAT_T2",
+      "name": "加急投递",
+      "nation": "LAT",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "LAT_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "信使护卫满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_LAT",
+    "name": "信使护卫",
+    "nation": "LAT",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "escorting_envoy",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "LAT",
+      "name": "拉特兰",
+      "seat": "LAT01",
+      "cityCount": 4,
+      "population": 991000,
+      "workers": 416220,
+      "workforce": {
+        "farm": 59382,
+        "extract": 70521,
+        "factory": 93387,
+        "build": 40272,
+        "trade": 42969,
+        "military": 31948,
+        "free": 77741
+      },
+      "treasury": 175,
+      "pp": 69,
+      "stability": 81,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 9,
+        "MIL": 5,
+        "MILL": 4,
+        "REFINE": 4,
+        "YARD": 0,
+        "DEPOT": 4,
+        "CLINIC": 3,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 404,
+        "timber": 62,
+        "iron": 62,
+        "steel": 38,
+        "ore": 62,
+        "energy": 70,
+        "supply": 86,
+        "gear": 38,
+        "med": 16
+      },
+      "maxCivilIP": 36,
+      "maxMilitaryIP": 15,
+      "taxBase": 46.79,
+      "strengthIndex": 64.0,
+      "specialty": [
+        "ore",
+        "food"
+      ],
+      "startingUnit": "SPEC_LAT",
+      "focus": "LAT_F1"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "BOL",
+    "name": "玻利瓦尔",
+    "factions": "辛嘉斯系、外来担保者与地方自治",
+    "system": "多方税单争夺同一批货，海关归属跟驻防分开。",
+    "objective": "消除两处重复征税并保障地方财政",
+    "era": [
+      1096
+    ],
+    "source": "G-BOL",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "BOL",
+    "weights": {
+      "military": 37,
+      "economy": 25,
+      "diplomacy": 38
+    },
+    "goal": "消除两处重复征税并保障地方财政",
+    "priority": "自治民兵",
+    "technology": [
+      "BOL_T1",
+      "BOL_T2"
+    ],
+    "preferredBranch": "BOL_F2",
+    "riskCeiling": 0.61,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "BOL_F1",
+      "nation": "BOL",
+      "name": "清点三份税单",
+      "description": "确认谈判席位。多方税单争夺同一批货，海关归属跟驻防分开。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "BOL_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "BOL_F2",
+      "nation": "BOL",
+      "name": "外部担保",
+      "description": "以进口配额向担保国换取信用，货单改由第三方经手。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "BOL_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "BOL_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "BOL_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "BOL_F3",
+      "nation": "BOL",
+      "name": "自治同盟",
+      "description": "三个派别分别登记旧税，地方柜台只承认一次付款。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "BOL_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "BOL_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "BOL_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "BOL_F4",
+      "nation": "BOL",
+      "name": "进口配额",
+      "description": "自治民兵优先补员。动员加快 15%，维护支出提高 8%。 执行当天，地方清算局登记信用 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "BOL_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "BOL_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "credit": 4
+      }
+    },
+    {
+      "id": "BOL_F5",
+      "nation": "BOL",
+      "name": "地方清算",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，地方清算局登记司法信任 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "BOL_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "BOL_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "justice": 3
+      }
+    },
+    {
+      "id": "BOL_F6",
+      "nation": "BOL",
+      "name": "多索雷斯协定",
+      "description": "把前一阶段的承诺兑现。消除两处重复征税并保障地方财政。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "BOL_F4",
+        "BOL_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "taxLeakBP": -1500,
+        "stability": 4
+      },
+      "setsFlag": "BOL_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "BOL_T1",
+      "name": "地方辨票",
+      "nation": "BOL",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "自治民兵的训练周期缩短 12%。"
+    },
+    {
+      "id": "BOL_T2",
+      "name": "林地储粮",
+      "nation": "BOL",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "BOL_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "自治民兵满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_BOL",
+    "name": "自治民兵",
+    "nation": "BOL",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "cut_supply",
+      "stat": "morale",
+      "bonus": 12
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "BOL",
+      "name": "玻利瓦尔",
+      "seat": "BOL01",
+      "cityCount": 11,
+      "population": 1700000,
+      "workers": 714000,
+      "workforce": {
+        "farm": 135655,
+        "extract": 149936,
+        "factory": 107100,
+        "build": 64255,
+        "trade": 78536,
+        "military": 49974,
+        "free": 128544
+      },
+      "treasury": 126,
+      "pp": 52,
+      "stability": 34,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 15,
+        "MIL": 4,
+        "MILL": 4,
+        "REFINE": 8,
+        "YARD": 0,
+        "DEPOT": 11,
+        "CLINIC": 9,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 700,
+        "timber": 145,
+        "iron": 145,
+        "steel": 79,
+        "ore": 145,
+        "energy": 167,
+        "supply": 211,
+        "gear": 79,
+        "med": 44
+      },
+      "maxCivilIP": 60,
+      "maxMilitaryIP": 12,
+      "taxBase": 86.15,
+      "strengthIndex": 66.3,
+      "specialty": [
+        "timber",
+        "food"
+      ],
+      "startingUnit": "SPEC_BOL",
+      "focus": "BOL_F1"
+    }
+  ]
+}

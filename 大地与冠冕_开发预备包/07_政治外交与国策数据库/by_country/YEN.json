@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "YEN",
+    "name": "炎",
+    "factions": "中央、地方总督与天灾应对机构",
+    "system": "龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+    "objective": "让两批灾民完成安置，保持两条边贸线",
+    "era": [
+      1096
+    ],
+    "source": "G-YEN",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "YEN",
+    "weights": {
+      "military": 34,
+      "economy": 40,
+      "diplomacy": 26
+    },
+    "goal": "让两批灾民完成安置，保持两条边贸线",
+    "priority": "边关巡城营",
+    "technology": [
+      "YEN_T1",
+      "YEN_T2"
+    ],
+    "preferredBranch": "YEN_F3",
+    "riskCeiling": 0.58,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "YEN_F1",
+      "nation": "YEN",
+      "name": "百灶会审",
+      "description": "确认谈判席位。龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "YEN_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "YEN_F2",
+      "nation": "YEN",
+      "name": "边镇都督令",
+      "description": "总督可以越境征用驿车，事后必须逐站核验。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "YEN_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "YEN_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "YEN_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "YEN_F3",
+      "nation": "YEN",
+      "name": "地方便宜权",
+      "description": "各地依天灾预报分别调车，改走民用关文。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "YEN_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "YEN_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "YEN_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "YEN_F4",
+      "nation": "YEN",
+      "name": "北道戍粮",
+      "description": "边关巡城营优先补员。动员加快 15%，维护支出提高 8%。 执行当天，北道巡城使署登记情报 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "YEN_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "YEN_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "intel": 3
+      }
+    },
+    {
+      "id": "YEN_F5",
+      "nation": "YEN",
+      "name": "驿递通票",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，北道巡城使署登记救助批次 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "YEN_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "YEN_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "rescue": 2
+      }
+    },
+    {
+      "id": "YEN_F6",
+      "nation": "YEN",
+      "name": "诸城联防",
+      "description": "把前一阶段的承诺兑现。让两批灾民完成安置，保持两条边贸线。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "YEN_F4",
+        "YEN_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "forecast": 2,
+        "stability": 4
+      },
+      "setsFlag": "YEN_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "YEN_T1",
+      "name": "天灾刻度",
+      "nation": "YEN",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "边关巡城营的训练周期缩短 12%。"
+    },
+    {
+      "id": "YEN_T2",
+      "name": "接驳章程",
+      "nation": "YEN",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "YEN_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "边关巡城营满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_YEN",
+    "name": "边关巡城营",
+    "nation": "YEN",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "own_territory",
+      "stat": "sight",
+      "bonus": 2
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "YEN",
+      "name": "炎",
+      "seat": "YEN01",
+      "cityCount": 43,
+      "population": 4399000,
+      "workers": 1847580,
+      "workforce": {
+        "farm": 268734,
+        "extract": 317451,
+        "factory": 406442,
+        "build": 178032,
+        "trade": 191472,
+        "military": 141073,
+        "free": 344376
+      },
+      "treasury": 410,
+      "pp": 67,
+      "stability": 77,
+      "researchSlots": 5,
+      "buildings": {
+        "CIV": 116,
+        "MIL": 58,
+        "MILL": 42,
+        "REFINE": 43,
+        "YARD": 2,
+        "DEPOT": 43,
+        "CLINIC": 30,
+        "LAB": 15
+      },
+      "stocks": {
+        "food": 1848,
+        "timber": 686,
+        "iron": 686,
+        "steel": 428,
+        "ore": 686,
+        "energy": 772,
+        "supply": 944,
+        "gear": 428,
+        "med": 172
+      },
+      "maxCivilIP": 464,
+      "maxMilitaryIP": 174,
+      "taxBase": 254.06,
+      "strengthIndex": 302.7,
+      "specialty": [
+        "food",
+        "ore"
+      ],
+      "startingUnit": "SPEC_YEN",
+      "focus": "YEN_F1"
+    }
+  ]
+}

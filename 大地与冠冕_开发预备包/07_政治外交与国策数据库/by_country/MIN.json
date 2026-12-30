@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "MIN",
+    "name": "米诺斯",
+    "factions": "城邦议事与神殿网络",
+    "system": "各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+    "objective": "让三个城邦自愿共防，保持粮仓",
+    "era": [
+      1096
+    ],
+    "source": "G-MIN",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "MIN",
+    "weights": {
+      "military": 38,
+      "economy": 27,
+      "diplomacy": 35
+    },
+    "goal": "让三个城邦自愿共防，保持粮仓",
+    "priority": "城邦盾列",
+    "technology": [
+      "MIN_T1",
+      "MIN_T2"
+    ],
+    "preferredBranch": "MIN_F2",
+    "riskCeiling": 0.62,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "MIN_F1",
+      "nation": "MIN",
+      "name": "神殿议事",
+      "description": "确认谈判席位。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "MIN_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "MIN_F2",
+      "nation": "MIN",
+      "name": "城邦军团",
+      "description": "各地按人口比例出兵，神殿登记轮值次序。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "MIN_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "MIN_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "MIN_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "MIN_F3",
+      "nation": "MIN",
+      "name": "自治盟誓",
+      "description": "保留各城否决权，以粮仓互保换取商路。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "MIN_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "MIN_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "MIN_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "MIN_F4",
+      "nation": "MIN",
+      "name": "驻防轮替",
+      "description": "城邦盾列优先补员。动员加快 15%，维护支出提高 8%。 执行当天，城邦联席会登记北境预备 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "MIN_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "MIN_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "reserve": 2
+      }
+    },
+    {
+      "id": "MIN_F5",
+      "nation": "MIN",
+      "name": "市集联保",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，城邦联席会登记粮食 +8。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "MIN_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "MIN_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "food": 8
+      }
+    },
+    {
+      "id": "MIN_F6",
+      "nation": "MIN",
+      "name": "复国誓书",
+      "description": "把前一阶段的承诺兑现。让三个城邦自愿共防，保持粮仓。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "MIN_F4",
+        "MIN_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "foodYield": 3,
+        "stability": 4
+      },
+      "setsFlag": "MIN_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "MIN_T1",
+      "name": "短阵交接",
+      "nation": "MIN",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "城邦盾列的训练周期缩短 12%。"
+    },
+    {
+      "id": "MIN_T2",
+      "name": "节庆征调",
+      "nation": "MIN",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "MIN_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "城邦盾列满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_MIN",
+    "name": "城邦盾列",
+    "nation": "MIN",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "adjacent_ally",
+      "stat": "defenseBP",
+      "bonus": 1900
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "MIN",
+      "name": "米诺斯",
+      "seat": "MIN01",
+      "cityCount": 11,
+      "population": 1441000,
+      "workers": 605220,
+      "workforce": {
+        "farm": 100023,
+        "extract": 114264,
+        "factory": 114298,
+        "build": 56604,
+        "trade": 64431,
+        "military": 44497,
+        "free": 111103
+      },
+      "treasury": 160,
+      "pp": 63,
+      "stability": 65,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 22,
+        "MIL": 9,
+        "MILL": 8,
+        "REFINE": 9,
+        "YARD": 0,
+        "DEPOT": 11,
+        "CLINIC": 10,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 592,
+        "timber": 157,
+        "iron": 157,
+        "steel": 91,
+        "ore": 157,
+        "energy": 179,
+        "supply": 223,
+        "gear": 91,
+        "med": 44
+      },
+      "maxCivilIP": 88,
+      "maxMilitaryIP": 27,
+      "taxBase": 78.54,
+      "strengthIndex": 83.3,
+      "specialty": [
+        "food",
+        "iron"
+      ],
+      "startingUnit": "SPEC_MIN",
+      "focus": "MIN_F1"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · trade",
+  "type": "object",
+  "properties": {
+    "embargoBP": {
+      "type": "integer"
+    },
+    "exposureLimit": {
+      "type": "integer"
+    },
+    "haulPerTenWeightHex": {
+      "type": "number"
+    },
+    "marketIntegrationBP": {
+      "type": "integer"
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "buyer": {
+            "type": "string"
+          },
+          "contractTurns": {
+            "type": "integer"
+          },
+          "good": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxPriceBP": {
+            "type": "integer"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "recheck": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "buyer",
+          "contractTurns",
+          "good",
+          "id",
+          "maxPriceBP",
+          "origin",
+          "quantity",
+          "recheck"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "priceInertiaBP": {
+      "type": "integer"
+    },
+    "quoteCap": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 1
+    },
+    "tariffMaxBP": {
+      "type": "integer"
+    },
+    "taxBP": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "embargoBP",
+    "exposureLimit",
+    "haulPerTenWeightHex",
+    "marketIntegrationBP",
+    "offers",
+    "priceInertiaBP",
+    "quoteCap",
+    "tariffMaxBP",
+    "taxBP"
+  ],
+  "additionalProperties": false
+}

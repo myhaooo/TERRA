@@ -1,0 +1,3447 @@
+{
+  "eventId": "B17",
+  "mode": "normal",
+  "engineBuild": "v0.1.94",
+  "evidenceRefs": [
+    "samples/YEN-25.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "YEN",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "YEN",
+    "phase": "afterOrders",
+    "year": 1097,
+    "month": 3,
+    "turn": 25,
+    "modernStartTurn": 25,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 7,
+      "cityMoved": 1,
+      "oldMailRoutes": 2
+    },
+    "placeIds": [
+      "YEN01",
+      "YEN16"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "YEN",
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "freight.moves.YEN03",
+        "value": {
+          "city": "YEN03",
+          "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "siteId": "site/YEN03",
+          "mobileId": "mobile/YEN03",
+          "id": "YEN03",
+          "path": [
+            [
+              645,
+              179
+            ],
+            [
+              646,
+              179
+            ],
+            [
+              647,
+              179
+            ],
+            [
+              648,
+              179
+            ],
+            [
+              649,
+              179
+            ],
+            [
+              650,
+              179
+            ],
+            [
+              651,
+              179
+            ],
+            [
+              652,
+              179
+            ],
+            [
+              653,
+              179
+            ],
+            [
+              654,
+              179
+            ],
+            [
+              655,
+              179
+            ],
+            [
+              656,
+              179
+            ],
+            [
+              657,
+              179
+            ],
+            [
+              658,
+              179
+            ],
+            [
+              659,
+              179
+            ],
+            [
+              660,
+              179
+            ],
+            [
+              661,
+              179
+            ]
+          ],
+          "stop": [
+            661,
+            179
+          ],
+          "via": "YEN07",
+          "tilesPerRound": 2,
+          "length": 16,
+          "phase": "docked",
+          "remaining": 0,
+          "pathIndex": 16,
+          "wait": "",
+          "load": 0,
+          "fuel": 3,
+          "spent": 3,
+          "position": [
+            661,
+            179
+          ],
+          "manifest": {
+            "population": 49669,
+            "equipment": {
+              "CIV": 3,
+              "MIL": 1,
+              "MILL": 1,
+              "REFINE": 1,
+              "YARD": 1,
+              "CLINIC": 1,
+              "LAB": 0
+            },
+            "onDeparture": {
+              "food": 20,
+              "timber": 16,
+              "iron": 18,
+              "steel": 10,
+              "ore": 14,
+              "energy": 23,
+              "supply": 22,
+              "gear": 10,
+              "med": 4
+            }
+          },
+          "old": {
+            "population": 12418,
+            "buildings": {
+              "DEPOT": 1
+            },
+            "produces": false
+          },
+          "link": "YEN07"
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.logistics.postOffice",
+        "value": {
+          "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "old": "site/YEN03",
+          "body": "mobile/YEN03",
+          "city": "YEN03",
+          "station": "YEN07",
+          "routes": [
+            {
+              "from": "YEN01",
+              "to": "YEN03",
+              "length": 86,
+              "roads": [
+                "XR0280",
+                "XR0631",
+                "XR0634",
+                "XR0226",
+                "XR0567"
+              ],
+              "address": "site/YEN03"
+            },
+            {
+              "from": "YEN16",
+              "to": "YEN03",
+              "length": 51,
+              "roads": [
+                "XR0634",
+                "XR0226",
+                "XR0567"
+              ],
+              "address": "site/YEN03"
+            }
+          ],
+          "created": 25
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+        "value": {
+          "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "actor": "YEN",
+          "kind": "Move",
+          "revision": 16,
+          "turn": 13,
+          "phase": "orders",
+          "status": "准备迁城",
+          "city": "YEN03",
+          "fuel": 3,
+          "population": 49669
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 7,
+          "cityMoved": 1,
+          "oldMailRoutes": 2
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.YEN01",
+        "value": {
+          "food": 44,
+          "timber": 4,
+          "iron": 24,
+          "steel": 8,
+          "ore": 32,
+          "energy": 0,
+          "supply": 15,
+          "gear": 8,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.YEN01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.YEN01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.YEN16",
+        "value": null,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.YEN16",
+        "value": null,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4389,
+          "season": "春季",
+          "temperature": 2.6896215623710304,
+          "winter": false,
+          "warning": 3,
+          "snow": 0,
+          "events": [
+            {
+              "id": "1096/1097/thaw",
+              "kind": "春融落石",
+              "month": 3,
+              "segment": 1,
+              "site": "URS03",
+              "radius": 2,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "start": 25,
+              "end": 27,
+              "name": "布列斯克",
+              "origin": [
+                514,
+                120
+              ],
+              "confidence": 100,
+              "center": [
+                514,
+                120
+              ],
+              "last": [
+                516,
+                120
+              ]
+            }
+          ],
+          "roads": []
+        },
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/YEN-25.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+    "afterProbeHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+    "noMutationEvidenceRefs": [
+      "samples/YEN-25.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 1,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 1,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bcbf0f5e521cae24922887a2b272cdc37b9c6bf3c4f2599b4fef25645dd54a20",
+      "afterProbeHash": "bcbf0f5e521cae24922887a2b272cdc37b9c6bf3c4f2599b4fef25645dd54a20",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "beforeOrders",
+      "year": 1097,
+      "month": 3,
+      "turn": 25,
+      "modernStartTurn": 25,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 1,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 1,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+      "afterProbeHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1095,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 1,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 1,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "3948854cd8a694d89c8806845771a4c228be1128830a9e52a9dcce3a58a12d63",
+      "afterProbeHash": "3948854cd8a694d89c8806845771a4c228be1128830a9e52a9dcce3a58a12d63",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 3,
+      "turn": 25,
+      "modernStartTurn": 25,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 0,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 0,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "c2a6b71f9f4c94494ab2281836ee86221d28bbfd64ae442bb2debf6162752296",
+      "afterProbeHash": "c2a6b71f9f4c94494ab2281836ee86221d28bbfd64ae442bb2debf6162752296",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 2,
+      "turn": 24,
+      "modernStartTurn": 24,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 0,
+        "oldMailRoutes": 0
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"cases\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docking",
+            "remaining": 1,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": null
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"cases\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"cases\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 0,
+            "oldMailRoutes": 0
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 64,
+            "timber": 4,
+            "iron": 21,
+            "steel": 8,
+            "ore": 27,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -5.125026748981327,
+            "winter": true,
+            "warning": 3,
+            "snow": 8.125026748981327,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 79.21605251333676,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b75b52d3453d123d31879d73a0888a627b4598824b8adc348d65aa8af51c9cc5",
+      "afterProbeHash": "b75b52d3453d123d31879d73a0888a627b4598824b8adc348d65aa8af51c9cc5",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 3,
+      "turn": 25,
+      "modernStartTurn": 25,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 1,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25,
+            "change": {
+              "side": "A",
+              "due": 26
+            }
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 1,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a05f90eac885a8016e92d6ca9467804a70ad90d9b6a7b486f27fe742e22fbfd5",
+      "afterProbeHash": "a05f90eac885a8016e92d6ca9467804a70ad90d9b6a7b486f27fe742e22fbfd5",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "cityMoved": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 3,
+      "turn": 25,
+      "modernStartTurn": 25,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 0,
+        "oldMailRoutes": 2
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 0,
+            "oldMailRoutes": 2
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "c2a6b71f9f4c94494ab2281836ee86221d28bbfd64ae442bb2debf6162752296",
+      "afterProbeHash": "c2a6b71f9f4c94494ab2281836ee86221d28bbfd64ae442bb2debf6162752296",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "oldMailRoutes": {
+      "actualValue": 1,
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 3,
+      "turn": 25,
+      "modernStartTurn": 25,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 7,
+        "cityMoved": 1,
+        "oldMailRoutes": 1
+      },
+      "placeIds": [
+        "YEN01",
+        "YEN16"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "freight.moves.YEN03",
+          "value": {
+            "city": "YEN03",
+            "orderId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "siteId": "site/YEN03",
+            "mobileId": "mobile/YEN03",
+            "id": "YEN03",
+            "path": [
+              [
+                645,
+                179
+              ],
+              [
+                646,
+                179
+              ],
+              [
+                647,
+                179
+              ],
+              [
+                648,
+                179
+              ],
+              [
+                649,
+                179
+              ],
+              [
+                650,
+                179
+              ],
+              [
+                651,
+                179
+              ],
+              [
+                652,
+                179
+              ],
+              [
+                653,
+                179
+              ],
+              [
+                654,
+                179
+              ],
+              [
+                655,
+                179
+              ],
+              [
+                656,
+                179
+              ],
+              [
+                657,
+                179
+              ],
+              [
+                658,
+                179
+              ],
+              [
+                659,
+                179
+              ],
+              [
+                660,
+                179
+              ],
+              [
+                661,
+                179
+              ]
+            ],
+            "stop": [
+              661,
+              179
+            ],
+            "via": "YEN07",
+            "tilesPerRound": 2,
+            "length": 16,
+            "phase": "docked",
+            "remaining": 0,
+            "pathIndex": 16,
+            "wait": "",
+            "load": 0,
+            "fuel": 3,
+            "spent": 3,
+            "position": [
+              661,
+              179
+            ],
+            "manifest": {
+              "population": 49669,
+              "equipment": {
+                "CIV": 3,
+                "MIL": 1,
+                "MILL": 1,
+                "REFINE": 1,
+                "YARD": 1,
+                "CLINIC": 1,
+                "LAB": 0
+              },
+              "onDeparture": {
+                "food": 20,
+                "timber": 16,
+                "iron": 18,
+                "steel": 10,
+                "ore": 14,
+                "energy": 23,
+                "supply": 22,
+                "gear": 10,
+                "med": 4
+              }
+            },
+            "old": {
+              "population": 12418,
+              "buildings": {
+                "DEPOT": 1
+              },
+              "produces": false
+            },
+            "link": "YEN07"
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.postOffice",
+          "value": {
+            "move": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "old": "site/YEN03",
+            "body": "mobile/YEN03",
+            "city": "YEN03",
+            "station": "YEN07",
+            "routes": [
+              {
+                "from": "YEN01",
+                "to": "YEN03",
+                "length": 86,
+                "roads": [
+                  "XR0280",
+                  "XR0631",
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              },
+              {
+                "from": "YEN16",
+                "to": "YEN03",
+                "length": 51,
+                "roads": [
+                  "XR0634",
+                  "XR0226",
+                  "XR0567"
+                ],
+                "address": "site/YEN03"
+              }
+            ],
+            "created": 25
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "receipts.[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+          "value": {
+            "id": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"13-15-Move\"]",
+            "actor": "YEN",
+            "kind": "Move",
+            "revision": 16,
+            "turn": 13,
+            "phase": "orders",
+            "status": "准备迁城",
+            "city": "YEN03",
+            "fuel": 3,
+            "population": 49669
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 7,
+            "cityMoved": 1,
+            "oldMailRoutes": 1
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN01",
+          "value": {
+            "food": 44,
+            "timber": 4,
+            "iron": 24,
+            "steel": 8,
+            "ore": 32,
+            "energy": 0,
+            "supply": 15,
+            "gear": 8,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN16",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4389,
+            "season": "春季",
+            "temperature": 2.6896215623710304,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1097/thaw",
+                "kind": "春融落石",
+                "month": 3,
+                "segment": 1,
+                "site": "URS03",
+                "radius": 2,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 25,
+                "end": 27,
+                "name": "布列斯克",
+                "origin": [
+                  514,
+                  120
+                ],
+                "confidence": 100,
+                "center": [
+                  514,
+                  120
+                ],
+                "last": [
+                  516,
+                  120
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "8c3f3b668803e3f0696b79c3be9c2adb4d36e666626b7208ac4041276f7488f2",
+      "afterProbeHash": "8c3f3b668803e3f0696b79c3be9c2adb4d36e666626b7208ac4041276f7488f2",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "B17.A",
+      "samePreStateHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+      "seed": 1,
+      "selectionReceipt": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "relay",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.relay",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.logistics.postOffice.change",
+              "before": null,
+              "after": {
+                "side": "A",
+                "due": 26
+              }
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "relay": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "reserveDelay",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            2
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.forces.groups.0.lockUntil",
+              "before": null,
+              "after": 27
+            },
+            {
+              "sourcePath": "civic.forces.groups.0.status",
+              "before": null,
+              "after": "YEN1 暂缓增援 2 回合"
+            }
+          ],
+          "receipt": {
+            "key": "reserveDelay",
+            "choice": "B17.A",
+            "turn": 25,
+            "text": "YEN1 暂缓增援 2 回合"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B17",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B17",
+          "after": "A"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+        "afterHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "已核实玉门接驳 YEN07，下回合重编百灶和江陵的救援路线"
+        },
+        {
+          "key": "reserveDelay",
+          "choice": "B17.A",
+          "turn": 25,
+          "text": "YEN1 暂缓增援 2 回合"
+        },
+        {
+          "text": "中继站 +2"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "2d9fa8fbc0b05534f1b557254fb12395b225022105f7ef40fcd8924bd9a49c9d"
+    },
+    {
+      "choiceId": "B17.B",
+      "samePreStateHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+      "seed": 1,
+      "selectionReceipt": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "food",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.YEN01.food",
+          "before": 44,
+          "after": 42,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.YEN01.food",
+              "before": 44,
+              "after": 42
+            },
+            {
+              "sourcePath": "civic.cities.YEN01.flows.15",
+              "before": null,
+              "after": {
+                "turn": 25,
+                "key": "food",
+                "n": -2,
+                "reason": "B17.B"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "shelter",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.shelter",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.logistics.postOffice.change",
+              "before": null,
+              "after": {
+                "side": "B",
+                "due": 26
+              }
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "shelter": 2
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B17",
+          "status": "applied",
+          "appliedTurn": 25,
+          "receiptId": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-25.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B17",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"65057277-355655432-1462876122-3232827748\",\"YEN\",\"25-28-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+        "afterHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+        "evidenceRefs": [
+          "samples/YEN-25.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "文书队留驻玉门旧址，已拨两份粮，保留两批救济名额"
+        },
+        {
+          "text": "粮食 -2"
+        },
+        {
+          "text": "储位批次 +2"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "dc39f9f6c52bb96c4aae7225ae7a70f973e3b85979072d4d8e1e4aaebce925d8"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "YEN",
+    "stateHash": "59526b038f97bf434817c5d05d3b9a87d806cf07d954a00d687117ed3a2dbe80",
+    "evidenceRefs": [
+      "samples/YEN-25.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "59526b038f97bf434817c5d05d3b9a87d806cf07d954a00d687117ed3a2dbe80",
+      "afterHash": "e6431cd01717aa867d4b488fdff94ea4d9b85574783f38cf591a363853d39597",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "e6431cd01717aa867d4b488fdff94ea4d9b85574783f38cf591a363853d39597",
+      "afterHash": "209ae21bb95aaf5d00b4db059997f3cd7963708dc412cad899f2b8138772a25e",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "209ae21bb95aaf5d00b4db059997f3cd7963708dc412cad899f2b8138772a25e",
+      "afterHash": "aeecd071cd734769d5aeea258942e51d386dd9a9e3ce789f5abaed19361eda27",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "aeecd071cd734769d5aeea258942e51d386dd9a9e3ce789f5abaed19361eda27",
+      "afterHash": "1870b69039855346ed2fc4f28f8923d4dec5b45f407c4649963fa2000c52b21c",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "1870b69039855346ed2fc4f28f8923d4dec5b45f407c4649963fa2000c52b21c",
+      "afterHash": "25fb3a9e33a02b74765947bbf8b6950760c3e8d8f58686b25ac899421a90854d",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "25fb3a9e33a02b74765947bbf8b6950760c3e8d8f58686b25ac899421a90854d",
+      "afterHash": "2eb4c3231f550bf52f84a583411c287529b8f6ae2e33f8e571613012204090e5",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "2eb4c3231f550bf52f84a583411c287529b8f6ae2e33f8e571613012204090e5",
+      "afterHash": "b03a21f2a67272f2eb16b0e3deb7e7ae6fd07ec17163e775f53f44bf97033c73",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "b03a21f2a67272f2eb16b0e3deb7e7ae6fd07ec17163e775f53f44bf97033c73",
+      "afterHash": "9f80d5feaf1cb37a42e7616fa34abc2b03a9f274f8a7a58bdc5eef3b61562c2a",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "9f80d5feaf1cb37a42e7616fa34abc2b03a9f274f8a7a58bdc5eef3b61562c2a",
+      "afterHash": "ec9a1f804db9ffe7dc7d670030b5ed758ceba5fb4fa9bf85993862b4eca620fd",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "ec9a1f804db9ffe7dc7d670030b5ed758ceba5fb4fa9bf85993862b4eca620fd",
+      "afterHash": "9fc00ec1af78e4a048cc5f3daf13bc659bde48ebb78d684dbb7c3848c12fe8a6",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "9fc00ec1af78e4a048cc5f3daf13bc659bde48ebb78d684dbb7c3848c12fe8a6",
+      "afterHash": "3e5f054870d76e1e5559649c047c8e217ea7083a040d00d5b48d6d3bf77337d1",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "3e5f054870d76e1e5559649c047c8e217ea7083a040d00d5b48d6d3bf77337d1",
+      "afterHash": "b5342699ab9263f86c863f6a55e3b4dae170dc39109c3d2cb24e2117cb6783ae",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 11,
+      "beforeHash": "b5342699ab9263f86c863f6a55e3b4dae170dc39109c3d2cb24e2117cb6783ae",
+      "afterHash": "103b9ff1c1b24e60f4157fc405a7bab068ffae36a87760ab5ea73fb5cb821036",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 12,
+      "beforeHash": "103b9ff1c1b24e60f4157fc405a7bab068ffae36a87760ab5ea73fb5cb821036",
+      "afterHash": "19416709ccab58e087bc0851043e5e990cc71d01b9d6f9ee2ab70d6a9cdc7fb7",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 13,
+      "beforeHash": "19416709ccab58e087bc0851043e5e990cc71d01b9d6f9ee2ab70d6a9cdc7fb7",
+      "afterHash": "65885795e83a5e986399bd825562bd35c7c2da894c37a4e8f380804908798377",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 13,
+      "beforeHash": "65885795e83a5e986399bd825562bd35c7c2da894c37a4e8f380804908798377",
+      "afterHash": "dd32ca17f5ac24e6c5dfe7d4eb9226e198f78e8b516800d5da35b3f993f565e8",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 14,
+      "beforeHash": "dd32ca17f5ac24e6c5dfe7d4eb9226e198f78e8b516800d5da35b3f993f565e8",
+      "afterHash": "a759faad1ea47c31e55937bc6eebf0f52b98374a3ee8f356386d43020af82d78",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 15,
+      "beforeHash": "a759faad1ea47c31e55937bc6eebf0f52b98374a3ee8f356386d43020af82d78",
+      "afterHash": "4d9b9b7e0a56359dc37b4c0fdfe11ee1a59bac579cdb00094114fdabb71972ca",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 16,
+      "beforeHash": "4d9b9b7e0a56359dc37b4c0fdfe11ee1a59bac579cdb00094114fdabb71972ca",
+      "afterHash": "ed12704eb10267e5a06bf6bb19d4fb29f59a2af6b34434b74dcd7640f205dff3",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 17,
+      "beforeHash": "ed12704eb10267e5a06bf6bb19d4fb29f59a2af6b34434b74dcd7640f205dff3",
+      "afterHash": "4322580b34e751f3ca7d201dd8950afd3bc6a0243b0e723c9505dc96c3fd662e",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 18,
+      "beforeHash": "4322580b34e751f3ca7d201dd8950afd3bc6a0243b0e723c9505dc96c3fd662e",
+      "afterHash": "d581d6613411ae0171d056320bc6f319c9b7b934c6ed0bf304effc826cfecc37",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 19,
+      "beforeHash": "d581d6613411ae0171d056320bc6f319c9b7b934c6ed0bf304effc826cfecc37",
+      "afterHash": "136d28547121d0d17f51739004865e53496d42abbc666faffa0580df24ef8177",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 20,
+      "beforeHash": "136d28547121d0d17f51739004865e53496d42abbc666faffa0580df24ef8177",
+      "afterHash": "9a482bede8f359ec6f38a305a29d17c31b0a4b08b6efe5e95c86732deba8a520",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 21,
+      "beforeHash": "9a482bede8f359ec6f38a305a29d17c31b0a4b08b6efe5e95c86732deba8a520",
+      "afterHash": "e22a5711eb633676e1df6f6a63ec44847d150aa89496b488658171c3a9d67627",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 22,
+      "beforeHash": "e22a5711eb633676e1df6f6a63ec44847d150aa89496b488658171c3a9d67627",
+      "afterHash": "4cfbb22c95e2639c24a6d175c15a4662ee87baa684269c71c76de471ccfd4099",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 23,
+      "beforeHash": "4cfbb22c95e2639c24a6d175c15a4662ee87baa684269c71c76de471ccfd4099",
+      "afterHash": "2dd871e7c8ae861146960bd3aa59a6c62076d7bfa95da8a059572cc2b8a49139",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 24,
+      "beforeHash": "2dd871e7c8ae861146960bd3aa59a6c62076d7bfa95da8a059572cc2b8a49139",
+      "afterHash": "c70abb8bbefa7739530551f232c2e9c4349321ceeeaa6e5434faf6a0a596a1f2",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 25,
+      "beforeHash": "c70abb8bbefa7739530551f232c2e9c4349321ceeeaa6e5434faf6a0a596a1f2",
+      "afterHash": "3bcc42626441dc3a2c42a2b57ffb2f2fda794367deda829fb7969a1506f8fdf4",
+      "evidenceRefs": [
+        "samples/YEN-25.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

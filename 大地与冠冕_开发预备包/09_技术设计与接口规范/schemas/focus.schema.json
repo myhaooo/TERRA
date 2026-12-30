@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · focus",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "allOf": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "anyOf": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effects": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "exclusive": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minYear": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "onComplete": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "pp": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "setsFlag": {
+        "type": "string"
+      },
+      "turns": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "allOf",
+      "anyOf",
+      "description",
+      "effects",
+      "exclusive",
+      "id",
+      "minYear",
+      "name",
+      "nation",
+      "onComplete",
+      "pp",
+      "setsFlag",
+      "turns"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

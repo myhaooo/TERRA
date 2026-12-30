@@ -1,0 +1,146 @@
+[
+  {
+    "id": "EXT7_CHAIN01",
+    "name": "长期家庭服务",
+    "watcherSequence": [
+      "EXPG001",
+      "EXT7_ANY_06",
+      "EXT7_ANY_05"
+    ],
+    "additionalGuard": "真实接收地过渡住房、照护需求分别发生；若长期人口模块不存在则不触发。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN02",
+    "name": "灾后药品闭环",
+    "watcherSequence": [
+      "EXPG017",
+      "EXT7_COL_02",
+      "EXT7_ANY_01"
+    ],
+    "additionalGuard": "独立药品储藏失效、病人续疗实际发生；未用药不等于康复。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN03",
+    "name": "城市接驳质量",
+    "watcherSequence": [
+      "EXPG004",
+      "EXT7_ANY_46",
+      "EXT7_ANY_17"
+    ],
+    "additionalGuard": "真实站点容量冲突以及独立供水验收失败；不是靠同一事件强制后续。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN04",
+    "name": "原址权属与服务",
+    "watcherSequence": [
+      "EXPG020",
+      "EXT7_ANY_25",
+      "EXT7_ANY_22"
+    ],
+    "additionalGuard": "旧址合法租约与实际地址送达错误独立发生才观察。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN05",
+    "name": "矿业闭环",
+    "watcherSequence": [
+      "EXPE_RIM_05",
+      "EXT7_RIM_02",
+      "EXT7_ANY_03"
+    ],
+    "additionalGuard": "真实合法检查或复工记录，工资、健康和产量各自实账。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN06",
+    "name": "研究的真实失败",
+    "watcherSequence": [
+      "EXPG016",
+      "EXT7_COL_01",
+      "EXT7_ANY_34"
+    ],
+    "additionalGuard": "样本合规、已实际完成的试验不达标各自出现，永不自动授科技。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN07",
+    "name": "跨国协定连续性",
+    "watcherSequence": [
+      "V6_ANY_18",
+      "EXT7_ANY_39",
+      "EXT7_ANY_41"
+    ],
+    "additionalGuard": "仅相应实有协定、申请与公共服务停用；他国需独立AI批准。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN08",
+    "name": "预算和审计",
+    "watcherSequence": [
+      "V6_ANY_17",
+      "EXT7_ANY_43",
+      "EXT7_ANY_30"
+    ],
+    "additionalGuard": "真实结转余额和年末未结事项，角色任期不抹账。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN09",
+    "name": "公共作品与生态",
+    "watcherSequence": [
+      "V6_GAU_01",
+      "EXT7_ANY_12",
+      "EXT7_ANY_45"
+    ],
+    "additionalGuard": "确实有恢复义务或保修合同且质量实查不合格；无合同则跳过。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN10",
+    "name": "报刊版本",
+    "watcherSequence": [
+      "V6_PRESS_04",
+      "EXT7_ANY_28",
+      "EXT7_ANY_48"
+    ],
+    "additionalGuard": "独立正式更正、受影响决定和已传播旧印次；仅授权信息，可见但不奖惩。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN11",
+    "name": "居民权益",
+    "watcherSequence": [
+      "EXPE_YEN_07",
+      "EXT7_YEN_03",
+      "EXT7_ANY_27"
+    ],
+    "additionalGuard": "仅现实送达缺口、合法申诉期及提交记录；不强制地方决定。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  },
+  {
+    "id": "EXT7_CHAIN12",
+    "name": "展品权属",
+    "watcherSequence": [
+      "V6_PRESS_13",
+      "EXT7_ANY_47",
+      "EXT7_ANY_40"
+    ],
+    "additionalGuard": "合法材料年代争议和有真实跨国借物超期，独立触发，不抄原著事实。",
+    "rule": "登记可选观察关系；下一个事件必须独立真实触发，不自动发新事件或奖励；终止与未发生都合法。",
+    "status": "UNBOUND_NOT_RUN"
+  }
+]

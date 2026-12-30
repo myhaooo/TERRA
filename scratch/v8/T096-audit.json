@@ -1,0 +1,816 @@
+[
+  {
+    "id": "B19",
+    "card": "T096",
+    "title": "帕夏的回程",
+    "scenario": 1096,
+    "nation": "SAR",
+    "actorLabel": "萨尔贡",
+    "placeRefs": [
+      {
+        "id": "SAR09",
+        "name": "伊巴特",
+        "region": "SAR",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "MIN01",
+        "name": "科林尼亚",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1038",
+      "rule": "successionRoad",
+      "condition": "帕夏启程前，检查行军路线与米诺斯驻军。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "all": [
+        {
+          "field": "successionVacant",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "garrisons",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "帕夏启程前，检查行军路线与米诺斯驻军。",
+    "system": "历史/政务/地图",
+    "normalProbePlan": "读取真实政权继承状态与相关地区实体；没有实际前件留阻塞。",
+    "domainReadsRequired": "vacancy; organization; historical chronology",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAR03",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B19.A",
+        "text": "带走两支驻军，争取各地王酋的支持。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "withdraw",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B19",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [
+          "B20",
+          "D03"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B19.B",
+        "text": "留下主力守卫粮仓，仅派小队护送。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "guardDepot",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B19",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T077"
+        ],
+        "followUpObserve": [
+          "B20",
+          "D03"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "B20",
+      "D03"
+    ],
+    "afterText": "把驻军实际数量、路上耗时和粮仓控制权写入 B20。若米诺斯已自治，改为商路担保谈判。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B20",
+    "card": "T096",
+    "title": "未遂之后",
+    "scenario": 1096,
+    "nation": "MIN",
+    "actorLabel": "米诺斯",
+    "placeRefs": [
+      {
+        "id": "MIN01",
+        "name": "科林尼亚",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "MIN04",
+        "name": "雅赛努斯",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1039",
+      "rule": "localRising",
+      "condition": "读取 B19 的驻军与仓储。城内支持度足够时出现跨城动员。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "all": [
+        {
+          "field": "assassinationFailed",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "localSupport",
+          "op": ">=",
+          "value": 40
+        }
+      ]
+    },
+    "ruleSource": "读取 B19 的驻军与仓储。城内支持度足够时出现跨城动员。",
+    "system": "历史/地方治理",
+    "normalProbePlan": "读取实际前件记录及地方支持/仓储，不补写前史。",
+    "domainReadsRequired": "B19 outcome and local governance facts",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "MIN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B20.A",
+        "text": "借节庆集会传递消息，增加呼应城镇。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mobilizeTowns",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B20",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T068"
+        ],
+        "followUpObserve": [
+          "D04",
+          "B21"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B20.B",
+        "text": "集中队伍保护粮仓，维持连续两期口粮。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lockFood",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B20",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T074"
+        ],
+        "followUpObserve": [
+          "D04",
+          "B21"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D04",
+      "B21"
+    ],
+    "afterText": "前者改变协防范围，后者影响围困时间。军力悬殊时可改为撤离和组织互助，仍能进入 B21。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B22",
+    "card": "T096",
+    "title": "议事厅的十二把空椅",
+    "scenario": 1096,
+    "nation": "SIR",
+    "actorLabel": "叙拉古",
+    "placeRefs": [
+      {
+        "id": "SIR02",
+        "name": "七丘城",
+        "region": "SIR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "LAT01",
+        "name": "拉特兰城",
+        "region": "LAT",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1039",
+      "rule": "familyTalk",
+      "condition": "各家族开始停火谈判，核对实际赴会与缺席者。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "all": [
+        {
+          "field": "ceasefireTalks",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "各家族开始停火谈判，核对实际赴会与缺席者。",
+    "system": "地方制度/协商",
+    "normalProbePlan": "等待真实参与方提出会议，核真实出席与缺席名单。",
+    "domainReadsRequired": "negotiation session; attendees",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SIR01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B22.A",
+        "text": "接受城邦联合仲裁，开放家族控制的检查站。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "arbitration",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "openCheckpoint",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B22",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T058",
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B22.B",
+        "text": "先交换在押人员，把通行条款留到下一轮。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "exchangePOW",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B22",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "只有履约者之间停止征收护路费。把积累的司法信用留给后续证人事件 B15。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B21",
+    "card": "T096",
+    "title": "神殿以外",
+    "scenario": 1096,
+    "nation": "MIN",
+    "actorLabel": "米诺斯",
+    "placeRefs": [
+      {
+        "id": "MIN01",
+        "name": "科林尼亚",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "MIN07",
+        "name": "特尔斐",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1041—1042",
+      "rule": "templeSiege",
+      "condition": "检查科林尼亚、神殿和补给线的实际控制。只在争夺仍持续时发出最后通牒。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1041,
+        1042
+      ],
+      "all": [
+        {
+          "field": "templeContested",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "检查科林尼亚、神殿和补给线的实际控制。只在争夺仍持续时发出最后通牒。",
+    "system": "历史/地区控制",
+    "normalProbePlan": "从模拟局势读取争议控制和供给，不手改为争夺。",
+    "domainReadsRequired": "disputed control and route connectivity",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "MIN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B21.A",
+        "text": "先控制神殿，与各城协商联合防务。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "defencePact",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B21",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T058"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B21.B",
+        "text": "以安全撤军换取承认自治，保留商道。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "withdraw",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recognise",
+            "args": [
+              "MIN"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B21",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057",
+          "T058"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "分别结算军事占领、地方承认和外部撤军。若萨尔贡成功守住，可进入限期自治或持续抵抗的分支。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B23",
+    "card": "T096",
+    "title": "第三份征召书",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL02",
+        "name": "拉乌尼达",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "BOL03",
+        "name": "特科马",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1048—1050",
+      "rule": "tripleDraft",
+      "condition": "一座城市先后收到来自不同阵营的征兵要求。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1048,
+        1050
+      ],
+      "all": [
+        {
+          "field": "draftClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "一座城市先后收到来自不同阵营的征兵要求。",
+    "system": "地方制度/多方请求",
+    "normalProbePlan": "等待同一城市收到多个真实治理请求，核各来源与时间。",
+    "domainReadsRequired": "multiple distinct authorized requests",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B23.A",
+        "text": "接受外部军援，以关税收入偿还物资。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B23",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "D05",
+          "D06",
+          "B14"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B23.B",
+        "text": "维持地方卫队，向其他城镇争取自治支持。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B23",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T075"
+        ],
+        "followUpObserve": [
+          "D05",
+          "D06",
+          "B14"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D05",
+      "D06",
+      "B14"
+    ],
+    "afterText": "分别记录城市的名义政权、驻兵方和收税方。由此演化出现代支线 B14，不能假设三方永远存在。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B24",
+    "card": "T096",
+    "title": "百灶的新名册",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN01",
+        "name": "百灶",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "YEN15",
+        "name": "丹燕城",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1055",
+      "rule": "academyGrant",
+      "condition": "朝廷拨款到达，边镇和受灾聚落同时申请增额。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1055,
+        1055
+      ],
+      "all": [
+        {
+          "field": "grantReceived",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "朝廷拨款到达，边镇和受灾聚落同时申请增额。",
+    "system": "科研/财政/灾害",
+    "normalProbePlan": "核实际拨款到账与两类真实申请，保留预算订单。",
+    "domainReadsRequired": "grant receipt and requests",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "B24.A",
+        "text": "优先培养外派教员，两年后提高边镇的行政效率。",
+        "expectedEffects": [
+          {
+            "after": 144,
+            "op": "delta",
+            "key": "civilEfficiency",
+            "value": 8
+          },
+          {
+            "op": "flag",
+            "key": "choice.B24",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B24.B",
+        "text": "保留流动学席，在迁城途中为离散学生接续学籍。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B24",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "前者改善关隘与驿站调度，后者提高迁徙人口登记完整度，可简化 B17 的救援核对。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

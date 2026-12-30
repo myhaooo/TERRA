@@ -1,0 +1,210 @@
+[
+  {
+    "id": "B05",
+    "map": 1096,
+    "nation": "HIG",
+    "actor": "东",
+    "places": [
+      "HIG01",
+      "HIG02",
+      "URS07",
+      "KAZ04"
+    ],
+    "title": "血峰以西",
+    "body": "东线的失利传到卡西米尔，旧边界图又被铺上议事桌。西部驻军是否已经抽走，尚无可靠回报。",
+    "trigger": {
+      "window": "1072",
+      "rule": "eastMobilized",
+      "condition": "东线动员后，先读 B03 失地清单与乌萨斯预备队。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1072,
+        1072
+      ],
+      "all": [
+        {
+          "field": "eastFrontActive",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B05.A",
+        "text": "利用北军调走的窗口，协调西线骑士行动。",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recoverIfLost",
+            "args": [
+              "KAZ"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B05.B",
+        "text": "护送流民返乡并探查驻兵。",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "若无失地，改为侨民撤离。若乌军有预备队，则出现拦截，不直接宣判突袭成功。",
+    "basis": "南北政权与地方家族",
+    "kind": "设定背景改编",
+    "sources": [
+      "RED",
+      "Y",
+      "G-URS",
+      "G-HIG"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NHIG01",
+    "map": 1096,
+    "nation": "HIG",
+    "actor": "东",
+    "places": [
+      "HIG01"
+    ],
+    "title": "两把门钥",
+    "body": "南北两方各留了一把钥匙，守备队只得到一份没有交接日期的命令。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NHIG01.A",
+        "text": "两班同值",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "锁川城的经办人已签收“两班同值”的决定。"
+      },
+      {
+        "id": "NHIG01.B",
+        "text": "重谈交接",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "锁川城的经办人已签收“重谈交接”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "南北政权与地方家族。面对外敌可以临时联合。危机后对军令的双重承认会失效。",
+    "kind": "原创支线",
+    "sources": [
+      "G-HIG"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

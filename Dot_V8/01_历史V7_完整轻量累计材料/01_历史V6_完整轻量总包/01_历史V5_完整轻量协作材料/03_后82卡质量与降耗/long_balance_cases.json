@@ -1,0 +1,319 @@
+{
+  "status": "NOT_RUN",
+  "originalV7Starts": [
+    {
+      "map": 1096,
+      "nation": "URS",
+      "name": "乌萨斯",
+      "seat": "URS01"
+    },
+    {
+      "map": 1096,
+      "nation": "KAZ",
+      "name": "卡西米尔",
+      "seat": "KAZ01"
+    },
+    {
+      "map": 1096,
+      "nation": "VIC",
+      "name": "维多利亚",
+      "seat": "VIC01"
+    },
+    {
+      "map": 1096,
+      "nation": "LEI",
+      "name": "莱塔尼亚",
+      "seat": "LEI01"
+    },
+    {
+      "map": 1096,
+      "nation": "YEN",
+      "name": "炎",
+      "seat": "YEN01"
+    },
+    {
+      "map": 1096,
+      "nation": "HIG",
+      "name": "东",
+      "seat": "HIG01"
+    },
+    {
+      "map": 1096,
+      "nation": "KZD",
+      "name": "卡兹戴尔",
+      "seat": "KZD01"
+    },
+    {
+      "map": 1096,
+      "nation": "SIR",
+      "name": "叙拉古",
+      "seat": "SIR01"
+    },
+    {
+      "map": 1096,
+      "nation": "LAT",
+      "name": "拉特兰",
+      "seat": "LAT01"
+    },
+    {
+      "map": 1096,
+      "nation": "IBR",
+      "name": "伊比利亚",
+      "seat": "IBR07"
+    },
+    {
+      "map": 1096,
+      "nation": "RIM",
+      "name": "雷姆必拓",
+      "seat": "RIM01"
+    },
+    {
+      "map": 1096,
+      "nation": "SAR",
+      "name": "萨尔贡",
+      "seat": "SAR03"
+    },
+    {
+      "map": 1096,
+      "nation": "MIN",
+      "name": "米诺斯",
+      "seat": "MIN01"
+    },
+    {
+      "map": 1096,
+      "nation": "SIE",
+      "name": "汐斯塔",
+      "seat": "SIE01"
+    },
+    {
+      "map": 1096,
+      "nation": "BOL",
+      "name": "玻利瓦尔",
+      "seat": "BOL01"
+    },
+    {
+      "map": 1096,
+      "nation": "COL",
+      "name": "哥伦比亚",
+      "seat": "COL01"
+    },
+    {
+      "map": 1096,
+      "nation": "KJE",
+      "name": "谢拉格",
+      "seat": "KJE01"
+    },
+    {
+      "map": 1096,
+      "nation": "SAM",
+      "name": "萨米",
+      "seat": "SAM01"
+    },
+    {
+      "map": 1029,
+      "nation": "GAU",
+      "name": "高卢",
+      "seat": "G1"
+    },
+    {
+      "map": 1029,
+      "nation": "LEI",
+      "name": "莱塔尼亚",
+      "seat": "L1"
+    },
+    {
+      "map": 1029,
+      "nation": "VIC",
+      "name": "维多利亚",
+      "seat": "V1"
+    },
+    {
+      "map": 1029,
+      "nation": "URS",
+      "name": "乌萨斯",
+      "seat": "U1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "LB01",
+      "scenario": "both",
+      "player_selector": "all 22 starts",
+      "policy_profile": "balanced baseline",
+      "max_turns": "100",
+      "seeds": "剧本固定seed",
+      "checkpoints": "0,25,72,100",
+      "activation": "当前开局",
+      "expected_signals": "各开局持续经济、人口与事件流有效，其他阵营真实AI；记录无合法动作情况。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB02",
+      "scenario": "both",
+      "player_selector": "大国代表",
+      "policy_profile": "consumer-first vs industry-first",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "25,100,200,216,300",
+      "activation": "工业国策合法",
+      "expected_signals": "消费可及性、实际产量、投资回报有分化，存在真实投入与机会成本，不预设某主义全胜。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB03",
+      "scenario": "both",
+      "player_selector": "具科研槽的国家",
+      "policy_profile": "research-first vs economy-first",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "25,100,216,300",
+      "activation": "真实科研槽和前置",
+      "expected_signals": "科技合法解锁、研究成本、后续产出归因；满槽不虚增，低资源停滞有原因。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB04",
+      "scenario": "1096",
+      "player_selector": "贸易依赖和可贸易代表",
+      "policy_profile": "trade-first vs self-reliance",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "25,100,216,300",
+      "activation": "真实贸易",
+      "expected_signals": "进口替代、价格/缺口、成本、外交风险可见；只用真实完成订单。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB05",
+      "scenario": "both",
+      "player_selector": "财政紧张或多区域代表",
+      "policy_profile": "stability-first vs fast-growth",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "25,100,216,300",
+      "activation": "国策+地方治理启用",
+      "expected_signals": "稳定/满意、财政压力有短长期差异，不可各项同值。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB06",
+      "scenario": "1096",
+      "player_selector": "支持迁城的不同尺寸",
+      "policy_profile": "forecast-aware vs delayed-response",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "预警前,迁前,接驳后,100,300",
+      "activation": "天灾预警迁城接驳真实启用",
+      "expected_signals": "预警降低风险但非保证安全；合法迁移付真实成本，接驳恢复可追溯。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB07",
+      "scenario": "both",
+      "player_selector": "真实脆弱区域的国家",
+      "policy_profile": "resilience-aware",
+      "max_turns": "500",
+      "seeds": "seed1/2/3",
+      "checkpoints": "25,100,162,216,300,420,500",
+      "activation": "粮能人口已接",
+      "expected_signals": "压力不造成无解释永久死锁，合法恢复有代价。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB08",
+      "scenario": "1096",
+      "player_selector": "区域多样国",
+      "policy_profile": "local-autonomy vs centralization",
+      "max_turns": "500",
+      "seeds": "seed1/2",
+      "checkpoints": "100,216,300,420,500",
+      "activation": "对应行政与地方制度",
+      "expected_signals": "地方合法性、区域财政和中央稳定存在取舍，不预设优势；历史及文化限制生效。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB09",
+      "scenario": "both",
+      "player_selector": "实际外交经贸可行国家",
+      "policy_profile": "diplomacy-first vs cautious-isolation",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "100,162,216,300",
+      "activation": "外交/贸易已接",
+      "expected_signals": "通行、援助、禁运真实作用到订单账本，而不是只有事件文本。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB10",
+      "scenario": "both",
+      "player_selector": "小国/边缘国",
+      "policy_profile": "small-state viability",
+      "max_turns": "500",
+      "seeds": "seed1/2/3",
+      "checkpoints": "100,216,300,420,500",
+      "activation": "真实资源预算",
+      "expected_signals": "非灾害/冲突条件下不因代码错误必死，但不保证弱国必定能成为强国。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB11",
+      "scenario": "1096",
+      "player_selector": "地理多样国家",
+      "policy_profile": "sparse infrastructure stress",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "100,216,300",
+      "activation": "真路网与运输",
+      "expected_signals": "库存与市场能合法恢复，无幽灵订单，地图刷新结果一致。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB12",
+      "scenario": "both",
+      "player_selector": "同一真实起点",
+      "policy_profile": "reload parity",
+      "max_turns": "500",
+      "seeds": "seed1",
+      "checkpoints": "99→100,162→163,216→217,299→300,499→500",
+      "activation": "存档",
+      "expected_signals": "保存并重载分支与连续运行关键状态规范摘要一致；原档只读。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB13",
+      "scenario": "both",
+      "player_selector": "一国玩家其他AI",
+      "policy_profile": "player-rule parity",
+      "max_turns": "300",
+      "seeds": "seed1/2",
+      "checkpoints": "100,216,300",
+      "activation": "真实动作与角色权限",
+      "expected_signals": "AI不免费获得玩家必须付费的资源/权限；例外只能为已有明确规则。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB14",
+      "scenario": "both",
+      "player_selector": "两次独立游戏不同国家",
+      "policy_profile": "perspective difference",
+      "max_turns": "100",
+      "seeds": "seed1",
+      "checkpoints": "25,72,100",
+      "activation": "选国与权限",
+      "expected_signals": "地理/文化/国策/资源差异，AI响应不同，信息视角不泄漏；同局只允许控制一个阵营。",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LB15",
+      "scenario": "both",
+      "player_selector": "已实际启用剧本编辑器的国家",
+      "policy_profile": "data extension smoke",
+      "max_turns": "100",
+      "seeds": "seed1",
+      "checkpoints": "0,25,100",
+      "activation": "编辑器/数据接口",
+      "expected_signals": "独立测试副本加入合法原创政策/人事/地区数据，核心不改，旧档不损坏，非法引用被明示拒绝。未实现明确BLOCKED。",
+      "status": "NOT_RUN"
+    }
+  ]
+}

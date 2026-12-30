@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · places",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "adjacent": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "available": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "buildings": {
+        "type": "object",
+        "properties": {
+          "CIV": {
+            "type": "integer"
+          },
+          "CLINIC": {
+            "type": "integer"
+          },
+          "DEPOT": {
+            "type": "integer"
+          },
+          "LAB": {
+            "type": "integer"
+          },
+          "MIL": {
+            "type": "integer"
+          },
+          "MILL": {
+            "type": "integer"
+          },
+          "REFINE": {
+            "type": "integer"
+          },
+          "YARD": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "CIV",
+          "CLINIC",
+          "DEPOT",
+          "LAB",
+          "MIL",
+          "MILL",
+          "REFINE",
+          "YARD"
+        ],
+        "additionalProperties": false
+      },
+      "capitalNode": {
+        "type": "boolean"
+      },
+      "col": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 863
+      },
+      "designRole": {
+        "type": "string"
+      },
+      "district": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "incomeBase": {
+        "type": "number"
+      },
+      "industry": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "infectionStress": {
+        "type": "integer"
+      },
+      "infrastructure": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "isCity": {
+        "type": "boolean"
+      },
+      "market": {
+        "type": "integer"
+      },
+      "mobile": {
+        "type": "boolean"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "otherNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "placeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "population": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "port": {
+        "type": "boolean"
+      },
+      "potential": {
+        "type": "object",
+        "properties": {
+          "food": {
+            "type": "integer"
+          },
+          "iron": {
+            "type": "integer"
+          },
+          "ore": {
+            "type": "integer"
+          },
+          "timber": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "food",
+          "iron",
+          "ore",
+          "timber"
+        ],
+        "additionalProperties": false
+      },
+      "railLinks": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "region": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "renameCondition": {
+        "type": "string"
+      },
+      "resource": {
+        "type": "string"
+      },
+      "rights": {
+        "type": "object",
+        "properties": {
+          "admin": {
+            "type": "string"
+          },
+          "legal": {
+            "type": "string"
+          },
+          "occupier": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "admin",
+          "legal",
+          "occupier"
+        ],
+        "additionalProperties": false
+      },
+      "row": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 559
+      },
+      "sector": {
+        "type": "string"
+      },
+      "storage": {
+        "type": "object",
+        "properties": {
+          "energy": {
+            "type": "integer"
+          },
+          "food": {
+            "type": "integer"
+          },
+          "gear": {
+            "type": "integer"
+          },
+          "iron": {
+            "type": "integer"
+          },
+          "med": {
+            "type": "integer"
+          },
+          "ore": {
+            "type": "integer"
+          },
+          "steel": {
+            "type": "integer"
+          },
+          "supply": {
+            "type": "integer"
+          },
+          "timber": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "energy",
+          "food",
+          "gear",
+          "iron",
+          "med",
+          "ore",
+          "steel",
+          "supply",
+          "timber"
+        ],
+        "additionalProperties": false
+      },
+      "strategic": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "terrain": {
+        "type": "string",
+        "enum": [
+          ".",
+          "c",
+          "d",
+          "f",
+          "h",
+          "i",
+          "m",
+          "p"
+        ]
+      },
+      "type": {
+        "type": "string"
+      },
+      "u": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "v": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "workforce": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "integer"
+          },
+          "extract": {
+            "type": "integer"
+          },
+          "factory": {
+            "type": "integer"
+          },
+          "farm": {
+            "type": "integer"
+          },
+          "free": {
+            "type": "integer"
+          },
+          "military": {
+            "type": "integer"
+          },
+          "trade": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "build",
+          "extract",
+          "factory",
+          "farm",
+          "free",
+          "military",
+          "trade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "adjacent",
+      "col",
+      "designRole",
+      "id",
+      "isCity",
+      "mobile",
+      "name",
+      "placeId",
+      "port",
+      "railLinks",
+      "region",
+      "rights",
+      "row",
+      "sector",
+      "strategic",
+      "terrain",
+      "type",
+      "u",
+      "v"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

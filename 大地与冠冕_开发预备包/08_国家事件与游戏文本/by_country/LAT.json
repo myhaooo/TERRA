@@ -1,0 +1,419 @@
+[
+  {
+    "id": "B04",
+    "map": 1096,
+    "nation": "LAT",
+    "actor": "拉特兰",
+    "places": [
+      "LAT01",
+      "LAT04"
+    ],
+    "title": "信使免检权",
+    "body": "三国信使在关口相互作证。若每一封信都要开封验印，等到文件送达，谈判早就结束了。",
+    "trigger": {
+      "window": "1069",
+      "rule": "envoyTalk",
+      "condition": "至少三方愿意讨论仲裁。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1069,
+        1069
+      ],
+      "all": [
+        {
+          "field": "willingEnvoys",
+          "op": ">=",
+          "value": 3
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B04.A",
+        "text": "承认跨境通行，缩短交涉。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B04.B",
+        "text": "要求关口验印，获得边境情报。",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "后续能否及时送达停火文件取决于沿线每一国的许可。",
+    "basis": "教宗厅、公证与信使网络",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-LAT"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B11",
+    "map": 1096,
+    "nation": "LAT",
+    "actor": "拉特兰",
+    "places": [
+      "LAT01",
+      "LAT04"
+    ],
+    "title": "万国的空椅",
+    "body": "开会的钟已敲过，远方代表仍困在边检。空椅子前那份急救协议只差最后一轮表决。",
+    "trigger": {
+      "window": "1098—1099",
+      "rule": "delegatesDue",
+      "condition": "派出信使后，逐段计算通行时间。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1098,
+        1099
+      ],
+      "all": [
+        {
+          "field": "invitationsSent",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B11.A",
+        "text": "给迟到代表保留席位，延迟签约。",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "summitDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B11.B",
+        "text": "先签救援条款，保留补签渠道。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "medTreaty",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "条约只约束实际签署方，停火监督消耗拉特兰外交信誉。",
+    "basis": "教宗厅、公证与信使网络",
+    "kind": "设定背景改编",
+    "sources": [
+      "G-LAT",
+      "Y"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLAT01",
+    "map": 1096,
+    "nation": "LAT",
+    "actor": "拉特兰",
+    "places": [
+      "LAT01"
+    ],
+    "title": "封蜡上的裂纹",
+    "body": "旧蜡封在边境裂开了。两国都把自己的补章认作最后一枚有效印。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NLAT01.A",
+        "text": "信使折返",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLAT01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NLAT02"
+        ],
+        "receipt": "拉特兰城的经办人已签收“信使折返”的决定。"
+      },
+      {
+        "id": "NLAT01.B",
+        "text": "邀请双方比对",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLAT01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "拉特兰城的经办人已签收“邀请双方比对”的决定。"
+      }
+    ],
+    "followUps": [
+      "NLAT02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "教宗厅、公证与信使网络。小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LAT"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NLAT02",
+    "map": 1096,
+    "nation": "LAT",
+    "actor": "拉特兰",
+    "places": [
+      "LAT04"
+    ],
+    "title": "避难者的席次",
+    "body": "有代表主张只有签过旧约的人才有资格发言，而最需要药物的村庄从未收到旧约。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NLAT01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NLAT02.A",
+        "text": "增设旁听席",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLAT02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "奥尔维耶托的经办人已签收“增设旁听席”的决定。"
+      },
+      {
+        "id": "NLAT02.B",
+        "text": "先由诊所代签",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NLAT02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "奥尔维耶托的经办人已签收“先由诊所代签”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "basis": "教宗厅、公证与信使网络。小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+    "kind": "原创支线",
+    "sources": [
+      "G-LAT"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

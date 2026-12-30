@@ -1,0 +1,335 @@
+[
+  {
+    "id": "NSIE01",
+    "map": 1096,
+    "nation": "SIE",
+    "actor": "汐斯塔",
+    "places": [
+      "SIE01"
+    ],
+    "title": "最后一场彩排",
+    "body": "地热仪在排练中途跳了两次。游客还在等开门，往外的道路只剩一条能通车。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NSIE01.A",
+        "text": "退票疏散",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NSIE02"
+        ],
+        "receipt": "汐斯塔的经办人已签收“退票疏散”的决定。"
+      },
+      {
+        "id": "NSIE01.B",
+        "text": "缩短演出",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "汐斯塔的经办人已签收“缩短演出”的决定。"
+      }
+    ],
+    "followUps": [
+      "NSIE02"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "独立城邦、居民与巡演商户。内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSIE02",
+    "map": 1096,
+    "nation": "SIE",
+    "actor": "汐斯塔",
+    "places": [
+      "SIE02"
+    ],
+    "title": "不肯拆的舞台",
+    "body": "装卸工在台板下找到了旧港最早的一张票根。老住户坚持把它带到新家。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NSIE01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NSIE02.A",
+        "text": "拆下逐件编号",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "希洛的经办人已签收“拆下逐件编号”的决定。"
+      },
+      {
+        "id": "NSIE02.B",
+        "text": "只运公共物资",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "希洛的经办人已签收“只运公共物资”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "独立城邦、居民与巡演商户。内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSIE03",
+    "map": 1096,
+    "nation": "SIE",
+    "actor": "汐斯塔",
+    "places": [
+      "SIE01"
+    ],
+    "title": "新街的海风",
+    "body": "迁移后第一季的房租涨了。旅店公会愿意在淡季接纳无处安家的居民。",
+    "trigger": {
+      "window": [
+        61,
+        121
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NSIE03.A",
+        "text": "预订冬季空房",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "汐斯塔的经办人已签收“预订冬季空房”的决定。"
+      },
+      {
+        "id": "NSIE03.B",
+        "text": "延后发放牌照",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIE03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "汐斯塔的经办人已签收“延后发放牌照”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "basis": "独立城邦、居民与巡演商户。内海贸易和火山风险并存。搬迁时居民、舞台和债权分开登记。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

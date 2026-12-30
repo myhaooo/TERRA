@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · ai",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "preferredBranch": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string"
+      },
+      "riskCeiling": {
+        "type": "number"
+      },
+      "supplyReserve": {
+        "type": "integer"
+      },
+      "technology": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "weights": {
+        "type": "object",
+        "properties": {
+          "diplomacy": {
+            "type": "integer"
+          },
+          "economy": {
+            "type": "integer"
+          },
+          "military": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "diplomacy",
+          "economy",
+          "military"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "goal",
+      "nation",
+      "preferredBranch",
+      "priority",
+      "riskCeiling",
+      "supplyReserve",
+      "technology",
+      "weights"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -1,0 +1,428 @@
+[
+  {
+    "id": "B10",
+    "map": 1096,
+    "nation": "KJE",
+    "actor": "谢拉格",
+    "places": [
+      "KJE01",
+      "KJE02"
+    ],
+    "title": "雪线以内",
+    "body": "谈判桌上摆着两张时刻表。一张先列出货物的价格，另一张先写明谁能决定冬季封关。",
+    "trigger": {
+      "window": "1097 年冬",
+      "rule": "councilVote",
+      "condition": "通商争论进入三族议会。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        1097
+      ],
+      "all": [
+        {
+          "field": "clanVotesPending",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B10.A",
+        "text": "让蔓珠院监督开放关口。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "supervisedTrade",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D07"
+        ]
+      },
+      {
+        "id": "B10.B",
+        "text": "以限时试运换取三族投票。",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "trialPass",
+            "args": [
+              18
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "vote",
+            "args": [
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D07"
+        ]
+      }
+    ],
+    "followUps": [
+      "D07"
+    ],
+    "afterText": "图里卡姆贸易量、三族影响与外来驻军权分别结算。",
+    "basis": "三族、蔓珠院、喀兰贸易",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-KJE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D07",
+    "map": 1096,
+    "nation": "KJE",
+    "actor": "谢拉格",
+    "places": [
+      "KJE01",
+      "KJE06",
+      "COL03"
+    ],
+    "title": "雪崩以后的进口单",
+    "body": "药箱晚了一轮才到，第二场雪已经覆盖了旧接力点。",
+    "trigger": {
+      "window": "现代",
+      "rule": "passSnow",
+      "condition": "关口封闭且药物余量小于六期",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "snowRisk",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D07.A",
+        "text": "开高山接力站，花四资金",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "relay",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D07.B",
+        "text": "用商队名额换一批急救药",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -1,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "接力站明年仍可用，药品只能救这一次。",
+    "basis": "三族、蔓珠院、喀兰贸易",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NKJE01",
+    "map": 1096,
+    "nation": "KJE",
+    "actor": "谢拉格",
+    "places": [
+      "KJE01"
+    ],
+    "title": "图里卡姆的三枚章",
+    "body": "两族代表已经签字，第三位代表只愿签冬季试运。车队正等着第一批保温板。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NKJE01.A",
+        "text": "接受试运",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKJE01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NKJE02"
+        ],
+        "receipt": "图里卡姆的经办人已签收“接受试运”的决定。"
+      },
+      {
+        "id": "NKJE01.B",
+        "text": "另开听证",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKJE01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "图里卡姆的经办人已签收“另开听证”的决定。"
+      }
+    ],
+    "followUps": [
+      "NKJE02"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "三族、蔓珠院、喀兰贸易。高海拔使接力站很重要。工程许可需要地方政治而非纯粹投资。",
+    "kind": "原创支线",
+    "sources": [
+      "G-KJE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NKJE02",
+    "map": 1096,
+    "nation": "KJE",
+    "actor": "谢拉格",
+    "places": [
+      "KJE02"
+    ],
+    "title": "银心湖畔的账簿",
+    "body": "接力队把外国商号的物资排在了本地医药前面。寺院提出把名单放到巡礼道旁公开。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NKJE01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NKJE02.A",
+        "text": "公开次序",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKJE02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣莫里茨的经办人已签收“公开次序”的决定。"
+      },
+      {
+        "id": "NKJE02.B",
+        "text": "另派药队",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKJE02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣莫里茨的经办人已签收“另派药队”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "三族、蔓珠院、喀兰贸易。高海拔使接力站很重要。工程许可需要地方政治而非纯粹投资。",
+    "kind": "原创支线",
+    "sources": [
+      "G-KJE"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

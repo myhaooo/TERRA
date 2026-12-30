@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · recipes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "facility": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "period": {
+        "type": "integer"
+      },
+      "workers": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "facility",
+      "id",
+      "input",
+      "name",
+      "output",
+      "period",
+      "workers"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

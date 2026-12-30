@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · diplomacy",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "cash": {
+        "type": "integer"
+      },
+      "cooldown": {
+        "type": "integer"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "expires": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "negotiation": {
+        "type": "integer"
+      },
+      "onAccept": {
+        "type": "object",
+        "properties": {
+          "aid": {
+            "type": "boolean"
+          },
+          "ceasefire": {
+            "type": "boolean"
+          },
+          "demand": {
+            "type": "boolean"
+          },
+          "embargo": {
+            "type": "boolean"
+          },
+          "envoy": {
+            "type": "boolean"
+          },
+          "guarantee": {
+            "type": "boolean"
+          },
+          "mutualDefence": {
+            "type": "boolean"
+          },
+          "nonattack": {
+            "type": "boolean"
+          },
+          "play": {
+            "type": "boolean"
+          },
+          "relation": {
+            "type": "integer"
+          },
+          "rescuePass": {
+            "type": "boolean"
+          },
+          "tariffCut": {
+            "type": "boolean"
+          },
+          "transit": {
+            "type": "boolean"
+          },
+          "treaty": {
+            "type": "boolean"
+          },
+          "war": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "relation"
+        ],
+        "additionalProperties": false
+      },
+      "pp": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "relationMin": {
+        "type": "integer"
+      },
+      "requires": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cash",
+      "cooldown",
+      "description",
+      "expires",
+      "id",
+      "name",
+      "negotiation",
+      "onAccept",
+      "pp",
+      "relationMin",
+      "requires"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

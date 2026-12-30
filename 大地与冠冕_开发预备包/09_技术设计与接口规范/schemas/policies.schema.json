@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · policies",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "effects": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "enact": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minHold": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "portfolio": {
+        "type": "string"
+      },
+      "pp": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "effects",
+      "enact",
+      "id",
+      "minHold",
+      "name",
+      "portfolio",
+      "pp"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

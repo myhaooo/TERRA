@@ -1,0 +1,330 @@
+{
+  "polity": {
+    "id": "URS",
+    "name": "乌萨斯",
+    "factions": "皇帝、集团军与工业省",
+    "system": "北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "objective": "圣骏堡的动力与工业省之间保留两条补给链",
+    "era": [
+      1029,
+      1096
+    ],
+    "source": "G-URS",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "URS",
+    "weights": {
+      "military": 54,
+      "economy": 32,
+      "diplomacy": 14
+    },
+    "goal": "圣骏堡的动力与工业省之间保留两条补给链",
+    "priority": "冻原戍卫",
+    "technology": [
+      "URS_T1",
+      "URS_T2"
+    ],
+    "preferredBranch": "URS_F2",
+    "riskCeiling": 0.78,
+    "supplyReserve": 8
+  },
+  "nationalFocus": [
+    {
+      "id": "URS_F1",
+      "nation": "URS",
+      "name": "边军点验",
+      "description": "确认谈判席位。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "URS_F1.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "URS_F2",
+      "nation": "URS",
+      "name": "北境常备令",
+      "description": "边军可以预先征用取暖车，后方诊所必须在下一班补齐煤料。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "URS_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "URS_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "URS_F2.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "URS_F3",
+      "nation": "URS",
+      "name": "矿区轮值会",
+      "description": "矿区按值班表装车，工人可拿班票换取随车家属名额。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "URS_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "URS_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "URS_F3.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "URS_F4",
+      "nation": "URS",
+      "name": "东线留营",
+      "description": "冻原戍卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，集团军冬运局登记供暖 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "URS_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "URS_F4.done",
+      "minYear": 1029,
+      "onComplete": {
+        "heat": 2
+      }
+    },
+    {
+      "id": "URS_F5",
+      "nation": "URS",
+      "name": "省仓共保",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，集团军冬运局登记维修储备 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "URS_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "URS_F5.done",
+      "minYear": 1029,
+      "onComplete": {
+        "repair": 3
+      }
+    },
+    {
+      "id": "URS_F6",
+      "nation": "URS",
+      "name": "边防总巡阅",
+      "description": "把前一阶段的承诺兑现。圣骏堡的动力与工业省之间保留两条补给链。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "URS_F4",
+        "URS_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "winterCostBP": -1400,
+        "stability": 4
+      },
+      "setsFlag": "URS_F6.done",
+      "minYear": 1029,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "URS_T1",
+      "name": "冬运履历",
+      "nation": "URS",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1029,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "冻原戍卫的训练周期缩短 12%。"
+    },
+    {
+      "id": "URS_T2",
+      "name": "冰层预埋",
+      "nation": "URS",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1029,
+      "requires": [
+        "URS_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "冻原戍卫满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_URS",
+    "name": "冻原戍卫",
+    "nation": "URS",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "snow",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "URS",
+      "name": "乌萨斯",
+      "seat": "URS01",
+      "cityCount": 40,
+      "population": 3656000,
+      "workers": 1535520,
+      "workforce": {
+        "farm": 229728,
+        "extract": 269306,
+        "factory": 327754,
+        "build": 147051,
+        "trade": 160043,
+        "military": 116332,
+        "free": 285306
+      },
+      "treasury": 420,
+      "pp": 62,
+      "stability": 62,
+      "researchSlots": 5,
+      "buildings": {
+        "CIV": 107,
+        "MIL": 52,
+        "MILL": 38,
+        "REFINE": 40,
+        "YARD": 3,
+        "DEPOT": 40,
+        "CLINIC": 30,
+        "LAB": 13
+      },
+      "stocks": {
+        "food": 1544,
+        "timber": 637,
+        "iron": 637,
+        "steel": 397,
+        "ore": 637,
+        "energy": 717,
+        "supply": 877,
+        "gear": 397,
+        "med": 160
+      },
+      "maxCivilIP": 428,
+      "maxMilitaryIP": 156,
+      "taxBase": 215.54,
+      "strengthIndex": 271.7,
+      "specialty": [
+        "iron",
+        "ore"
+      ],
+      "startingUnit": "SPEC_URS",
+      "focus": "URS_F1"
+    },
+    {
+      "map": 1029,
+      "id": "URS",
+      "name": "乌萨斯",
+      "seat": "U1",
+      "cityCount": 60,
+      "population": 6019000,
+      "workers": 2527980,
+      "workforce": {
+        "farm": 451015,
+        "extract": 505762,
+        "factory": 425210,
+        "build": 231685,
+        "trade": 273880,
+        "military": 181123,
+        "free": 459305
+      },
+      "treasury": 350,
+      "pp": 50,
+      "stability": 72,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 110,
+        "MIL": 43,
+        "MILL": 43,
+        "REFINE": 55,
+        "YARD": 2,
+        "DEPOT": 60,
+        "CLINIC": 39,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 2516,
+        "timber": 851,
+        "iron": 851,
+        "steel": 491,
+        "ore": 851,
+        "energy": 971,
+        "supply": 1211,
+        "gear": 491,
+        "med": 240
+      },
+      "maxCivilIP": 440,
+      "maxMilitaryIP": 129,
+      "taxBase": 322.71,
+      "strengthIndex": 302.2,
+      "specialty": [
+        "iron",
+        "ore"
+      ],
+      "startingUnit": "SPEC_URS",
+      "focus": "URS_F1"
+    }
+  ]
+}

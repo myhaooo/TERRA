@@ -1,0 +1,330 @@
+{
+  "polity": {
+    "id": "LEI",
+    "name": "莱塔尼亚",
+    "factions": "选帝侯、法术高塔与中央",
+    "system": "调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+    "objective": "保住一组冗余塔路和三处可征税治所",
+    "era": [
+      1029,
+      1096
+    ],
+    "source": "G-LEI",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "LEI",
+    "weights": {
+      "military": 33,
+      "economy": 37,
+      "diplomacy": 30
+    },
+    "goal": "保住一组冗余塔路和三处可征税治所",
+    "priority": "高塔调律师",
+    "technology": [
+      "LEI_T1",
+      "LEI_T2"
+    ],
+    "preferredBranch": "LEI_F3",
+    "riskCeiling": 0.57,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "LEI_F1",
+      "nation": "LEI",
+      "name": "校订总谱",
+      "description": "确认谈判席位。调谐依赖相邻供能。前线失塔未必失去生产，居民撤离可能断了维护。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "LEI_F1.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "LEI_F2",
+      "nation": "LEI",
+      "name": "宫廷共鸣",
+      "description": "宫廷下发一份统一总谱，能以最快速度重排一条断裂的塔路。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "LEI_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "LEI_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "LEI_F2.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "LEI_F3",
+      "nation": "LEI",
+      "name": "选帝侯自治",
+      "description": "允许领地保留本地调律，优先开放公共预警频段。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "LEI_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "LEI_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "LEI_F3.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "LEI_F4",
+      "nation": "LEI",
+      "name": "集中调谐",
+      "description": "高塔调律师优先补员。动员加快 15%，维护支出提高 8%。 执行当天，高塔联合事务厅登记能源 +6。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "LEI_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "LEI_F4.done",
+      "minYear": 1029,
+      "onComplete": {
+        "energy": 6
+      }
+    },
+    {
+      "id": "LEI_F5",
+      "nation": "LEI",
+      "name": "地区合奏",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，高塔联合事务厅登记预报回合 +1。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "LEI_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "LEI_F5.done",
+      "minYear": 1029,
+      "onComplete": {
+        "forecast": 1
+      }
+    },
+    {
+      "id": "LEI_F6",
+      "nation": "LEI",
+      "name": "金律听证会",
+      "description": "把前一阶段的承诺兑现。保住一组冗余塔路和三处可征税治所。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "LEI_F4",
+        "LEI_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "towerPowerBP": 1250,
+        "stability": 4
+      },
+      "setsFlag": "LEI_F6.done",
+      "minYear": 1029,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "LEI_T1",
+      "name": "分音记录",
+      "nation": "LEI",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1029,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "高塔调律师的训练周期缩短 12%。"
+    },
+    {
+      "id": "LEI_T2",
+      "name": "复调中继",
+      "nation": "LEI",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1029,
+      "requires": [
+        "LEI_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "高塔调律师满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_LEI",
+    "name": "高塔调律师",
+    "nation": "LEI",
+    "ap": 5,
+    "range": 3,
+    "attack": 36,
+    "defense": 7,
+    "resist": 15,
+    "hp": 72,
+    "train": 9,
+    "labor": 300,
+    "cost": 10,
+    "equipment": "EQ_CAST",
+    "requires": [],
+    "counters": [
+      "GUARD"
+    ],
+    "counterBP": 2500,
+    "damageType": "arts",
+    "supply2": 1,
+    "base": "CAST",
+    "ability": {
+      "condition": "powered_tower",
+      "stat": "range",
+      "bonus": 1
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "LEI",
+      "name": "莱塔尼亚",
+      "seat": "LEI01",
+      "cityCount": 30,
+      "population": 3361000,
+      "workers": 1411620,
+      "workforce": {
+        "farm": 222097,
+        "extract": 256918,
+        "factory": 284180,
+        "build": 133626,
+        "trade": 148684,
+        "military": 105386,
+        "free": 260729
+      },
+      "treasury": 280,
+      "pp": 65,
+      "stability": 71,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 71,
+        "MIL": 34,
+        "MILL": 27,
+        "REFINE": 30,
+        "YARD": 2,
+        "DEPOT": 30,
+        "CLINIC": 23,
+        "LAB": 7
+      },
+      "stocks": {
+        "food": 1388,
+        "timber": 456,
+        "iron": 456,
+        "steel": 276,
+        "ore": 456,
+        "energy": 516,
+        "supply": 636,
+        "gear": 276,
+        "med": 120
+      },
+      "maxCivilIP": 284,
+      "maxMilitaryIP": 102,
+      "taxBase": 192.74,
+      "strengthIndex": 202.2,
+      "specialty": [
+        "ore",
+        "timber"
+      ],
+      "startingUnit": "SPEC_LEI",
+      "focus": "LEI_F1"
+    },
+    {
+      "map": 1029,
+      "id": "LEI",
+      "name": "莱塔尼亚",
+      "seat": "L1",
+      "cityCount": 60,
+      "population": 5954000,
+      "workers": 2500680,
+      "workforce": {
+        "farm": 455409,
+        "extract": 508238,
+        "factory": 406056,
+        "build": 227853,
+        "trade": 272240,
+        "military": 177837,
+        "free": 453047
+      },
+      "treasury": 300,
+      "pp": 50,
+      "stability": 60,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 88,
+        "MIL": 28,
+        "MILL": 27,
+        "REFINE": 45,
+        "YARD": 3,
+        "DEPOT": 60,
+        "CLINIC": 40,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 2508,
+        "timber": 799,
+        "iron": 799,
+        "steel": 439,
+        "ore": 799,
+        "energy": 919,
+        "supply": 1159,
+        "gear": 439,
+        "med": 240
+      },
+      "maxCivilIP": 352,
+      "maxMilitaryIP": 84,
+      "taxBase": 320.11,
+      "strengthIndex": 252.1,
+      "specialty": [
+        "ore",
+        "timber"
+      ],
+      "startingUnit": "SPEC_LEI",
+      "focus": "LEI_F1"
+    }
+  ]
+}

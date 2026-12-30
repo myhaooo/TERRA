@@ -1,0 +1,2986 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.98",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T099/URS_F1/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F1/complete",
+      "completed": true,
+      "focus_id": "URS_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "URS_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F2/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/complete",
+      "completed": true,
+      "focus_id": "URS_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "URS_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-2\",\"URS\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F1",
+      "before_hash": "4aae62f09e75a559fdde0070f65385f1ff86ac332137e7a625d7c724e4e40f27",
+      "after_hash": "4aae62f09e75a559fdde0070f65385f1ff86ac332137e7a625d7c724e4e40f27"
+    },
+    {
+      "case_id": "T099/URS_F2/exclusive/URS_F3",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F2/exclusive/URS_F3",
+      "eligible": false,
+      "reason": "互斥 URS_F2",
+      "before_hash": "619dd548ed888bd15d3c34c4bed0ce0c3a133700dd5f70adfabe5cf41c0d4f88",
+      "after_hash": "619dd548ed888bd15d3c34c4bed0ce0c3a133700dd5f70adfabe5cf41c0d4f88"
+    },
+    {
+      "case_id": "T099/URS_F3/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/complete",
+      "completed": true,
+      "focus_id": "URS_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "URS_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F1",
+      "before_hash": "0ed18b8fe3f64d4653b92281daef91bd84d0f573651f0f8e81a695237f1a5ad0",
+      "after_hash": "0ed18b8fe3f64d4653b92281daef91bd84d0f573651f0f8e81a695237f1a5ad0"
+    },
+    {
+      "case_id": "T099/URS_F3/exclusive/URS_F2",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F3/exclusive/URS_F2",
+      "eligible": false,
+      "reason": "互斥 URS_F3",
+      "before_hash": "6c3e4ea8900fb1362481bb75242cf16063546759b9f422bbe6c2811026dc0660",
+      "after_hash": "6c3e4ea8900fb1362481bb75242cf16063546759b9f422bbe6c2811026dc0660"
+    },
+    {
+      "case_id": "T099/URS_F4/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F4/complete",
+      "completed": true,
+      "focus_id": "URS_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "URS_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "heat": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-URS-2\",\"URS\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "heat",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T099/URS_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F2",
+      "before_hash": "d40d46daa80f738614850d675ffb64e2ed6f7127182a7398d09bdb9b422bb186",
+      "after_hash": "d40d46daa80f738614850d675ffb64e2ed6f7127182a7398d09bdb9b422bb186"
+    },
+    {
+      "case_id": "T099/URS_F5/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F5/complete",
+      "completed": true,
+      "focus_id": "URS_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "URS_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "repair": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "repair",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T099/URS_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 URS_F3",
+      "before_hash": "c43dff17a239951e11d65a3b87491d4dc6e83ceca93fda2b79fcd449f1d4ef4c",
+      "after_hash": "c43dff17a239951e11d65a3b87491d4dc6e83ceca93fda2b79fcd449f1d4ef4c"
+    },
+    {
+      "case_id": "T099/URS_F6/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F6/complete",
+      "completed": true,
+      "focus_id": "URS_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "URS_F6.done",
+      "effects": {
+        "winterCostBP": -1400,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-URS-3\",\"URS\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T099/URS_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 URS_F4 或 URS_F5",
+      "before_hash": "b2533ceaede82f28f5331bafe9323f0763449ffa2b2c7c668f2e20d9be5528ab",
+      "after_hash": "b2533ceaede82f28f5331bafe9323f0763449ffa2b2c7c668f2e20d9be5528ab"
+    },
+    {
+      "case_id": "T099/URS_T1/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T1/complete",
+      "completed": true,
+      "tech_id": "URS_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "URS_T1"
+    },
+    {
+      "case_id": "T099/URS_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "bcd7fcc0759af07f4ce652c2c1d6584c29c6ef756ed0be10b6c196982e5dc79d",
+      "after_hash": "bcd7fcc0759af07f4ce652c2c1d6584c29c6ef756ed0be10b6c196982e5dc79d"
+    },
+    {
+      "case_id": "T099/URS_T2/complete",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T2/complete",
+      "completed": true,
+      "tech_id": "URS_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "URS_T2"
+    },
+    {
+      "case_id": "T099/URS_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T099-national.json#URS_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 URS_T1、T03",
+      "before_hash": "4680e8875f2d7913a189e694f7ca9dff39f6f4c3d22d8eccc1e14654814ed8b7",
+      "after_hash": "4680e8875f2d7913a189e694f7ca9dff39f6f4c3d22d8eccc1e14654814ed8b7"
+    },
+    {
+      "case_id": "T099/ability/active",
+      "status": "observed",
+      "evidence": "T099-national.json#ability/active",
+      "active": true,
+      "stat": "ap",
+      "observed_bonus": 2,
+      "context": {
+        "terrain": "i"
+      },
+      "condition": "snow"
+    },
+    {
+      "case_id": "T099/ability/inactive",
+      "status": "observed",
+      "evidence": "T099-national.json#ability/inactive",
+      "active": false,
+      "stat": "ap",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "snow"
+    },
+    {
+      "case_id": "T099/start/1096",
+      "status": "observed",
+      "evidence": "T099-national.json#start/1096",
+      "seat": "URS01",
+      "station": "URS01",
+      "starting_unit": "SPEC_URS",
+      "focus": "URS_F1",
+      "objective_visible": true,
+      "goal": "圣骏堡的动力与工业省之间保留两条补给链",
+      "roster_ids": [
+        "URS_O5",
+        "URS_O6"
+      ],
+      "roles": [
+        {
+          "id": "URS_O5",
+          "period": 1096,
+          "role": "指挥兼运输",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O6",
+          "period": 1096,
+          "role": "医务",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "b99ef83eb8132a309bbe37e7198a4f74a209ee58ba9de94e4082ac73b9e2c2b5"
+    },
+    {
+      "case_id": "T099/start/1029",
+      "status": "observed",
+      "evidence": "T099-national.json#start/1029",
+      "seat": "U1",
+      "station": "U2",
+      "starting_unit": "SPEC_URS",
+      "focus": "URS_F1",
+      "objective_visible": true,
+      "goal": "换防完成或军需合同履约两次",
+      "roster_ids": [
+        "URS_O1",
+        "URS_O2",
+        "URS_O3",
+        "URS_O4"
+      ],
+      "roles": [
+        {
+          "id": "URS_O1",
+          "period": 1029,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O2",
+          "period": 1029,
+          "role": "后勤",
+          "unlock": "URS_F1",
+          "available": false
+        },
+        {
+          "id": "URS_O3",
+          "period": 1029,
+          "role": "工务",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "URS_O4",
+          "period": 1029,
+          "role": "侦察",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "3eff08803c386ac5d5df11d6b53c1889cb82028d561b39fdddbd0f5c8f26c676"
+    },
+    {
+      "case_id": "T099/fulfillment/clear",
+      "status": "received",
+      "evidence": "T099-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-URS-0\",\"URS\",\"1-0-National\"]",
+      "route": {
+        "city": "URS01",
+        "target": "DURS06",
+        "roads": [
+          "XR0599",
+          "XR0378",
+          "XR0395",
+          "XR0628",
+          "XR0867"
+        ],
+        "distance": 94
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-URS-0\",\"URS\",\"17-17-National\"]",
+        "turn": 17,
+        "quantity": 1,
+        "receiver": "DURS06"
+      },
+      "wait": "",
+      "hash": "064c645f5e2ffa91d1d9363f7abb84e1fce4615fead915090b2f0d9221f7917f"
+    },
+    {
+      "case_id": "T099/fulfillment/blocked",
+      "status": "moving",
+      "evidence": "T099-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-URS-1\",\"URS\",\"1-0-National\"]",
+      "route": {
+        "city": "URS01",
+        "target": "DURS06",
+        "roads": [
+          "XR0599",
+          "XR0378",
+          "XR0395",
+          "XR0628",
+          "XR0867"
+        ],
+        "distance": 94
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "hash": "e2ab647c1b03c9fd430b05047a26b0d9b18169d870c628b09f2ebcb06067441b"
+    },
+    {
+      "case_id": "NURS01/before",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/before",
+      "eligible": false,
+      "before_hash": "1cb1764ad14ac77df0938ebbcf90d6dd62241b56e793825e54cfed650eb80a0d",
+      "after_hash": "1cb1764ad14ac77df0938ebbcf90d6dd62241b56e793825e54cfed650eb80a0d"
+    },
+    {
+      "case_id": "NURS01/inside",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/inside",
+      "eligible": true,
+      "before_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "after_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93"
+    },
+    {
+      "case_id": "NURS01/rule_false",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/rule_false",
+      "eligible": false,
+      "before_hash": "1867fb4da3766514f02679e5cf5f67816fbdf74bd69e46b773b39285c0ee29a0",
+      "after_hash": "1867fb4da3766514f02679e5cf5f67816fbdf74bd69e46b773b39285c0ee29a0"
+    },
+    {
+      "case_id": "NURS01/wrong_map",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/wrong_map",
+      "eligible": false,
+      "before_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22",
+      "after_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22"
+    },
+    {
+      "case_id": "NURS01/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/wrong_phase",
+      "eligible": false,
+      "before_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "after_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93"
+    },
+    {
+      "case_id": "NURS01/already_chosen",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/already_chosen",
+      "eligible": false,
+      "before_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee",
+      "after_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee"
+    },
+    {
+      "case_id": "NURS01/after",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/after",
+      "eligible": false,
+      "before_hash": "655a6f9bc35e5f52b68a500536ef9f3acdd21bef54031f184a0f3ca98d325f04",
+      "after_hash": "655a6f9bc35e5f52b68a500536ef9f3acdd21bef54031f184a0f3ca98d325f04"
+    },
+    {
+      "case_id": "NURS01/all_false_0",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/all_false_0",
+      "eligible": false,
+      "before_hash": "578529319893e5e3e2cb2c52d91b7105f08de29de1f47584b6cb465ec71556bc",
+      "after_hash": "578529319893e5e3e2cb2c52d91b7105f08de29de1f47584b6cb465ec71556bc"
+    },
+    {
+      "case_id": "NURS01/A/choose",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "reserve",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NURS02"
+      ]
+    },
+    {
+      "case_id": "NURS01/A/retry",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/A/retry",
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "accepted": true,
+      "before_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee",
+      "after_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee",
+      "replay_receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/A/reject",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "after_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/A/reload",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/A/reload",
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "accepted": true,
+      "before_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee",
+      "after_hash": "e121076a85243d2c68249b3f21b5bf2174044d740db257b45deedc37a83a9eee",
+      "replay_receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/A/delay",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS01/B/choose",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "heat",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS01/B/retry",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/B/retry",
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "accepted": true,
+      "before_hash": "259d4f377befa958c489edeb1c5e05ec489ff2af7eee4fc686f02f3a5608c2ae",
+      "after_hash": "259d4f377befa958c489edeb1c5e05ec489ff2af7eee4fc686f02f3a5608c2ae",
+      "replay_receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/B/reject",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "after_hash": "d71f4b5714dc49f82e53c43ce2d8335500f776e298e135321f464308ef425b93",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/B/reload",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/B/reload",
+      "receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "accepted": true,
+      "before_hash": "259d4f377befa958c489edeb1c5e05ec489ff2af7eee4fc686f02f3a5608c2ae",
+      "after_hash": "259d4f377befa958c489edeb1c5e05ec489ff2af7eee4fc686f02f3a5608c2ae",
+      "replay_receipt_id": "[\"fixture-NURS01\",\"URS\",\"12-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS01/B/delay",
+      "status": "observed",
+      "evidence": "NURS01.json#NURS01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS02/before",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/before",
+      "eligible": false,
+      "before_hash": "a07bcc4aa39db5899ddaf5eb5b36fd69c59afccf22845f37efb32f6bf40f3c71",
+      "after_hash": "a07bcc4aa39db5899ddaf5eb5b36fd69c59afccf22845f37efb32f6bf40f3c71"
+    },
+    {
+      "case_id": "NURS02/inside",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/inside",
+      "eligible": true,
+      "before_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "after_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0"
+    },
+    {
+      "case_id": "NURS02/rule_false",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/rule_false",
+      "eligible": false,
+      "before_hash": "4adaa60b1f1afe5bcac7e316c2de9a911089022222f14790469b547da16f495d",
+      "after_hash": "4adaa60b1f1afe5bcac7e316c2de9a911089022222f14790469b547da16f495d"
+    },
+    {
+      "case_id": "NURS02/wrong_map",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/wrong_map",
+      "eligible": false,
+      "before_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22",
+      "after_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22"
+    },
+    {
+      "case_id": "NURS02/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/wrong_phase",
+      "eligible": false,
+      "before_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "after_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0"
+    },
+    {
+      "case_id": "NURS02/already_chosen",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/already_chosen",
+      "eligible": false,
+      "before_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7",
+      "after_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7"
+    },
+    {
+      "case_id": "NURS02/after",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/after",
+      "eligible": false,
+      "before_hash": "1ebd7e1bc60ddf32a20764af9872237cd80e2dd8e47ddbef481f840927402270",
+      "after_hash": "1ebd7e1bc60ddf32a20764af9872237cd80e2dd8e47ddbef481f840927402270"
+    },
+    {
+      "case_id": "NURS02/all_false_0",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/all_false_0",
+      "eligible": false,
+      "before_hash": "f896b324ded1d78bd9fb7765186c237dade829c153f289166996edccfe27f270",
+      "after_hash": "f896b324ded1d78bd9fb7765186c237dade829c153f289166996edccfe27f270"
+    },
+    {
+      "case_id": "NURS02/priority_boosted",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/priority_boosted",
+      "before_hash": "34e61a09e6307a1b1c965a619e23e007b1a984d74a388784e596ad59c05e9679",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NURS02\",\"URS\",\"NURS01.A\"]",
+      "after_hash": "34e61a09e6307a1b1c965a619e23e007b1a984d74a388784e596ad59c05e9679"
+    },
+    {
+      "case_id": "NURS02/priority_plain",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/priority_plain",
+      "before_hash": "9c5c288b0410396463bd2180ce19416938ff8d06020d2df90b69b2e860523207",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "9c5c288b0410396463bd2180ce19416938ff8d06020d2df90b69b2e860523207"
+    },
+    {
+      "case_id": "NURS02/A/choose",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "reserve",
+          "value": 3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "unrest",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS02/A/retry",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/A/retry",
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "accepted": true,
+      "before_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7",
+      "after_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7",
+      "replay_receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/A/reject",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "after_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/A/reload",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/A/reload",
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "accepted": true,
+      "before_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7",
+      "after_hash": "151dd2403aa033c5c27864b8d60dcecf1fd76d7ed90cd66a7843d30805ec77c7",
+      "replay_receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/A/delay",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS02/B/choose",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "med",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS02/B/retry",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/B/retry",
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "accepted": true,
+      "before_hash": "ba7aa39b4123dcc86780368157c179a81a8a9650a0c819d078463a0a7b649773",
+      "after_hash": "ba7aa39b4123dcc86780368157c179a81a8a9650a0c819d078463a0a7b649773",
+      "replay_receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/B/reject",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "after_hash": "cd5416a6fffc5f3dcd4ad4dc912ead864e972e5436a45dbb1bb31528364604c0",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/B/reload",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/B/reload",
+      "receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "accepted": true,
+      "before_hash": "ba7aa39b4123dcc86780368157c179a81a8a9650a0c819d078463a0a7b649773",
+      "after_hash": "ba7aa39b4123dcc86780368157c179a81a8a9650a0c819d078463a0a7b649773",
+      "replay_receipt_id": "[\"fixture-NURS02\",\"URS\",\"22-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS02/B/delay",
+      "status": "observed",
+      "evidence": "NURS02.json#NURS02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS03/before",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/before",
+      "eligible": false,
+      "before_hash": "cc4973b79be3a6ffffc96a72de527ef26a64cafee78543cb38e6c125fc17c113",
+      "after_hash": "cc4973b79be3a6ffffc96a72de527ef26a64cafee78543cb38e6c125fc17c113"
+    },
+    {
+      "case_id": "NURS03/inside",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/inside",
+      "eligible": true,
+      "before_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "after_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a"
+    },
+    {
+      "case_id": "NURS03/rule_false",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/rule_false",
+      "eligible": false,
+      "before_hash": "0b88aeaaf987c73b4445603be86249b338b90ea143f48149c40a57b583e13fef",
+      "after_hash": "0b88aeaaf987c73b4445603be86249b338b90ea143f48149c40a57b583e13fef"
+    },
+    {
+      "case_id": "NURS03/wrong_map",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/wrong_map",
+      "eligible": false,
+      "before_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22",
+      "after_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22"
+    },
+    {
+      "case_id": "NURS03/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/wrong_phase",
+      "eligible": false,
+      "before_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "after_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a"
+    },
+    {
+      "case_id": "NURS03/already_chosen",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/already_chosen",
+      "eligible": false,
+      "before_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790",
+      "after_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790"
+    },
+    {
+      "case_id": "NURS03/after",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/after",
+      "eligible": false,
+      "before_hash": "64ad54f74b7df8cd40212012991b546265a852d4c24b12f91594d1ac47963cbd",
+      "after_hash": "64ad54f74b7df8cd40212012991b546265a852d4c24b12f91594d1ac47963cbd"
+    },
+    {
+      "case_id": "NURS03/all_false_0",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/all_false_0",
+      "eligible": false,
+      "before_hash": "45330251d089dc58fa1cda244f10ead714c840d451b1468fc8c8e07b1a32dbd7",
+      "after_hash": "45330251d089dc58fa1cda244f10ead714c840d451b1468fc8c8e07b1a32dbd7"
+    },
+    {
+      "case_id": "NURS03/A/choose",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "infectionStress",
+          "value": -6
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS03",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NURS04"
+      ]
+    },
+    {
+      "case_id": "NURS03/A/retry",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/A/retry",
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "accepted": true,
+      "before_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790",
+      "after_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790",
+      "replay_receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/A/reject",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "after_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/A/reload",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/A/reload",
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "accepted": true,
+      "before_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790",
+      "after_hash": "a18b69c6a532ec2f8034ec3a16f851baa41842417924b3a8ca45d35b207f3790",
+      "replay_receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/A/delay",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS03/B/choose",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "timber",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "infectionStress",
+          "value": -3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS03",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS03/B/retry",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/B/retry",
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "accepted": true,
+      "before_hash": "bb0008de6de51a29f889899457c662114cc63ee6be32fb200658411c9b6149f6",
+      "after_hash": "bb0008de6de51a29f889899457c662114cc63ee6be32fb200658411c9b6149f6",
+      "replay_receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/B/reject",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "after_hash": "31ebbf0220a1a3e2f1c7fa7dcc82cb9640d7daeabf7c2d7c9940718c619cd05a",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/B/reload",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/B/reload",
+      "receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "accepted": true,
+      "before_hash": "bb0008de6de51a29f889899457c662114cc63ee6be32fb200658411c9b6149f6",
+      "after_hash": "bb0008de6de51a29f889899457c662114cc63ee6be32fb200658411c9b6149f6",
+      "replay_receipt_id": "[\"fixture-NURS03\",\"URS\",\"32-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS03/B/delay",
+      "status": "observed",
+      "evidence": "NURS03.json#NURS03/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS04/before",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/before",
+      "eligible": false,
+      "before_hash": "3fe158317b5d05519d6545eaeb724ba256af83dd2297bd8216c45dc9610bd85b",
+      "after_hash": "3fe158317b5d05519d6545eaeb724ba256af83dd2297bd8216c45dc9610bd85b"
+    },
+    {
+      "case_id": "NURS04/inside",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/inside",
+      "eligible": true,
+      "before_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "after_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee"
+    },
+    {
+      "case_id": "NURS04/rule_false",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/rule_false",
+      "eligible": false,
+      "before_hash": "7028cabf5444535eb5124b401ece43ceaf778504ab8fd6a027ea6efcd8251ab7",
+      "after_hash": "7028cabf5444535eb5124b401ece43ceaf778504ab8fd6a027ea6efcd8251ab7"
+    },
+    {
+      "case_id": "NURS04/wrong_map",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/wrong_map",
+      "eligible": false,
+      "before_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22",
+      "after_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22"
+    },
+    {
+      "case_id": "NURS04/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/wrong_phase",
+      "eligible": false,
+      "before_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "after_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee"
+    },
+    {
+      "case_id": "NURS04/already_chosen",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/already_chosen",
+      "eligible": false,
+      "before_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592",
+      "after_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592"
+    },
+    {
+      "case_id": "NURS04/after",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/after",
+      "eligible": false,
+      "before_hash": "261d1d7fe59693ee7d6f38252dfb666e41fca69e2fa7ff3eb2f24798caffc4ab",
+      "after_hash": "261d1d7fe59693ee7d6f38252dfb666e41fca69e2fa7ff3eb2f24798caffc4ab"
+    },
+    {
+      "case_id": "NURS04/all_false_0",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/all_false_0",
+      "eligible": false,
+      "before_hash": "91bdc525b8e24ee2f4deb43a6800619277beb6d01cd99c0439efc5545846c06a",
+      "after_hash": "91bdc525b8e24ee2f4deb43a6800619277beb6d01cd99c0439efc5545846c06a"
+    },
+    {
+      "case_id": "NURS04/priority_boosted",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/priority_boosted",
+      "before_hash": "2e9e8820403dc2d01fadf1334c1dfa7aacdcbfd832447507009073b05fa0de41",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NURS04\",\"URS\",\"NURS03.A\"]",
+      "after_hash": "2e9e8820403dc2d01fadf1334c1dfa7aacdcbfd832447507009073b05fa0de41"
+    },
+    {
+      "case_id": "NURS04/priority_plain",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/priority_plain",
+      "before_hash": "5dbbd0e48c878f00d3e71b0d95ce8e59c7578c0c69ee52ea25bdd90785a74278",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "5dbbd0e48c878f00d3e71b0d95ce8e59c7578c0c69ee52ea25bdd90785a74278"
+    },
+    {
+      "case_id": "NURS04/A/choose",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "supply",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "intel",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS04",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS04/A/retry",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/A/retry",
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "accepted": true,
+      "before_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592",
+      "after_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592",
+      "replay_receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/A/reject",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "after_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/A/reload",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/A/reload",
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "accepted": true,
+      "before_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592",
+      "after_hash": "cc088b1db7331864bf01e139dbee9708ffd5eb9eb30176cb0c7f9bb5eba9a592",
+      "replay_receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/A/delay",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS04/B/choose",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "steel",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "repair",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS04",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS04/B/retry",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/B/retry",
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "accepted": true,
+      "before_hash": "48e834996d417912e4036eb832a315d74068bf81c4b3d605a2be00b0ab47df44",
+      "after_hash": "48e834996d417912e4036eb832a315d74068bf81c4b3d605a2be00b0ab47df44",
+      "replay_receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/B/reject",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "after_hash": "0ef3821ea60de269408f5837b3a5545ee4e449482ff3b134c979d1c39769f8ee",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/B/reload",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/B/reload",
+      "receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "accepted": true,
+      "before_hash": "48e834996d417912e4036eb832a315d74068bf81c4b3d605a2be00b0ab47df44",
+      "after_hash": "48e834996d417912e4036eb832a315d74068bf81c4b3d605a2be00b0ab47df44",
+      "replay_receipt_id": "[\"fixture-NURS04\",\"URS\",\"42-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS04/B/delay",
+      "status": "observed",
+      "evidence": "NURS04.json#NURS04/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS05/before",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/before",
+      "eligible": false,
+      "before_hash": "54fba774508593bce96aa78e81d42d344c5447a109b481943f6b02fc88330aa2",
+      "after_hash": "54fba774508593bce96aa78e81d42d344c5447a109b481943f6b02fc88330aa2"
+    },
+    {
+      "case_id": "NURS05/inside",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/inside",
+      "eligible": true,
+      "before_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "after_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d"
+    },
+    {
+      "case_id": "NURS05/rule_false",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/rule_false",
+      "eligible": false,
+      "before_hash": "4dfd2bae1c7325687bbb115edf9e02c7075dcddc6d9e755f8cf319acc9e06f3a",
+      "after_hash": "4dfd2bae1c7325687bbb115edf9e02c7075dcddc6d9e755f8cf319acc9e06f3a"
+    },
+    {
+      "case_id": "NURS05/wrong_map",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/wrong_map",
+      "eligible": false,
+      "before_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22",
+      "after_hash": "0106d9fea3764f7ffae4a91a7354c2ae286b597ba88d162af1f0d3c4db46de22"
+    },
+    {
+      "case_id": "NURS05/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/wrong_phase",
+      "eligible": false,
+      "before_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "after_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d"
+    },
+    {
+      "case_id": "NURS05/already_chosen",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/already_chosen",
+      "eligible": false,
+      "before_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a",
+      "after_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a"
+    },
+    {
+      "case_id": "NURS05/after",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/after",
+      "eligible": false,
+      "before_hash": "91fbe294ddbda7302b8ccbeb47561117a54981ec96a7fefdbf7a08ab704f9a85",
+      "after_hash": "91fbe294ddbda7302b8ccbeb47561117a54981ec96a7fefdbf7a08ab704f9a85"
+    },
+    {
+      "case_id": "NURS05/all_false_0",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/all_false_0",
+      "eligible": false,
+      "before_hash": "f50e48acd2e8b68eabdd4a4d2756bb454cc8de1b81ca32217d17d26fcef1fb4f",
+      "after_hash": "f50e48acd2e8b68eabdd4a4d2756bb454cc8de1b81ca32217d17d26fcef1fb4f"
+    },
+    {
+      "case_id": "NURS05/A/choose",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "archive",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS05",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS05/A/retry",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/A/retry",
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "accepted": true,
+      "before_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a",
+      "after_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a",
+      "replay_receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/A/reject",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "after_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/A/reload",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/A/reload",
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "accepted": true,
+      "before_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a",
+      "after_hash": "35f38d44bc8a23c5d5f3a3a194a4b0cdf75ecf21ad2e01edb9b716d9c7e4c31a",
+      "replay_receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/A/delay",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS05/B/choose",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "study",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS05",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS05/B/retry",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/B/retry",
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "accepted": true,
+      "before_hash": "a4455b7c212ab64dd176a99a24c021e9b6954168948b4548ea4f3cc47d17907e",
+      "after_hash": "a4455b7c212ab64dd176a99a24c021e9b6954168948b4548ea4f3cc47d17907e",
+      "replay_receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/B/reject",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "after_hash": "b3ffd54f62933000767d274a4eeedf98e994cd83ee863ec7a90ee2691b85359d",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/B/reload",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/B/reload",
+      "receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "accepted": true,
+      "before_hash": "a4455b7c212ab64dd176a99a24c021e9b6954168948b4548ea4f3cc47d17907e",
+      "after_hash": "a4455b7c212ab64dd176a99a24c021e9b6954168948b4548ea4f3cc47d17907e",
+      "replay_receipt_id": "[\"fixture-NURS05\",\"URS\",\"247-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS05/B/delay",
+      "status": "observed",
+      "evidence": "NURS05.json#NURS05/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS06/before",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/before",
+      "eligible": false,
+      "before_hash": "ef070585a44db3a30d78e91ab62caddb085b88847a8165a77e1cd549464d3640",
+      "after_hash": "ef070585a44db3a30d78e91ab62caddb085b88847a8165a77e1cd549464d3640"
+    },
+    {
+      "case_id": "NURS06/inside",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/inside",
+      "eligible": true,
+      "before_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "after_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74"
+    },
+    {
+      "case_id": "NURS06/rule_false",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/rule_false",
+      "eligible": false,
+      "before_hash": "da8d4a38725ded6a9b3872776dcedbc45a9e75c700ab1903ab0109f1f07fedc2",
+      "after_hash": "da8d4a38725ded6a9b3872776dcedbc45a9e75c700ab1903ab0109f1f07fedc2"
+    },
+    {
+      "case_id": "NURS06/wrong_map",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/wrong_map",
+      "eligible": false,
+      "before_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a",
+      "after_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a"
+    },
+    {
+      "case_id": "NURS06/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/wrong_phase",
+      "eligible": false,
+      "before_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "after_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74"
+    },
+    {
+      "case_id": "NURS06/already_chosen",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/already_chosen",
+      "eligible": false,
+      "before_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920",
+      "after_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920"
+    },
+    {
+      "case_id": "NURS06/after",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/after",
+      "eligible": false,
+      "before_hash": "efe50b59ec57b57ba1cbdaf5f13e688c72492930ce87e5b75f5504587d2d8e92",
+      "after_hash": "efe50b59ec57b57ba1cbdaf5f13e688c72492930ce87e5b75f5504587d2d8e92"
+    },
+    {
+      "case_id": "NURS06/all_false_0",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/all_false_0",
+      "eligible": false,
+      "before_hash": "c64cf471ccbadb193722796ff8bf463fea0d167305dab4dfadc56b4c70ac562b",
+      "after_hash": "c64cf471ccbadb193722796ff8bf463fea0d167305dab4dfadc56b4c70ac562b"
+    },
+    {
+      "case_id": "NURS06/A/choose",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "med",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "infectionStress",
+          "value": -6
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS06",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS06/A/retry",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/A/retry",
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "accepted": true,
+      "before_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920",
+      "after_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920",
+      "replay_receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/A/reject",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "after_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/A/reload",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/A/reload",
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "accepted": true,
+      "before_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920",
+      "after_hash": "7e09ac529363d3881b2144b8d48bde8344ffa458618e5e778ce571d305f62920",
+      "replay_receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/A/delay",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS06/B/choose",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS06",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS06/B/retry",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/B/retry",
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "accepted": true,
+      "before_hash": "4c22310de562ba4d9244ee12e37e270ffa486d326c531d833c15849a387e27f2",
+      "after_hash": "4c22310de562ba4d9244ee12e37e270ffa486d326c531d833c15849a387e27f2",
+      "replay_receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/B/reject",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "after_hash": "0b14952d63642328794228e259bd0a2f04e0d7f17689ee172f04bd1f3baacd74",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/B/reload",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/B/reload",
+      "receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "accepted": true,
+      "before_hash": "4c22310de562ba4d9244ee12e37e270ffa486d326c531d833c15849a387e27f2",
+      "after_hash": "4c22310de562ba4d9244ee12e37e270ffa486d326c531d833c15849a387e27f2",
+      "replay_receipt_id": "[\"fixture-NURS06\",\"URS\",\"50-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS06/B/delay",
+      "status": "observed",
+      "evidence": "NURS06.json#NURS06/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS07/before",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/before",
+      "eligible": false,
+      "before_hash": "945b15df31574b27968a1f4cea303b9852052f1c0f6aeb8e723fe3110f16b01b",
+      "after_hash": "945b15df31574b27968a1f4cea303b9852052f1c0f6aeb8e723fe3110f16b01b"
+    },
+    {
+      "case_id": "NURS07/inside",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/inside",
+      "eligible": true,
+      "before_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "after_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7"
+    },
+    {
+      "case_id": "NURS07/rule_false",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/rule_false",
+      "eligible": false,
+      "before_hash": "ee18a17788dc97cfe86dd454fb768bb93f8ffbf26369780ef4d90232bea69015",
+      "after_hash": "ee18a17788dc97cfe86dd454fb768bb93f8ffbf26369780ef4d90232bea69015"
+    },
+    {
+      "case_id": "NURS07/wrong_map",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/wrong_map",
+      "eligible": false,
+      "before_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a",
+      "after_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a"
+    },
+    {
+      "case_id": "NURS07/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/wrong_phase",
+      "eligible": false,
+      "before_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "after_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7"
+    },
+    {
+      "case_id": "NURS07/already_chosen",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/already_chosen",
+      "eligible": false,
+      "before_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c",
+      "after_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c"
+    },
+    {
+      "case_id": "NURS07/after",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/after",
+      "eligible": false,
+      "before_hash": "ae02fd6316011ed31f7e2260a30de59056b442c9d23aa197bfebad2fe9155602",
+      "after_hash": "ae02fd6316011ed31f7e2260a30de59056b442c9d23aa197bfebad2fe9155602"
+    },
+    {
+      "case_id": "NURS07/all_false_0",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/all_false_0",
+      "eligible": false,
+      "before_hash": "f891f632ef4ac97eb4cede87572c2674f7577426a7f2074c37c4abab3d61fa05",
+      "after_hash": "f891f632ef4ac97eb4cede87572c2674f7577426a7f2074c37c4abab3d61fa05"
+    },
+    {
+      "case_id": "NURS07/A/choose",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "intel",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS07",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NURS08"
+      ]
+    },
+    {
+      "case_id": "NURS07/A/retry",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/A/retry",
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "accepted": true,
+      "before_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c",
+      "after_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c",
+      "replay_receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/A/reject",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "after_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/A/reload",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/A/reload",
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "accepted": true,
+      "before_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c",
+      "after_hash": "487334528e01e2b0c5bd40229567f875f0723531d9f8c9f3856012c63ec9546c",
+      "replay_receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/A/delay",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS07/B/choose",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS07",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS07/B/retry",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/B/retry",
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "accepted": true,
+      "before_hash": "536a5400280b1d0ab3020e5df0c08c5c2f376953d5124dd82506f8ab0029d4bf",
+      "after_hash": "536a5400280b1d0ab3020e5df0c08c5c2f376953d5124dd82506f8ab0029d4bf",
+      "replay_receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/B/reject",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "after_hash": "a61e6e2a5781b7d882096b19408ecca408dd88813706e01919ece7bc57fbdbe7",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/B/reload",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/B/reload",
+      "receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "accepted": true,
+      "before_hash": "536a5400280b1d0ab3020e5df0c08c5c2f376953d5124dd82506f8ab0029d4bf",
+      "after_hash": "536a5400280b1d0ab3020e5df0c08c5c2f376953d5124dd82506f8ab0029d4bf",
+      "replay_receipt_id": "[\"fixture-NURS07\",\"URS\",\"2-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS07/B/delay",
+      "status": "observed",
+      "evidence": "NURS07.json#NURS07/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS08/before",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/before",
+      "eligible": false,
+      "before_hash": "9e6ae5dec6b482de24f611670a24ea9604a411fdb692a8d5ed0a7c64c4c100f4",
+      "after_hash": "9e6ae5dec6b482de24f611670a24ea9604a411fdb692a8d5ed0a7c64c4c100f4"
+    },
+    {
+      "case_id": "NURS08/inside",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/inside",
+      "eligible": true,
+      "before_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "after_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b"
+    },
+    {
+      "case_id": "NURS08/rule_false",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/rule_false",
+      "eligible": false,
+      "before_hash": "95c2bb36b505b536c4c1ca981ed79b10fd53e683400054151391ff4abda829f8",
+      "after_hash": "95c2bb36b505b536c4c1ca981ed79b10fd53e683400054151391ff4abda829f8"
+    },
+    {
+      "case_id": "NURS08/wrong_map",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/wrong_map",
+      "eligible": false,
+      "before_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a",
+      "after_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a"
+    },
+    {
+      "case_id": "NURS08/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/wrong_phase",
+      "eligible": false,
+      "before_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "after_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b"
+    },
+    {
+      "case_id": "NURS08/already_chosen",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/already_chosen",
+      "eligible": false,
+      "before_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd",
+      "after_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd"
+    },
+    {
+      "case_id": "NURS08/after",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/after",
+      "eligible": false,
+      "before_hash": "70c3a3765fbf9ec666b5eab3689b7f396eb7c74a0cfccf6d5291c7ff9f2ffec7",
+      "after_hash": "70c3a3765fbf9ec666b5eab3689b7f396eb7c74a0cfccf6d5291c7ff9f2ffec7"
+    },
+    {
+      "case_id": "NURS08/all_false_0",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/all_false_0",
+      "eligible": false,
+      "before_hash": "71053631d675750ef325ef9b8acf42f364d2b666c21861b01bffc20f2ccb4947",
+      "after_hash": "71053631d675750ef325ef9b8acf42f364d2b666c21861b01bffc20f2ccb4947"
+    },
+    {
+      "case_id": "NURS08/priority_boosted",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/priority_boosted",
+      "before_hash": "fba1e8e34393661a6e99f6136c662f99bd28d637b1ccdedcfd6606e43990a4e3",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NURS08\",\"URS\",\"NURS07.A\"]",
+      "after_hash": "fba1e8e34393661a6e99f6136c662f99bd28d637b1ccdedcfd6606e43990a4e3"
+    },
+    {
+      "case_id": "NURS08/priority_plain",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/priority_plain",
+      "before_hash": "2977171f5def428986bf24766dc42c68ac5393ad3139e7a39fe1d8b364af8dd8",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "2977171f5def428986bf24766dc42c68ac5393ad3139e7a39fe1d8b364af8dd8"
+    },
+    {
+      "case_id": "NURS08/A/choose",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "reserve",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "autonomy",
+          "value": 2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS08",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS08/A/retry",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/A/retry",
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "accepted": true,
+      "before_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd",
+      "after_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd",
+      "replay_receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/A/reject",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "after_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/A/reload",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/A/reload",
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "accepted": true,
+      "before_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd",
+      "after_hash": "0d1e7cc31072c51397dba51930aa59fbfcf88edde25cd4136f314bb0ff7cc4cd",
+      "replay_receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/A/delay",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS08/B/choose",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "mandate",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS08",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS08/B/retry",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/B/retry",
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "accepted": true,
+      "before_hash": "a38746f4bf065cb9ca49effe946f2a0db4ac01f22880759926e1546151500817",
+      "after_hash": "a38746f4bf065cb9ca49effe946f2a0db4ac01f22880759926e1546151500817",
+      "replay_receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/B/reject",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "after_hash": "2780ebb8ce8c0a38b0882658f0c9bc91fac8d67477c6db5399a7fb53643be90b",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/B/reload",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/B/reload",
+      "receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "accepted": true,
+      "before_hash": "a38746f4bf065cb9ca49effe946f2a0db4ac01f22880759926e1546151500817",
+      "after_hash": "a38746f4bf065cb9ca49effe946f2a0db4ac01f22880759926e1546151500817",
+      "replay_receipt_id": "[\"fixture-NURS08\",\"URS\",\"66-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS08/B/delay",
+      "status": "observed",
+      "evidence": "NURS08.json#NURS08/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS09/before",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/before",
+      "eligible": false,
+      "before_hash": "134ec8a2515dae710a3fb676ceef6e2bf4697f17f4fa4c5743aaef742f9c3a43",
+      "after_hash": "134ec8a2515dae710a3fb676ceef6e2bf4697f17f4fa4c5743aaef742f9c3a43"
+    },
+    {
+      "case_id": "NURS09/inside",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/inside",
+      "eligible": true,
+      "before_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "after_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092"
+    },
+    {
+      "case_id": "NURS09/rule_false",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/rule_false",
+      "eligible": false,
+      "before_hash": "58bad229ff3c31ea505b649363d8722132622b2a251d9a84fdeb30df84f208f3",
+      "after_hash": "58bad229ff3c31ea505b649363d8722132622b2a251d9a84fdeb30df84f208f3"
+    },
+    {
+      "case_id": "NURS09/wrong_map",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/wrong_map",
+      "eligible": false,
+      "before_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a",
+      "after_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a"
+    },
+    {
+      "case_id": "NURS09/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/wrong_phase",
+      "eligible": false,
+      "before_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "after_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092"
+    },
+    {
+      "case_id": "NURS09/already_chosen",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/already_chosen",
+      "eligible": false,
+      "before_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e",
+      "after_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e"
+    },
+    {
+      "case_id": "NURS09/after",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/after",
+      "eligible": false,
+      "before_hash": "9eab8d6c1af9427780a7f95393140d2fd4e536a2b9a3a87f4542a9f965a0ac54",
+      "after_hash": "9eab8d6c1af9427780a7f95393140d2fd4e536a2b9a3a87f4542a9f965a0ac54"
+    },
+    {
+      "case_id": "NURS09/all_false_0",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/all_false_0",
+      "eligible": false,
+      "before_hash": "d9a7e6f3f2a7a0dbb03ba822b242c82805f2d254bfa86dcdfa6d7f5c26717bb3",
+      "after_hash": "d9a7e6f3f2a7a0dbb03ba822b242c82805f2d254bfa86dcdfa6d7f5c26717bb3"
+    },
+    {
+      "case_id": "NURS09/A/choose",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "steel",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "repair",
+          "value": 6
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS09",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NURS10"
+      ]
+    },
+    {
+      "case_id": "NURS09/A/retry",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/A/retry",
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "accepted": true,
+      "before_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e",
+      "after_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e",
+      "replay_receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/A/reject",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "after_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/A/reload",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/A/reload",
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "accepted": true,
+      "before_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e",
+      "after_hash": "afa7954706e82eab0cd5222fff6113c2468ffde45f789789525b3a690b366a8e",
+      "replay_receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/A/delay",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS09/B/choose",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "risk",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS09",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS09/B/retry",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/B/retry",
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "accepted": true,
+      "before_hash": "1236136354cdc180c64f786b8a02df5153a0fba6143543710914755971bbf326",
+      "after_hash": "1236136354cdc180c64f786b8a02df5153a0fba6143543710914755971bbf326",
+      "replay_receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/B/reject",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "after_hash": "21c9b2c7d2f3d00decf2abb285235c34cd7f4e6c4e52bf48a39e75a9bc881092",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/B/reload",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/B/reload",
+      "receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "accepted": true,
+      "before_hash": "1236136354cdc180c64f786b8a02df5153a0fba6143543710914755971bbf326",
+      "after_hash": "1236136354cdc180c64f786b8a02df5153a0fba6143543710914755971bbf326",
+      "replay_receipt_id": "[\"fixture-NURS09\",\"URS\",\"74-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS09/B/delay",
+      "status": "observed",
+      "evidence": "NURS09.json#NURS09/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS10/before",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/before",
+      "eligible": false,
+      "before_hash": "f11d881a02b71df99a1c018ba75270a28d095f869cfe9b17688ec6c9c9ef16cd",
+      "after_hash": "f11d881a02b71df99a1c018ba75270a28d095f869cfe9b17688ec6c9c9ef16cd"
+    },
+    {
+      "case_id": "NURS10/inside",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/inside",
+      "eligible": true,
+      "before_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "after_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912"
+    },
+    {
+      "case_id": "NURS10/rule_false",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/rule_false",
+      "eligible": false,
+      "before_hash": "7bf6f79ae6b68f479927226eec15a65aa7e26b53a04afef6cdf05330fda44ed6",
+      "after_hash": "7bf6f79ae6b68f479927226eec15a65aa7e26b53a04afef6cdf05330fda44ed6"
+    },
+    {
+      "case_id": "NURS10/wrong_map",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/wrong_map",
+      "eligible": false,
+      "before_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a",
+      "after_hash": "5207826f88ce9aef1885550897fd800c06d9c8f9503aad1f164a351d856fbb4a"
+    },
+    {
+      "case_id": "NURS10/wrong_phase",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/wrong_phase",
+      "eligible": false,
+      "before_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "after_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912"
+    },
+    {
+      "case_id": "NURS10/already_chosen",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/already_chosen",
+      "eligible": false,
+      "before_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c",
+      "after_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c"
+    },
+    {
+      "case_id": "NURS10/after",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/after",
+      "eligible": false,
+      "before_hash": "1e51cfea0b5247b51d5346fb3b45d589e070f40d0d9dcf01f271d391268411cb",
+      "after_hash": "1e51cfea0b5247b51d5346fb3b45d589e070f40d0d9dcf01f271d391268411cb"
+    },
+    {
+      "case_id": "NURS10/all_false_0",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/all_false_0",
+      "eligible": false,
+      "before_hash": "3cfbd4de989548e4b54811f1c424929949275d2f174070c8a5d4b589f8b0ac9a",
+      "after_hash": "3cfbd4de989548e4b54811f1c424929949275d2f174070c8a5d4b589f8b0ac9a"
+    },
+    {
+      "case_id": "NURS10/priority_boosted",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/priority_boosted",
+      "before_hash": "88d6a8aa0e8348015065c76c2392c96f62f34e02792c14c75f25b304e2ebbf54",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NURS10\",\"URS\",\"NURS09.A\"]",
+      "after_hash": "88d6a8aa0e8348015065c76c2392c96f62f34e02792c14c75f25b304e2ebbf54"
+    },
+    {
+      "case_id": "NURS10/priority_plain",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/priority_plain",
+      "before_hash": "bb0479b259b2654f9ce96ecd8caaf97646d70f64dc76b16780f5db0bb35095c5",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "bb0479b259b2654f9ce96ecd8caaf97646d70f64dc76b16780f5db0bb35095c5"
+    },
+    {
+      "case_id": "NURS10/A/choose",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "food",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "shelter",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS10",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS10/A/retry",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/A/retry",
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "accepted": true,
+      "before_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c",
+      "after_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c",
+      "replay_receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/A/reject",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "after_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/A/reload",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/A/reload",
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "accepted": true,
+      "before_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c",
+      "after_hash": "b6373cbd481ec7a3de67a30953f0c5dac41b4b68f65c4ecd34275cdf999a033c",
+      "replay_receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/A/delay",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NURS10/B/choose",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "supply",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "reserve",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NURS10",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NURS10/B/retry",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/B/retry",
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "accepted": true,
+      "before_hash": "6dad1260206a89d83e02122e3757d6d3b2d669c50f13da0c439a7d5a2f6ae719",
+      "after_hash": "6dad1260206a89d83e02122e3757d6d3b2d669c50f13da0c439a7d5a2f6ae719",
+      "replay_receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/B/reject",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "after_hash": "5b1b51041b6d621999effb75a744c5d91ed7bc9861e498b8f559081b63591912",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/B/reload",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/B/reload",
+      "receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "accepted": true,
+      "before_hash": "6dad1260206a89d83e02122e3757d6d3b2d669c50f13da0c439a7d5a2f6ae719",
+      "after_hash": "6dad1260206a89d83e02122e3757d6d3b2d669c50f13da0c439a7d5a2f6ae719",
+      "replay_receipt_id": "[\"fixture-NURS10\",\"URS\",\"82-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NURS10/B/delay",
+      "status": "observed",
+      "evidence": "NURS10.json#NURS10/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

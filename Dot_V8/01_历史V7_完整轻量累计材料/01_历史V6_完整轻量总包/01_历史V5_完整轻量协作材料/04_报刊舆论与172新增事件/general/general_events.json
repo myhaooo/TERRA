@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "EXPG001",
+    "title": "告别日的候车厅",
+    "optionalVerifiedTitle": "大迁徙",
+    "titleAnchorId": "LST088",
+    "sourceTitleExtra": "星星不愿入睡 DS-5《告别日》（仅关卡命名意象，不复演原剧情）",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "1096：实际居民迁出人数连续2期增长且接收地住房缺口>0",
+    "choices": [
+      {
+        "id": "EXPG001.A",
+        "semantics": "拨款建设中转宿舍；占用工人和建设物资，竣工后收容容量真实增加"
+      },
+      {
+        "id": "EXPG001.B",
+        "semantics": "与合法接收城市签署自愿迁徙协定；需贸易及通行许可，接收量受对方配额限制"
+      }
+    ],
+    "followUpSpec": "6回合后检查实际登记和候车人数；滞留者继续等待，失败发布更正",
+    "domainBindingsSemantic": [
+      "migration",
+      "housing",
+      "diplomacy",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "人口按原地/在途/到达入账；无接收地不消费事件或造新居民",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG002",
+    "title": "潮声之后",
+    "optionalVerifiedTitle": "灯塔控制室",
+    "titleAnchorId": "LST038",
+    "sourceTitleExtra": "愚人号《古井》、昨日海《互助会》；L13/L29",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "沿海地区连续6回合海线封闭且至少1笔民用订单延误",
+    "choices": [
+      {
+        "id": "EXPG002.A",
+        "semantics": "暂停同海道续订，赔付现行合同退款；损失贸易利润，转向已有合法陆路订单"
+      },
+      {
+        "id": "EXPG002.B",
+        "semantics": "保留合同在合法港口等待；缴纳实际仓储费用，等待航权及泊位核验"
+      }
+    ],
+    "followUpSpec": "12回合后检查真实货运延误；恢复则继续现有订单，不重复付款；无法履约进入欠单结算",
+    "domainBindingsSemantic": [
+      "trade",
+      "route",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "货物在途/仓储/退款守恒；不重新开启封闭海路",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG003",
+    "title": "蓄水池的清晨",
+    "optionalVerifiedTitle": "蓄水池",
+    "titleAnchorId": "LST076",
+    "sourceTitleExtra": "集成战略《水月与深蓝之树》关卡名《蓄水池》仅意象；L23",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "水源污染或水库存覆盖<2个回合且当地人口实际需水",
+    "choices": [
+      {
+        "id": "EXPG003.A",
+        "semantics": "拨实际资金和工务建修水储设施，建设占用材料，完成后提高本地容量"
+      },
+      {
+        "id": "EXPG003.B",
+        "semantics": "从合法邻区采购短期饮用水，支付真实价格运输费，受道路容量约束"
+      }
+    ],
+    "followUpSpec": "3回合后复查饮水缺口，若采购未到则触发缺水报道，工程未完不增容量",
+    "domainBindingsSemantic": [
+      "water",
+      "economy",
+      "trade"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "水有单位且消费不超实际库存，不能由报纸凭空生成水",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG004",
+    "title": "停靠之前",
+    "optionalVerifiedTitle": "停机坪",
+    "titleAnchorId": "LST061",
+    "sourceTitleExtra": "L02/L21；盲盒旅途",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "具合法迁城能力的城体未来风险升高且一个可接驳站预约冲突",
+    "choices": [
+      {
+        "id": "EXPG004.A",
+        "semantics": "优先办理现有接驳预约，支付等待能源，等待期间部分产能停用"
+      },
+      {
+        "id": "EXPG004.B",
+        "semantics": "选择另一真实合法可达站点并重新预留能源，可能需更长耗时"
+      }
+    ],
+    "followUpSpec": "到达实际站后才完成对接；旧预约释放一次，未到不得更新税权",
+    "domainBindingsSemantic": [
+      "migration",
+      "energy",
+      "route"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "固定城候选不触发，城市ID不变，两个站点不同时占用",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG005",
+    "title": "火光照过谷地",
+    "optionalVerifiedTitle": "征兆",
+    "titleAnchorId": "LST080",
+    "sourceTitleExtra": "L22/L23；天灾信使与灾后水污染",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "同一个行政区两处真实信使报告风险不一致且未核实",
+    "choices": [
+      {
+        "id": "EXPG005.A",
+        "semantics": "投入一轮现有观测资源复核；延迟决策但提升可靠性"
+      },
+      {
+        "id": "EXPG005.B",
+        "semantics": "根据已知预警执行自愿疏散准备；消耗临时住宿预算，若未确认为灾害只能按实际准备结果结算"
+      }
+    ],
+    "followUpSpec": "3回合后发布核验结果，以真实气候状态决定后续，不允许篡改灾害",
+    "domainBindingsSemantic": [
+      "disaster",
+      "forecast",
+      "migration",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "预警不是确认灾害，玩家只看到授予情报，重载不改变预测来源",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG006",
+    "title": "失而复得的站牌",
+    "optionalVerifiedTitle": "重回正轨",
+    "titleAnchorId": "LSTX07",
+    "sourceTitleExtra": "L19/L21/L25；信仰号街车",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "可运营交通站经过一次正式修复，历史订单仍处于等待",
+    "choices": [
+      {
+        "id": "EXPG006.A",
+        "semantics": "优先清结之前已支付运费的公用合同，延后一批新商业订单"
+      },
+      {
+        "id": "EXPG006.B",
+        "semantics": "公开开放新订单，同时依现有违约说明与旧合同逐笔协商"
+      }
+    ],
+    "followUpSpec": "6回合后比较旧单履约、退款及新单到货，不能直接重建库存",
+    "domainBindingsSemantic": [
+      "trade",
+      "route",
+      "economy"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "旧合同权益唯一，清结顺序透明，货物到站才入库",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG007",
+    "title": "一纸收据",
+    "optionalVerifiedTitle": "等价交换",
+    "titleAnchorId": "LST016",
+    "sourceTitleExtra": "L19/L30；跨国民事物流",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "同一个合法贸易订单出现应收和应付金额口径差异",
+    "choices": [
+      {
+        "id": "EXPG007.A",
+        "semantics": "按正式账本复核，暂停这笔订单直至校对，审计占用行政时间"
+      },
+      {
+        "id": "EXPG007.B",
+        "semantics": "按当前合同合法支付无争议部分，其余记作待核债务，不可重复付款"
+      }
+    ],
+    "followUpSpec": "月底生成应收账款/已付/争议报告；若两方账不符，维持争议状态",
+    "domainBindingsSemantic": [
+      "trade",
+      "fiscal",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "验收净流及双方流水、重载及取消仅一次",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG008",
+    "title": "无声的车轮",
+    "optionalVerifiedTitle": "登山铁道",
+    "titleAnchorId": "LST054",
+    "sourceTitleExtra": "L11/L19；银心湖列车",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "安全通行的铁路或稳定道路容量连续两期靠近上限",
+    "choices": [
+      {
+        "id": "EXPG008.A",
+        "semantics": "安排现有维修/扩容工单，短期降低可用吞吐并支付材料"
+      },
+      {
+        "id": "EXPG008.B",
+        "semantics": "调整订单排队次序与预约分流，经其他合法线路转运，增加实际费用"
+      }
+    ],
+    "followUpSpec": "12回合后按真实吞吐评估，未完成工单不凭空扩容",
+    "domainBindingsSemantic": [
+      "route",
+      "infrastructure",
+      "trade"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "容量非负、每单只预约实际段，缓存按路权变化重验",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG009",
+    "title": "纸面上的轻工业",
+    "optionalVerifiedTitle": "辉煌盾工业",
+    "titleAnchorId": "LST028",
+    "sourceTitleExtra": "L25/L26；城市公共利益与科研",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "民品需求持续缺口同时工业建设产能已占满",
+    "choices": [
+      {
+        "id": "EXPG009.A",
+        "semantics": "将下一批新增投入分给民品生产，既有重工业订单不被隐式取消"
+      },
+      {
+        "id": "EXPG009.B",
+        "semantics": "维持现有产业，并通过实际采购补足民品，消耗财政和运力"
+      }
+    ],
+    "followUpSpec": "一季后比较实际民品产出、费用与就业；两策存在真实机会成本",
+    "domainBindingsSemantic": [
+      "economy",
+      "industry",
+      "focus"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "不改原国策树；未提供人力与原料不发产出",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG010",
+    "title": "铁与面包之间",
+    "optionalVerifiedTitle": "话桑麻",
+    "titleAnchorId": "LST055",
+    "sourceTitleExtra": "L07/L25；怀黍离与产业选择",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "粮食覆盖偏低且拟追加工业建设占用本地农业工人",
+    "choices": [
+      {
+        "id": "EXPG010.A",
+        "semantics": "暂停未开始的新增工业建设，保留农工与粮食投入，失去工业增长"
+      },
+      {
+        "id": "EXPG010.B",
+        "semantics": "继续建设但从真实可用工人和已签进口补粮，成本和运力风险显式"
+      }
+    ],
+    "followUpSpec": "6/18回合后核产量、工人总数和进口到货；缺粮不伪装为成功",
+    "domainBindingsSemantic": [
+      "workforce",
+      "food",
+      "industry"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "总劳动力守恒、进口不能即时到账",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG011",
+    "title": "折旧的账本",
+    "optionalVerifiedTitle": "拆东补西",
+    "titleAnchorId": "LST094",
+    "sourceTitleExtra": "L24/L25；旧设施与公共预算",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "基础设施或工厂长期实际维护不足，财政尚有一笔可支配资金",
+    "choices": [
+      {
+        "id": "EXPG011.A",
+        "semantics": "执行已有维护规则优先维修，减少现期投资资金"
+      },
+      {
+        "id": "EXPG011.B",
+        "semantics": "合法延期非关键设施维护，将资金用于新生产；保留明确停机风险"
+      }
+    ],
+    "followUpSpec": "一月后根据真实设施状态决定产能变化，逾期触发地方申诉",
+    "domainBindingsSemantic": [
+      "fiscal",
+      "infrastructure",
+      "economy"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "不暗扣资金或凭空修复，既有账本记录维护承诺",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG012",
+    "title": "冬日工坊",
+    "optionalVerifiedTitle": "冰凝之所",
+    "titleAnchorId": "LST090",
+    "sourceTitleExtra": "L21/L24；公共设施能源优先",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "冬季已来、能源库存覆盖<3回合且固定工坊有活动",
+    "choices": [
+      {
+        "id": "EXPG012.A",
+        "semantics": "把能源预算调拨给取暖与诊所；按实际供能减少民品加工"
+      },
+      {
+        "id": "EXPG012.B",
+        "semantics": "保留合同产能，签署合法额外能源采购与居民保障协定；需要实际运输"
+      }
+    ],
+    "followUpSpec": "6回合后按实际能源供给和正常合同计算满意度及缺口",
+    "domainBindingsSemantic": [
+      "energy",
+      "health",
+      "economy"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "不复制能源，不凭空让未供电工厂生产",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG013",
+    "title": "灯火有价",
+    "optionalVerifiedTitle": "城市的呼吸",
+    "titleAnchorId": "LST013",
+    "sourceTitleExtra": "L24；承曦格雷伊档案民用电网",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "最近一件供能新工程已经竣工且当地账本电网可用",
+    "choices": [
+      {
+        "id": "EXPG013.A",
+        "semantics": "先供公共设施，减少现有可投入民品/商业配额"
+      },
+      {
+        "id": "EXPG013.B",
+        "semantics": "按真实已签工业用能合同分配，公共服务不足须显示风险"
+      }
+    ],
+    "followUpSpec": "6回合后根据真实供电受益覆盖复核，不到账不加信任",
+    "domainBindingsSemantic": [
+      "energy",
+      "governance",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "使用同一能源帐；不双重承诺相同单位",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG014",
+    "title": "没有空椅子的教室",
+    "optionalVerifiedTitle": "有教无类",
+    "titleAnchorId": "LST106",
+    "sourceTitleExtra": "L26；孤星及研究机构",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "科研槽合法可用而人才培训队列等待且资金够",
+    "choices": [
+      {
+        "id": "EXPG014.A",
+        "semantics": "资助当地技校培训，先占资金和教师，完成后才增加合格劳工"
+      },
+      {
+        "id": "EXPG014.B",
+        "semantics": "签署与可合作机构的短期研究协作；需要合法协议，项目成本增加但缩短已存在研究的部分用时"
+      }
+    ],
+    "followUpSpec": "18回合后核实培训毕业/合作期限，若无真实工作不加研究收益",
+    "domainBindingsSemantic": [
+      "research",
+      "education",
+      "workforce"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "槽与前置不绕过；未到期不瞬间产生人才",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG015",
+    "title": "图书馆的门",
+    "optionalVerifiedTitle": "残损学院",
+    "titleAnchorId": "LST101",
+    "sourceTitleExtra": "星星不愿入睡的夜间城市场景（活动主题）；L26",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "本地存在公共教育项目且一季内两次预算不足",
+    "choices": [
+      {
+        "id": "EXPG015.A",
+        "semantics": "保留公共教育最低配额，削减其他可延期项目的新增预算"
+      },
+      {
+        "id": "EXPG015.B",
+        "semantics": "鼓励既有合法社会机构共同出资，只按实际到账开放服务"
+      }
+    ],
+    "followUpSpec": "一月后查看实际开放与学习参与；若缺款则暂停并记录原因",
+    "domainBindingsSemantic": [
+      "education",
+      "culture",
+      "fiscal"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "同一资金不得从社会与政府两边当作收入；不增加不存在的学校",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG016",
+    "title": "不合格的样本",
+    "optionalVerifiedTitle": "应用测试",
+    "titleAnchorId": "LST087",
+    "sourceTitleExtra": "孤星；L26",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "合法科研项目存在安全审查标志且实验材料已预留",
+    "choices": [
+      {
+        "id": "EXPG016.A",
+        "semantics": "暂停并做独立复核，增加真实研究耗时、释放不再需要的材料"
+      },
+      {
+        "id": "EXPG016.B",
+        "semantics": "改选现有低风险研究路径；按实际规则返还可退材料，放弃前期已消耗投入"
+      }
+    ],
+    "followUpSpec": "6回合后看审查结论与槽占用，未通过不得提前发科技收益",
+    "domainBindingsSemantic": [
+      "research",
+      "public_health",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "没有隐藏失败样本奖励；取消只退一次，历史科技不跨时代",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG017",
+    "title": "迟到的救护车",
+    "optionalVerifiedTitle": "病症",
+    "titleAnchorId": "LST079",
+    "sourceTitleExtra": "L27；医疗与公民身份",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "诊所等待人数>实际床位且一批医疗运单未签收",
+    "choices": [
+      {
+        "id": "EXPG017.A",
+        "semantics": "投入合法紧急采购及临时接收床位，费用和资源实付"
+      },
+      {
+        "id": "EXPG017.B",
+        "semantics": "依法与邻区诊所协调自愿转诊，受路线、可接收床位与居民同意限制"
+      }
+    ],
+    "followUpSpec": "3回合后比较真实到货、等待与接收状态；未交药品不能显示治疗",
+    "domainBindingsSemantic": [
+      "health",
+      "trade",
+      "population"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "病患身份不重复、治疗由真实物资触发",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG018",
+    "title": "诊室之外",
+    "optionalVerifiedTitle": "人的价值",
+    "titleAnchorId": "LST024",
+    "sourceTitleExtra": "L27；感染者的制度与医疗可及性",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "当地医疗容量正常但某群体实际登记率低、已有可合法改善公共服务的政策",
+    "choices": [
+      {
+        "id": "EXPG018.A",
+        "semantics": "拨付诊所受理、登记与公共服务预算，提高实际完成服务效率"
+      },
+      {
+        "id": "EXPG018.B",
+        "semantics": "保留常规资源配额，先开展当地公开听证，待明确需求后再决定投入"
+      }
+    ],
+    "followUpSpec": "6回合后根据真实诊疗和意见记录决定是否追加支出",
+    "domainBindingsSemantic": [
+      "health",
+      "governance",
+      "culture"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "人群属性独立不互斥，服务结果不能修改人口总量无缘由",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG019",
+    "title": "一张新名册",
+    "optionalVerifiedTitle": "寄人城池下",
+    "titleAnchorId": "LST099",
+    "sourceTitleExtra": "L09/L27；流散居民和迁居",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "接收地实际迁入居民已到达但统计名册与有效住房不一致",
+    "choices": [
+      {
+        "id": "EXPG019.A",
+        "semantics": "先完成实际登记、校对身份和住房，延后福利结算直至合法"
+      },
+      {
+        "id": "EXPG019.B",
+        "semantics": "实施临时保障资格，真实经费托管并仅按符合条件的人口发放"
+      }
+    ],
+    "followUpSpec": "月底完成重核，未分配者继续待办而不是消失",
+    "domainBindingsSemantic": [
+      "population",
+      "housing",
+      "governance"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "姓名可重名但 person/entity ID唯一；迁徙总人口守恒",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG020",
+    "title": "旧地新址",
+    "optionalVerifiedTitle": "物权纠纷",
+    "titleAnchorId": "LST103",
+    "sourceTitleExtra": "L02/L17/L28；空地与城体",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "某已迁城实体仍有旧址财政权和固定设施，发生下一次地方预算",
+    "choices": [
+      {
+        "id": "EXPG020.A",
+        "semantics": "分别结算城体与旧址，按合法权属维护留存设施；支付审计和维修"
+      },
+      {
+        "id": "EXPG020.B",
+        "semantics": "对旧址合法签订共管协议，协商税收分成，未通过不得变更"
+      }
+    ],
+    "followUpSpec": "一个季度后核实际产权、税基与收益分配",
+    "domainBindingsSemantic": [
+      "migration",
+      "fiscal",
+      "governance"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "城体迁移不自动改变主权，旧址与新址不双计资产",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG021",
+    "title": "不同的节日，同一条街",
+    "optionalVerifiedTitle": "同域共存",
+    "titleAnchorId": "LST118",
+    "sourceTitleExtra": "L27/L28；文化社群差异",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "同一行政区至少两个真实社群有不同公共节日时程且公共设施预算有限",
+    "choices": [
+      {
+        "id": "EXPG021.A",
+        "semantics": "按合法参与比例资助多个已登记活动；提高实际活动可达性，花费财政"
+      },
+      {
+        "id": "EXPG021.B",
+        "semantics": "轮换使用公共场地，较少一次性支出但部分活动延期"
+      }
+    ],
+    "followUpSpec": "6回合后以真实举办/参与记录计算满意度；未办活动无信用",
+    "domainBindingsSemantic": [
+      "culture",
+      "governance",
+      "fiscal"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "不能让信任每回合无限加分；不凭空创造文化群体",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG022",
+    "title": "故乡的空房",
+    "optionalVerifiedTitle": "落叶归根",
+    "titleAnchorId": "LST108",
+    "sourceTitleExtra": "L16/L28；城镇与过渡聚落",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "长期迁出城市人口减少、空置住房与另一合法地区入住需求同时存在",
+    "choices": [
+      {
+        "id": "EXPG022.A",
+        "semantics": "维修旧住房后以合法租用方式接收居民，先付维护费用"
+      },
+      {
+        "id": "EXPG022.B",
+        "semantics": "保存旧城资产，鼓励新接收地建设，不将空房虚拟搬走"
+      }
+    ],
+    "followUpSpec": "18回合后核入住与维护成本、原地资产所有权",
+    "domainBindingsSemantic": [
+      "housing",
+      "migration",
+      "economy"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "住房是地点资产，人口迁移不能改变固定建筑位置",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG023",
+    "title": "一封未送达的信",
+    "optionalVerifiedTitle": "杂音干扰",
+    "titleAnchorId": "LST089",
+    "sourceTitleExtra": "L29/L22；有限通讯",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "边缘地区一份真实公开预警/报告超过授权通讯期限未到达",
+    "choices": [
+      {
+        "id": "EXPG023.A",
+        "semantics": "委托现存合法信使所需费用和路权，等待到达"
+      },
+      {
+        "id": "EXPG023.B",
+        "semantics": "通过已经可用的合法通信设施请求摘要，信息可能不完整但开支低"
+      }
+    ],
+    "followUpSpec": "在实际签收前仍显示未核实；消息内容过期则保留时间戳",
+    "domainBindingsSemantic": [
+      "communication",
+      "forecast",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "无全图情报、不可人为修改事实，重复签收不得发奖励",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG024",
+    "title": "公议日",
+    "optionalVerifiedTitle": "谋求共识",
+    "titleAnchorId": "LST102",
+    "sourceTitleExtra": "L28；地方行政制度",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "实际地方政策争议持续至少一季且合法听证入口已开放",
+    "choices": [
+      {
+        "id": "EXPG024.A",
+        "semantics": "举行公开听证，投入行政资源，待真实议事完成再更新政策"
+      },
+      {
+        "id": "EXPG024.B",
+        "semantics": "维持现行已合法政策，承诺下期复查；保存反对意见且不预支支持"
+      }
+    ],
+    "followUpSpec": "季度检查兑现，未履约使信任按既有规则变化",
+    "domainBindingsSemantic": [
+      "governance",
+      "culture",
+      "focus"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "一个玩家阵营只管理授权地区，不替AI选；不以报纸直接更改合法性",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG025",
+    "title": "缺席的席位",
+    "optionalVerifiedTitle": "议会公决",
+    "titleAnchorId": "LST059",
+    "sourceTitleExtra": "L28和既有人物系统",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "合法存在的地方职务因任期届满空缺且真实工作受影响",
+    "choices": [
+      {
+        "id": "EXPG025.A",
+        "semantics": "从已核准候选任命合格人物，支付工资/政治成本及交接期"
+      },
+      {
+        "id": "EXPG025.B",
+        "semantics": "以现有行政机构暂代，效率受当前配置限制，保留任命选择"
+      }
+    ],
+    "followUpSpec": "6回合后核任职资格、作用范围和真实工作量",
+    "domainBindingsSemantic": [
+      "personnel",
+      "governance",
+      "research"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "同人不能占互斥职位，死者/未来人物不出现，免职停止效果",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG026",
+    "title": "账上的援助，门口的箱子",
+    "optionalVerifiedTitle": "隔岸观火",
+    "titleAnchorId": "LST075",
+    "sourceTitleExtra": "L19/L30；跨国救灾贸易",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "已合法签署援助但收货方实际签收为0且可观察延误",
+    "choices": [
+      {
+        "id": "EXPG026.A",
+        "semantics": "复核订单并按既有机制改道或重新预约，支付新增合法运输成本"
+      },
+      {
+        "id": "EXPG026.B",
+        "semantics": "协商减少/撤销未发出的资源并返还可退预留，承担真实违约后果"
+      }
+    ],
+    "followUpSpec": "3或6回合后按实际签收写公报；无签收不能记已获援助",
+    "domainBindingsSemantic": [
+      "diplomacy",
+      "aid",
+      "trade",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "同一笔援助一账，部分验收明确、重复资金禁止",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG027",
+    "title": "两份印章",
+    "optionalVerifiedTitle": "酒商运输队",
+    "titleAnchorId": "LST070",
+    "sourceTitleExtra": "L19/L28；跨境许可与地方权责",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "贸易合同有效但两处合法审批状态不一致导致待通行",
+    "choices": [
+      {
+        "id": "EXPG027.A",
+        "semantics": "发起合法联合核验，保留在途货物等待，承担仓储时间"
+      },
+      {
+        "id": "EXPG027.B",
+        "semantics": "取消可退未发部分，改为本地采购，承受市场价格差及取消费用"
+      }
+    ],
+    "followUpSpec": "6回合后重查许可；许可未生效前不自动跨越关口",
+    "domainBindingsSemantic": [
+      "diplomacy",
+      "trade",
+      "governance"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "两个许可各有ID，生效需真实来源；不将通商等同实控",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG028",
+    "title": "贸易展的空摊位",
+    "optionalVerifiedTitle": "赶集",
+    "titleAnchorId": "LST104",
+    "sourceTitleExtra": "L18/L25/L30；城市商业活动",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "有实际合法贸易活动计划且一条来货链中断",
+    "choices": [
+      {
+        "id": "EXPG028.A",
+        "semantics": "缩小活动项目、退还可退摊位费，保留居民服务预算"
+      },
+      {
+        "id": "EXPG028.B",
+        "semantics": "延期活动并按已签合同续约，增加实际组织费用"
+      }
+    ],
+    "followUpSpec": "6回合后只按实到货物和实际参与结算收入",
+    "domainBindingsSemantic": [
+      "trade",
+      "culture",
+      "economy"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "未举办不收全额收入，延期/退款不双付",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG029",
+    "title": "远方的学额",
+    "optionalVerifiedTitle": "未来见闻",
+    "titleAnchorId": "LST115",
+    "sourceTitleExtra": "L26；学术合作",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "两个国家存在合法关系与教育协定申请，具体学校有剩余名额",
+    "choices": [
+      {
+        "id": "EXPG029.A",
+        "semantics": "承诺合法交换名额，支付交通与资助，真实学生到达后才产生培训效果"
+      },
+      {
+        "id": "EXPG029.B",
+        "semantics": "保留名额给本地待学人员，减少本国花费但外部合作延后"
+      }
+    ],
+    "followUpSpec": "18回合后核在途、合法接收、毕业与退出状态",
+    "domainBindingsSemantic": [
+      "research",
+      "diplomacy",
+      "population"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "不生成不存在的学校或跨国控制权，未接收不加科研",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG030",
+    "title": "荒野的临时集市",
+    "optionalVerifiedTitle": "拓荒者小屋",
+    "titleAnchorId": "LST040",
+    "sourceTitleExtra": "L16/L25；不义之财过渡地区",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "至少一个实际有居民的过渡聚落与已知道路相连，合法市场尚未建立",
+    "choices": [
+      {
+        "id": "EXPG030.A",
+        "semantics": "用真实材料和人力建立小型市场站；建成后才开展订单"
+      },
+      {
+        "id": "EXPG030.B",
+        "semantics": "先用定期商队满足有限需求；真实采购及运费，未来可转永久站"
+      }
+    ],
+    "followUpSpec": "一季后比较定居需求、吞吐与撤离风险，不预设升格",
+    "domainBindingsSemantic": [
+      "trade",
+      "settlement",
+      "infrastructure"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "过渡地块≠成熟移动城市；无路或无居民则阻塞",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG031",
+    "title": "被留下的遗址",
+    "optionalVerifiedTitle": "从历史中来",
+    "titleAnchorId": "LST057",
+    "sourceTitleExtra": "L10/L12/L28；固定历史遗产",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "移动城市已合法离开但固定纪念地仍有真实产权，开发申请进入队列",
+    "choices": [
+      {
+        "id": "EXPG031.A",
+        "semantics": "保留遗址并投入实际维护费用，放弃该地部分新增产能"
+      },
+      {
+        "id": "EXPG031.B",
+        "semantics": "在合法范围内选择附近可建设地，保留原有遗址，用其他土地发展"
+      }
+    ],
+    "followUpSpec": "18回合后核工程和遗产维护；已毁遗址不能自动恢复",
+    "domainBindingsSemantic": [
+      "culture",
+      "settlement",
+      "construction"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "固定位置不随城移动，保留地址与行政归属",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG032",
+    "title": "并不遥远的明天",
+    "optionalVerifiedTitle": "预算否决",
+    "titleAnchorId": "LST114",
+    "sourceTitleExtra": "L21/L26；长期公共工程成本",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "一项跨季度项目已实际完成第一阶段，后续资金不足",
+    "choices": [
+      {
+        "id": "EXPG032.A",
+        "semantics": "缩减下一阶段可延期内容，保留安全和已承诺最低功能，更新公开进度"
+      },
+      {
+        "id": "EXPG032.B",
+        "semantics": "申请现有合法融资或重新分配预算，不足则工程继续等待"
+      }
+    ],
+    "followUpSpec": "下一季度核借款/实际工期与债务，不把预计完成当已完成",
+    "domainBindingsSemantic": [
+      "fiscal",
+      "construction",
+      "news"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "未实现融资能力标阻塞；债务履约一账，预留只扣一次",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG033",
+    "title": "餐桌与仓库",
+    "optionalVerifiedTitle": "饥渴",
+    "titleAnchorId": "LST081",
+    "sourceTitleExtra": "L07/L23；粮食生产与地方市场",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "粮库存总量尚足但地区供应差距大，存在真实运输订单候选",
+    "choices": [
+      {
+        "id": "EXPG033.A",
+        "semantics": "按合法地方短缺优先分配政府可用粮源，需真实运力和运费"
+      },
+      {
+        "id": "EXPG033.B",
+        "semantics": "用现有市场价格机制引导采购，补助实际困难地区已购买部分"
+      }
+    ],
+    "followUpSpec": "6回合后查各地到货，不能全国平均账面消去缺粮",
+    "domainBindingsSemantic": [
+      "food",
+      "economy",
+      "regional_governance"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "地方库存和全国汇总唯一，成交价格与资金真实",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG034",
+    "title": "不愿沉默的更正栏",
+    "optionalVerifiedTitle": "文明的谎言",
+    "titleAnchorId": "LST045",
+    "sourceTitleExtra": "时间啊，向前！战时新闻委员会；长夜临光三报",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "同一issue中至少1篇已发原创报告与后来证实的实际回执矛盾",
+    "choices": [
+      {
+        "id": "EXPG034.A",
+        "semantics": "发布带时间戳的公开更正，保留原旧版记录，需编辑工作成本"
+      },
+      {
+        "id": "EXPG034.B",
+        "semantics": "等待合法复核后追加说明；延迟期间标明不确定，不得继续视作已证实"
+      }
+    ],
+    "followUpSpec": "下一期核实际证据、公众信任与举报处理；未确认则保留待证",
+    "domainBindingsSemantic": [
+      "press",
+      "governance",
+      "knowledge"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "一条事件只记一次；更正不删原账本、不改游戏事实，其他阵营未获知不得显示",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "EXPG035",
+    "title": "一季以后",
+    "optionalVerifiedTitle": "刻板的争论",
+    "titleAnchorId": "LST067",
+    "sourceTitleExtra": "原作动态频道、长夜临光信息端口；新编复盘事件",
+    "countrySelector": [
+      "ANY_ELIGIBLE"
+    ],
+    "eraCondition": {
+      "maps": [
+        1029,
+        1096
+      ],
+      "requireActualRelevantSystems": true,
+      "allowHistoricalTitleOnly": true,
+      "doNotReplaySourcePlot": true
+    },
+    "triggerSpec": "季度结算、已有真实政策承诺和订单ID清单",
+    "choices": [
+      {
+        "id": "EXPG035.A",
+        "semantics": "将预算优先用于仍未履行的公共承诺；以实际合法支付与办理为准"
+      },
+      {
+        "id": "EXPG035.B",
+        "semantics": "调整国策优先级并公开说明未实现的承诺，未到期不得称失败"
+      }
+    ],
+    "followUpSpec": "下一季度对照真实进度、成本、地方评价，列未完成事项",
+    "domainBindingsSemantic": [
+      "press",
+      "governance",
+      "fiscal"
+    ],
+    "cooldownProposal": "同地区同主题至少6回合；未闭环不重开，已解决后只有新的真实回执可触发；具体参数沿用引擎",
+    "acceptanceOracle": "只汇总真实记录，报纸不主动加钱、不能发第二次奖励",
+    "actualEffectBinding": "UNBOUND",
+    "status": "NOT_RUN"
+  }
+]

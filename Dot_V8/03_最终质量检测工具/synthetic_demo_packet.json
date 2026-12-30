@@ -1,0 +1,334 @@
+{
+  "schema": "terra.quality-evidence.v1",
+  "provenance": "SYNTHETIC_FIXTURE",
+  "build": "DEMO-NOT-GAME",
+  "replayCases": [
+    {
+      "id": "DEMO-REPLAY",
+      "mode": "SYNTHETIC_FIXTURE",
+      "status": "PASS",
+      "presentationExclusions": [
+        "/presentation/zoom"
+      ],
+      "left": {
+        "world": {
+          "round": 9,
+          "city": {
+            "population": 120,
+            "stock": 6
+          },
+          "rng": [
+            3,
+            8
+          ],
+          "queue": [
+            "a",
+            "b"
+          ]
+        },
+        "presentation": {
+          "zoom": 2,
+          "selectedPanel": "city"
+        }
+      },
+      "right": {
+        "presentation": {
+          "zoom": 4,
+          "selectedPanel": "city"
+        },
+        "world": {
+          "round": 9,
+          "city": {
+            "population": 120,
+            "stock": 6
+          },
+          "rng": [
+            3,
+            8
+          ],
+          "queue": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    }
+  ],
+  "ledgerCases": [
+    {
+      "id": "DEMO-LEDGER",
+      "mode": "SYNTHETIC_FIXTURE",
+      "status": "PASS",
+      "opening": {
+        "DEMO_PAYER": {
+          "credits": 100,
+          "goods": 2
+        },
+        "DEMO_CARRIER": {
+          "credits": 0,
+          "goods": 0
+        }
+      },
+      "closing": {
+        "DEMO_PAYER": {
+          "credits": 90,
+          "goods": 5
+        },
+        "DEMO_CARRIER": {
+          "credits": 10,
+          "goods": 0
+        }
+      },
+      "receipts": [
+        {
+          "txId": "tx-1",
+          "idempotencyKey": "order-1-pay",
+          "requestFingerprint": "fp-1",
+          "status": "COMMITTED",
+          "entries": [
+            {
+              "account": "DEMO_PAYER",
+              "resource": "credits",
+              "delta": -10
+            },
+            {
+              "account": "DEMO_CARRIER",
+              "resource": "credits",
+              "delta": 10
+            }
+          ],
+          "boundary": [],
+          "settlements": [
+            {
+              "orderId": "debt-1",
+              "amount": 10,
+              "kind": "PAYMENT",
+              "factId": "fake-demo-delivery"
+            }
+          ]
+        },
+        {
+          "txId": "tx-2",
+          "idempotencyKey": "production-1",
+          "requestFingerprint": "fp-2",
+          "status": "COMMITTED",
+          "entries": [
+            {
+              "account": "DEMO_PAYER",
+              "resource": "goods",
+              "delta": 3
+            }
+          ],
+          "boundary": [
+            {
+              "resource": "goods",
+              "delta": 3,
+              "kind": "PRODUCTION",
+              "factId": "fake-demo-lot"
+            }
+          ],
+          "settlements": []
+        },
+        {
+          "txId": "tx-3",
+          "idempotencyKey": "invalid-request",
+          "requestFingerprint": "fp-3",
+          "status": "REJECTED",
+          "entries": [],
+          "boundary": [],
+          "settlements": []
+        }
+      ],
+      "attempts": [
+        {
+          "attemptId": "a1",
+          "idempotencyKey": "order-1-pay",
+          "receiptTxId": "tx-1",
+          "requestFingerprint": "fp-1",
+          "status": "COMMITTED"
+        },
+        {
+          "attemptId": "a2",
+          "idempotencyKey": "order-1-pay",
+          "receiptTxId": "tx-1",
+          "requestFingerprint": "fp-1",
+          "status": "REPLAYED"
+        },
+        {
+          "attemptId": "a3",
+          "idempotencyKey": "production-1",
+          "receiptTxId": "tx-2",
+          "requestFingerprint": "fp-2",
+          "status": "COMMITTED"
+        },
+        {
+          "attemptId": "a4",
+          "idempotencyKey": "invalid-request",
+          "receiptTxId": "tx-3",
+          "requestFingerprint": "fp-3",
+          "status": "REJECTED"
+        }
+      ],
+      "orders": [
+        {
+          "orderId": "debt-1",
+          "payer": "DEMO_PAYER",
+          "payee": "DEMO_CARRIER",
+          "resource": "credits",
+          "openingOutstanding": 10,
+          "closingOutstanding": 0,
+          "status": "SETTLED"
+        }
+      ]
+    }
+  ],
+  "outcomeCases": [
+    {
+      "id": "DEMO-DELAY",
+      "mode": "SYNTHETIC_FIXTURE",
+      "openingRound": 4,
+      "closingRound": 9,
+      "dueRound": 9,
+      "effectStatus": "FULFILLED",
+      "eventId": "FAKE_DEMO_ID",
+      "choice": "A",
+      "before": {
+        "world": {
+          "factory": {
+            "stock": 2
+          },
+          "transport": {
+            "debt": 10
+          }
+        }
+      },
+      "after": {
+        "world": {
+          "factory": {
+            "stock": 5
+          },
+          "transport": {
+            "debt": 0
+          }
+        }
+      },
+      "effectReceipts": [
+        {
+          "ledgerCaseId": "DEMO-LEDGER",
+          "txId": "tx-2",
+          "effectId": "demo-lot"
+        }
+      ],
+      "assertions": [
+        {
+          "path": "/world/factory/stock",
+          "op": "delta",
+          "value": 3
+        },
+        {
+          "path": "/world/transport/debt",
+          "op": "decreased"
+        }
+      ]
+    }
+  ],
+  "testReports": [
+    {
+      "gateId": "Q01",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q02",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q03",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q04",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q05",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q06",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q07",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q08",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q09",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q10",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q11",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q12",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q13",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q14",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q15",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "gateId": "Q16",
+      "status": "NOT_RUN",
+      "mode": "SYNTHETIC_FIXTURE"
+    }
+  ],
+  "performance": [
+    {
+      "scenario": "DEMO",
+      "mode": "SYNTHETIC_FIXTURE",
+      "isolation": "ISOLATED",
+      "monthEndMs": [
+        4,
+        8,
+        12
+      ]
+    }
+  ],
+  "progress": {
+    "totalOriginalTasks": 137,
+    "declaredCompletedTaskIds": [],
+    "cardReports": []
+  }
+}

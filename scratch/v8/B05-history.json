@@ -1,0 +1,61 @@
+{
+  "eventId": "B05",
+  "mode": "historical",
+  "historyReadOnly": true,
+  "engineEligibleAtNormal1096Start": false,
+  "engineBuild": "v0.1.92",
+  "archive": {
+    "id": "B05",
+    "title": "血峰以西",
+    "body": "东线的失利传到卡西米尔，旧边界图又被铺上议事桌。西部驻军是否已经抽走，尚无可靠回报。",
+    "period": "1072",
+    "actor": "东",
+    "places": [
+      {
+        "id": "HIG01",
+        "name": "锁川城"
+      },
+      {
+        "id": "HIG02",
+        "name": "出云"
+      },
+      {
+        "id": "URS07",
+        "name": "切尔诺伯格"
+      },
+      {
+        "id": "KAZ04",
+        "name": "波兹南"
+      }
+    ],
+    "condition": "东线动员后，先读 B03 失地清单与乌萨斯预备队。",
+    "alternatives": [
+      "利用北军调走的窗口，协调西线骑士行动。",
+      "护送流民返乡并探查驻兵。"
+    ],
+    "note": "若无失地，改为侨民撤离。若乌军有预备队，则出现拦截，不直接宣判突袭成功。"
+  },
+  "rejected": [
+    {
+      "accepted": false,
+      "reason": "已决或窗口未开启",
+      "before_hash": "fcd08b461490b095e8fbdb377af8ad79ed51ef9b732f52a008b0333e91abcbfc",
+      "after_hash": "fcd08b461490b095e8fbdb377af8ad79ed51ef9b732f52a008b0333e91abcbfc",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "accepted": false,
+      "reason": "已决或窗口未开启",
+      "before_hash": "fcd08b461490b095e8fbdb377af8ad79ed51ef9b732f52a008b0333e91abcbfc",
+      "after_hash": "fcd08b461490b095e8fbdb377af8ad79ed51ef9b732f52a008b0333e91abcbfc",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    }
+  ],
+  "replayedHash": "41fc6c64bf3fb45279dfc582d4f2ce1f0272903c0c32b76a6f4fa7036de19167",
+  "evidenceRefs": [
+    "v8-evidence.mjs#historyCheck",
+    "history.mjs#view"
+  ]
+}

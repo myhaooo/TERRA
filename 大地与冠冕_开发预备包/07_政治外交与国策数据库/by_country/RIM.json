@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "RIM",
+    "name": "雷姆必拓",
+    "factions": "矿业联合与运输合同",
+    "system": "深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+    "objective": "维持矿工安置和两条独立的矿材供应链",
+    "era": [
+      1096
+    ],
+    "source": "G-RIM",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "RIM",
+    "weights": {
+      "military": 25,
+      "economy": 50,
+      "diplomacy": 25
+    },
+    "goal": "维持矿工安置和两条独立的矿材供应链",
+    "priority": "矿道工兵",
+    "technology": [
+      "RIM_T1",
+      "RIM_T2"
+    ],
+    "preferredBranch": "RIM_F3",
+    "riskCeiling": 0.49,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "RIM_F1",
+      "nation": "RIM",
+      "name": "重估矿契",
+      "description": "确认谈判席位。深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "RIM_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "RIM_F2",
+      "nation": "RIM",
+      "name": "集中井权",
+      "description": "合并矿井装运表，机械维修优先于整修职工宿舍。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "RIM_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "RIM_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "RIM_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "RIM_F3",
+      "nation": "RIM",
+      "name": "矿工公社",
+      "description": "矿工公社投票分配救援列车，先接出被困工班。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "RIM_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "RIM_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "RIM_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "RIM_F4",
+      "nation": "RIM",
+      "name": "干路扩载",
+      "description": "矿道工兵优先补员。动员加快 15%，维护支出提高 8%。 执行当天，矿区线路局登记钢铁 +5。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "RIM_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "RIM_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "steel": 5
+      }
+    },
+    {
+      "id": "RIM_F5",
+      "nation": "RIM",
+      "name": "联合救生",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，矿区线路局登记储位批次 +3。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "RIM_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "RIM_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "shelter": 3
+      }
+    },
+    {
+      "id": "RIM_F6",
+      "nation": "RIM",
+      "name": "地底协商",
+      "description": "把前一阶段的承诺兑现。维持矿工安置和两条独立的矿材供应链。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "RIM_F4",
+        "RIM_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "mineBP": 1250,
+        "stability": 4
+      },
+      "setsFlag": "RIM_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "RIM_T1",
+      "name": "岩层辨识",
+      "nation": "RIM",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "矿道工兵的训练周期缩短 12%。"
+    },
+    {
+      "id": "RIM_T2",
+      "name": "井下气闸",
+      "nation": "RIM",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "RIM_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "矿道工兵满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_RIM",
+    "name": "矿道工兵",
+    "nation": "RIM",
+    "ap": 5,
+    "range": 1,
+    "attack": 18,
+    "defense": 9,
+    "resist": 5,
+    "hp": 85,
+    "train": 7,
+    "labor": 380,
+    "cost": 6,
+    "equipment": "EQ_ENG",
+    "requires": [],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "ENG",
+    "ability": {
+      "condition": "repair_rail",
+      "stat": "repairBP",
+      "bonus": 3000
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "RIM",
+      "name": "雷姆必拓",
+      "seat": "RIM01",
+      "cityCount": 17,
+      "population": 2026000,
+      "workers": 850920,
+      "workforce": {
+        "farm": 140324,
+        "extract": 160391,
+        "factory": 161178,
+        "build": 79627,
+        "trade": 90545,
+        "military": 62606,
+        "free": 156249
+      },
+      "treasury": 208,
+      "pp": 64,
+      "stability": 68,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 31,
+        "MIL": 11,
+        "MILL": 11,
+        "REFINE": 15,
+        "YARD": 0,
+        "DEPOT": 17,
+        "CLINIC": 13,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 836,
+        "timber": 239,
+        "iron": 239,
+        "steel": 137,
+        "ore": 239,
+        "energy": 273,
+        "supply": 341,
+        "gear": 137,
+        "med": 68
+      },
+      "maxCivilIP": 124,
+      "maxMilitaryIP": 33,
+      "taxBase": 112.94,
+      "strengthIndex": 105.6,
+      "specialty": [
+        "ore",
+        "iron"
+      ],
+      "startingUnit": "SPEC_RIM",
+      "focus": "RIM_F1"
+    }
+  ]
+}

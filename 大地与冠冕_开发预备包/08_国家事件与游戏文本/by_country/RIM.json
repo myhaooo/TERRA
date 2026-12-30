@@ -1,0 +1,641 @@
+[
+  {
+    "id": "B01",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM01",
+      "RIM04",
+      "RIM09"
+    ],
+    "title": "第三条矿脉",
+    "body": "勘探队把第三条主矿脉标在了旧路尽头。两家联合会都交了定金，随迁的家庭在等第一张开工证。",
+    "trigger": {
+      "window": "1030 年代",
+      "rule": "oreAuction",
+      "condition": "远征勘测结束，至少两方竞购矿权。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1030,
+        1039
+      ],
+      "all": [
+        {
+          "field": "surveyedVeins",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "field": "bidders",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B01.A",
+        "text": "发独占证换开工资金。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 16
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B01.B",
+        "text": "按开采段分配给多个工会。",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "两年后比较货运量和矿区自治，影响奥古斯塔的使用权。",
+    "basis": "矿业联合与运输合同",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B18",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM04",
+      "RIM09"
+    ],
+    "title": "矿井从下面敲响",
+    "body": "班组停下钻机，岩层另一侧的敲击声却没有停。工人用扳手敲了三下，对面也回了三下。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "undergroundEcho",
+      "condition": "深层开采到达一个未知回声区。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "echoDetected",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B18.A",
+        "text": "暂停爆破，尝试建立双向驿站。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mineStop",
+            "args": [
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "tunnelContact",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B18",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D10"
+        ]
+      },
+      {
+        "id": "B18.B",
+        "text": "封井改线，支付一次性工程费。",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "reroute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B18",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D10"
+        ]
+      }
+    ],
+    "followUps": [
+      "D10"
+    ],
+    "afterText": "前者可能打开地下贸易入口，后者避免并线事故但延误交货。",
+    "basis": "矿业联合与运输合同",
+    "kind": "原创支线",
+    "sources": [
+      "G"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D10",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM09",
+      "RIM04",
+      "RIM06"
+    ],
+    "title": "车轮比矿石贵",
+    "body": "矿车在支路尽头排成两列。满车的那一列先走，空车就来不及把夜班送下井。",
+    "trigger": {
+      "window": "现代",
+      "rule": "branchQueue",
+      "condition": "公路损坏且两矿同时招标",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "queueTurns",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D10.A",
+        "text": "暂停一矿八期，集中工兵",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mineStop",
+            "args": [
+              8
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "assignEng",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D10.B",
+        "text": "拆分车队，走支线并限制载重",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "split",
+            "args": [
+              "branch"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -2,
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "修复后的重载路线降低后续维护费用。",
+    "basis": "矿业联合与运输合同",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NRIM01",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM04"
+    ],
+    "title": "里程表归零",
+    "body": "两家矿业公司都把同一条干线的起点标在自家门口，承运人按两份里程收费。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NRIM01.A",
+        "text": "重测路段",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NRIM02"
+        ],
+        "receipt": "奥古斯塔的经办人已签收“重测路段”的决定。"
+      },
+      {
+        "id": "NRIM01.B",
+        "text": "工会调解",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "奥古斯塔的经办人已签收“工会调解”的决定。"
+      }
+    ],
+    "followUps": [
+      "NRIM02"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "矿业联合与运输合同。深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+    "kind": "原创支线",
+    "sources": [
+      "G-RIM"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NRIM02",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM09"
+    ],
+    "title": "井下联络",
+    "body": "深处传来极有节奏的敲击声。轮班主管坚持先回一遍信号，工程师要求暂时断电。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NRIM01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NRIM02.A",
+        "text": "试建通话点",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "芒特艾萨的经办人已签收“试建通话点”的决定。"
+      },
+      {
+        "id": "NRIM02.B",
+        "text": "暂停掘进",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": -5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "芒特艾萨的经办人已签收“暂停掘进”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "矿业联合与运输合同。深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+    "kind": "原创支线",
+    "sources": [
+      "G-RIM"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NRIM03",
+    "map": 1096,
+    "nation": "RIM",
+    "actor": "雷姆必拓",
+    "places": [
+      "RIM01"
+    ],
+    "title": "结算日推迟",
+    "body": "矿商要把工钱换成限期购物券。三座城镇的杂货铺只在本地承兑。",
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NRIM03.A",
+        "text": "用现金结算",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "终极大铁屯的经办人已签收“用现金结算”的决定。"
+      },
+      {
+        "id": "NRIM03.B",
+        "text": "建立跨城承兑",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NRIM03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "终极大铁屯的经办人已签收“建立跨城承兑”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "矿业联合与运输合同。深井产量、地表铁路与地下沟通分别记账。开采过快会使下一轮维护昂贵。",
+    "kind": "原创支线",
+    "sources": [
+      "G-RIM"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

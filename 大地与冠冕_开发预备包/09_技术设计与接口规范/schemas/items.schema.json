@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · items",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "integer"
+      },
+      "duration": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "纪念物",
+          "装备"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "oneUse": {
+        "type": "boolean"
+      },
+      "price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "slot": {
+        "type": "string",
+        "enum": [
+          "air",
+          "army",
+          "city",
+          "convoy",
+          "country",
+          "depot",
+          "factory",
+          "port",
+          "research",
+          "unit"
+        ]
+      },
+      "stat": {
+        "type": "string"
+      },
+      "tech": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "amount",
+      "duration",
+      "id",
+      "kind",
+      "name",
+      "oneUse",
+      "price",
+      "slot",
+      "stat",
+      "tech",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

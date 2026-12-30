@@ -1,0 +1,274 @@
+{
+  "polity": {
+    "id": "SAR",
+    "name": "萨尔贡",
+    "factions": "万王之王、帕夏、王酋与独立聚居地",
+    "system": "绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+    "objective": "取得三枚有效地方路印，贯通一条不靠驻军的商路",
+    "era": [
+      1096
+    ],
+    "source": "G-SAR",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "SAR",
+    "weights": {
+      "military": 30,
+      "economy": 38,
+      "diplomacy": 32
+    },
+    "goal": "取得三枚有效地方路印，贯通一条不靠驻军的商路",
+    "priority": "王酋驮队",
+    "technology": [
+      "SAR_T1",
+      "SAR_T2"
+    ],
+    "preferredBranch": "SAR_F3",
+    "riskCeiling": 0.54,
+    "supplyReserve": 8
+  },
+  "nationalFocus": [
+    {
+      "id": "SAR_F1",
+      "nation": "SAR",
+      "name": "清点诸印",
+      "description": "确认谈判席位。绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "SAR_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAR_F2",
+      "nation": "SAR",
+      "name": "帕夏征用",
+      "description": "帕夏先取水，干季军队可携带更长时间的储备。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SAR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SAR_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "SAR_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAR_F3",
+      "nation": "SAR",
+      "name": "王酋水盟",
+      "description": "王酋共认沿途井票，商旅以回程车抵偿汲水费。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SAR_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SAR_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "SAR_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAR_F4",
+      "nation": "SAR",
+      "name": "行都储备",
+      "description": "王酋驮队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，商道水务厅登记供水 +5。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SAR_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "SAR_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "water": 5
+      }
+    },
+    {
+      "id": "SAR_F5",
+      "nation": "SAR",
+      "name": "共井约章",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，商道水务厅登记贸易特许 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SAR_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "SAR_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "tradeLicense": 2
+      }
+    },
+    {
+      "id": "SAR_F6",
+      "nation": "SAR",
+      "name": "交接商队",
+      "description": "把前一阶段的承诺兑现。取得三枚有效地方路印，贯通一条不靠驻军的商路。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "SAR_F4",
+        "SAR_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "desertCapacity": 4,
+        "stability": 4
+      },
+      "setsFlag": "SAR_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "SAR_T1",
+      "name": "井位罗盘",
+      "nation": "SAR",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "王酋驮队的训练周期缩短 12%。"
+    },
+    {
+      "id": "SAR_T2",
+      "name": "密林绞具",
+      "nation": "SAR",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "SAR_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "王酋驮队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_SAR",
+    "name": "王酋驮队",
+    "nation": "SAR",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 5,
+    "resist": 0,
+    "hp": 65,
+    "train": 6,
+    "labor": 110,
+    "cost": 6,
+    "equipment": "EQ_TRUCK",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "TRUCK",
+    "ability": {
+      "condition": "desert",
+      "stat": "capacity",
+      "bonus": 5
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "SAR",
+      "name": "萨尔贡",
+      "seat": "SAR03",
+      "cityCount": 22,
+      "population": 1452000,
+      "workers": 609840,
+      "workforce": {
+        "farm": 100724,
+        "extract": 115082,
+        "factory": 115269,
+        "build": 57044,
+        "trade": 64913,
+        "military": 44847,
+        "free": 111961
+      },
+      "treasury": 230,
+      "pp": 59,
+      "stability": 54,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 36,
+        "MIL": 13,
+        "MILL": 13,
+        "REFINE": 21,
+        "YARD": 1,
+        "DEPOT": 22,
+        "CLINIC": 6,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 612,
+        "timber": 304,
+        "iron": 304,
+        "steel": 172,
+        "ore": 304,
+        "energy": 348,
+        "supply": 436,
+        "gear": 172,
+        "med": 88
+      },
+      "maxCivilIP": 144,
+      "maxMilitaryIP": 39,
+      "taxBase": 91.08,
+      "strengthIndex": 102.8,
+      "specialty": [
+        "ore",
+        "food"
+      ],
+      "startingUnit": "SPEC_SAR",
+      "focus": "SAR_F1"
+    }
+  ]
+}

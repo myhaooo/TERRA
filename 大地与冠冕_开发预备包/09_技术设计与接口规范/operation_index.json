@@ -1,0 +1,2496 @@
+{
+  "shield": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A02.B"
+    ],
+    "example": {
+      "id": "A02.B",
+      "args": [
+        "T3",
+        1
+      ],
+      "text": "留城，把备用谐振器送往萨尔茨堡，减免一次塔损"
+    }
+  },
+  "breakTower": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A03.B"
+    ],
+    "example": {
+      "id": "A03.B",
+      "args": [
+        12
+      ],
+      "text": "拆掉导管，至少十二回合不能修复"
+    }
+  },
+  "pulse": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A05.A"
+    ],
+    "example": {
+      "id": "A05.A",
+      "args": [
+        30
+      ],
+      "text": "消耗四能源，每个合格分区打击一支可见先锋，削去其最大生命的三成"
+    }
+  },
+  "towerOff": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A12.A"
+    ],
+    "example": {
+      "id": "A12.A",
+      "args": [
+        "T1",
+        3
+      ],
+      "text": "东撤四份能源，停用帕绍三回合"
+    }
+  },
+  "repairTower": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A19.A",
+      "A45.A"
+    ],
+    "example": {
+      "id": "A19.A",
+      "args": [
+        "T2"
+      ],
+      "text": "修复班贝格，四回合后重新校准"
+    }
+  },
+  "link": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "string",
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A19.B"
+    ],
+    "example": {
+      "id": "A19.B",
+      "args": [
+        "T5",
+        "T8",
+        8
+      ],
+      "text": "给南部增设萨尔费尔登至哈勒临时接线八回合"
+    }
+  },
+  "winterLinkLoss": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A37.B"
+    ],
+    "example": {
+      "id": "A37.B",
+      "args": [
+        1
+      ],
+      "text": "储存三能源，低温期间减少一条连线"
+    }
+  },
+  "civilWarn": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C02.A"
+    ],
+    "example": {
+      "id": "C02.A",
+      "args": [
+        1
+      ],
+      "text": "支付六工业重建民用预警网"
+    }
+  },
+  "militaryLink": {
+    "domain": "塔网与中继",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C02.B"
+    ],
+    "example": {
+      "id": "C02.B",
+      "args": [
+        1
+      ],
+      "text": "优先恢复军用通信，支付三能源"
+    }
+  },
+  "war": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A06.A",
+      "A07.A"
+    ],
+    "example": {
+      "id": "A06.A",
+      "args": [
+        "GAU"
+      ],
+      "text": "正式对高卢宣战，取得盟方通行同意后开通坎特伯雷线"
+    }
+  },
+  "requestPass": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A06.A"
+    ],
+    "example": {
+      "id": "A06.A",
+      "args": [
+        "B6"
+      ],
+      "text": "正式对高卢宣战，取得盟方通行同意后开通坎特伯雷线"
+    }
+  },
+  "aid": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A06.B"
+    ],
+    "example": {
+      "id": "A06.B",
+      "args": [
+        12
+      ],
+      "text": "花两资金缔结限期援助，保持中立"
+    }
+  },
+  "openCorridor": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A10.B"
+    ],
+    "example": {
+      "id": "A10.B",
+      "args": [
+        2
+      ],
+      "text": "开放两条安全通道，技术随难民流动"
+    }
+  },
+  "civilPass": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A18.A"
+    ],
+    "example": {
+      "id": "A18.A",
+      "args": [
+        "both"
+      ],
+      "text": "两方都放行民车，获得两点信誉"
+    }
+  },
+  "proposeCease": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A42.A"
+    ],
+    "example": {
+      "id": "A42.A",
+      "args": [
+        6
+      ],
+      "text": "派信使去各方，争取局部停火六回合"
+    }
+  },
+  "exchangePOW": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A42.B",
+      "B22.B",
+      "B08.B"
+    ],
+    "example": {
+      "id": "A42.B",
+      "args": [
+        1
+      ],
+      "text": "坚持先换俘，需医院提供两批床位"
+    }
+  },
+  "jointDefence": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C10.A"
+    ],
+    "example": {
+      "id": "C10.A",
+      "args": [
+        1
+      ],
+      "text": "保留自治，签共同防务约"
+    }
+  },
+  "referendum": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C10.B"
+    ],
+    "example": {
+      "id": "C10.B",
+      "args": [
+        3
+      ],
+      "text": "争取复国，至少三城同意后公投"
+    }
+  },
+  "proposePass": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C12.A"
+    ],
+    "example": {
+      "id": "C12.A",
+      "args": [
+        4
+      ],
+      "text": "召开联席会议，付六资金争取四方通行权"
+    }
+  },
+  "guarantee": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C12.B"
+    ],
+    "example": {
+      "id": "C12.B",
+      "args": [
+        72
+      ],
+      "text": "逐国谈判，以一处贸易特许换一年保证"
+    }
+  },
+  "withdraw": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B19.A",
+      "B21.B"
+    ],
+    "example": {
+      "id": "B19.A",
+      "args": [
+        2
+      ],
+      "text": "带走两支驻军，争取各地王酋的支持。"
+    }
+  },
+  "arbitration": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B22.A"
+    ],
+    "example": {
+      "id": "B22.A",
+      "args": [
+        1
+      ],
+      "text": "接受城邦联合仲裁，开放家族控制的检查站。"
+    }
+  },
+  "defencePact": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B21.A"
+    ],
+    "example": {
+      "id": "B21.A",
+      "args": [
+        1
+      ],
+      "text": "先控制神殿，与各城协商联合防务。"
+    }
+  },
+  "recognise": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "B21.B"
+    ],
+    "example": {
+      "id": "B21.B",
+      "args": [
+        "MIN"
+      ],
+      "text": "以安全撤军换取承认自治，保留商道。"
+    }
+  },
+  "proposeAid": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B06.B"
+    ],
+    "example": {
+      "id": "B06.B",
+      "args": [
+        1
+      ],
+      "text": "守住西线，谈判争取第三方部队。"
+    }
+  },
+  "rename": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "B07.A"
+    ],
+    "example": {
+      "id": "B07.A",
+      "args": [
+        "LEI01"
+      ],
+      "text": "新政权确认更名，保留旧档案。"
+    }
+  },
+  "deferRename": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "B07.B"
+    ],
+    "example": {
+      "id": "B07.B",
+      "args": [
+        "LEI01"
+      ],
+      "text": "先安置失塔地区，重建后再更名。"
+    }
+  },
+  "stopCore": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B09.A"
+    ],
+    "example": {
+      "id": "B09.A",
+      "args": [
+        1
+      ],
+      "text": "集中工程资源停机。"
+    }
+  },
+  "supervisedTrade": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B10.A"
+    ],
+    "example": {
+      "id": "B10.A",
+      "args": [
+        1
+      ],
+      "text": "让蔓珠院监督开放关口。"
+    }
+  },
+  "trialPass": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B10.B"
+    ],
+    "example": {
+      "id": "B10.B",
+      "args": [
+        18
+      ],
+      "text": "以限时试运换取三族投票。"
+    }
+  },
+  "vote": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B10.B"
+    ],
+    "example": {
+      "id": "B10.B",
+      "args": [
+        3
+      ],
+      "text": "以限时试运换取三族投票。"
+    }
+  },
+  "summitDelay": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B11.A"
+    ],
+    "example": {
+      "id": "B11.A",
+      "args": [
+        6
+      ],
+      "text": "给迟到代表保留席位，延迟签约。"
+    }
+  },
+  "medTreaty": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B11.B"
+    ],
+    "example": {
+      "id": "B11.B",
+      "args": [
+        1
+      ],
+      "text": "先签救援条款，保留补签渠道。"
+    }
+  },
+  "removeTax": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B14.A"
+    ],
+    "example": {
+      "id": "B14.A",
+      "args": [
+        2
+      ],
+      "text": "多索雷斯设清算所，城市出资垫付。"
+    }
+  },
+  "hearingDelay": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B15.B"
+    ],
+    "example": {
+      "id": "B15.B",
+      "args": [
+        6
+      ],
+      "text": "绕路走公证通道，承受庭期推迟。"
+    }
+  },
+  "tunnelContact": {
+    "domain": "法理外交",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B18.A"
+    ],
+    "example": {
+      "id": "B18.A",
+      "args": [
+        1
+      ],
+      "text": "暂停爆破，尝试建立双向驿站。"
+    }
+  },
+  "dispatch": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "string",
+        "int",
+        "string",
+        "int",
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A01.A",
+      "A01.B"
+    ],
+    "example": {
+      "id": "A01.A",
+      "args": [
+        "G4",
+        8,
+        "G3",
+        2,
+        "G5",
+        2
+      ],
+      "text": "八箱去东线，南北各两箱，首批车队立刻启程"
+    }
+  },
+  "cargo": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "string",
+        "int",
+        "string"
+      ]
+    ],
+    "options": [
+      "A12.A",
+      "A16.A",
+      "A17.A",
+      "A17.B",
+      "A39.A"
+    ],
+    "example": {
+      "id": "A12.A",
+      "args": [
+        "energy",
+        4,
+        "east"
+      ],
+      "text": "东撤四份能源，停用帕绍三回合"
+    }
+  },
+  "supplyFirst": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A16.B"
+    ],
+    "example": {
+      "id": "A16.B",
+      "args": [
+        "army"
+      ],
+      "text": "军团先补给，车城改用自储能源"
+    }
+  },
+  "medOnly": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A21.B"
+    ],
+    "example": {
+      "id": "A21.B",
+      "args": [
+        1
+      ],
+      "text": "承诺只运送医疗，信誉加二"
+    }
+  },
+  "evacTrucks": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A20.B"
+    ],
+    "example": {
+      "id": "A20.B",
+      "args": [
+        2
+      ],
+      "text": "调两辆车把人送往后方，断供时暂停"
+    }
+  },
+  "supplyRoad": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A28.B"
+    ],
+    "example": {
+      "id": "A28.B",
+      "args": [
+        "P1"
+      ],
+      "text": "让远征部队掉头，维持山路运输"
+    }
+  },
+  "grainDelay": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A30.B"
+    ],
+    "example": {
+      "id": "A30.B",
+      "args": [
+        3
+      ],
+      "text": "派中央核验队，延迟征粮三回合"
+    }
+  },
+  "armsDelay": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A34.A"
+    ],
+    "example": {
+      "id": "A34.A",
+      "args": [
+        6
+      ],
+      "text": "留三工业修复城体，炮厂交付延后六回合"
+    }
+  },
+  "bookCargo": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A41.A"
+    ],
+    "example": {
+      "id": "A41.A",
+      "args": [
+        3
+      ],
+      "text": "护送三箱手稿，挤占一队补给车"
+    }
+  },
+  "truckLock": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A41.A",
+      "C08.B"
+    ],
+    "example": {
+      "id": "A41.A",
+      "args": [
+        1
+      ],
+      "text": "护送三箱手稿，挤占一队补给车"
+    }
+  },
+  "capacity": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A43.B",
+      "D05.B",
+      "D07.B",
+      "D10.B",
+      "NLEI07.A",
+      "NLEI07.B"
+    ],
+    "example": {
+      "id": "A43.B",
+      "args": [
+        3,
+        6
+      ],
+      "text": "军需署直管，付三军需提高短期运量"
+    }
+  },
+  "moveMachine": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A44.A"
+    ],
+    "example": {
+      "id": "A44.A",
+      "args": [
+        1
+      ],
+      "text": "装车转运量床，十二回合内原厂停工"
+    }
+  },
+  "moveNow": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A48.B"
+    ],
+    "example": {
+      "id": "A48.B",
+      "args": [
+        1
+      ],
+      "text": "先启运，下一站再核对"
+    }
+  },
+  "deliverOre": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C08.B"
+    ],
+    "example": {
+      "id": "C08.B",
+      "args": [
+        1
+      ],
+      "text": "先送矿石，入库四工业，需另派两辆车"
+    }
+  },
+  "packLock": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B13.A"
+    ],
+    "example": {
+      "id": "B13.A",
+      "args": [
+        50
+      ],
+      "text": "按王酋旧印供水，征用一半驮兽。"
+    }
+  },
+  "escort": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B15.A",
+      "D02.B",
+      "D09.B"
+    ],
+    "example": {
+      "id": "B15.A",
+      "args": [
+        1
+      ],
+      "text": "让家族担保护送。"
+    }
+  },
+  "reroute": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B18.B"
+    ],
+    "example": {
+      "id": "B18.B",
+      "args": [
+        1
+      ],
+      "text": "封井改线，支付一次性工程费。"
+    }
+  },
+  "landConvoy": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D01.B"
+    ],
+    "example": {
+      "id": "D01.B",
+      "args": [
+        1
+      ],
+      "text": "改走陆路并留三批干粮"
+    }
+  },
+  "tradeStop": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D02.A"
+    ],
+    "example": {
+      "id": "D02.A",
+      "args": [
+        2
+      ],
+      "text": "优先照顾病患，商队停运两期"
+    }
+  },
+  "trainStop": {
+    "domain": "运输与合同",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D04.B"
+    ],
+    "example": {
+      "id": "D04.B",
+      "args": [
+        2
+      ],
+      "text": "开仓分粮，守军两回合不能补员"
+    }
+  },
+  "move": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A02.A"
+    ],
+    "example": {
+      "id": "A02.A",
+      "args": [
+        "L2",
+        2
+      ],
+      "text": "支付四能源护送两批人，启动四十六格迁城。另按里程支付动力。"
+    }
+  },
+  "evacuate": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A08.B",
+      "A33.B",
+      "A40.B",
+      "B02.B",
+      "B03.A",
+      "B08.A",
+      "B09.B"
+    ],
+    "example": {
+      "id": "A08.B",
+      "args": [
+        1
+      ],
+      "text": "疏散一批平民并暂停一处工场六回合"
+    }
+  },
+  "resettleDelay": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A10.A"
+    ],
+    "example": {
+      "id": "A10.A",
+      "args": [
+        6
+      ],
+      "text": "优先保全工坊，研究提前十二回合，安置队列延后六回合"
+    }
+  },
+  "evacuateWorkers": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A12.B"
+    ],
+    "example": {
+      "id": "A12.B",
+      "args": [
+        6
+      ],
+      "text": "把能源留给高塔，撤走六名技工"
+    }
+  },
+  "pauseCity": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A14.A",
+      "A32.A"
+    ],
+    "example": {
+      "id": "A14.A",
+      "args": [
+        "L2",
+        2
+      ],
+      "text": "停两回合接人，多救一批工人"
+    }
+  },
+  "restartDelay": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A14.B"
+    ],
+    "example": {
+      "id": "A14.B",
+      "args": [
+        "L2",
+        4
+      ],
+      "text": "按原速通行，新驻地开工晚四回合"
+    }
+  },
+  "repairShip": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A23.A"
+    ],
+    "example": {
+      "id": "A23.A",
+      "args": [
+        1
+      ],
+      "text": "占用工厂十二回合修一艘受损战舰"
+    }
+  },
+  "tow": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A23.B"
+    ],
+    "example": {
+      "id": "A23.B",
+      "args": [
+        2
+      ],
+      "text": "交付两辆民用牵引车，困车可拖离一次"
+    }
+  },
+  "relocate": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A26.B"
+    ],
+    "example": {
+      "id": "A26.B",
+      "args": [
+        "L6"
+      ],
+      "text": "将居民送往格林登，下一季恢复草场。"
+    }
+  },
+  "moveCivilians": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A27.B"
+    ],
+    "example": {
+      "id": "A27.B",
+      "args": [
+        "V31"
+      ],
+      "text": "重车先走，民车转移至救济所"
+    }
+  },
+  "split": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string",
+        "string"
+      ],
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A31.B",
+      "D10.B"
+    ],
+    "example": {
+      "id": "A31.B",
+      "args": [
+        "B6",
+        "B7"
+      ],
+      "text": "拆分车队，经两条山道分别送达"
+    }
+  },
+  "repairCity": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A32.A",
+      "A34.A"
+    ],
+    "example": {
+      "id": "A32.A",
+      "args": [
+        "G4"
+      ],
+      "text": "停靠四回合，花两工业检修，恢复正常速度。"
+    }
+  },
+  "dock": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A34.B"
+    ],
+    "example": {
+      "id": "A34.B",
+      "args": [
+        4
+      ],
+      "text": "先装备一队守军，行城停靠四回合"
+    }
+  },
+  "convertTow": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C03.A"
+    ],
+    "example": {
+      "id": "C03.A",
+      "args": [
+        2
+      ],
+      "text": "改装两台民用牵引车，南线运量加二"
+    }
+  },
+  "repatriate": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A46.B"
+    ],
+    "example": {
+      "id": "A46.B",
+      "args": [
+        2
+      ],
+      "text": "分两批送回原籍，保留训练队"
+    }
+  },
+  "register": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C05.A"
+    ],
+    "example": {
+      "id": "C05.A",
+      "args": [
+        1
+      ],
+      "text": "登记技术流向，向海外工场换取贸易特许"
+    }
+  },
+  "demobilize": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C04.A"
+    ],
+    "example": {
+      "id": "C04.A",
+      "args": [
+        1
+      ],
+      "text": "批准屯垦，边镇两月后增两粮"
+    }
+  },
+  "bedsLock": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A42.B"
+    ],
+    "example": {
+      "id": "A42.B",
+      "args": [
+        2
+      ],
+      "text": "坚持先换俘，需医院提供两批床位"
+    }
+  },
+  "mobilizeTowns": {
+    "domain": "城体与迁徙",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B20.A"
+    ],
+    "example": {
+      "id": "B20.A",
+      "args": [
+        2
+      ],
+      "text": "借节庆集会传递消息，增加呼应城镇。"
+    }
+  },
+  "setGate": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A11.A",
+      "A11.B",
+      "A29.A",
+      "A31.A",
+      "C11.A"
+    ],
+    "example": {
+      "id": "A11.A",
+      "args": [
+        "B3",
+        16
+      ],
+      "text": "消耗三工业加固，四回合后容量恢复到十六"
+    }
+  },
+  "gateBoost": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A13.A",
+      "A15.A"
+    ],
+    "example": {
+      "id": "A13.A",
+      "args": [
+        "B2",
+        3,
+        6
+      ],
+      "text": "花两资金雇驮队六回合，转运量加三"
+    }
+  },
+  "scoutRoute": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A13.B"
+    ],
+    "example": {
+      "id": "A13.B",
+      "args": [
+        "B4"
+      ],
+      "text": "走贡比涅，另派骑兵先探路况"
+    }
+  },
+  "clearPass": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A22.A",
+      "A22.B"
+    ],
+    "example": {
+      "id": "A22.A",
+      "args": [
+        "P2"
+      ],
+      "text": "花两工业清理弗拉季高加索，四回合后恢复"
+    }
+  },
+  "closeGate": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A29.A"
+    ],
+    "example": {
+      "id": "A29.A",
+      "args": [
+        "B1",
+        4
+      ],
+      "text": "封路四回合，修复后容量恢复十"
+    }
+  },
+  "lightOnly": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A29.B",
+      "D03.A"
+    ],
+    "example": {
+      "id": "A29.B",
+      "args": [
+        "B1",
+        4
+      ],
+      "text": "限行轻车，四回合后需多付两工业"
+    }
+  },
+  "speedLimit": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "A32.B"
+    ],
+    "example": {
+      "id": "A32.B",
+      "args": [
+        "G4",
+        1
+      ],
+      "text": "继续走，每回合只走一格，等救援牵引"
+    }
+  },
+  "checkpointOff": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C07.A"
+    ],
+    "example": {
+      "id": "C07.A",
+      "args": [
+        1
+      ],
+      "text": "撤卡，两国商运时间减两回合"
+    }
+  },
+  "gateRaise": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "string",
+        "int"
+      ]
+    ],
+    "options": [
+      "C11.B",
+      "C11.B"
+    ],
+    "example": {
+      "id": "C11.B",
+      "args": [
+        "B2",
+        3
+      ],
+      "text": "改修两处备用道口，各加三容量"
+    }
+  },
+  "openCheckpoint": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B22.A"
+    ],
+    "example": {
+      "id": "B22.A",
+      "args": [
+        1
+      ],
+      "text": "接受城邦联合仲裁，开放家族控制的检查站。"
+    }
+  },
+  "sealRoute": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B16.A",
+      "D08.A"
+    ],
+    "example": {
+      "id": "B16.A",
+      "args": [
+        1
+      ],
+      "text": "封锁路线，撤回调查队。"
+    }
+  },
+  "openTrail": {
+    "domain": "道路与通行",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D06.A"
+    ],
+    "example": {
+      "id": "D06.A",
+      "args": [
+        1
+      ],
+      "text": "让向导绘制民用小径"
+    }
+  },
+  "taxLoss": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A04.A"
+    ],
+    "example": {
+      "id": "A04.A",
+      "args": [
+        12
+      ],
+      "text": "立刻动员两队民兵，割让一个区十二回合税权"
+    }
+  },
+  "factoryStop": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ],
+      [
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A08.B",
+      "A23.A",
+      "A33.A",
+      "A44.A",
+      "D12.A"
+    ],
+    "example": {
+      "id": "A08.B",
+      "args": [
+        6
+      ],
+      "text": "疏散一批平民并暂停一处工场六回合"
+    }
+  },
+  "repairWalls": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A09.A"
+    ],
+    "example": {
+      "id": "A09.A",
+      "args": [
+        2
+      ],
+      "text": "保持城防，消耗三军需抢修两段城墙"
+    }
+  },
+  "savePlans": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A09.B"
+    ],
+    "example": {
+      "id": "A09.B",
+      "args": [
+        1
+      ],
+      "text": "撤出工坊档案，九回合内不能修复城防"
+    }
+  },
+  "freezeRepair": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A09.B"
+    ],
+    "example": {
+      "id": "A09.B",
+      "args": [
+        9
+      ],
+      "text": "撤出工坊档案，九回合内不能修复城防"
+    }
+  },
+  "assignEng": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A24.A",
+      "D10.A"
+    ],
+    "example": {
+      "id": "A24.A",
+      "args": [
+        2
+      ],
+      "text": "调两支工兵修坡，六回合后每月增四工业"
+    }
+  },
+  "restoreFarm": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A26.B"
+    ],
+    "example": {
+      "id": "A26.B",
+      "args": [
+        1
+      ],
+      "text": "将居民送往格林登，下一季恢复草场。"
+    }
+  },
+  "restoreWorkshop": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A33.B"
+    ],
+    "example": {
+      "id": "A33.B",
+      "args": [
+        1
+      ],
+      "text": "优先修复移动工坊，送一批病患到邻区"
+    }
+  },
+  "savePlates": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A36.B"
+    ],
+    "example": {
+      "id": "A36.B",
+      "args": [
+        1
+      ],
+      "text": "优先转移印版，后续可在外地发行债券"
+    }
+  },
+  "keepDepot": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A39.B"
+    ],
+    "example": {
+      "id": "A39.B",
+      "args": [
+        1
+      ],
+      "text": "守军分段后撤，工兵保留沿路仓储"
+    }
+  },
+  "laborLock": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A40.A"
+    ],
+    "example": {
+      "id": "A40.A",
+      "args": [
+        300
+      ],
+      "text": "征募守备队，减少一批可用劳工"
+    }
+  },
+  "dismantle": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "A45.B"
+    ],
+    "example": {
+      "id": "A45.B",
+      "args": [
+        "T4"
+      ],
+      "text": "完整拆解，回收四工业用于战后修缮"
+    }
+  },
+  "convertBarracks": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A46.A"
+    ],
+    "example": {
+      "id": "A46.A",
+      "args": [
+        1
+      ],
+      "text": "改军营为救护站，接收三批伤员"
+    }
+  },
+  "audit": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A48.A"
+    ],
+    "example": {
+      "id": "A48.A",
+      "args": [
+        1
+      ],
+      "text": "用一个回合核验名单，释放多余车位"
+    }
+  },
+  "auditNext": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A48.B"
+    ],
+    "example": {
+      "id": "A48.B",
+      "args": [
+        1
+      ],
+      "text": "先启运，下一站再核对"
+    }
+  },
+  "noNewTax": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C01.A"
+    ],
+    "example": {
+      "id": "C01.A",
+      "args": [
+        12
+      ],
+      "text": "承认旧地契，十二回合内放弃新增税"
+    }
+  },
+  "freezeOrder": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C01.B"
+    ],
+    "example": {
+      "id": "C01.B",
+      "args": [
+        1
+      ],
+      "text": "复查工坊产权，获得两工业并冻结一笔订单"
+    }
+  },
+  "recoverPlant": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C05.B"
+    ],
+    "example": {
+      "id": "C05.B",
+      "args": [
+        1
+      ],
+      "text": "运回尚存的工场，付两车军需"
+    }
+  },
+  "restoreRights": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C06.A"
+    ],
+    "example": {
+      "id": "C06.A",
+      "args": [
+        1
+      ],
+      "text": "按原始户籍返还，另花三资金补建"
+    }
+  },
+  "shareHeat": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "C06.B"
+    ],
+    "example": {
+      "id": "C06.B",
+      "args": [
+        2
+      ],
+      "text": "先共享两个供暖期，稳定减三"
+    }
+  },
+  "modules": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int",
+        "int"
+      ],
+      [
+        "int",
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "B03.A",
+      "B03.B"
+    ],
+    "example": {
+      "id": "B03.A",
+      "args": [
+        5,
+        5
+      ],
+      "text": "接受分批交付，保住一个撤离窗口。"
+    }
+  },
+  "mineStop": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B18.A",
+      "D10.A"
+    ],
+    "example": {
+      "id": "B18.A",
+      "args": [
+        6
+      ],
+      "text": "暂停爆破，尝试建立双向驿站。"
+    }
+  },
+  "lockFood": {
+    "domain": "财政与工务",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B20.B"
+    ],
+    "example": {
+      "id": "B20.B",
+      "args": [
+        2
+      ],
+      "text": "集中队伍保护粮仓，维持连续两期口粮。"
+    }
+  },
+  "militia": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A04.A",
+      "A04.B",
+      "A28.A",
+      "A40.A",
+      "B23.B"
+    ],
+    "example": {
+      "id": "A04.A",
+      "args": [
+        2
+      ],
+      "text": "立刻动员两队民兵，割让一个区十二回合税权"
+    }
+  },
+  "protectConvoy": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A05.B"
+    ],
+    "example": {
+      "id": "A05.B",
+      "args": [
+        6
+      ],
+      "text": "护住一支撤离车队六回合，免下一次瘫痪"
+    }
+  },
+  "orderSouth": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A07.A"
+    ],
+    "example": {
+      "id": "A07.A",
+      "args": [
+        2
+      ],
+      "text": "宣战并南调两支预备队，北境储备减二"
+    }
+  },
+  "sightBoth": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A15.B"
+    ],
+    "example": {
+      "id": "A15.B",
+      "args": [
+        -2,
+        4
+      ],
+      "text": "掩去路标，双方侦察都减两格"
+    }
+  },
+  "restCav": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A16.A"
+    ],
+    "example": {
+      "id": "A16.A",
+      "args": [
+        2
+      ],
+      "text": "给行城三能源，骑兵停整两回合"
+    }
+  },
+  "lockGuard": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A21.A"
+    ],
+    "example": {
+      "id": "A21.A",
+      "args": [
+        12
+      ],
+      "text": "锁定一支守军十二回合，议会授权加三"
+    }
+  },
+  "vision": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A25.A"
+    ],
+    "example": {
+      "id": "A25.A",
+      "args": [
+        2,
+        6
+      ],
+      "text": "把坐骑交给先遣军，六回合侦察加二格"
+    }
+  },
+  "boostNorth": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int",
+        "int"
+      ]
+    ],
+    "options": [
+      "A25.B"
+    ],
+    "example": {
+      "id": "A25.B",
+      "args": [
+        3,
+        12
+      ],
+      "text": "留给运输队，十二回合北线运量加三"
+    }
+  },
+  "reserveDelay": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A27.A",
+      "B17.A"
+    ],
+    "example": {
+      "id": "A27.A",
+      "args": [
+        1
+      ],
+      "text": "民车先行，救援加二，援军推迟一回合"
+    }
+  },
+  "recall": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A28.B",
+      "A47.A",
+      "C04.B",
+      "B06.A"
+    ],
+    "example": {
+      "id": "A28.B",
+      "args": [
+        1
+      ],
+      "text": "让远征部队掉头，维持山路运输"
+    }
+  },
+  "armGuard": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A34.B"
+    ],
+    "example": {
+      "id": "A34.B",
+      "args": [
+        1
+      ],
+      "text": "先装备一队守军，行城停靠四回合"
+    }
+  },
+  "sendMessengers": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A36.A"
+    ],
+    "example": {
+      "id": "A36.A",
+      "args": [
+        2
+      ],
+      "text": "派出两队信使，抵达后澄清三地军情"
+    }
+  },
+  "frostShield": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A37.A"
+    ],
+    "example": {
+      "id": "A37.A",
+      "args": [
+        2
+      ],
+      "text": "包覆两塔，付四工业，免一次凝冻"
+    }
+  },
+  "withdrawPhases": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A39.B"
+    ],
+    "example": {
+      "id": "A39.B",
+      "args": [
+        2
+      ],
+      "text": "守军分段后撤，工兵保留沿路仓储"
+    }
+  },
+  "hireGuard": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "A47.B"
+    ],
+    "example": {
+      "id": "A47.B",
+      "args": [
+        1
+      ],
+      "text": "坚持会战，付五军需在本地雇用守备"
+    }
+  },
+  "searchFleet": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B02.A"
+    ],
+    "example": {
+      "id": "B02.A",
+      "args": [
+        1
+      ],
+      "text": "搜救失联船只，放弃本期海关收入。"
+    }
+  },
+  "guardDepot": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B19.B"
+    ],
+    "example": {
+      "id": "B19.B",
+      "args": [
+        1
+      ],
+      "text": "留下主力守卫粮仓，仅派小队护送。"
+    }
+  },
+  "recoverIfLost": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "B05.A"
+    ],
+    "example": {
+      "id": "B05.A",
+      "args": [
+        "KAZ"
+      ],
+      "text": "利用北军调走的窗口，协调西线骑士行动。"
+    }
+  },
+  "clearOutposts": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "B06.A"
+    ],
+    "example": {
+      "id": "B06.A",
+      "args": [
+        2
+      ],
+      "text": "回师圣骏堡，撤空两处前哨。"
+    }
+  },
+  "survey": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "string"
+      ]
+    ],
+    "options": [
+      "D01.A",
+      "NIBR01.B"
+    ],
+    "example": {
+      "id": "D01.A",
+      "args": [
+        "SEA2"
+      ],
+      "text": "派快船探测，消耗四燃料"
+    }
+  },
+  "scoutsLock": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D08.B"
+    ],
+    "example": {
+      "id": "D08.B",
+      "args": [
+        6
+      ],
+      "text": "派向导复核，占用一支侦察队"
+    }
+  },
+  "requireMedical": {
+    "domain": "军令与侦察",
+    "signatures": [
+      [
+        "int"
+      ]
+    ],
+    "options": [
+      "D11.B"
+    ],
+    "example": {
+      "id": "D11.B",
+      "args": [
+        1
+      ],
+      "text": "由医疗组织统一转送，需许可"
+    }
+  }
+}

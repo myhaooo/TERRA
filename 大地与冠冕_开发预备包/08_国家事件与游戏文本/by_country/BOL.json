@@ -1,0 +1,848 @@
+[
+  {
+    "id": "B23",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL02",
+      "BOL03"
+    ],
+    "title": "第三份征召书",
+    "body": "同一个年轻人收到了三份征召书。他的家人带着三枚征兵印章，问市政厅哪一枚能保住他的工作。",
+    "trigger": {
+      "window": "1048—1050",
+      "rule": "tripleDraft",
+      "condition": "一座城市先后收到来自不同阵营的征兵要求。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1048,
+        1050
+      ],
+      "all": [
+        {
+          "field": "draftClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B23.A",
+        "text": "接受外部军援，以关税收入偿还物资。",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B23",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D05",
+          "D06",
+          "B14"
+        ]
+      },
+      {
+        "id": "B23.B",
+        "text": "维持地方卫队，向其他城镇争取自治支持。",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B23",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D05",
+          "D06",
+          "B14"
+        ]
+      }
+    ],
+    "followUps": [
+      "D05",
+      "D06",
+      "B14"
+    ],
+    "afterText": "分别记录城市的名义政权、驻兵方和收税方。由此演化出现代支线 B14，不能假设三方永远存在。",
+    "basis": "辛嘉斯系、外来担保者与地方自治",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-BOL",
+      "G-COL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B14",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL01",
+      "BOL02"
+    ],
+    "title": "一座城收了三次税",
+    "body": "一车矿石抵达多索雷斯时，报关价已是出发价的两倍。三个收税人声称自己从未重复收费。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "overlappingTax",
+      "condition": "商队经过两个实控区且持有另一方的旧税单。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "taxClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B14.A",
+        "text": "多索雷斯设清算所，城市出资垫付。",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "removeTax",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B14",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B14.B",
+        "text": "放任各自征税，商人转入小路。",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.B14",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "贸易路线、地方权力与外资支持同步变化。",
+    "basis": "辛嘉斯系、外来担保者与地方自治",
+    "kind": "原创支线",
+    "sources": [
+      "G-BOL",
+      "G-COL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D05",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL02",
+      "BOL08",
+      "COL14"
+    ],
+    "title": "两份出口许可",
+    "body": "一份出口许可上有两枚截然不同的印章。押运人把两份预付金同时退了回来。",
+    "trigger": {
+      "window": "1048",
+      "rule": "exportConflict",
+      "condition": "两方同时要求重签糖业合同",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1048,
+        1048
+      ],
+      "historyOrDecision": "B23",
+      "all": [
+        {
+          "field": "exportPermits",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D05.A",
+        "text": "把预付款换成自治担保",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D05.B",
+        "text": "扩建转运栈，接受外派监督",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              2,
+              18
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "oversight",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "自治信用和外援规模分别影响下一次停火。",
+    "basis": "辛嘉斯系、外来担保者与地方自治",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D06",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL05",
+      "BOL06",
+      "BOL07"
+    ],
+    "title": "地图以外的村庄",
+    "body": "征税船在水道尽头停下。村民说，地图上的渡口已经搬走三年了。",
+    "trigger": {
+      "window": "1050",
+      "rule": "disputedCensus",
+      "condition": "征税队无法核实林区村落",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1050,
+        1050
+      ],
+      "historyOrDecision": "B23",
+      "all": [
+        {
+          "field": "unregistered",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D06.A",
+        "text": "让向导绘制民用小径",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "openTrail",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D06.B",
+        "text": "按河运清单发放口粮",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "出现新补给点或开放临时河道，村庄拒绝时不可征税。",
+    "basis": "辛嘉斯系、外来担保者与地方自治",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL01",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL01"
+    ],
+    "title": "多索雷斯的筹码",
+    "body": "商人愿意用本地筹码付运费。承运人说离开城市三天就没人肯收了。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NBOL01.A",
+        "text": "设流动兑换所",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NBOL02"
+        ],
+        "receipt": "多索雷斯的经办人已签收“设流动兑换所”的决定。"
+      },
+      {
+        "id": "NBOL01.B",
+        "text": "以仓单对冲",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "多索雷斯的经办人已签收“以仓单对冲”的决定。"
+      }
+    ],
+    "followUps": [
+      "NBOL02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "辛嘉斯系、外来担保者与地方自治。多方税单争夺同一批货，海关归属跟驻防分开。",
+    "kind": "原创支线",
+    "sources": [
+      "G-BOL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL02",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL02"
+    ],
+    "title": "拉乌尼达的担保人",
+    "body": "曾替地方卫队担保的军官离开了城市。留下的借据按人名签署，市政厅拿不准应不应该付。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NBOL01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NBOL02.A",
+        "text": "承认旧债",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "拉乌尼达的经办人已签收“承认旧债”的决定。"
+      },
+      {
+        "id": "NBOL02.B",
+        "text": "重新议定",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "拉乌尼达的经办人已签收“重新议定”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "辛嘉斯系、外来担保者与地方自治。多方税单争夺同一批货，海关归属跟驻防分开。",
+    "kind": "原创支线",
+    "sources": [
+      "G-BOL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL03",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL05"
+    ],
+    "title": "树冠下的税亭",
+    "body": "小径上的征税人已经换了三次袖章，附近的居民决定轮流站岗。",
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NBOL03.A",
+        "text": "认可地方轮值",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NBOL04"
+        ],
+        "receipt": "伊基托斯的经办人已签收“认可地方轮值”的决定。"
+      },
+      {
+        "id": "NBOL03.B",
+        "text": "派联合查账队",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伊基托斯的经办人已签收“派联合查账队”的决定。"
+      }
+    ],
+    "followUps": [
+      "NBOL04"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "辛嘉斯系、外来担保者与地方自治。多方税单争夺同一批货，海关归属跟驻防分开。",
+    "kind": "原创支线",
+    "sources": [
+      "G-BOL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL04",
+    "map": 1096,
+    "nation": "BOL",
+    "actor": "玻利瓦尔",
+    "places": [
+      "BOL08"
+    ],
+    "title": "寄来的制服",
+    "body": "外来援助的制服绣着另一个政府的名字。新兵宁愿穿自己的旧衬衫。",
+    "trigger": {
+      "window": [
+        34,
+        94
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NBOL03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NBOL04.A",
+        "text": "拆徽换装",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "瓜亚基尔的经办人已签收“拆徽换装”的决定。"
+      },
+      {
+        "id": "NBOL04.B",
+        "text": "退还并另购",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "瓜亚基尔的经办人已签收“退还并另购”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "辛嘉斯系、外来担保者与地方自治。多方税单争夺同一批货，海关归属跟驻防分开。",
+    "kind": "原创支线",
+    "sources": [
+      "G-BOL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

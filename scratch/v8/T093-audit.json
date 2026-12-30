@@ -1,0 +1,835 @@
+[
+  {
+    "id": "B01",
+    "card": "T093",
+    "title": "第三条矿脉",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM01",
+        "name": "终极大铁屯",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "RIM04",
+        "name": "奥古斯塔",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "RIM09",
+        "name": "芒特艾萨",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1030 年代",
+      "rule": "oreAuction",
+      "condition": "远征勘测结束，至少两方竞购矿权。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1030,
+        1039
+      ],
+      "all": [
+        {
+          "field": "surveyedVeins",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "field": "bidders",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "远征勘测结束，至少两方竞购矿权。",
+    "system": "勘探/矿业/合同",
+    "normalProbePlan": "完成真实勘测和市场报价才查竞买人数；涉及历史时期先走时代门槛。",
+    "domainReadsRequired": "survey results; actual bids",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state"
+    ],
+    "choices": [
+      {
+        "id": "B01.A",
+        "text": "发独占证换开工资金。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 16
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B01.B",
+        "text": "按开采段分配给多个工会。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.B01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "两年后比较货运量和矿区自治，影响奥古斯塔的使用权。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B02",
+    "card": "T093",
+    "title": "灯次第灭去",
+    "scenario": 1096,
+    "nation": "IBR",
+    "actorLabel": "伊比利亚",
+    "placeRefs": [
+      {
+        "id": "IBR07",
+        "name": "雷亚-伊比利亚",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "IBR02",
+        "name": "格兰法洛",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "SIE01",
+        "name": "汐斯塔",
+        "region": "SIE",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1038",
+      "rule": "silenceSignal",
+      "condition": "关闭旧航路。舰队损失与平民损失分开判定。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "all": [
+        {
+          "field": "silence",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "关闭旧航路。舰队损失与平民损失分开判定。",
+    "system": "航路/灾害/历史",
+    "normalProbePlan": "读取实际历史灾害及航路关闭记录，区分各实体的损失凭证。",
+    "domainReadsRequired": "historical incident; route closed; separate receipts",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "IBR07",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B02.A",
+        "text": "搜救失联船只，放弃本期海关收入。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "searchFleet",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T077"
+        ],
+        "followUpObserve": [
+          "D01",
+          "D02"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B02.B",
+        "text": "先转移居民，保住沿岸劳动力。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065"
+        ],
+        "followUpObserve": [
+          "D01",
+          "D02"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D01",
+      "D02"
+    ],
+    "afterText": "港镇被迫寻找陆运路线。不能把断航当短期减产。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B03",
+    "card": "T093",
+    "title": "二十五块地契",
+    "scenario": 1096,
+    "nation": "KAZ",
+    "actorLabel": "卡西米尔",
+    "placeRefs": [
+      {
+        "id": "KAZ01",
+        "name": "卡瓦莱利亚基",
+        "region": "KAZ",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "URS04",
+        "name": "塔曼格勒德",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "KAZ04",
+        "name": "波兹南",
+        "region": "KAZ",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1062 终局",
+      "rule": "reparation",
+      "condition": "按实控地块、撤离人口和补给通路核算议和筹码。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1062,
+        1062
+      ],
+      "all": [
+        {
+          "field": "peaceTalks",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "modulesDue",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "按实控地块、撤离人口和补给通路核算议和筹码。",
+    "system": "外交/财政/人口",
+    "normalProbePlan": "实际议和后核控制权、撤离与供应事实，等待合同凭证。",
+    "domainReadsRequired": "negotiation; controlled places; population; supply",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KAZ01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B03.A",
+        "text": "接受分批交付，保住一个撤离窗口。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              5,
+              5
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T065",
+          "T074"
+        ],
+        "followUpObserve": [
+          "B05"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B03.B",
+        "text": "加快交付首批工业地块，提高边境对抗。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              10,
+              10,
+              5
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tension",
+            "value": 10
+          },
+          {
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T074"
+        ],
+        "followUpObserve": [
+          "B05"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "B05"
+    ],
+    "afterText": "卡西米尔守胜则跳转双边停火，不强制赔偿。记录失地清单供 B05 读取。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B04",
+    "card": "T093",
+    "title": "信使免检权",
+    "scenario": 1096,
+    "nation": "LAT",
+    "actorLabel": "拉特兰",
+    "placeRefs": [
+      {
+        "id": "LAT01",
+        "name": "拉特兰城",
+        "region": "LAT",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "LAT04",
+        "name": "奥尔维耶托",
+        "region": "LAT",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1069",
+      "rule": "envoyTalk",
+      "condition": "至少三方愿意讨论仲裁。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1069,
+        1069
+      ],
+      "all": [
+        {
+          "field": "willingEnvoys",
+          "op": ">=",
+          "value": 3
+        }
+      ]
+    },
+    "ruleSource": "至少三方愿意讨论仲裁。",
+    "system": "外交/仲裁",
+    "normalProbePlan": "等待真实三方意愿记录并区分接触、邀请和同意。",
+    "domainReadsRequired": "qualified willing partners",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "LAT01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state"
+    ],
+    "choices": [
+      {
+        "id": "B04.A",
+        "text": "承认跨境通行，缩短交涉。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B04.B",
+        "text": "要求关口验印，获得边境情报。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "后续能否及时送达停火文件取决于沿线每一国的许可。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B05",
+    "card": "T093",
+    "title": "血峰以西",
+    "scenario": 1096,
+    "nation": "HIG",
+    "actorLabel": "东",
+    "placeRefs": [
+      {
+        "id": "HIG01",
+        "name": "锁川城",
+        "region": "HIG",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "HIG02",
+        "name": "出云",
+        "region": "HIG",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "URS07",
+        "name": "切尔诺伯格",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "KAZ04",
+        "name": "波兹南",
+        "region": "KAZ",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1072",
+      "rule": "eastMobilized",
+      "condition": "东线动员后，先读 B03 失地清单与乌萨斯预备队。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1072,
+        1072
+      ],
+      "all": [
+        {
+          "field": "eastFrontActive",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "东线动员后，先读 B03 失地清单与乌萨斯预备队。",
+    "system": "历史/前件/组织",
+    "normalProbePlan": "只读实际前件及历史状态，不补造B03失地清单。",
+    "domainReadsRequired": "B03 outcome and relevant current state",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "HIG01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B05.A",
+        "text": "利用北军调走的窗口，协调西线骑士行动。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recoverIfLost",
+            "args": [
+              "KAZ"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T077"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B05.B",
+        "text": "护送流民返乡并探查驻兵。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "若无失地，改为侨民撤离。若乌军有预备队，则出现拦截，不直接宣判突袭成功。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B06",
+    "card": "T093",
+    "title": "两道调令",
+    "scenario": 1096,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "URS01",
+        "name": "圣骏堡",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "URS04",
+        "name": "塔曼格勒德",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1074—1076",
+      "rule": "conflictingOrders",
+      "condition": "集团军忠诚与中央命令发生冲突。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1074,
+        1076
+      ],
+      "all": [
+        {
+          "field": "conflictingOrders",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "集团军忠诚与中央命令发生冲突。",
+    "system": "组织/政务",
+    "normalProbePlan": "等模拟出现真实权限冲突，核不同请求与合法授权。",
+    "domainReadsRequired": "distinct conflicting orders",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "URS01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B06.A",
+        "text": "回师圣骏堡，撤空两处前哨。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "clearOutposts",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T076",
+          "T078"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B06.B",
+        "text": "守住西线，谈判争取第三方部队。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "proposeAid",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T058"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "内战结果重分军权。旧边境的巡逻缺口在下一章继续存在。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

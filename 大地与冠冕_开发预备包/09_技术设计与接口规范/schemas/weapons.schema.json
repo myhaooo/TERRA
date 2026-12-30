@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · weapons",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "gear": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ip": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "steel": {
+        "type": "integer"
+      },
+      "turns": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "use": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "gear",
+      "id",
+      "ip",
+      "name",
+      "price",
+      "requires",
+      "steel",
+      "turns",
+      "use"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

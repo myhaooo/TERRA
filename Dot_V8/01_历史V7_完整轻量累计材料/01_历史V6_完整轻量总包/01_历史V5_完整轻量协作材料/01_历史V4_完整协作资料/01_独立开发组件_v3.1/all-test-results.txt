@@ -1,0 +1,781 @@
+
+=== T005-T006 turn system ===
+✔ V7 constants agree with six-segment clock (2.785046ms)
+✔ T005 checkpoint dates 25/162 and both eras (0.513306ms)
+✔ month-end duration and year rollover (0.423142ms)
+✔ February common/leap and Gregorian century policy (0.374443ms)
+✔ each calendar year sums actual number of days, no gaps (1.771413ms)
+✔ invalid epoch, day, turn and month rejected (0.835752ms)
+✔ exact ordered phases, months and quarters only on phase 5 (1.633148ms)
+✔ empty phase runner pure and turn changes exactly once per six phases (0.949044ms)
+✔ stream stable repeat and save-load (13.687865ms)
+✔ different seed/turn/subsystem/entity/index isolated incl extra UI draws (1.584591ms)
+✔ quote verifies real A01 split and never writes ledger/state (3.198929ms)
+✔ T006 source sample 21→12 held→9 free, one revision and receipt (0.88118ms)
+✔ double-click and recovered saved state return old receipt first (1.043385ms)
+✔ same key different body cannot overwrite receipt (0.645801ms)
+✔ new stale request, wrong map, wrong actor refused (0.47693ms)
+✔ overbooking second line atomically refuses all holds (0.585026ms)
+✔ withdraw releases all holds once; repeat after reload (1.304609ms)
+✔ all actors lock; idempotency survives phase switch; later submit blocked (0.789234ms)
+✔ locked actor cannot cancel; other actor has no permissions (1.06703ms)
+✔ trusted callbacks require explicit permission, unknown command fails, malformed reservation fails (0.55222ms)
+✔ maliciously mutable callback arguments and returned receipts do not modify inputs/state (0.764072ms)
+✔ same actor and key across games cannot cross state; identical key different actor scoped (0.348313ms)
+✔ sample handoff to economy ledger: single departure, conserved stock (0.905696ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.93946
+
+=== T008-T023 map transport ===
+✔ 1029 real data counts (6.092227ms)
+✔ 1029 centre round trip every actual cell (141.894237ms)
+✔ 1029 six adjacency and edge (1.123431ms)
+✔ 1029 place data coordinates/ownership and normalized values (9.159363ms)
+✔ 1029 source immutability (0.235177ms)
+✔ 1029 resources three cell samples (0.505387ms)
+✔ 1029 viewport chunk clipping (0.218898ms)
+✔ 1096 real data counts (9.107128ms)
+✔ 1096 centre round trip every actual cell (417.259088ms)
+✔ 1096 six adjacency and edge (0.333467ms)
+✔ 1096 place data coordinates/ownership and normalized values (10.016055ms)
+✔ 1096 source immutability (0.150151ms)
+✔ 1096 resources three cell samples (0.241321ms)
+✔ 1096 viewport chunk clipping (0.050742ms)
+✔ V7 exact G01 detour sequence and restore (28.71506ms)
+✔ G01 route continuity both directions, same-place and invalid endpoint (1.49692ms)
+✔ rollback/reject invalid closure and cross-map state (1.580698ms)
+✔ alias search and cross-map ID isolation (1.448579ms)
+✔ hex boundary ties and no extrapolation (0.133972ms)
+✔ pure batch sizing (0.274698ms)
+✔ invalid source data rejected (bad claims, duplicate places, corrupt path and incorrect through) (16.279657ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1144.088618
+
+=== T024-T036 extract economy fixture ===
+
+=== T024-T036 economy ===
+✔ money cents and integer safety (2.673717ms)
+✔ seven workforce totals (0.383297ms)
+✔ active pools military then free, no double count (1.040865ms)
+✔ ordinary and emergency move caps and locked labor (0.486418ms)
+✔ growth remainder and negative truncation (0.273996ms)
+✔ food and extraction and infection bounds (0.515684ms)
+✔ E02 exact local price and shipping cents (0.352105ms)
+✔ zero supply and demand, quote cap, disconnected market and capped integration (0.368928ms)
+✔ batch common ratios, no input and no power, explicit fractional remainder (0.580676ms)
+✔ E01 reserve and replay, stock + held + delivered invariant (1.198701ms)
+✔ reject atomic and duplicate id conflict and single refund (0.687098ms)
+✔ unsafe ledger keys (0.230501ms)
+✔ opening 1096/URS (1.995796ms)
+✔ opening 1096/KAZ (0.650217ms)
+✔ opening 1096/VIC (2.624739ms)
+✔ opening 1096/LEI (0.559621ms)
+✔ opening 1096/YEN (0.70001ms)
+✔ opening 1096/HIG (1.91279ms)
+✔ opening 1096/KZD (0.228895ms)
+✔ opening 1096/SIR (0.418277ms)
+✔ opening 1096/LAT (0.410142ms)
+✔ opening 1096/IBR (0.436434ms)
+✔ opening 1096/RIM (0.866251ms)
+✔ opening 1096/SAR (0.584993ms)
+✔ opening 1096/MIN (0.203251ms)
+✔ opening 1096/SIE (0.081258ms)
+✔ opening 1096/BOL (0.423308ms)
+✔ opening 1096/COL (1.394826ms)
+✔ opening 1096/KJE (0.400591ms)
+✔ opening 1096/SAM (0.218592ms)
+✔ opening 1029/GAU (0.97559ms)
+✔ opening 1029/LEI (0.916486ms)
+✔ opening 1029/VIC (0.498675ms)
+✔ opening 1029/URS (0.823327ms)
+✔ fiscal 1096/URS/基准 (0.876388ms)
+✔ fiscal 1096/URS/封锁 (0.189367ms)
+✔ fiscal 1096/URS/贸易繁荣 (0.248049ms)
+✔ fiscal 1096/KAZ/基准 (0.236237ms)
+✔ fiscal 1096/KAZ/封锁 (0.06018ms)
+✔ fiscal 1096/KAZ/贸易繁荣 (0.046809ms)
+✔ fiscal 1096/VIC/基准 (0.041913ms)
+✔ fiscal 1096/VIC/封锁 (0.034509ms)
+✔ fiscal 1096/VIC/贸易繁荣 (0.031753ms)
+✔ fiscal 1096/LEI/基准 (0.079817ms)
+✔ fiscal 1096/LEI/封锁 (0.379969ms)
+✔ fiscal 1096/LEI/贸易繁荣 (0.062641ms)
+✔ fiscal 1096/YEN/基准 (0.035729ms)
+✔ fiscal 1096/YEN/封锁 (0.031874ms)
+✔ fiscal 1096/YEN/贸易繁荣 (0.03004ms)
+✔ fiscal 1096/HIG/基准 (0.029878ms)
+✔ fiscal 1096/HIG/封锁 (0.030686ms)
+✔ fiscal 1096/HIG/贸易繁荣 (0.029125ms)
+✔ fiscal 1096/KZD/基准 (0.033949ms)
+✔ fiscal 1096/KZD/封锁 (0.029668ms)
+✔ fiscal 1096/KZD/贸易繁荣 (0.05289ms)
+✔ fiscal 1096/SIR/基准 (0.043099ms)
+✔ fiscal 1096/SIR/封锁 (0.038142ms)
+✔ fiscal 1096/SIR/贸易繁荣 (0.03408ms)
+✔ fiscal 1096/LAT/基准 (0.030081ms)
+✔ fiscal 1096/LAT/封锁 (0.029296ms)
+✔ fiscal 1096/LAT/贸易繁荣 (0.028304ms)
+✔ fiscal 1096/IBR/基准 (0.030314ms)
+✔ fiscal 1096/IBR/封锁 (0.202639ms)
+✔ fiscal 1096/IBR/贸易繁荣 (0.036324ms)
+✔ fiscal 1096/RIM/基准 (0.030195ms)
+✔ fiscal 1096/RIM/封锁 (0.031939ms)
+✔ fiscal 1096/RIM/贸易繁荣 (0.028632ms)
+✔ fiscal 1096/SAR/基准 (0.031228ms)
+✔ fiscal 1096/SAR/封锁 (0.189984ms)
+✔ fiscal 1096/SAR/贸易繁荣 (0.044625ms)
+✔ fiscal 1096/MIN/基准 (0.044588ms)
+✔ fiscal 1096/MIN/封锁 (0.030505ms)
+✔ fiscal 1096/MIN/贸易繁荣 (0.028658ms)
+✔ fiscal 1096/SIE/基准 (0.030061ms)
+✔ fiscal 1096/SIE/封锁 (0.030304ms)
+✔ fiscal 1096/SIE/贸易繁荣 (0.02808ms)
+✔ fiscal 1096/BOL/基准 (0.066334ms)
+✔ fiscal 1096/BOL/封锁 (0.03327ms)
+✔ fiscal 1096/BOL/贸易繁荣 (0.029537ms)
+✔ fiscal 1096/COL/基准 (0.029879ms)
+✔ fiscal 1096/COL/封锁 (0.047401ms)
+✔ fiscal 1096/COL/贸易繁荣 (0.030981ms)
+✔ fiscal 1096/KJE/基准 (0.031995ms)
+✔ fiscal 1096/KJE/封锁 (0.031189ms)
+✔ fiscal 1096/KJE/贸易繁荣 (0.028244ms)
+✔ fiscal 1096/SAM/基准 (0.036594ms)
+✔ fiscal 1096/SAM/封锁 (0.031856ms)
+✔ fiscal 1096/SAM/贸易繁荣 (0.126369ms)
+✔ fiscal 1029/GAU/基准 (0.036272ms)
+✔ fiscal 1029/GAU/封锁 (0.076387ms)
+✔ fiscal 1029/GAU/贸易繁荣 (0.033654ms)
+✔ fiscal 1029/LEI/基准 (0.03071ms)
+✔ fiscal 1029/LEI/封锁 (0.033039ms)
+✔ fiscal 1029/LEI/贸易繁荣 (0.054945ms)
+✔ fiscal 1029/VIC/基准 (0.033046ms)
+✔ fiscal 1029/VIC/封锁 (0.030141ms)
+✔ fiscal 1029/VIC/贸易繁荣 (0.030504ms)
+✔ fiscal 1029/URS/基准 (0.07675ms)
+✔ fiscal 1029/URS/封锁 (0.05446ms)
+✔ fiscal 1029/URS/贸易繁荣 (0.03213ms)
+ℹ tests 100
+ℹ suites 0
+ℹ pass 100
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.017449
+
+=== T037-T044 extract governance fixture ===
+
+=== T037-T044 governance ===
+PASS T037 22 universal/38 national DAG
+PASS research slots 1096 URS
+PASS research slots 1096 KAZ
+PASS research slots 1096 VIC
+PASS research slots 1096 LEI
+PASS research slots 1096 YEN
+PASS research slots 1096 HIG
+PASS research slots 1096 KZD
+PASS research slots 1096 SIR
+PASS research slots 1096 LAT
+PASS research slots 1096 IBR
+PASS research slots 1096 RIM
+PASS research slots 1096 SAR
+PASS research slots 1096 MIN
+PASS research slots 1096 SIE
+PASS research slots 1096 BOL
+PASS research slots 1096 COL
+PASS research slots 1096 KJE
+PASS research slots 1096 SAM
+PASS research slots 1029 GAU
+PASS research slots 1029 LEI
+PASS research slots 1029 VIC
+PASS research slots 1029 URS
+PASS T06 year gate
+PASS research duplicate and foreign rejection
+PASS research acceleration cap and outage
+PASS switch 90%, first free, second gated
+PASS research T16 cap and exact once completion
+PASS research 60% time floor
+PASS item stock/tech/delivery AR1
+PASS item stock/tech/delivery AR2
+PASS item stock/tech/delivery AR3
+PASS item stock/tech/delivery AR4
+PASS item stock/tech/delivery AR5
+PASS item stock/tech/delivery AR6
+PASS item stock/tech/delivery AR7
+PASS item stock/tech/delivery AR8
+PASS item stock/tech/delivery AR9
+PASS item stock/tech/delivery C01
+PASS item stock/tech/delivery C02
+PASS item stock/tech/delivery C03
+PASS item stock/tech/delivery C04
+PASS item stock/tech/delivery C05
+PASS item stock/tech/delivery C06
+PASS item stock/tech/delivery C07
+PASS item stock/tech/delivery C08
+PASS item stock/tech/delivery C09
+PASS T039 vote 29
+PASS T039 vote 30
+PASS T039 vote 44
+PASS T039 vote 45
+PASS PP cap and defaults
+PASS local pressure strict threshold
+PASS policy lifecycle P01
+PASS policy lifecycle P02
+PASS policy lifecycle P03
+PASS policy lifecycle P04
+PASS policy lifecycle P05
+PASS policy lifecycle P06
+PASS policy lifecycle P07
+PASS policy lifecycle P08
+PASS policy lifecycle P09
+PASS policy lifecycle P10
+PASS policy lifecycle P11
+PASS policy lifecycle P12
+PASS policy cancel half unspent, replacement min hold and no rollback
+PASS focus URS 1-2-4-6
+PASS focus URS 1-3-5-6
+PASS focus KAZ 1-2-4-6
+PASS focus KAZ 1-3-5-6
+PASS focus VIC 1-2-4-6
+PASS focus VIC 1-3-5-6
+PASS focus LEI 1-2-4-6
+PASS focus LEI 1-3-5-6
+PASS focus YEN 1-2-4-6
+PASS focus YEN 1-3-5-6
+PASS focus HIG 1-2-4-6
+PASS focus HIG 1-3-5-6
+PASS focus KZD 1-2-4-6
+PASS focus KZD 1-3-5-6
+PASS focus SIR 1-2-4-6
+PASS focus SIR 1-3-5-6
+PASS focus LAT 1-2-4-6
+PASS focus LAT 1-3-5-6
+PASS focus IBR 1-2-4-6
+PASS focus IBR 1-3-5-6
+PASS focus RIM 1-2-4-6
+PASS focus RIM 1-3-5-6
+PASS focus SAR 1-2-4-6
+PASS focus SAR 1-3-5-6
+PASS focus MIN 1-2-4-6
+PASS focus MIN 1-3-5-6
+PASS focus SIE 1-2-4-6
+PASS focus SIE 1-3-5-6
+PASS focus BOL 1-2-4-6
+PASS focus BOL 1-3-5-6
+PASS focus COL 1-2-4-6
+PASS focus COL 1-3-5-6
+PASS focus KJE 1-2-4-6
+PASS focus KJE 1-3-5-6
+PASS focus SAM 1-2-4-6
+PASS focus SAM 1-3-5-6
+PASS focus GAU 1-2-4-6
+PASS focus GAU 1-3-5-6
+PASS T042 all 159 bilateral records single key
+PASS diplomatic submission REL
+PASS diplomatic submission PACT
+PASS diplomatic submission ALLY
+PASS diplomatic submission BARGAIN
+PASS diplomatic submission DEMAND
+PASS diplomatic submission TRADE
+PASS diplomatic submission AID
+PASS diplomatic submission BAN
+PASS diplomatic submission PASS
+PASS diplomatic submission MED
+PASS diplomatic submission TRUCE
+PASS diplomatic submission WAR
+PASS diplomatic submission PEACE
+PASS diplomatic submission GUAR
+PASS trade/medical/pass distinct, third party and expiry
+PASS P02 play phases/limits/reload/reject no war
+PASS T044 defensive pact passive only, expiry and third party
+PASS failed play unlock not automatic war
+TOTAL 123 PASS 123 FAIL 0
+
+=== T045/T051/T127-T130 extract formations fixture ===
+
+=== T045/T051/T127-T130 formations ===
+PASS opening conservation 1096 URS
+PASS roster availability 1096 URS
+PASS opening conservation 1096 KAZ
+PASS roster availability 1096 KAZ
+PASS opening conservation 1096 VIC
+PASS roster availability 1096 VIC
+PASS opening conservation 1096 LEI
+PASS roster availability 1096 LEI
+PASS opening conservation 1096 YEN
+PASS roster availability 1096 YEN
+PASS opening conservation 1096 HIG
+PASS roster availability 1096 HIG
+PASS opening conservation 1096 KZD
+PASS roster availability 1096 KZD
+PASS opening conservation 1096 SIR
+PASS roster availability 1096 SIR
+PASS opening conservation 1096 LAT
+PASS roster availability 1096 LAT
+PASS opening conservation 1096 IBR
+PASS roster availability 1096 IBR
+PASS opening conservation 1096 RIM
+PASS roster availability 1096 RIM
+PASS opening conservation 1096 SAR
+PASS roster availability 1096 SAR
+PASS opening conservation 1096 MIN
+PASS roster availability 1096 MIN
+PASS opening conservation 1096 SIE
+PASS roster availability 1096 SIE
+PASS opening conservation 1096 BOL
+PASS roster availability 1096 BOL
+PASS opening conservation 1096 COL
+PASS roster availability 1096 COL
+PASS opening conservation 1096 KJE
+PASS roster availability 1096 KJE
+PASS opening conservation 1096 SAM
+PASS roster availability 1096 SAM
+PASS opening conservation 1029 GAU
+PASS roster availability 1029 GAU
+PASS opening conservation 1029 LEI
+PASS roster availability 1029 LEI
+PASS opening conservation 1029 VIC
+PASS roster availability 1029 VIC
+PASS opening conservation 1029 URS
+PASS roster availability 1029 URS
+PASS 54 unique fictional officers
+PASS cross-era stale roster excluded
+PASS focus unlock and wrong faction
+PASS selected parent and child totals deduplicated
+PASS reject duplicate parent and malformed opening
+PASS fresh map no state leakage
+PASS attach/detach transaction conserves ids/personnel/equipment/location
+PASS reject full 4-child parent without mutation
+PASS reject 4th ARM in GRP
+PASS locked leaf blocks parent reparent
+PASS new empty parent rejected
+PASS reject wrong level/duplicate parent and transaction conflicts
+PASS officer appoint single ownership and one-turn handover
+PASS one-seat role limits and era eligibility
+PASS T130 exact 700/500 example and replay
+PASS target reservation, capacity, authority, no mutation
+PASS surplus arrival moves to reserve; no equipment copied
+PASS minimum source headcount and different category
+TOTAL 62 PASS 62 FAIL 0
+
+=== T052-T078 extract event source ===
+{
+  "source_sha256": {
+    "events.json": "dd56811d54be3931a035998d322865eef6e372c670ed645183bbcbdf69e40cc4",
+    "choice_vectors.json": "cb8565e216c4fe82ebeef53999fe7f1e9e01fc383527727e398c52c8c3b58298",
+    "predicates.json": "bcba887b7e0790eb68b64d25c7ac7a03303d0bbc63c508d8dd3624e40be61498",
+    "event_commands.json": "88dacbeb0da6db7dd90271d07b8ecc775806e7dab6fdd183ff85f60cf5f3a16a",
+    "operation_index.json": "4ff0f00eb239b2f1fe272e4101f5b832f4905176d923e79a7d6dcea46c701a8f",
+    "stat_registry.json": "b2225bb5ea52b6b4f9c433ea497120ae6a0e906d332bd2e7b0b018f25a919480"
+  },
+  "events": 172,
+  "choices": 344,
+  "commands": 132,
+  "cards": {
+    "T054": [
+      "shield",
+      "breakTower",
+      "pulse",
+      "towerOff",
+      "repairTower",
+      "link"
+    ],
+    "T055": [
+      "winterLinkLoss",
+      "civilWarn",
+      "militaryLink"
+    ],
+    "T056": [
+      "war",
+      "requestPass",
+      "aid",
+      "openCorridor",
+      "civilPass",
+      "proposeCease"
+    ],
+    "T057": [
+      "exchangePOW",
+      "jointDefence",
+      "referendum",
+      "proposePass",
+      "guarantee",
+      "withdraw"
+    ],
+    "T058": [
+      "arbitration",
+      "defencePact",
+      "recognise",
+      "proposeAid",
+      "rename",
+      "deferRename"
+    ],
+    "T059": [
+      "stopCore",
+      "supervisedTrade",
+      "trialPass",
+      "vote",
+      "summitDelay",
+      "medTreaty"
+    ],
+    "T060": [
+      "removeTax",
+      "hearingDelay",
+      "tunnelContact"
+    ],
+    "T061": [
+      "dispatch",
+      "cargo",
+      "supplyFirst",
+      "medOnly",
+      "evacTrucks",
+      "supplyRoad"
+    ],
+    "T062": [
+      "grainDelay",
+      "armsDelay",
+      "bookCargo",
+      "truckLock",
+      "capacity",
+      "moveMachine"
+    ],
+    "T063": [
+      "moveNow",
+      "deliverOre",
+      "packLock",
+      "escort",
+      "reroute",
+      "landConvoy"
+    ],
+    "T064": [
+      "tradeStop",
+      "trainStop"
+    ],
+    "T065": [
+      "move",
+      "evacuate",
+      "resettleDelay",
+      "evacuateWorkers",
+      "pauseCity",
+      "restartDelay"
+    ],
+    "T066": [
+      "repairShip",
+      "tow",
+      "relocate",
+      "moveCivilians",
+      "split",
+      "repairCity"
+    ],
+    "T067": [
+      "dock",
+      "convertTow",
+      "repatriate",
+      "register",
+      "demobilize",
+      "bedsLock"
+    ],
+    "T068": [
+      "mobilizeTowns"
+    ],
+    "T069": [
+      "setGate",
+      "gateBoost",
+      "scoutRoute",
+      "clearPass",
+      "closeGate",
+      "lightOnly"
+    ],
+    "T070": [
+      "speedLimit",
+      "checkpointOff",
+      "gateRaise",
+      "openCheckpoint",
+      "sealRoute",
+      "openTrail"
+    ],
+    "T071": [
+      "taxLoss",
+      "factoryStop",
+      "repairWalls",
+      "savePlans",
+      "freezeRepair",
+      "assignEng"
+    ],
+    "T072": [
+      "restoreFarm",
+      "restoreWorkshop",
+      "savePlates",
+      "keepDepot",
+      "laborLock",
+      "dismantle"
+    ],
+    "T073": [
+      "convertBarracks",
+      "audit",
+      "auditNext",
+      "noNewTax",
+      "freezeOrder",
+      "recoverPlant"
+    ],
+    "T074": [
+      "restoreRights",
+      "shareHeat",
+      "modules",
+      "mineStop",
+      "lockFood"
+    ],
+    "T075": [
+      "militia",
+      "protectConvoy",
+      "orderSouth",
+      "sightBoth",
+      "restCav",
+      "lockGuard"
+    ],
+    "T076": [
+      "vision",
+      "boostNorth",
+      "reserveDelay",
+      "recall",
+      "armGuard",
+      "sendMessengers"
+    ],
+    "T077": [
+      "frostShield",
+      "withdrawPhases",
+      "hireGuard",
+      "searchFleet",
+      "guardDepot",
+      "recoverIfLost"
+    ],
+    "T078": [
+      "clearOutposts",
+      "survey",
+      "scoutsLock",
+      "requireMedical"
+    ]
+  }
+}
+
+=== T052-T078 event engine ===
+✔ all V7 source records and 25 card command mappings validate (36.602313ms)
+✔ A01 window inclusive, wrong map, phase, actor and predicate deny (48.031126ms)
+✔ A01 same receipt and opposite option rejection; follow-up only observed (28.936586ms)
+✔ B09 month, interrupt, power and all structured gates (19.754276ms)
+✔ missing handler: observed but not offered, selection fails closed (21.26278ms)
+✔ A02 rollback when command rejects after delta (51.660285ms)
+✔ A02 insufficient warehouse inventory (18.260519ms)
+✔ late command exception rolls back first domain mutation (51.660431ms)
+✔ A04 numeric delay, reload, retry and exactly once (40.12306ms)
+✔ A08 staggered delta effects fire separately; late catch-up only once (33.187576ms)
+✔ expiry archives after boundary, not before; no automatic choice (20.039896ms)
+✔ relative modern window does not use absolute turn (15.750772ms)
+✔ history or actual prior decision, not follow-up observation (28.389695ms)
+✔ national choice flag boosts priority and missing field denies (22.940343ms)
+✔ arrival A17 cannot settle merely from elapsed turn or wrong token (23.076291ms)
+✔ arrival missing correlation rolls back transaction (17.155534ms)
+✔ bad/mismatched source vectors and final unknown command rejected (27.27377ms)
+✔ domain validation mandatory and writer must produce real readback (43.723082ms)
+✔ expiry cannot archive other map; calendar event date not numeric window (18.766434ms)
+✔ missing stat adapter means future delta choice is not offered (19.531637ms)
+✔ all six actual arrival vectors use independent arrival correlations with test adapter (20.008573ms)
+✔ tampered pending due rejected, no early settlement (31.114677ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 808.350932
+
+=== Turn/event interface smoke tests ===
+✔ turn T005 date output plugs into A01 event window; no domain handler means no available choice (3.182981ms)
+✔ turn T005 later calendar date can evaluate B09; interrupt phase injected, false condition fails closed (1.365552ms)
+✔ calendar scheduler explicitly distinguishes global turn stage and event phase (0.391013ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.940085
+
+=== T079-T082 history and objectives ===
+✔ timeline exact day range and yearly windows; descriptive only (2.850694ms)
+✔ all 15 timeline records parse, 13 layers and underground/maritime refs separate (1.122249ms)
+✔ settlement flag and explicit branch still cannot override treaties (14.319742ms)
+✔ modern renamed branch requires explicit new_court flag not year (3.204041ms)
+✔ 1038 ambiguous boundary stays undetermined; explicit historical before/after (4.410965ms)
+✔ H02 actual 1096 grid reverse+forward 174 cells exactly restores original (4.868788ms)
+✔ coastal patch cannot reapply or override changed cell; failure leaves input (3.690023ms)
+✔ war GAU exact thresholds, active gate and crisis (0.853538ms)
+✔ war LEI exact thresholds, active gate and crisis (0.259196ms)
+✔ war VIC exact thresholds, active gate and crisis (0.259298ms)
+✔ war URS exact thresholds, active gate and crisis (1.341312ms)
+✔ modern URS all thresholds and missing one active (0.510721ms)
+✔ modern KAZ all thresholds and missing one active (0.079951ms)
+✔ modern VIC all thresholds and missing one active (0.038026ms)
+✔ modern LEI all thresholds and missing one active (0.055128ms)
+✔ modern YEN all thresholds and missing one active (0.03857ms)
+✔ modern HIG all thresholds and missing one active (0.065735ms)
+✔ modern KZD all thresholds and missing one active (0.11939ms)
+✔ modern SIR all thresholds and missing one active (0.091862ms)
+✔ modern LAT all thresholds and missing one active (0.116078ms)
+✔ modern IBR all thresholds and missing one active (0.108777ms)
+✔ modern RIM all thresholds and missing one active (0.101771ms)
+✔ modern SAR all thresholds and missing one active (0.119393ms)
+✔ modern MIN all thresholds and missing one active (0.203368ms)
+✔ modern SIE all thresholds and missing one active (0.080882ms)
+✔ modern BOL all thresholds and missing one active (0.127932ms)
+✔ modern COL all thresholds and missing one active (0.112206ms)
+✔ modern KJE all thresholds and missing one active (0.094443ms)
+✔ modern SAM all thresholds and missing one active (0.134968ms)
+✔ modern round half up, no treaty no points and zero denominators (0.446978ms)
+✔ bad scores/metrics fail closed, no silent missing counts (0.659272ms)
+✔ H01 stages 162→163→420→421 without hard end; exact check only (0.570834ms)
+✔ modern review 216 and 72-turn rolling thereafter (0.221891ms)
+✔ all 168 identities bidirectional, renamed L1 still LEI01 (2.631617ms)
+✔ unknown names/ids not inferred; duplicate identity rejected (12.123064ms)
+✔ H04 inherited audit balances mapped and held, old data untouched (1.045732ms)
+✔ independent modern opening imports nothing; mismatched/duplicated/inflated transfer rejected (0.274436ms)
+✔ B09 actual source requires four conditions and valid months; D11 distinct trigger (0.274223ms)
+✔ H03 six 6-hour steps crossing month once with third-step save/restore (0.555455ms)
+✔ H03 early stop first step returns thirty hours unused; invalid start and clock rejected (0.72215ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.40027
+
+=== T083-T098 base events ===
+test_arrival_duplicate (__main__.NegativeTests.test_arrival_duplicate) ... ok
+test_bad_eligibility (__main__.NegativeTests.test_bad_eligibility) ... ok
+test_bad_json (__main__.NegativeTests.test_bad_json) ... ok
+test_conservation_lost_cargo (__main__.NegativeTests.test_conservation_lost_cargo) ... ok
+test_delay_not_due (__main__.NegativeTests.test_delay_not_due) ... ok
+test_double_month_end (__main__.NegativeTests.test_double_month_end) ... ok
+test_duplicate_debit (__main__.NegativeTests.test_duplicate_debit) ... ok
+test_duplicate_trace_rows (__main__.NegativeTests.test_duplicate_trace_rows) ... ok
+test_eligibility_mutated_state (__main__.NegativeTests.test_eligibility_mutated_state) ... ok
+test_missing_after_reload (__main__.NegativeTests.test_missing_after_reload) ... ok
+test_missing_followup (__main__.NegativeTests.test_missing_followup) ... ok
+test_missing_game_version (__main__.NegativeTests.test_missing_game_version) ... ok
+test_missing_trace_not_pass (__main__.NegativeTests.test_missing_trace_not_pass) ... ok
+test_no_evidence (__main__.NegativeTests.test_no_evidence) ... ok
+test_numeric_boolean_not_equal (__main__.NegativeTests.test_numeric_boolean_not_equal) ... ok
+test_reject_missing_reason (__main__.NegativeTests.test_reject_missing_reason) ... ok
+test_reject_partial_state (__main__.NegativeTests.test_reject_partial_state) ... ok
+test_reload_lost_state (__main__.NegativeTests.test_reload_lost_state) ... ok
+test_replay_new_receipt (__main__.NegativeTests.test_replay_new_receipt) ... ok
+test_stale_manifest (__main__.NegativeTests.test_stale_manifest) ... ok
+test_synthetic_trace_refused (__main__.NegativeTests.test_synthetic_trace_refused) ... ok
+test_wrong_choice_effect (__main__.NegativeTests.test_wrong_choice_effect) ... ok
+test_wrong_crisis_clock (__main__.NegativeTests.test_wrong_crisis_clock) ... ok
+test_wrong_map_allowed (__main__.NegativeTests.test_wrong_map_allowed) ... ok
+test_A01_branches_different (__main__.ScopeTests.test_A01_branches_different) ... ok
+test_B09_four_constraints (__main__.ScopeTests.test_B09_four_constraints) ... ok
+test_all_contracts_exercised_synthetically (__main__.ScopeTests.test_all_contracts_exercised_synthetically) ... ok
+test_cards (__main__.ScopeTests.test_cards) ... ok
+test_open_ended_no_fake_after (__main__.ScopeTests.test_open_ended_no_fake_after) ... ok
+test_unique_cases (__main__.ScopeTests.test_unique_cases) ... ok
+test_duplicate_choice (__main__.SourceTests.test_duplicate_choice) ... ok
+test_duplicate_event (__main__.SourceTests.test_duplicate_event) ... ok
+test_missing_command_index (__main__.SourceTests.test_missing_command_index) ... ok
+test_missing_event (__main__.SourceTests.test_missing_event) ... ok
+test_source_reproducible (__main__.SourceTests.test_source_reproducible) ... ok
+test_unknown_location (__main__.SourceTests.test_unknown_location) ... ok
+test_wrong_choice_flag (__main__.SourceTests.test_wrong_choice_flag) ... ok
+test_wrong_effect_vector (__main__.SourceTests.test_wrong_effect_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.573s
+
+OK
+
+=== T099-T117 national events ===
+test_all_cases_synthetic_positive_contract (__main__.AcceptanceTests.test_all_cases_synthetic_positive_contract) ... ok
+test_bad_focus_exclusive (__main__.AcceptanceTests.test_bad_focus_exclusive) ... ok
+test_bool_not_int (__main__.AcceptanceTests.test_bool_not_int) ... ok
+test_card_filter (__main__.AcceptanceTests.test_card_filter) ... ok
+test_duplicate_trace_rejected (__main__.AcceptanceTests.test_duplicate_trace_rejected) ... ok
+test_early_delayed (__main__.AcceptanceTests.test_early_delayed) ... ok
+test_eligibility_state_change (__main__.AcceptanceTests.test_eligibility_state_change) ... ok
+test_invalid_eligibility (__main__.AcceptanceTests.test_invalid_eligibility) ... ok
+test_missing_check_false (__main__.AcceptanceTests.test_missing_check_false) ... ok
+test_missing_delayed (__main__.AcceptanceTests.test_missing_delayed) ... ok
+test_missing_reason_stays_not_run (__main__.AcceptanceTests.test_missing_reason_stays_not_run) ... ok
+test_missing_trace_not_pass (__main__.AcceptanceTests.test_missing_trace_not_pass) ... ok
+test_no_success_without_observation (__main__.AcceptanceTests.test_no_success_without_observation) ... ok
+test_priority_boost (__main__.AcceptanceTests.test_priority_boost) ... ok
+test_reject_partial_state (__main__.AcceptanceTests.test_reject_partial_state) ... ok
+test_repeated_focus_cost (__main__.AcceptanceTests.test_repeated_focus_cost) ... ok
+test_retry_duplicate_charge (__main__.AcceptanceTests.test_retry_duplicate_charge) ... ok
+test_scope (__main__.AcceptanceTests.test_scope) ... ok
+test_specialty_inactive (__main__.AcceptanceTests.test_specialty_inactive) ... ok
+test_synthetic_trace_rejected (__main__.AcceptanceTests.test_synthetic_trace_rejected) ... ok
+test_tech_prerequisite (__main__.AcceptanceTests.test_tech_prerequisite) ... ok
+test_warning_stale_projection (__main__.AcceptanceTests.test_warning_stale_projection) ... ok
+test_wrong_flag (__main__.AcceptanceTests.test_wrong_flag) ... ok
+test_wrong_opening_seat (__main__.AcceptanceTests.test_wrong_opening_seat) ... ok
+test_card_wrong_id (__main__.SourceMutationTests.test_card_wrong_id) ... ok
+test_country_slice_drift (__main__.SourceMutationTests.test_country_slice_drift) ... ok
+test_event_slice_drift (__main__.SourceMutationTests.test_event_slice_drift) ... ok
+test_missing_event (__main__.SourceMutationTests.test_missing_event) ... ok
+test_missing_tech (__main__.SourceMutationTests.test_missing_tech) ... ok
+test_reproducible (__main__.SourceMutationTests.test_reproducible) ... ok
+test_wrong_seat (__main__.SourceMutationTests.test_wrong_seat) ... ok
+test_wrong_vector (__main__.SourceMutationTests.test_wrong_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.817s
+
+OK
+
+=== T118/T134 extract local affairs fixture ===
+{"tasks": 18, "policies": 4, "sha256": {"field_tasks.json": "5a6606d37efb7e069e70bdba89f06937f89e23365947f5a0610fb5a958dd1ff5", "culture.json": "da356eec050341b0cb97757fb04487fa04586849bc413ab35f14974299cde9b0", "interface_zh.json": "a808d1bd8659ff531385062ad897eefe1affef0657b90788673304927dd35ea1"}}
+
+=== T118/T134 local affairs ===
+✔ actual V7 registry 18 conditions, every task cooldown/reload and missing metric (6.770909ms)
+✔ strict threshold comparisons (0.328173ms)
+✔ place changes ownership do not reset cooldown; stale notice skipped (2.200742ms)
+✔ place gone, condition gone and location scoped duplicate prevention (0.43769ms)
+✔ same receipt returns same result, other choice cannot double reward (2.046246ms)
+✔ missing or rejected field adapter does not mutate original (1.076343ms)
+✔ three official quota examples and rounding (0.575975ms)
+✔ policy PP, tech and factory gates, cooldown and monthly activation (1.923152ms)
+✔ no maintenance, no positive or negative policy effects, arrears retained; partial adapter rollback (0.461651ms)
+✔ trust cap and environmental effects independent of policy; C04 negative trust (0.75209ms)
+✔ ownership change prevents prior policy maintenance or effects (0.441886ms)
+✔ tax allocation conserved and treaty tariff cut cannot go negative (0.361636ms)
+✔ migration cap, ranking and no receiving quota (1.204384ms)
+✔ migration departure/arrival separated, cap enforced, replay and total population (0.869366ms)
+✔ ownership epoch invalidates stale notice after same-owner recapture (0.66713ms)
+✔ fake payment success without actual account debit is rejected (0.288701ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.50631
+
+Independent test run complete: PASS
+Real game runtime was not tested. No task card is marked complete.

@@ -1,0 +1,834 @@
+[
+  {
+    "id": "D01",
+    "card": "T097",
+    "title": "潮汐表的空白页",
+    "scenario": 1096,
+    "nation": "IBR",
+    "actorLabel": "伊比利亚",
+    "placeRefs": [
+      {
+        "id": "IBR07",
+        "name": "雷亚-伊比利亚",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "IBR11",
+        "name": "桑坦德",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "SIE01",
+        "name": "汐斯塔",
+        "region": "SIE",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1038",
+      "rule": "survivorBeacon",
+      "condition": "三处灯塔两次未回报",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "historyOrDecision": "B02",
+      "all": [
+        {
+          "field": "beaconUnknown",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "三处灯塔两次未回报",
+    "system": "灾害/观察/救助",
+    "normalProbePlan": "检查实际历史前件及灯塔状态；无前件或未来年份时不触发。",
+    "domainReadsRequired": "B02 record; outstanding beacon reports",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "IBR07",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D01.A",
+        "text": "派快船探测，消耗四燃料",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "survey",
+            "args": [
+              "SEA2"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T078"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D01.B",
+        "text": "改走陆路并留三批干粮",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "landConvoy",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "航线图留下确认时间，过期情报变为未知。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D02",
+    "card": "T097",
+    "title": "阿尔梅里亚的淡水",
+    "scenario": 1096,
+    "nation": "IBR",
+    "actorLabel": "伊比利亚",
+    "placeRefs": [
+      {
+        "id": "IBR08",
+        "name": "阿尔梅里亚",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "IBR02",
+        "name": "格兰法洛",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "IBR09",
+        "name": "雅隆",
+        "region": "IBR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1038",
+      "rule": "waterShort",
+      "condition": "沿海移民挤满驿站",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "historyOrDecision": "B02",
+      "all": [
+        {
+          "field": "water",
+          "op": "<=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "沿海移民挤满驿站",
+    "system": "人口/水务/灾害",
+    "normalProbePlan": "真实迁移需求导致服务压力；核水务库存和居住登记。",
+    "domainReadsRequired": "population and local water stock",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "IBR07",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D02.A",
+        "text": "优先照顾病患，商队停运两期",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "tradeStop",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T064"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D02.B",
+        "text": "以护送名额向商队换水",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "前者腾出诊所，后者带来临时债务。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D03",
+    "card": "T097",
+    "title": "闸门与神殿",
+    "scenario": 1096,
+    "nation": "MIN",
+    "actorLabel": "米诺斯",
+    "placeRefs": [
+      {
+        "id": "MIN01",
+        "name": "科林尼亚",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "MIN07",
+        "name": "特尔斐",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "SAR15",
+        "name": "摩苏尔",
+        "region": "SAR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1039",
+      "rule": "sluiceControl",
+      "condition": "运河控制权与城镇控制权分离",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "historyOrDecision": "B19",
+      "all": [
+        {
+          "field": "gateContested",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "运河控制权与城镇控制权分离",
+    "system": "交通/地方治理",
+    "normalProbePlan": "核实际运河、城镇控制域是否分离及前件记录。",
+    "domainReadsRequired": "canal / town rights and B19",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "MIN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D03.A",
+        "text": "关闭闸门，双方重车受阻",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lightOnly",
+            "args": [
+              "lock",
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "defence",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T069"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D03.B",
+        "text": "按人头放行，承担检查费",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "记录通行者，决定下一季能否重开市场。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D04",
+    "card": "T097",
+    "title": "九家人的粮食",
+    "scenario": 1096,
+    "nation": "MIN",
+    "actorLabel": "米诺斯",
+    "placeRefs": [
+      {
+        "id": "MIN01",
+        "name": "科林尼亚",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "MIN09",
+        "name": "阿克罗蒂",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "MIN04",
+        "name": "雅赛努斯",
+        "region": "MIN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "1041",
+      "rule": "foodShort",
+      "condition": "科林尼亚连续两期被围",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1041,
+        1041
+      ],
+      "historyOrDecision": "B20",
+      "all": [
+        {
+          "field": "foodMonths",
+          "op": "<=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "科林尼亚连续两期被围",
+    "system": "人口/市场/供应",
+    "normalProbePlan": "连续两期读取真实供应缺口及前件；库存或消费单位必须可核。",
+    "domainReadsRequired": "food-months ratio and B20",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "MIN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D04.A",
+        "text": "先供守军，稳定减六",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D04.B",
+        "text": "开仓分粮，守军两回合不能补员",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "trainStop",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T064"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "民兵的去留取决于村庄余粮，解除包围后发还。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D05",
+    "card": "T097",
+    "title": "两份出口许可",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL02",
+        "name": "拉乌尼达",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "BOL08",
+        "name": "瓜亚基尔",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "COL14",
+        "name": "蓝卡",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1048",
+      "rule": "exportConflict",
+      "condition": "两方同时要求重签糖业合同",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1048,
+        1048
+      ],
+      "historyOrDecision": "B23",
+      "all": [
+        {
+          "field": "exportPermits",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "两方同时要求重签糖业合同",
+    "system": "贸易/合同",
+    "normalProbePlan": "读取两方不同真实合同要求与历史前件，不重复计同一许可证。",
+    "domainReadsRequired": "distinct trade permits and B23",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D05.A",
+        "text": "把预付款换成自治担保",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D05.B",
+        "text": "扩建转运栈，接受外派监督",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              2,
+              18
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "oversight",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T062"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "自治信用和外援规模分别影响下一次停火。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D06",
+    "card": "T097",
+    "title": "地图以外的村庄",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL05",
+        "name": "伊基托斯",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "BOL06",
+        "name": "罗萨里奥",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "BOL07",
+        "name": "萨尔塔",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "1050",
+      "rule": "disputedCensus",
+      "condition": "征税队无法核实林区村落",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1050,
+        1050
+      ],
+      "historyOrDecision": "B23",
+      "all": [
+        {
+          "field": "unregistered",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "征税队无法核实林区村落",
+    "system": "人口/税务",
+    "normalProbePlan": "实际登记与税务不一致及历史前件；核缺口具体对象。",
+    "domainReadsRequired": "unregistered records; B23",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "PAST_HISTORICAL_RECORD_ONLY",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "HISTORICAL_BEFORE_START; normal modern run must not insert fake historical flag",
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D06.A",
+        "text": "让向导绘制民用小径",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "openTrail",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D06.B",
+        "text": "按河运清单发放口粮",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "出现新补给点或开放临时河道，村庄拒绝时不可征税。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

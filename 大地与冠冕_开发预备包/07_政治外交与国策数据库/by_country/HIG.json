@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "HIG",
+    "name": "东",
+    "factions": "南北政权与地方家族",
+    "system": "面对外敌可以临时联合。危机后对军令的双重承认会失效。",
+    "objective": "统一两个方向的守备时刻表并保留自治承诺",
+    "era": [
+      1096
+    ],
+    "source": "G-HIG",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "HIG",
+    "weights": {
+      "military": 42,
+      "economy": 26,
+      "diplomacy": 32
+    },
+    "goal": "统一两个方向的守备时刻表并保留自治承诺",
+    "priority": "两朝斥候",
+    "technology": [
+      "HIG_T1",
+      "HIG_T2"
+    ],
+    "preferredBranch": "HIG_F2",
+    "riskCeiling": 0.66,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "HIG_F1",
+      "nation": "HIG",
+      "name": "互送国书",
+      "description": "确认谈判席位。面对外敌可以临时联合。危机后对军令的双重承认会失效。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "HIG_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "HIG_F2",
+      "nation": "HIG",
+      "name": "边军共印",
+      "description": "军奉行要求共用巡查暗号，南北文书的生效日仍有差异。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "HIG_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "HIG_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "HIG_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "HIG_F3",
+      "nation": "HIG",
+      "name": "诸家自守",
+      "description": "将核验交给地方家族，允许集市日的车队共用驿道。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "HIG_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "HIG_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "HIG_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "HIG_F4",
+      "nation": "HIG",
+      "name": "联合军奉行",
+      "description": "两朝斥候优先补员。动员加快 15%，维护支出提高 8%。 执行当天，两朝联络所登记北境预备 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "HIG_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "HIG_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "reserve": 2
+      }
+    },
+    {
+      "id": "HIG_F5",
+      "nation": "HIG",
+      "name": "定期互市",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，两朝联络所登记自治 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "HIG_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "HIG_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "autonomy": 4
+      }
+    },
+    {
+      "id": "HIG_F6",
+      "nation": "HIG",
+      "name": "南北误报公约",
+      "description": "把前一阶段的承诺兑现。统一两个方向的守备时刻表并保留自治承诺。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "HIG_F4",
+        "HIG_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "jointTurns": 18,
+        "stability": 4
+      },
+      "setsFlag": "HIG_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "HIG_T1",
+      "name": "换旗信号",
+      "nation": "HIG",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "两朝斥候的训练周期缩短 12%。"
+    },
+    {
+      "id": "HIG_T2",
+      "name": "密林驮载",
+      "nation": "HIG",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "HIG_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "两朝斥候满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_HIG",
+    "name": "两朝斥候",
+    "nation": "HIG",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "forest",
+      "stat": "sight",
+      "bonus": 2
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "HIG",
+      "name": "东",
+      "seat": "HIG01",
+      "cityCount": 19,
+      "population": 2046000,
+      "workers": 859320,
+      "workforce": {
+        "farm": 141625,
+        "extract": 161905,
+        "factory": 162900,
+        "build": 80424,
+        "trade": 91429,
+        "military": 63236,
+        "free": 157801
+      },
+      "treasury": 215,
+      "pp": 58,
+      "stability": 51,
+      "researchSlots": 3,
+      "buildings": {
+        "CIV": 31,
+        "MIL": 9,
+        "MILL": 9,
+        "REFINE": 12,
+        "YARD": 0,
+        "DEPOT": 19,
+        "CLINIC": 14,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 860,
+        "timber": 256,
+        "iron": 256,
+        "steel": 142,
+        "ore": 256,
+        "energy": 294,
+        "supply": 370,
+        "gear": 142,
+        "med": 76
+      },
+      "maxCivilIP": 124,
+      "maxMilitaryIP": 27,
+      "taxBase": 114.29,
+      "strengthIndex": 100.2,
+      "specialty": [
+        "timber",
+        "food"
+      ],
+      "startingUnit": "SPEC_HIG",
+      "focus": "HIG_F1"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · choice_vectors",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "expected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "after": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "command",
+                "delta",
+                "flag"
+              ]
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "required": [
+            "after",
+            "key",
+            "op"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "fail": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "observe": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "places": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "retry": {
+        "type": "string"
+      },
+      "trigger": {
+        "type": "object",
+        "properties": {
+          "all": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "value": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "field",
+                "op",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "boostIf": {
+            "type": "object",
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "is": {
+                "type": "string"
+              },
+              "priorityPlus": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "flag",
+              "is",
+              "priorityPlus"
+            ],
+            "additionalProperties": false
+          },
+          "check": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "gte"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "field",
+              "op",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "clock": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historyOrDecision": {
+            "type": "string"
+          },
+          "month": {
+            "type": "integer"
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "once": {
+            "type": "boolean"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "afterOrders",
+              "beforeOrders",
+              "interrupt"
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "window": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 1
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "condition",
+          "once",
+          "phase",
+          "priority",
+          "rule",
+          "window"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "expected",
+      "fail",
+      "id",
+      "map",
+      "nation",
+      "observe",
+      "places",
+      "retry",
+      "trigger"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

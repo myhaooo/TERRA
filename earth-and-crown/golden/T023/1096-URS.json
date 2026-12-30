@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "V7",
+  "campaignId": "2492798456-126174119-3076064626-3874466957",
+  "map": 1096,
+  "seed": 1096,
+  "epoch": [
+    1096,
+    11,
+    1
+  ],
+  "actor": "URS",
+  "revision": 3,
+  "turn": 3,
+  "hoursUsed": 0,
+  "parent": null,
+  "cursors": {},
+  "camera": {
+    "id": "URS01",
+    "placeId": "URS01",
+    "cx": 533.8333333333334,
+    "cy": 78.50606732429613,
+    "zoom": 7.827464788732395,
+    "cover": "ore",
+    "edges": false
+  },
+  "journal": {
+    "version": 2,
+    "gameId": "2492798456-126174119-3076064626-3874466957",
+    "scenario": {
+      "map": 1096,
+      "name": "泰拉大陆",
+      "epoch": [
+        1096,
+        11,
+        1
+      ],
+      "actor": "URS",
+      "seed": 1096
+    },
+    "requests": [
+      {
+        "schema": 6,
+        "gameId": "2492798456-126174119-3076064626-3874466957",
+        "map": 1096,
+        "actor": "URS",
+        "kind": "Send",
+        "turn": 1,
+        "phase": "orders",
+        "expectedRevision": 0,
+        "idempotencyKey": "1-0-Send",
+        "body": {
+          "address": "mobile",
+          "mode": "rail",
+          "cargo": "supply",
+          "source": "URS01",
+          "target": "URS05",
+          "quantity": 3
+        }
+      }
+    ],
+    "turn": 3,
+    "history": [
+      {
+        "id": "[\"2492798456-126174119-3076064626-3874466957\",\"URS\",\"1-0-Send\"]",
+        "actor": "URS",
+        "kind": "Send",
+        "revision": 1,
+        "turn": 1,
+        "phase": "orders",
+        "status": "发车",
+        "ids": [
+          "S1"
+        ]
+      }
+    ],
+    "freight": {
+      "shipments": [
+        {
+          "station": "URS05",
+          "address": "mobile",
+          "shipmentId": "S1",
+          "source": "URS01",
+          "target": "URS05",
+          "receiver": "URS05",
+          "quantity": 3,
+          "cargo": "supply",
+          "batch": 1,
+          "sequence": 1,
+          "mode": "rail",
+          "stage": "unload",
+          "priority": 1,
+          "totalTravel": 15,
+          "wait": "",
+          "created": 1,
+          "segments": [
+            {
+              "roadId": "XR0220",
+              "from": "URS01",
+              "to": "URS05",
+              "length": 15,
+              "capacity": 12,
+              "path": [
+                [
+                  540,
+                  94
+                ],
+                [
+                  539,
+                  93
+                ],
+                [
+                  539,
+                  92
+                ],
+                [
+                  538,
+                  91
+                ],
+                [
+                  538,
+                  90
+                ],
+                [
+                  537,
+                  89
+                ],
+                [
+                  537,
+                  88
+                ],
+                [
+                  536,
+                  87
+                ],
+                [
+                  536,
+                  86
+                ],
+                [
+                  535,
+                  85
+                ],
+                [
+                  535,
+                  84
+                ],
+                [
+                  534,
+                  83
+                ],
+                [
+                  534,
+                  82
+                ],
+                [
+                  533,
+                  81
+                ],
+                [
+                  532,
+                  81
+                ],
+                [
+                  531,
+                  81
+                ]
+              ],
+              "through": [
+                "URS"
+              ]
+            }
+          ],
+          "distance": 15,
+          "pathIndex": 15,
+          "status": "moving",
+          "receipt": null,
+          "reservation": {
+            "turn": 2,
+            "roadId": "XR0220",
+            "priority": 1,
+            "created": 1,
+            "shipmentId": "S1",
+            "quantity": 3
+          }
+        }
+      ],
+      "moves": {}
+    },
+    "systems": {
+      "weatherFrom": 1
+    },
+    "weather": {
+      "from": 1,
+      "hits": {},
+      "damage": {},
+      "heating": {},
+      "cold": 0,
+      "beds": 0
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · 人物考据",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "affiliation": {
+        "type": "string"
+      },
+      "era": {
+        "type": "string"
+      },
+      "limits": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reading": {
+        "type": "string"
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "type": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "affiliation",
+      "era",
+      "limits",
+      "name",
+      "reading",
+      "sources",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

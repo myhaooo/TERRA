@@ -1,0 +1,113 @@
+{
+  "version": 7,
+  "levels": [
+    {
+      "id": "REG",
+      "name": "团",
+      "accept": [],
+      "min": 0,
+      "max": 0,
+      "leaderSlots": 1
+    },
+    {
+      "id": "DIV",
+      "name": "师",
+      "accept": [
+        "REG"
+      ],
+      "min": 2,
+      "max": 4,
+      "leaderSlots": 1
+    },
+    {
+      "id": "COR",
+      "name": "军",
+      "accept": [
+        "DIV"
+      ],
+      "min": 2,
+      "max": 4,
+      "leaderSlots": 1
+    },
+    {
+      "id": "ARM",
+      "name": "集团军",
+      "accept": [
+        "COR"
+      ],
+      "min": 2,
+      "max": 4,
+      "leaderSlots": 3
+    },
+    {
+      "id": "HULL",
+      "name": "移动战舰",
+      "accept": [],
+      "min": 0,
+      "max": 0,
+      "leaderSlots": 1
+    },
+    {
+      "id": "FLT",
+      "name": "陆行舰队",
+      "accept": [
+        "HULL"
+      ],
+      "min": 2,
+      "max": 4,
+      "leaderSlots": 2
+    },
+    {
+      "id": "GRP",
+      "name": "方面集群",
+      "accept": [
+        "ARM",
+        "FLT"
+      ],
+      "min": 2,
+      "max": 5,
+      "leaderSlots": 3
+    }
+  ],
+  "groupCap": {
+    "ARM": 3,
+    "FLT": 2
+  },
+  "roles": [
+    "主官",
+    "参谋长",
+    "后勤官"
+  ],
+  "orderDelay": 1,
+  "softFront": {
+    "REG": 9,
+    "HULL": 3
+  },
+  "softTheatre": {
+    "REG": 81,
+    "HULL": 6
+  },
+  "width": {
+    "REG": 1,
+    "HULL": 3
+  },
+  "congestion": {
+    "speed": 0.35,
+    "supply": 0.45,
+    "attack": 0.28,
+    "speedFloor": 0.3,
+    "attackFloor": 0.4
+  },
+  "orders": [
+    "attach",
+    "detach",
+    "transfer",
+    "replenish",
+    "appoint",
+    "recall",
+    "buildHull",
+    "refit",
+    "assignFront",
+    "withdraw"
+  ]
+}

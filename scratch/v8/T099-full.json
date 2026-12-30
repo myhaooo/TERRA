@@ -1,0 +1,4741 @@
+{
+  "card": "T099",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 211,
+  "cases": [
+    {
+      "case_id": "T099/URS_F1/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F1",
+        "definition": {
+          "id": "URS_F1",
+          "nation": "URS",
+          "name": "边军点验",
+          "description": "确认谈判席位。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "URS_F1.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "URS_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F2/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F2",
+        "definition": {
+          "id": "URS_F2",
+          "nation": "URS",
+          "name": "北境常备令",
+          "description": "边军可以预先征用取暖车，后方诊所必须在下一班补齐煤料。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "URS_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "URS_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "URS_F2.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "URS_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F2/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "URS_F2",
+        "definition": {
+          "id": "URS_F2",
+          "nation": "URS",
+          "name": "北境常备令",
+          "description": "边军可以预先征用取暖车，后方诊所必须在下一班补齐煤料。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "URS_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "URS_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "URS_F2.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F2/exclusive/URS_F3",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "URS_F2",
+        "try": "URS_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F3/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F3",
+        "definition": {
+          "id": "URS_F3",
+          "nation": "URS",
+          "name": "矿区轮值会",
+          "description": "矿区按值班表装车，工人可拿班票换取随车家属名额。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "URS_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "URS_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "URS_F3.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "URS_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F3/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "URS_F3",
+        "definition": {
+          "id": "URS_F3",
+          "nation": "URS",
+          "name": "矿区轮值会",
+          "description": "矿区按值班表装车，工人可拿班票换取随车家属名额。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "URS_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "URS_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "URS_F3.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F3/exclusive/URS_F2",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "URS_F3",
+        "try": "URS_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F4/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F4",
+        "definition": {
+          "id": "URS_F4",
+          "nation": "URS",
+          "name": "东线留营",
+          "description": "冻原戍卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，集团军冬运局登记供暖 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "URS_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "URS_F4.done",
+          "minYear": 1029,
+          "onComplete": {
+            "heat": 2
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "URS_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "heat": 2
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F4/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "URS_F4",
+        "definition": {
+          "id": "URS_F4",
+          "nation": "URS",
+          "name": "东线留营",
+          "description": "冻原戍卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，集团军冬运局登记供暖 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "URS_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "URS_F4.done",
+          "minYear": 1029,
+          "onComplete": {
+            "heat": 2
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F5/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F5",
+        "definition": {
+          "id": "URS_F5",
+          "nation": "URS",
+          "name": "省仓共保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，集团军冬运局登记维修储备 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "URS_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "URS_F5.done",
+          "minYear": 1029,
+          "onComplete": {
+            "repair": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "URS_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "repair": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F5/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "URS_F5",
+        "definition": {
+          "id": "URS_F5",
+          "nation": "URS",
+          "name": "省仓共保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，集团军冬运局登记维修储备 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "URS_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "URS_F5.done",
+          "minYear": 1029,
+          "onComplete": {
+            "repair": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_F6/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "URS_F6",
+        "definition": {
+          "id": "URS_F6",
+          "nation": "URS",
+          "name": "边防总巡阅",
+          "description": "把前一阶段的承诺兑现。圣骏堡的动力与工业省之间保留两条补给链。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "URS_F4",
+            "URS_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "winterCostBP": -1400,
+            "stability": 4
+          },
+          "setsFlag": "URS_F6.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "URS_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "URS_F6.done",
+        "effects": {
+          "winterCostBP": -1400,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_F6/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "URS_F6",
+        "definition": {
+          "id": "URS_F6",
+          "nation": "URS",
+          "name": "边防总巡阅",
+          "description": "把前一阶段的承诺兑现。圣骏堡的动力与工业省之间保留两条补给链。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "URS_F4",
+            "URS_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "winterCostBP": -1400,
+            "stability": 4
+          },
+          "setsFlag": "URS_F6.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_T1/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "URS_T1",
+          "name": "冬运履历",
+          "nation": "URS",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1029,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "冻原戍卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "URS_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_T1/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "URS_T1",
+          "name": "冬运履历",
+          "nation": "URS",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1029,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "冻原戍卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/URS_T2/complete",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "URS_T2",
+          "name": "冰层预埋",
+          "nation": "URS",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1029,
+          "requires": [
+            "URS_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "冻原戍卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "URS_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T099/URS_T2/missing_prereq",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "URS_T2",
+          "name": "冰层预埋",
+          "nation": "URS",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1029,
+          "requires": [
+            "URS_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "冻原戍卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T099/ability/active",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_URS",
+        "condition": "snow",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "ap",
+        "observed_bonus": 2
+      }
+    },
+    {
+      "case_id": "T099/ability/inactive",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_URS",
+        "condition": "snow",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "ap",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T099/start/1096",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "URS",
+        "canonical_start": {
+          "map": 1096,
+          "id": "URS",
+          "name": "乌萨斯",
+          "seat": "URS01",
+          "cityCount": 60,
+          "population": 3656000,
+          "workers": 1535520,
+          "workforce": {
+            "farm": 229728,
+            "extract": 269306,
+            "factory": 327754,
+            "build": 147051,
+            "trade": 160043,
+            "military": 116332,
+            "free": 285306
+          },
+          "treasury": 420,
+          "pp": 62,
+          "stability": 62,
+          "researchSlots": 5,
+          "buildings": {
+            "CIV": 107,
+            "MIL": 52,
+            "MILL": 38,
+            "REFINE": 40,
+            "YARD": 3,
+            "DEPOT": 40,
+            "CLINIC": 30,
+            "LAB": 13
+          },
+          "stocks": {
+            "food": 1544,
+            "timber": 637,
+            "iron": 637,
+            "steel": 397,
+            "ore": 637,
+            "energy": 717,
+            "supply": 877,
+            "gear": 397,
+            "med": 160
+          },
+          "maxCivilIP": 428,
+          "maxMilitaryIP": 156,
+          "taxBase": 215.54,
+          "strengthIndex": 271.7,
+          "specialty": [
+            "iron",
+            "ore"
+          ],
+          "startingUnit": "SPEC_URS",
+          "focus": "URS_F1"
+        },
+        "objective": {
+          "label": "圣骏堡的动力与工业省之间保留两条补给链",
+          "how": "双路向同一动力站送能，起点不同且不共用一段路",
+          "allGte": {
+            "supplyPaths": 2
+          }
+        },
+        "roster_candidates": [
+          "URS_O5",
+          "URS_O6"
+        ],
+        "officers": [
+          {
+            "id": "URS_O5",
+            "name": "娜杰日达",
+            "nation": "URS",
+            "period": 1096,
+            "organization": "集团军冬运局",
+            "role": "指挥兼运输",
+            "command": 7,
+            "planning": 5,
+            "logistics": 6,
+            "specialties": [
+              "SPEC_URS",
+              "TRUCK"
+            ],
+            "trait": "守信",
+            "skill": {
+              "name": "合并运单",
+              "when": "dispatch",
+              "stat": "capacity",
+              "value": 2,
+              "cooldown": 6,
+              "text": "准备发车，尚未预订本段运力。载量+2，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "娜杰日达在集团军冬运局负责补给。擅长给同路的商旅和军队安排不同的签收点。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "URS_O6",
+            "name": "叶甫根尼",
+            "nation": "URS",
+            "period": 1096,
+            "organization": "集团军冬运局",
+            "role": "医务",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "MED"
+            ],
+            "trait": "沉稳",
+            "skill": {
+              "name": "分级救护",
+              "when": "triage",
+              "stat": "recoveryBP",
+              "value": 1200,
+              "cooldown": 6,
+              "text": "首批伤员抵达可用诊所，已预留床位和药品。康复速度+12%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "叶甫根尼在集团军冬运局负责医务。坚持先清点沿途可用的病床，再下达转运命令。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "URS01",
+        "starting_unit": "SPEC_URS",
+        "focus": "URS_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "URS_O5",
+          "URS_O6"
+        ]
+      }
+    },
+    {
+      "case_id": "T099/start/1029",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1029,
+        "nation": "URS",
+        "canonical_start": {
+          "map": 1029,
+          "id": "URS",
+          "name": "乌萨斯",
+          "seat": "U1",
+          "cityCount": 90,
+          "population": 6019000,
+          "workers": 2527980,
+          "workforce": {
+            "farm": 451015,
+            "extract": 505762,
+            "factory": 425210,
+            "build": 231685,
+            "trade": 273880,
+            "military": 181123,
+            "free": 459305
+          },
+          "treasury": 350,
+          "pp": 50,
+          "stability": 72,
+          "researchSlots": 4,
+          "buildings": {
+            "CIV": 110,
+            "MIL": 43,
+            "MILL": 43,
+            "REFINE": 55,
+            "YARD": 2,
+            "DEPOT": 60,
+            "CLINIC": 39,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 2516,
+            "timber": 851,
+            "iron": 851,
+            "steel": 491,
+            "ore": 851,
+            "energy": 971,
+            "supply": 1211,
+            "gear": 491,
+            "med": 240
+          },
+          "maxCivilIP": 440,
+          "maxMilitaryIP": 129,
+          "taxBase": 322.71,
+          "strengthIndex": 302.2,
+          "specialty": [
+            "iron",
+            "ore"
+          ],
+          "startingUnit": "SPEC_URS",
+          "focus": "URS_F1"
+        },
+        "objective": {
+          "activeAny": [
+            5
+          ],
+          "metrics": [
+            {
+              "index": 1,
+              "label": "首都安全",
+              "key": "capitalSafe",
+              "gte": 1
+            },
+            {
+              "index": 2,
+              "label": "预备至少五",
+              "key": "reserve",
+              "gte": 5
+            },
+            {
+              "index": 3,
+              "label": "两个雪口可用",
+              "key": "snowPasses",
+              "gte": 2
+            },
+            {
+              "index": 4,
+              "label": "两处边境产业开工",
+              "key": "frontFactories",
+              "gte": 2
+            },
+            {
+              "index": 5,
+              "label": "换防完成或军需合同履约两次",
+              "key": "rotationOrSupply",
+              "gte": 1
+            }
+          ]
+        },
+        "roster_candidates": [
+          "URS_O1",
+          "URS_O2",
+          "URS_O3",
+          "URS_O4"
+        ],
+        "officers": [
+          {
+            "id": "URS_O1",
+            "name": "费多尔",
+            "nation": "URS",
+            "period": 1029,
+            "organization": "集团军冬运局",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_URS",
+              "GUARD"
+            ],
+            "trait": "东线留营",
+            "skill": {
+              "name": "冬运履历",
+              "when": "snow",
+              "stat": "ap",
+              "value": 1,
+              "cooldown": 6,
+              "text": "冬运在雪地或雪警生效。行动点+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "费多尔在集团军冬运局负责指挥。边军可以预先征用取暖车，后方诊所必须在下一班补齐煤料。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "URS_O2",
+            "name": "伊琳娜",
+            "nation": "URS",
+            "period": 1029,
+            "organization": "集团军冬运局",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_URS",
+              "TRUCK"
+            ],
+            "trait": "省仓共保",
+            "skill": {
+              "name": "冰层预埋",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "URS_F1",
+            "bio": "伊琳娜在集团军冬运局负责后勤。矿区按值班表装车，工人可拿班票换取随车家属名额。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "URS_O3",
+            "name": "瓦西里",
+            "nation": "URS",
+            "period": 1029,
+            "organization": "集团军冬运局",
+            "role": "工务",
+            "command": 5,
+            "planning": 5,
+            "logistics": 8,
+            "specialties": [
+              "ENG"
+            ],
+            "trait": "谨慎",
+            "skill": {
+              "name": "夜间检修",
+              "when": "repair",
+              "stat": "repairBP",
+              "value": 1200,
+              "cooldown": 6,
+              "text": "本编队在合法工地完成一个维修工步。维修进度+12%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "瓦西里在集团军冬运局负责工务。工务日志保留了上次断线前的全部备件号。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "URS_O4",
+            "name": "阿纳托利",
+            "nation": "URS",
+            "period": 1029,
+            "organization": "集团军冬运局",
+            "role": "侦察",
+            "command": 6,
+            "planning": 6,
+            "logistics": 7,
+            "specialties": [
+              "BOW"
+            ],
+            "trait": "前瞻",
+            "skill": {
+              "name": "先遣报告",
+              "when": "recon",
+              "stat": "sight",
+              "value": 1,
+              "cooldown": 6,
+              "text": "侦察结算前，行动目标为此前未见或已失联的地点。视野+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "阿纳托利在集团军冬运局负责侦察。每次派出前哨前，都会约定第二条信使返回路线。",
+            "availableUntil": 1060
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "U1",
+        "starting_unit": "SPEC_URS",
+        "focus": "URS_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "URS_O1",
+          "URS_O2",
+          "URS_O3",
+          "URS_O4"
+        ]
+      }
+    },
+    {
+      "case_id": "T099/fulfillment/clear",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T099/fulfillment/blocked",
+      "nation": "URS",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NURS01/before",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/inside",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/rule_false",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/wrong_map",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/wrong_phase",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/already_chosen",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/after",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/all_false_0",
+      "event_id": "NURS01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS01/A/choose",
+      "event_id": "NURS01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NURS02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS01/A/retry",
+      "event_id": "NURS01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/A/reject",
+      "event_id": "NURS01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/A/reload",
+      "event_id": "NURS01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/A/delay",
+      "event_id": "NURS01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS01/B/choose",
+      "event_id": "NURS01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS01/B/retry",
+      "event_id": "NURS01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/B/reject",
+      "event_id": "NURS01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/B/reload",
+      "event_id": "NURS01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS01/B/delay",
+      "event_id": "NURS01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS02/before",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/inside",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/rule_false",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/wrong_map",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/wrong_phase",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/already_chosen",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/after",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/all_false_0",
+      "event_id": "NURS02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS02/priority_boosted",
+      "event_id": "NURS02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NURS02/priority_plain",
+      "event_id": "NURS02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NURS02/A/choose",
+      "event_id": "NURS02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS02/A/retry",
+      "event_id": "NURS02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/A/reject",
+      "event_id": "NURS02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/A/reload",
+      "event_id": "NURS02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/A/delay",
+      "event_id": "NURS02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS02/B/choose",
+      "event_id": "NURS02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS02/B/retry",
+      "event_id": "NURS02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/B/reject",
+      "event_id": "NURS02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/B/reload",
+      "event_id": "NURS02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS02/B/delay",
+      "event_id": "NURS02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS03/before",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/inside",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/rule_false",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/wrong_map",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/wrong_phase",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/already_chosen",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/after",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/all_false_0",
+      "event_id": "NURS03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS03/A/choose",
+      "event_id": "NURS03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NURS04"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS03/A/retry",
+      "event_id": "NURS03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/A/reject",
+      "event_id": "NURS03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/A/reload",
+      "event_id": "NURS03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/A/delay",
+      "event_id": "NURS03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS03/B/choose",
+      "event_id": "NURS03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS03/B/retry",
+      "event_id": "NURS03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/B/reject",
+      "event_id": "NURS03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/B/reload",
+      "event_id": "NURS03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS03/B/delay",
+      "event_id": "NURS03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS04/before",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/inside",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/rule_false",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/wrong_map",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/wrong_phase",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/already_chosen",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/after",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/all_false_0",
+      "event_id": "NURS04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS04/priority_boosted",
+      "event_id": "NURS04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NURS04/priority_plain",
+      "event_id": "NURS04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NURS04/A/choose",
+      "event_id": "NURS04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS04/A/retry",
+      "event_id": "NURS04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/A/reject",
+      "event_id": "NURS04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/A/reload",
+      "event_id": "NURS04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/A/delay",
+      "event_id": "NURS04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS04/B/choose",
+      "event_id": "NURS04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS04/B/retry",
+      "event_id": "NURS04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/B/reject",
+      "event_id": "NURS04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/B/reload",
+      "event_id": "NURS04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS04/B/delay",
+      "event_id": "NURS04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS04.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS05/before",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/inside",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/rule_false",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/wrong_map",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/wrong_phase",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/already_chosen",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/after",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/all_false_0",
+      "event_id": "NURS05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS05/A/choose",
+      "event_id": "NURS05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS05.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS05/A/retry",
+      "event_id": "NURS05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/A/reject",
+      "event_id": "NURS05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/A/reload",
+      "event_id": "NURS05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/A/delay",
+      "event_id": "NURS05",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS05/B/choose",
+      "event_id": "NURS05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS05.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS05/B/retry",
+      "event_id": "NURS05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/B/reject",
+      "event_id": "NURS05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/B/reload",
+      "event_id": "NURS05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS05/B/delay",
+      "event_id": "NURS05",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS05.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS06/before",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/inside",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/rule_false",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/wrong_map",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/wrong_phase",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/already_chosen",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/after",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/all_false_0",
+      "event_id": "NURS06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "localOpen",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS06/A/choose",
+      "event_id": "NURS06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS06.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS06/A/retry",
+      "event_id": "NURS06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/A/reject",
+      "event_id": "NURS06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/A/reload",
+      "event_id": "NURS06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/A/delay",
+      "event_id": "NURS06",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS06/B/choose",
+      "event_id": "NURS06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS06.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS06/B/retry",
+      "event_id": "NURS06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/B/reject",
+      "event_id": "NURS06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/B/reload",
+      "event_id": "NURS06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS06/B/delay",
+      "event_id": "NURS06",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS06.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS07/before",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/inside",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/rule_false",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/wrong_map",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/wrong_phase",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/already_chosen",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/after",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/all_false_0",
+      "event_id": "NURS07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS07/A/choose",
+      "event_id": "NURS07",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS07.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NURS08"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS07/A/retry",
+      "event_id": "NURS07",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/A/reject",
+      "event_id": "NURS07",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/A/reload",
+      "event_id": "NURS07",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/A/delay",
+      "event_id": "NURS07",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS07/B/choose",
+      "event_id": "NURS07",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS07.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS07/B/retry",
+      "event_id": "NURS07",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/B/reject",
+      "event_id": "NURS07",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/B/reload",
+      "event_id": "NURS07",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS07/B/delay",
+      "event_id": "NURS07",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS07.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS08/before",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/inside",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/rule_false",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/wrong_map",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/wrong_phase",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/already_chosen",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/after",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/all_false_0",
+      "event_id": "NURS08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS08/priority_boosted",
+      "event_id": "NURS08",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS07",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NURS08/priority_plain",
+      "event_id": "NURS08",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS07",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NURS08/A/choose",
+      "event_id": "NURS08",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS08.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS08/A/retry",
+      "event_id": "NURS08",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/A/reject",
+      "event_id": "NURS08",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/A/reload",
+      "event_id": "NURS08",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/A/delay",
+      "event_id": "NURS08",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS08/B/choose",
+      "event_id": "NURS08",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS08.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS08/B/retry",
+      "event_id": "NURS08",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/B/reject",
+      "event_id": "NURS08",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/B/reload",
+      "event_id": "NURS08",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS08/B/delay",
+      "event_id": "NURS08",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS08.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS09/before",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/inside",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/rule_false",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/wrong_map",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/wrong_phase",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/already_chosen",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/after",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/all_false_0",
+      "event_id": "NURS09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS09/A/choose",
+      "event_id": "NURS09",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS09.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 6
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NURS10"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS09/A/retry",
+      "event_id": "NURS09",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/A/reject",
+      "event_id": "NURS09",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/A/reload",
+      "event_id": "NURS09",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/A/delay",
+      "event_id": "NURS09",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS09/B/choose",
+      "event_id": "NURS09",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS09.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS09/B/retry",
+      "event_id": "NURS09",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/B/reject",
+      "event_id": "NURS09",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/B/reload",
+      "event_id": "NURS09",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS09/B/delay",
+      "event_id": "NURS09",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS09.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS10/before",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/inside",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/rule_false",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/wrong_map",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/wrong_phase",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/already_chosen",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/after",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/all_false_0",
+      "event_id": "NURS10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NURS10/priority_boosted",
+      "event_id": "NURS10",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS09",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NURS10/priority_plain",
+      "event_id": "NURS10",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NURS09",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NURS10/A/choose",
+      "event_id": "NURS10",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS10.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NURS10/A/retry",
+      "event_id": "NURS10",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/A/reject",
+      "event_id": "NURS10",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/A/reload",
+      "event_id": "NURS10",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/A/delay",
+      "event_id": "NURS10",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NURS10/B/choose",
+      "event_id": "NURS10",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NURS10.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NURS10/B/retry",
+      "event_id": "NURS10",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/B/reject",
+      "event_id": "NURS10",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/B/reload",
+      "event_id": "NURS10",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NURS10/B/delay",
+      "event_id": "NURS10",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NURS10.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

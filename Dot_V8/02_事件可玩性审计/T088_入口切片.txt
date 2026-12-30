@@ -1,0 +1,37 @@
+T088 A31 普利茅斯的夜班 | VIC 1029 外交/历史状态 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [56, 116], "rule": "war", "condition": "本方已经参战或仍处于交战状态", "phase": "afterOrders", "priority": 40, "once": true} 地点: 利物浦(V3),赫尔(V30),普利茅斯(B7)
+正常路径: 使用真实模拟的既定关系或事件分支；不要人工改外交状态以冒充正常触发。 实际证据: diplomatic relations; declared status
+A/B: A31.A:2非标志效果,A31.B:1非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;delayed outcome - scheduled is not settled;domain handler return not enough; verify real state/ledger 
+
+T088 A32 半副履带 | GAU 1029 迁城/接驳 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [59, 118], "rule": "moving", "condition": "相关行城已启程且未接驳", "phase": "afterOrders", "priority": 40, "once": true} 地点: 蒙贝利亚尔(G36),兰斯(G4),图尔(G33)
+正常路径: 给本国已合法具备迁移能力城市正常安排迁城；开始与抵达各观测一次。 实际证据: mobile entity movement status; docking receipts
+A/B: A32.A:3非标志效果,A32.B:1非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;delayed outcome - scheduled is not settled;domain handler return not enough; verify real state/ledger 
+
+T088 A33 风箱和呼吸器 | LEI 1029 经济/库存 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [62, 120], "rule": "low", "condition": "所列区域任一关键库存不足六回合用量", "phase": "afterOrders", "priority": 40, "once": true} 地点: 巴登(L28),克林根塔尔(L34),维谢海姆(L4)
+正常路径: 真实生产/民用消费改变实际库存，计算所列区域的供需比；库存充足作反例。 实际证据: local stock and actual period consumption
+A/B: A33.A:2非标志效果,A33.B:2非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;domain handler return not enough; verify real state/ledger 
+
+T088 A34 一炉两用 | URS 1029 外交/历史状态 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [65, 120], "rule": "war", "condition": "本方已经参战或仍处于交战状态", "phase": "afterOrders", "priority": 40, "once": true} 地点: 马格尼托哥尔斯克(U29),图利斯卡亚(U4),雅罗斯拉夫尔(U8)
+正常路径: 使用真实模拟的既定关系或事件分支；不要人工改外交状态以冒充正常触发。 实际证据: diplomatic relations; declared status
+A/B: A34.A:3非标志效果,A34.B:3非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;domain handler return not enough; verify real state/ledger 
+
+T088 A35 熄灯表决 | VIC 1029 经济/库存 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [70, 126], "rule": "low", "condition": "所列区域任一关键库存不足六回合用量", "phase": "afterOrders", "priority": 40, "once": true} 地点: 曼彻斯特(V32),卡迪夫(V38),吉布森(V18)
+正常路径: 真实生产/民用消费改变实际库存，计算所列区域的供需比；库存充足作反例。 实际证据: local stock and actual period consumption
+A/B: A35.A:3非标志效果,A35.B:2非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;delayed outcome - scheduled is not settled 
+
+T088 A36 印刷机还在转 | GAU 1029 外交/供应 DIRECT_ELIGIBLE_START_UNVERIFIED
+原触发: {"window": [75, 132], "rule": "coalition", "condition": "至少两国与高卢交战且所列边城之一断供", "phase": "afterOrders", "priority": 40, "once": true} 地点: 巴约讷(G21),奥尔良(G37),林贡斯(G1)
+正常路径: 按真实政治和供应局势推进，等待两个条件同时成立；不控制对方国家。 实际证据: relation states; cut border-city supplies
+A/B: A36.A:2非标志效果,A36.B:2非标志效果
+风险: compound condition; do not equate generic rule boolean with domain state;arrival is actual receipt, not elapsed time;domain handler return not enough; verify real state/ledger 
+
+STATIC ONLY; normal and fixture actual game NOT_RUN.

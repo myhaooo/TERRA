@@ -1,0 +1,439 @@
+[
+  {
+    "id": "B19",
+    "map": 1096,
+    "nation": "SAR",
+    "actor": "萨尔贡",
+    "places": [
+      "SAR09",
+      "MIN01"
+    ],
+    "title": "帕夏的回程",
+    "body": "争位的消息比正式敕令早了三天。帕夏已经整装，城防官只问一句，粮仓还留多少人守？",
+    "trigger": {
+      "window": "1038",
+      "rule": "successionRoad",
+      "condition": "帕夏启程前，检查行军路线与米诺斯驻军。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "all": [
+        {
+          "field": "successionVacant",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "garrisons",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B19.A",
+        "text": "带走两支驻军，争取各地王酋的支持。",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "withdraw",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B19",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "B20",
+          "D03"
+        ]
+      },
+      {
+        "id": "B19.B",
+        "text": "留下主力守卫粮仓，仅派小队护送。",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "guardDepot",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B19",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "B20",
+          "D03"
+        ]
+      }
+    ],
+    "followUps": [
+      "B20",
+      "D03"
+    ],
+    "afterText": "把驻军实际数量、路上耗时和粮仓控制权写入 B20。若米诺斯已自治，改为商路担保谈判。",
+    "basis": "万王之王、帕夏、王酋与独立聚居地",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-SAR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B13",
+    "map": 1096,
+    "nation": "SAR",
+    "actor": "萨尔贡",
+    "places": [
+      "SAR01",
+      "SAR06"
+    ],
+    "title": "一口井，两份戒律",
+    "body": "长泉镇的两支驮队同时出示取水权。旧印把整口井交给先到者，新约却要求给沿途聚落留水。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "drought",
+      "condition": "旱季有两支商队同时索取取水权。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "drought",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "waterClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B13.A",
+        "text": "按王酋旧印供水，征用一半驮兽。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 5
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "packLock",
+            "args": [
+              50
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B13",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B13.B",
+        "text": "按人口配水，允许部落共同守井。",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B13",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "三轮后，选择影响雨林向导是否透露避灾路径。",
+    "basis": "万王之王、帕夏、王酋与独立聚居地",
+    "kind": "原创支线",
+    "sources": [
+      "G-SAR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSAR01",
+    "map": 1096,
+    "nation": "SAR",
+    "actor": "萨尔贡",
+    "places": [
+      "SAR03"
+    ],
+    "title": "行都的水印",
+    "body": "宫室迁移后，旧水井的税契还在流通。两支驮队出示了同样的编号。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NSAR01.A",
+        "text": "重算取水顺序",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAR01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NSAR02"
+        ],
+        "receipt": "米纳特哈玛仪的经办人已签收“重算取水顺序”的决定。"
+      },
+      {
+        "id": "NSAR01.B",
+        "text": "增设公共水柜",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAR01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "米纳特哈玛仪的经办人已签收“增设公共水柜”的决定。"
+      }
+    ],
+    "followUps": [
+      "NSAR02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "万王之王、帕夏、王酋与独立聚居地。绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SAR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSAR02",
+    "map": 1096,
+    "nation": "SAR",
+    "actor": "萨尔贡",
+    "places": [
+      "SAR06"
+    ],
+    "title": "雨林里的第三位向导",
+    "body": "阿卡胡拉的两支队伍都拒绝走测量员画出的直线。另一名向导带来一条沿树冠的路径。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NSAR01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NSAR02.A",
+        "text": "按当地路径通行",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAR02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "阿卡胡拉的经办人已签收“按当地路径通行”的决定。"
+      },
+      {
+        "id": "NSAR02.B",
+        "text": "让测量队留下",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAR02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "阿卡胡拉的经办人已签收“让测量队留下”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "万王之王、帕夏、王酋与独立聚居地。绿洲的水权决定行程。沙地驮队和雨林向导使用不同的许可。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SAR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

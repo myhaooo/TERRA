@@ -1,0 +1,253 @@
+{
+  "schema": "terra.causal.trace.v1",
+  "source": "SYNTHETIC_FIXTURE",
+  "chainId": "L01",
+  "scenario": "SYNTHETIC_NO_REAL_SAVE",
+  "build": "FIXTURE",
+  "baselineStateHash": "same-base",
+  "seed": 0,
+  "branches": [
+    {
+      "branchId": "A",
+      "choiceId": "A",
+      "baselineStateHash": "same-base",
+      "seed": 0,
+      "steps": [
+        {
+          "stage": "trigger",
+          "domain": "forecast",
+          "status": "observed",
+          "tick": 1,
+          "factId": "A-F0",
+          "causes": [],
+          "evidenceRef": "SYNTHETIC-A-0",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object0"
+          ],
+          "stateChanges": []
+        },
+        {
+          "stage": "first_stage",
+          "domain": "migration",
+          "status": "observed",
+          "tick": 2,
+          "factId": "A-F1",
+          "causes": [
+            "A-F0"
+          ],
+          "evidenceRef": "SYNTHETIC-A-1",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object1"
+          ],
+          "stateChanges": []
+        },
+        {
+          "stage": "second_stage",
+          "domain": "migration",
+          "status": "applied",
+          "tick": 3,
+          "factId": "A-F2",
+          "causes": [
+            "A-F1"
+          ],
+          "evidenceRef": "SYNTHETIC-A-2",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object2"
+          ],
+          "stateChanges": [
+            {
+              "objectId": "object2",
+              "path": "field2",
+              "before": 0,
+              "after": 2
+            }
+          ],
+          "receiptId": "A-R2"
+        },
+        {
+          "stage": "third_stage",
+          "domain": "logistics",
+          "status": "applied",
+          "tick": 4,
+          "factId": "A-F3",
+          "causes": [
+            "A-F2"
+          ],
+          "evidenceRef": "SYNTHETIC-A-3",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object3"
+          ],
+          "stateChanges": [
+            {
+              "objectId": "object3",
+              "path": "field3",
+              "before": 0,
+              "after": 3
+            }
+          ],
+          "receiptId": "A-R3"
+        },
+        {
+          "stage": "fourth_stage",
+          "domain": "industry",
+          "status": "settled",
+          "tick": 5,
+          "factId": "A-F4",
+          "causes": [
+            "A-F3"
+          ],
+          "evidenceRef": "SYNTHETIC-A-4",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object4"
+          ],
+          "stateChanges": [],
+          "receiptId": "A-R4",
+          "settlementRef": "A-S4"
+        },
+        {
+          "stage": "closure",
+          "domain": "newspaper",
+          "status": "observed",
+          "tick": 6,
+          "factId": "A-F5",
+          "causes": [
+            "A-F4"
+          ],
+          "evidenceRef": "SYNTHETIC-A-5",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object5"
+          ],
+          "stateChanges": []
+        }
+      ],
+      "outcomeStateHash": "A-end"
+    },
+    {
+      "branchId": "B",
+      "choiceId": "B",
+      "baselineStateHash": "same-base",
+      "seed": 0,
+      "steps": [
+        {
+          "stage": "trigger",
+          "domain": "forecast",
+          "status": "observed",
+          "tick": 1,
+          "factId": "B-F0",
+          "causes": [],
+          "evidenceRef": "SYNTHETIC-B-0",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object0"
+          ],
+          "stateChanges": []
+        },
+        {
+          "stage": "first_stage",
+          "domain": "migration",
+          "status": "observed",
+          "tick": 2,
+          "factId": "B-F1",
+          "causes": [
+            "B-F0"
+          ],
+          "evidenceRef": "SYNTHETIC-B-1",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object1"
+          ],
+          "stateChanges": []
+        },
+        {
+          "stage": "second_stage",
+          "domain": "migration",
+          "status": "applied",
+          "tick": 3,
+          "factId": "B-F2",
+          "causes": [
+            "B-F1"
+          ],
+          "evidenceRef": "SYNTHETIC-B-2",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object2"
+          ],
+          "stateChanges": [
+            {
+              "objectId": "object2",
+              "path": "field2",
+              "before": 0,
+              "after": 3
+            }
+          ],
+          "receiptId": "B-R2"
+        },
+        {
+          "stage": "third_stage",
+          "domain": "logistics",
+          "status": "applied",
+          "tick": 4,
+          "factId": "B-F3",
+          "causes": [
+            "B-F2"
+          ],
+          "evidenceRef": "SYNTHETIC-B-3",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object3"
+          ],
+          "stateChanges": [
+            {
+              "objectId": "object3",
+              "path": "field3",
+              "before": 0,
+              "after": 4
+            }
+          ],
+          "receiptId": "B-R3"
+        },
+        {
+          "stage": "fourth_stage",
+          "domain": "industry",
+          "status": "settled",
+          "tick": 5,
+          "factId": "B-F4",
+          "causes": [
+            "B-F3"
+          ],
+          "evidenceRef": "SYNTHETIC-B-4",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object4"
+          ],
+          "stateChanges": [],
+          "receiptId": "B-R4",
+          "settlementRef": "B-S4"
+        },
+        {
+          "stage": "closure",
+          "domain": "newspaper",
+          "status": "observed",
+          "tick": 6,
+          "factId": "B-F5",
+          "causes": [
+            "B-F4"
+          ],
+          "evidenceRef": "SYNTHETIC-B-5",
+          "oracleId": "fixture",
+          "objectIds": [
+            "object5"
+          ],
+          "stateChanges": []
+        }
+      ],
+      "outcomeStateHash": "B-end"
+    }
+  ]
+}

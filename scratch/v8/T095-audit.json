@@ -1,0 +1,796 @@
+[
+  {
+    "id": "B13",
+    "card": "T095",
+    "title": "一口井，两份戒律",
+    "scenario": 1096,
+    "nation": "SAR",
+    "actorLabel": "萨尔贡",
+    "placeRefs": [
+      {
+        "id": "SAR01",
+        "name": "长泉镇",
+        "region": "SAR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "SAR06",
+        "name": "阿卡胡拉",
+        "region": "SAR",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "drought",
+      "condition": "旱季有两支商队同时索取取水权。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "drought",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "waterClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "旱季有两支商队同时索取取水权。",
+    "system": "灾害/水务/贸易",
+    "normalProbePlan": "正常天气产生旱季压力且多个真实取水申请，查水源容量。",
+    "domainReadsRequired": "drought signal; distinct water claims",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAR03",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B13.A",
+        "text": "按王酋旧印供水，征用一半驮兽。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 5
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "packLock",
+            "args": [
+              50
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B13",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B13.B",
+        "text": "按人口配水，允许部落共同守井。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B13",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "三轮后，选择影响雨林向导是否透露避灾路径。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B14",
+    "card": "T095",
+    "title": "一座城收了三次税",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL01",
+        "name": "多索雷斯",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "BOL02",
+        "name": "拉乌尼达",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "overlappingTax",
+      "condition": "商队经过两个实控区且持有另一方的旧税单。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "taxClaims",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "商队经过两个实控区且持有另一方的旧税单。",
+    "system": "贸易/行政/财政",
+    "normalProbePlan": "正常商队跨多个合法实控区时核既有税票和重复收费关系。",
+    "domainReadsRequired": "distinct tax claims; route and receipt",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B14.A",
+        "text": "多索雷斯设清算所，城市出资垫付。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "removeTax",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B14",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T060"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B14.B",
+        "text": "放任各自征税，商人转入小路。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.B14",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "贸易路线、地方权力与外资支持同步变化。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B15",
+    "card": "T095",
+    "title": "证人的第二个姓氏",
+    "scenario": 1096,
+    "nation": "SIR",
+    "actorLabel": "叙拉古",
+    "placeRefs": [
+      {
+        "id": "SIR01",
+        "name": "沃尔西尼",
+        "region": "SIR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "SIR02",
+        "name": "七丘城",
+        "region": "SIR",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "witnessSummons",
+      "condition": "两城法庭传唤同一证人，且道路由涉案家族控制。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "summons",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "field": "familyRoad",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "两城法庭传唤同一证人，且道路由涉案家族控制。",
+    "system": "司法/行政/交通",
+    "normalProbePlan": "真实行政案件中同一对象的不同传唤及道路控制，缺制度则阻塞。",
+    "domainReadsRequired": "witness ID; distinct summons; lawful road control",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SIR01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B15.A",
+        "text": "让家族担保护送。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B15",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B15.B",
+        "text": "绕路走公证通道，承受庭期推迟。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "hearingDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B15",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T060"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "若护送成功，城市之间可互认裁决。失败则触发港区停工。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B16",
+    "card": "T095",
+    "title": "第七棵树没有影子",
+    "scenario": 1096,
+    "nation": "SAM",
+    "actorLabel": "萨米",
+    "placeRefs": [
+      {
+        "id": "SAM02",
+        "name": "罗瓦涅米",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "SAM01",
+        "name": "察帕特",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "lostSignal",
+      "condition": "罗瓦涅米两期没有观测记录。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "staleTurns",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "罗瓦涅米两期没有观测记录。",
+    "system": "灾害观察/信息",
+    "normalProbePlan": "正常观测中断，核同一地点连续两期缺失；恢复报告作负例。",
+    "domainReadsRequired": "observation ID and elapsed missing periods",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B16.A",
+        "text": "封锁路线，撤回调查队。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sealRoute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B16",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [
+          "D08"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B16.B",
+        "text": "与部族向导同行追查。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B16",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "D08"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D08"
+    ],
+    "afterText": "前者失去预警，后者可能保住营地，也可能丢失商路。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B17",
+    "card": "T095",
+    "title": "只见城印，不见城",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN01",
+        "name": "百灶",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "YEN16",
+        "name": "江陵",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "movedOffice",
+      "condition": "城邦避灾后，两条驿路仍把公文送去旧址。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "cityMoved",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "oldMailRoutes",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "城邦避灾后，两条驿路仍把公文送去旧址。",
+    "system": "迁城/行政/运输",
+    "normalProbePlan": "真实城市迁移后检查旧址与目前城体对应关系和实际邮路，不能伪造迁移。",
+    "domainReadsRequired": "city moved receipt; old mail routes",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B17.A",
+        "text": "重建驿网并承担军需延迟。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "relay",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "reserveDelay",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B17",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T076"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B17.B",
+        "text": "留驻文书队确保流民领到赈粮。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B17",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "下轮改变两处聚落的救援可达性。旧城址仍是有效的地理目标。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B18",
+    "card": "T095",
+    "title": "矿井从下面敲响",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM04",
+        "name": "奥古斯塔",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "RIM09",
+        "name": "芒特艾萨",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "undergroundEcho",
+      "condition": "深层开采到达一个未知回声区。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "echoDetected",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "深层开采到达一个未知回声区。",
+    "system": "工业/勘探/灾害",
+    "normalProbePlan": "只通过游戏真实勘探状态核异常发现；无法正常出现则标构造或阻塞。",
+    "domainReadsRequired": "actual exploration receipt; anomaly",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "B18.A",
+        "text": "暂停爆破，尝试建立双向驿站。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mineStop",
+            "args": [
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "tunnelContact",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B18",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T060",
+          "T074"
+        ],
+        "followUpObserve": [
+          "D10"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "B18.B",
+        "text": "封井改线，支付一次性工程费。",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "reroute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B18",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [
+          "D10"
+        ],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "D10"
+    ],
+    "afterText": "前者可能打开地下贸易入口，后者避免并线事故但延误交货。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

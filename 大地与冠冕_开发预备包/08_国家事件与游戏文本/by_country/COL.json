@@ -1,0 +1,430 @@
+[
+  {
+    "id": "B12",
+    "map": 1096,
+    "nation": "COL",
+    "actor": "哥伦比亚",
+    "places": [
+      "COL02",
+      "COL03",
+      "COL01"
+    ],
+    "title": "看得见星空的预算",
+    "body": "特里蒙把下一次试验的用电量写在密封页上。医院工程师没有资格翻阅，却要在停电预案上签名。",
+    "trigger": {
+      "window": "1097+ 项目阶段",
+      "rule": "powerBid",
+      "condition": "军方索取机密且科研机构持有足够能源。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        null
+      ],
+      "all": [
+        {
+          "field": "classifiedRequest",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "energy",
+          "op": ">=",
+          "value": 6
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B12.A",
+        "text": "军费换取发射窗口。",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 18
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": 12
+          },
+          {
+            "op": "flag",
+            "key": "choice.B12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D12"
+        ]
+      },
+      {
+        "id": "B12.B",
+        "text": "开放部分数据以维持城市供能。",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -8
+          },
+          {
+            "op": "flag",
+            "key": "choice.B12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D12"
+        ]
+      }
+    ],
+    "followUps": [
+      "D12"
+    ],
+    "afterText": "电网负载影响医院和工厂，研究结果改变各国航天政策。",
+    "basis": "联邦、拓荒承包商与科研机构",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-COL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D12",
+    "map": 1096,
+    "nation": "COL",
+    "actor": "哥伦比亚",
+    "places": [
+      "COL02",
+      "COL03",
+      "COL06",
+      "COL08"
+    ],
+    "title": "医院的备用电网",
+    "body": "值班员把医院和实验装置的峰值错开了一小时。新的试验申请又把曲线推到了红线。",
+    "trigger": {
+      "window": "现代",
+      "rule": "gridOverload",
+      "condition": "科研、医院与军工同时请求超额供能",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        null
+      ],
+      "historyOrDecision": "B12",
+      "all": [
+        {
+          "field": "gridLoad",
+          "op": ">=",
+          "value": 80
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D12.A",
+        "text": "调两厂停工，保持医院全开",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              2,
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -12
+          },
+          {
+            "op": "flag",
+            "key": "choice.D12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D12.B",
+        "text": "分阶段测试，将科研推迟一月",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.D12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "电网是否保留冗余会影响下一次特里蒙停电。",
+    "basis": "联邦、拓荒承包商与科研机构",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NCOL01",
+    "map": 1096,
+    "nation": "COL",
+    "actor": "哥伦比亚",
+    "places": [
+      "COL02"
+    ],
+    "title": "特里蒙的负荷表",
+    "body": "实验室要借用医院的备用回路。工程师在报告末页留下了一张不会同时断电的轮班表。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NCOL01.A",
+        "text": "执行分时调度",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NCOL01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NCOL02"
+        ],
+        "receipt": "特里蒙的经办人已签收“执行分时调度”的决定。"
+      },
+      {
+        "id": "NCOL01.B",
+        "text": "购入备用电源",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NCOL01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "特里蒙的经办人已签收“购入备用电源”的决定。"
+      }
+    ],
+    "followUps": [
+      "NCOL02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "联邦、拓荒承包商与科研机构。科研、生计和军事项目竞争同一电网。拓荒必须同时负担污染和售后。",
+    "kind": "原创支线",
+    "sources": [
+      "G-COL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NCOL02",
+    "map": 1096,
+    "nation": "COL",
+    "actor": "哥伦比亚",
+    "places": [
+      "COL01"
+    ],
+    "title": "拓荒商的尾款",
+    "body": "承包商要求按建成里程领钱。验收官却发现最后一段路还没有通到任何水源。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NCOL01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NCOL02.A",
+        "text": "扣留尾款",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NCOL02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "麦克斯特区的经办人已签收“扣留尾款”的决定。"
+      },
+      {
+        "id": "NCOL02.B",
+        "text": "联邦接管",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NCOL02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "麦克斯特区的经办人已签收“联邦接管”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "联邦、拓荒承包商与科研机构。科研、生计和军事项目竞争同一电网。拓荒必须同时负担污染和售后。",
+    "kind": "原创支线",
+    "sources": [
+      "G-COL"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

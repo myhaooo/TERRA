@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>泰拉：帝国时代</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header>
+<div class="brand"><svg width="52" height="50" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M8 15 19 24 28 11 37 24 48 15 42 34Q28 30 14 34ZM14 38Q28 34 42 38M16 28 28 18 40 28M28 1l3 4-3 4-3-4zM20 43l8 6 8-6"/><path fill="currentColor" d="M28 22l2 4-2 3-2-3zM4 10h4v4H4zM48 10h4v4h-4z"/></svg>
+<div>泰拉：帝国时代<small>TERRA · IMPERIAL ERA</small></div></div>
+<nav><button data-map="1029">四国战争 <i>1029</i></button><button data-map="1096">泰拉大陆 <i>1096</i></button></nav>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" autocomplete="off" type="search" placeholder="搜索地点或旧称" aria-label="搜索地点或旧称"><div id="hits" hidden></div></div>
+</header>
+<main>
+<aside>
+<div class="nation">
+<div id="crest"><svg viewBox="0 0 56 64"><path d="M4 5Q16 7 28 2Q40 7 52 5V31Q51 48 28 61Q5 48 4 31Z" fill="var(--flag)" stroke="#ffdf9d" stroke-width="2"/>
+<path d="M9 10Q19 11 28 7Q37 11 47 10V31Q47 46 28 55Q9 46 9 31Z" fill="none" stroke="#ffdf9d"/>
+<path fill="#ffe3a1" d="M28 12Q17 22 26 31Q14 18 13 29Q13 35 20 34Q17 28 25 34H21V37H26Q25 41 20 42Q25 45 28 40Q31 45 36 42Q31 41 30 37H35V34H31Q39 28 36 34Q43 35 43 29Q42 18 30 31Q39 22 28 12Z"/></svg></div>
+<div><small>当前国家</small><strong id="country"></strong></div><span>⌄</span>
+<select aria-label="选择国家" id="nation"></select>
+</div>
+<div id="summary"></div>
+<section>
+<div class="section-title">地点档案</div>
+<div class="print"><canvas id="art" width="900" height="375"></canvas></div>
+<div class="title"><h1 id="city"></h1><span id="kind"></span></div>
+<div id="coords"></div><div id="rights"></div>
+<dl id="details"></dl>
+<button id="industry">产业与仓储</button>
+<button id="locate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></svg>定位此地</button>
+</section>
+</aside>
+<div class="viewport">
+<canvas aria-label="战略地图，可拖动、缩放并点选城市" id="map"></canvas>
+<div class="start-bar"><time id="date"></time><button id="new-game" aria-haspopup="dialog">新建开局</button></div>
+<button id="forecast" hidden></button>
+<div id="turn-bar" hidden><span id="turn-info" aria-live="polite"></span><button id="report-open" hidden>查看评定</button><button id="economy-open" aria-haspopup="dialog">经济</button><button id="stock-open" aria-haspopup="dialog"></button><button id="advance">下一回合 →</button></div>
+<div class="compass"><svg width="82" height="96" viewBox="-48 -61 96 110" fill="none" stroke="currentColor"><text x="-5" y="-44" font-family="Georgia" font-size="15" fill="currentColor" stroke="none">N</text><circle r="32"/><circle r="28" stroke-width="4" stroke-dasharray="1 3"/><circle r="21"/>
+<path id="point" d="M0 -41L7 -7 0 0 -7 -7Z" fill="#f5e7bb"/><path id="shade" d="M0 -41L7 -7 0 0Z" fill="currentColor"/><g id="rays"><use href="#point"/><use href="#shade"/></g>
+<use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(270)"/><circle r="4" fill="#ead399"/></svg></div>
+<button id="trace" hidden></button>
+<div id="cell" hidden></div>
+<div id="hint" hidden></div>
+<div class="controls"><button id="plus" aria-label="放大">+</button><output></output><button id="minus" aria-label="缩小">−</button><button title="全图" aria-label="全图" id="reset"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div>
+<div id="error" role="alert" hidden></div>
+</div>
+</main>
+<footer><b id="count"></b><button id="layers">图层</button><button id="routes" aria-haspopup="dialog">路线</button><button id="files" aria-haspopup="dialog">战役存档</button><button id="archives" aria-haspopup="dialog">国家档案</button><span>♜　国家驻地　 ●　城市　 ┄　道路</span><em>拖动平移　 /　 滚轮缩放　 /　 点选城市</em></footer>
+<dialog class="sheet" id="weather-panel" aria-label="气象与灾害">
+<h2>气象与灾害</h2>
+<div id="season"></div><div id="warnings"></div><p id="heating"></p><div id="damage"></div>
+<form method="dialog"><button>返回地图</button></form></dialog>
+<dialog class="sheet" id="planner" aria-label="陆路规划">
+<h2>陆路规划</h2>
+<div class="stop"><label for="from">起点</label><select id="from"></select><button id="pick-from">图选</button></div>
+<div class="stop"><label for="to">终点</label><select id="to"></select><button id="pick-to">图选</button></div>
+<div class="route-actions"><button id="swap">⇌ 对调</button><button id="example">兰斯 → 帕绍</button><button id="erase">清除高亮</button></div>
+<div class="stop"><label for="travel">方式</label><select id="travel"><option value="road">车队 · 陆路</option><option value="foot">徒步 · 地表</option></select></div>
+<div class="stop"><label for="purpose">通行</label><select id="purpose"></select></div>
+<div id="border-demo">
+<button id="lungmen">龙门边检演示</button><button id="expiry" hidden>模拟到期</button></div>
+<div id="checks" aria-live="polite"></div>
+<details id="conditions"><summary>模拟封路 · <span id="gate-summary">全部开放</span></summary>
+<div class="route-actions"><button id="seal-seven">关闭七处</button><button id="reopen">全部重开</button></div>
+<div id="gates"></div><details><summary>隘口管制</summary><div id="passes"></div></details></details>
+<p id="distance" aria-live="polite"></p><div id="legs"></div>
+<details id="drill"><summary>车队演练 · 递送公函</summary>
+<div id="delivery" aria-live="polite"></div>
+<div class="route-actions"><button id="dispatch">装车</button><button id="next-leg">前进一站</button><button id="receive">签收</button><button id="clear-drill">结束演练</button></div></details>
+<div class="route-actions"><button id="dismiss">返回</button><button id="follow">地图查看全程 →</button></div>
+</dialog>
+<dialog class="sheet" id="industry-panel" aria-label="产业与仓储">
+<h2 id="industry-title"></h2><div id="industry-info"></div><form method="dialog"><button>返回地图</button></form></dialog>
+<dialog class="sheet" id="layer-panel" aria-label="地图图层">
+<h2>地图图层</h2>
+<details><summary>地理档案</summary><p id="geography"></p></details>
+<label>底图<select id="cover"><option value="realm">管辖区域</option><option value="terrain">自然地形</option><option value="food">粮食潜力</option><option value="timber">木材潜力</option><option value="iron">铁矿潜力</option><option value="ore">源石原矿潜力</option></select></label>
+<label><input id="boundaries" type="checkbox" checked> 显示国界</label>
+<div id="legend"></div>
+<label>枢纽与矿区定位<select id="hubs"></select></label>
+<form method="dialog"><button>查看地图</button></form>
+</dialog>
+<dialog id="saves" class="sheet" aria-label="战役存档">
+<h2>战役存档</h2>
+<details id="branch" hidden><summary>从本局继承到 1096 年</summary>
+<p>保留原局，另存现代副本。沿用已决战史和分支标记，同国承接国库及债务。只替换权属相符、未离开原址且仓库完好的对应城市。其余资产挂账。现代政体与边界按新图，未确认的历史层只供查阅。</p>
+<label>现代阵营 <select id="successor"></select></label>
+<button type="button" id="inherit">保存两份并进入现代</button></details>
+<div class="actions"><button id="save-copy">另存副本</button><button id="export">导出当前局</button></div>
+<p id="save-message" role="status"></p>
+<div id="saved"></div>
+<label class="import">导入存档文件<input type="file" id="import" accept=".json,application/json"></label>
+<form method="dialog"><button>返回地图</button></form>
+</dialog>
+<dialog id="stock-panel" aria-labelledby="stock-title">
+  <div class="section-title">军需预留</div>
+  <h2 id="stock-title"></h2>
+  <div id="stock-totals"><div>在库<b id="physical"></b></div><div>已预留<b id="held"></b></div><div>可用<b id="free"></b></div></div>
+  <div id="order-entry"><label for="amount">预留数量</label>
+    <input id="amount" type="number" min="1" step="1" inputmode="numeric" value="12"> 份
+  </div>
+  <p id="estimate" aria-live="polite"></p>
+  <div class="actions">
+    <button id="reserve">提交预留</button>
+    <button id="release">撤回预留</button>
+    <button id="seal">锁定预留</button>
+  </div>
+  <p id="stock-result" role="status"></p>
+  <div id="receipts"><strong>军需战史</strong><ol id="order-log"></ol></div>
+  <button id="books-open">城市账本 · 收支追溯</button>
+  <button id="freight-open">运输调度与签收 →</button>
+  <p id="recovery-note"></p>
+  <form method="dialog"><button autofocus>返回地图</button></form>
+</dialog>
+<dialog id="books" class="sheet" aria-label="城市账本">
+  <h2>城市账本</h2>
+  <div id="book-top"></div>
+  <label>账户<select id="book-city"></select></label>
+  <p id="book-town"></p>
+  <details open id="book-stock"><summary>仓储明细</summary>
+    <div id="book-items"></div>
+    <p id="book-total"></p><div id="book-trace"></div>
+  </details>
+  <details id="jobs"><summary>岗位与征募</summary>
+    <div id="job-current"></div><div id="job-list"></div>
+    <select id="job-kind" aria-label="人员操作"><option value="Reassign">改派岗位</option><option value="Recruit">征募登记</option><option value="Demobilize">复员</option></select>
+    <div id="job-fields"><div class="book-pair"><label>从<select id="job-from"></select></label><label>调至<select id="job-to"></select></label></div>
+    <label><input type="checkbox" id="urgent"> 紧急改派 · 本回合首次动荡 +2</label></div>
+    <div class="book-pair"><label>人数<input id="workers" type="number" min="1" step="1" value="1"></label><button id="job-submit">确认</button></div>
+    <p id="job-quote"></p><div id="job-result" role="status"></div>
+  </details>
+  <details id="economics"><summary>人口、经济与科研</summary>
+    <select id="econ-mode" aria-label="经济事务"><option value="people">迁徙与安置</option><option value="gather">采集与诊疗</option><option value="market">地方价格</option><option value="budget">财政与债券</option><option value="trade">贸易与托管</option><option value="build">勘址与建设</option><option value="produce">工厂排产</option><option value="research">科研与研究槽</option><option value="national">国家专研</option><option value="purchase">采购与装备</option><option value="events">事件与决策</option><option value="review">阶段评定与续局</option><option value="historic">历史与海岸</option><option value="officers">军官任免与成长</option><option value="towers">特色兵种与塔网</option><option value="aviation">工事与低空行动</option><option value="logistics">军需与卫勤</option><option value="combat">交战与伤亡</option><option value="maneuver">军令与侦察</option><option value="forces">编组与军械</option><option value="war">同盟与战争</option><option value="bargain">外交博弈</option><option value="foreign">双边外交</option><option value="focus">国家路线</option><option value="policy">国内政策</option><option value="council">政治点与议事</option></select>
+    <div id="econ-body"></div><div id="econ-note" role="status"></div>
+  </details>
+  <button id="books-next">推进一回合</button>
+  <form method="dialog"><button>返回</button></form>
+</dialog>
+<dialog id="freight" class="sheet" aria-label="运输调度">
+<h2>运输调度</h2>
+<div id="road-alert"></div><div id="freight-summary"></div><div id="holds"></div>
+<details id="transfer"><summary>新建调拨</summary>
+<div class="stop"><label for="origin">发站</label><select id="origin"></select></div>
+<div class="stop"><label for="destination">收站</label><select id="destination"></select></div>
+<div class="stop" id="gate-stop" hidden><label for="via-gate">民运道口</label><select id="via-gate"></select></div>
+<div class="stop" id="binding"><label for="address">地址</label><select id="address"><option value="mobile">追随城体</option><option value="site">送到旧址</option></select></div>
+<div id="trip-options"><div class="stop"><label for="mode">方式</label><select id="mode"><option value="road">公路</option><option value="rail">铁路优先 · 现有轨道</option><option value="sea">海路 · 两港直航</option></select></div><div id="mode-note"></div><div class="stop"><label for="cargo">用途</label><select id="cargo"><option value="supply">军需 · 优先</option><option value="food">粮食 · 民用</option><option value="energy">能源</option><option value="med">药品</option></select></div></div>
+<div class="stop"><label for="units">数量</label><input id="units" type="number" value="1" min="1" max="12"><button id="send">预留并装车</button></div>
+<div id="trip"></div></details>
+<details id="relocate"><summary>行城迁移</summary>
+<div class="stop"><label for="mobile">城体</label><select id="mobile"></select></div>
+<div id="move-input">
+<div id="dock-pick" class="stop"><label for="dock">候选站</label><select id="dock"></select></div>
+<div class="stop"><label for="people">随行人口 %</label><input id="people" type="number" value="100" min="1" max="100"></div></div>
+<div id="move-plan"></div><div id="move-actions"></div>
+</details>
+<details id="sea-info"><summary>航路与特殊入口</summary><div id="sea-list"></div></details>
+<div id="dispatches"></div><div id="freight-note" role="status"></div>
+<div class="route-actions"><button id="freight-close">返回地图</button><button id="freight-next">下一回合 →</button></div>
+</dialog>
+<dialog id="setup" aria-labelledby="setup-title">
+  <h2 id="setup-title" class="section-title">新建开局</h2>
+  <div id="scenarios" role="group" aria-label="选择剧本"></div>
+  <label for="actor">选择国家 <span id="available"></span></label>
+  <select id="actor"></select>
+  <details id="seed-details"><summary>战役种子</summary><input id="scenario-seed" type="number" min="0" step="1" aria-label="战役种子"></details>
+  <div class="start-preview">
+    <canvas id="portrait" width="900" height="375" aria-hidden="true"></canvas>
+    <div id="preview" hidden>
+      <strong id="capital"></strong>
+      <span id="overview"></span>
+    </div>
+    <div id="setup-status" role="status"></div>
+  </div>
+  <div class="actions"><button id="cancel-start">取消</button><button id="begin" disabled>确认开局</button></div>
+  <button id="recover" hidden>恢复上次军需演练</button>
+</dialog>
+<dialog id="profile" aria-labelledby="profile-name">
+  <div class="section-title">国家档案</div>
+  <h2 id="profile-name"></h2>
+  <div id="profile-body">
+    <h3>国内势力</h3><p id="factions"></p>
+    <h3>国情</h3><p id="system"></p>
+    <h3>国家目标</h3><p id="objective"></p>
+  </div>
+  <p id="diagnostic" role="status"></p>
+  <form method="dialog"><button autofocus>返回地图</button></form>
+</dialog>
+<script type="module" src="/main.ts"></script>
+</body></html>

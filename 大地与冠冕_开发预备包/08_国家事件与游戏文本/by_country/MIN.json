@@ -1,0 +1,855 @@
+[
+  {
+    "id": "B20",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN01",
+      "MIN04"
+    ],
+    "title": "未遂之后",
+    "body": "刺杀失败之后，刻着同一句话的陶片却出现在相邻的集市。今夜各城的信使都在等回复。",
+    "trigger": {
+      "window": "1039",
+      "rule": "localRising",
+      "condition": "读取 B19 的驻军与仓储。城内支持度足够时出现跨城动员。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "all": [
+        {
+          "field": "assassinationFailed",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "localSupport",
+          "op": ">=",
+          "value": 40
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B20.A",
+        "text": "借节庆集会传递消息，增加呼应城镇。",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mobilizeTowns",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B20",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D04",
+          "B21"
+        ]
+      },
+      {
+        "id": "B20.B",
+        "text": "集中队伍保护粮仓，维持连续两期口粮。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lockFood",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B20",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D04",
+          "B21"
+        ]
+      }
+    ],
+    "followUps": [
+      "D04",
+      "B21"
+    ],
+    "afterText": "前者改变协防范围，后者影响围困时间。军力悬殊时可改为撤离和组织互助，仍能进入 B21。",
+    "basis": "城邦议事与神殿网络",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B21",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN01",
+      "MIN07"
+    ],
+    "title": "神殿以外",
+    "body": "神殿台阶上的守卫已经换班。代表们争论的焦点从先进入城门的人，变成谁来签署撤军文件。",
+    "trigger": {
+      "window": "1041—1042",
+      "rule": "templeSiege",
+      "condition": "检查科林尼亚、神殿和补给线的实际控制。只在争夺仍持续时发出最后通牒。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1041,
+        1042
+      ],
+      "all": [
+        {
+          "field": "templeContested",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B21.A",
+        "text": "先控制神殿，与各城协商联合防务。",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "defencePact",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B21",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B21.B",
+        "text": "以安全撤军换取承认自治，保留商道。",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "withdraw",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recognise",
+            "args": [
+              "MIN"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B21",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "分别结算军事占领、地方承认和外部撤军。若萨尔贡成功守住，可进入限期自治或持续抵抗的分支。",
+    "basis": "城邦议事与神殿网络",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D03",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN01",
+      "MIN07",
+      "SAR15"
+    ],
+    "title": "闸门与神殿",
+    "body": "闸门旁写满了要求放行的名字。守闸人等着有人先签下一张能追责的纸。",
+    "trigger": {
+      "window": "1039",
+      "rule": "sluiceControl",
+      "condition": "运河控制权与城镇控制权分离",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "historyOrDecision": "B19",
+      "all": [
+        {
+          "field": "gateContested",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D03.A",
+        "text": "关闭闸门，双方重车受阻",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lightOnly",
+            "args": [
+              "lock",
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "defence",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D03.B",
+        "text": "按人头放行，承担检查费",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "记录通行者，决定下一季能否重开市场。",
+    "basis": "城邦议事与神殿网络",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D04",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN01",
+      "MIN09",
+      "MIN04"
+    ],
+    "title": "九家人的粮食",
+    "body": "城里的公秤旁只剩最后两车粮，城外的守军派人带来了空袋。",
+    "trigger": {
+      "window": "1041",
+      "rule": "foodShort",
+      "condition": "科林尼亚连续两期被围",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1041,
+        1041
+      ],
+      "historyOrDecision": "B20",
+      "all": [
+        {
+          "field": "foodMonths",
+          "op": "<=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D04.A",
+        "text": "先供守军，稳定减六",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D04.B",
+        "text": "开仓分粮，守军两回合不能补员",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "trainStop",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "民兵的去留取决于村庄余粮，解除包围后发还。",
+    "basis": "城邦议事与神殿网络",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NMIN01",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN01"
+    ],
+    "title": "钟声之后开仓",
+    "body": "科林尼亚要按户分粮，邻城却按参战者点名。使者赶在收仓前送到了两份名单。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NMIN01.A",
+        "text": "按户核算",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NMIN02"
+        ],
+        "receipt": "科林尼亚的经办人已签收“按户核算”的决定。"
+      },
+      {
+        "id": "NMIN01.B",
+        "text": "先交守备军",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "科林尼亚的经办人已签收“先交守备军”的决定。"
+      }
+    ],
+    "followUps": [
+      "NMIN02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "城邦议事与神殿网络。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+    "kind": "原创支线",
+    "sources": [
+      "G-MIN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NMIN02",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN02"
+    ],
+    "title": "酒神节的借车单",
+    "body": "节庆用车已被征调。主持人愿意取消巡行，条件是让行医者搭上回程车。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NMIN01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NMIN02.A",
+        "text": "接回医师",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "拉刻代蒙的经办人已签收“接回医师”的决定。"
+      },
+      {
+        "id": "NMIN02.B",
+        "text": "另租车马",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "拉刻代蒙的经办人已签收“另租车马”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "basis": "城邦议事与神殿网络。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+    "kind": "原创支线",
+    "sources": [
+      "G-MIN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NMIN03",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN04"
+    ],
+    "title": "议事厅外的盾",
+    "body": "每面盾牌代表一城。两名使者同时放下同一座城的盾，双方都要求先表决自己的提案。",
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NMIN03.A",
+        "text": "公开复核",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NMIN04"
+        ],
+        "receipt": "雅赛努斯的经办人已签收“公开复核”的决定。"
+      },
+      {
+        "id": "NMIN03.B",
+        "text": "共同列席",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "雅赛努斯的经办人已签收“共同列席”的决定。"
+      }
+    ],
+    "followUps": [
+      "NMIN04"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "城邦议事与神殿网络。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+    "kind": "原创支线",
+    "sources": [
+      "G-MIN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NMIN04",
+    "map": 1096,
+    "nation": "MIN",
+    "actor": "米诺斯",
+    "places": [
+      "MIN07"
+    ],
+    "title": "最后一段水渠",
+    "body": "开闸就能给低地浇水，却会让上游磨坊停转。三座村镇等着看神殿如何分配。",
+    "trigger": {
+      "window": [
+        34,
+        94
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NMIN03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NMIN04.A",
+        "text": "按日轮换",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "特尔斐的经办人已签收“按日轮换”的决定。"
+      },
+      {
+        "id": "NMIN04.B",
+        "text": "另造引水槽",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NMIN04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "特尔斐的经办人已签收“另造引水槽”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "basis": "城邦议事与神殿网络。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+    "kind": "原创支线",
+    "sources": [
+      "G-MIN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

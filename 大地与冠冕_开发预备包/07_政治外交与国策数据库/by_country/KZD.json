@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "KZD",
+    "name": "卡兹戴尔",
+    "factions": "军事委员会、流散社群与重建者",
+    "system": "海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+    "objective": "让三批流散人员获得住处并维持供水",
+    "era": [
+      1096
+    ],
+    "source": "G-KZD",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "KZD",
+    "weights": {
+      "military": 45,
+      "economy": 24,
+      "diplomacy": 31
+    },
+    "goal": "让三批流散人员获得住处并维持供水",
+    "priority": "流散护送队",
+    "technology": [
+      "KZD_T1",
+      "KZD_T2"
+    ],
+    "preferredBranch": "KZD_F2",
+    "riskCeiling": 0.69,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "KZD_F1",
+      "nation": "KZD",
+      "name": "重开归乡簿",
+      "description": "确认谈判席位。海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "KZD_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KZD_F2",
+      "nation": "KZD",
+      "name": "王庭军约",
+      "description": "委员会征调重建车辆，先保城外集结地。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "KZD_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "KZD_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "KZD_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KZD_F3",
+      "nation": "KZD",
+      "name": "自治工坊",
+      "description": "由返乡者分配作坊，赎契可换取用水配额。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "KZD_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "KZD_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "KZD_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "KZD_F4",
+      "nation": "KZD",
+      "name": "城外集结",
+      "description": "流散护送队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，归乡护送团登记军需 +7。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "KZD_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "KZD_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "supply": 7
+      }
+    },
+    {
+      "id": "KZD_F5",
+      "nation": "KZD",
+      "name": "赎契议事",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，归乡护送团登记供水 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "KZD_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "KZD_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "water": 4
+      }
+    },
+    {
+      "id": "KZD_F6",
+      "nation": "KZD",
+      "name": "旧址重建会",
+      "description": "把前一阶段的承诺兑现。让三批流散人员获得住处并维持供水。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "KZD_F4",
+        "KZD_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "housing": 3000,
+        "stability": 4
+      },
+      "setsFlag": "KZD_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "KZD_T1",
+      "name": "离散名册",
+      "nation": "KZD",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "流散护送队的训练周期缩短 12%。"
+    },
+    {
+      "id": "KZD_T2",
+      "name": "野外净水",
+      "nation": "KZD",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "KZD_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "流散护送队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_KZD",
+    "name": "流散护送队",
+    "nation": "KZD",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "escorting_refugees",
+      "stat": "defenseBP",
+      "bonus": 2200
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "KZD",
+      "name": "卡兹戴尔",
+      "seat": "KZD01",
+      "cityCount": 8,
+      "population": 407000,
+      "workers": 170940,
+      "workforce": {
+        "farm": 32477,
+        "extract": 35896,
+        "factory": 25641,
+        "build": 15383,
+        "trade": 18802,
+        "military": 11964,
+        "free": 30777
+      },
+      "treasury": 110,
+      "pp": 52,
+      "stability": 36,
+      "researchSlots": 2,
+      "buildings": {
+        "CIV": 9,
+        "MIL": 1,
+        "MILL": 1,
+        "REFINE": 2,
+        "YARD": 0,
+        "DEPOT": 8,
+        "CLINIC": 4,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 172,
+        "timber": 99,
+        "iron": 99,
+        "steel": 51,
+        "ore": 99,
+        "energy": 115,
+        "supply": 147,
+        "gear": 51,
+        "med": 32
+      },
+      "maxCivilIP": 36,
+      "maxMilitaryIP": 3,
+      "taxBase": 28.38,
+      "strengthIndex": 34.1,
+      "specialty": [
+        "ore",
+        "iron"
+      ],
+      "startingUnit": "SPEC_KZD",
+      "focus": "KZD_F1"
+    }
+  ]
+}

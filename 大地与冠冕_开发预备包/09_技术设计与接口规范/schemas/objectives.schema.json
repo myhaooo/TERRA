@@ -1,0 +1,910 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · objectives",
+  "type": "object",
+  "properties": {
+    "1029": {
+      "type": "object",
+      "properties": {
+        "review": {
+          "type": "integer"
+        },
+        "rules": {
+          "type": "object",
+          "properties": {
+            "GAU": {
+              "type": "object",
+              "properties": {
+                "activeAny": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 1
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "gte": {
+                        "type": "integer"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "gte",
+                      "index",
+                      "key",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "activeAny",
+                "metrics"
+              ],
+              "additionalProperties": false
+            },
+            "LEI": {
+              "type": "object",
+              "properties": {
+                "activeAny": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 1
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "gte": {
+                        "type": "integer"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "gte",
+                      "index",
+                      "key",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "activeAny",
+                "metrics"
+              ],
+              "additionalProperties": false
+            },
+            "URS": {
+              "type": "object",
+              "properties": {
+                "activeAny": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 1
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "gte": {
+                        "type": "integer"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "gte",
+                      "index",
+                      "key",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "activeAny",
+                "metrics"
+              ],
+              "additionalProperties": false
+            },
+            "VIC": {
+              "type": "object",
+              "properties": {
+                "activeAny": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 1
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "gte": {
+                        "type": "integer"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "gte",
+                      "index",
+                      "key",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "activeAny",
+                "metrics"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "GAU",
+            "LEI",
+            "URS",
+            "VIC"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "review",
+        "rules"
+      ],
+      "additionalProperties": false
+    },
+    "1096": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "object",
+          "properties": {
+            "BOL": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "localSolventMonths": {
+                      "type": "integer"
+                    },
+                    "taxSettled": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "localSolventMonths",
+                    "taxSettled"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "COL": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "hospitalTurns": {
+                      "type": "integer"
+                    },
+                    "jointStudies": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "hospitalTurns",
+                    "jointStudies"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "HIG": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "autonomyPacts": {
+                      "type": "integer"
+                    },
+                    "sharedTurns": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "autonomyPacts",
+                    "sharedTurns"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "IBR": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "trialRoutes": {
+                      "type": "integer"
+                    },
+                    "winterPorts": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "trialRoutes",
+                    "winterPorts"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "KAZ": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "evacSigned": {
+                      "type": "integer"
+                    },
+                    "frontRatioBP": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "evacSigned",
+                    "frontRatioBP"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "KJE": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "positiveOwners": {
+                      "type": "integer"
+                    },
+                    "railTrials": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "positiveOwners",
+                    "railTrials"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "KZD": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "settled": {
+                      "type": "integer"
+                    },
+                    "waterMonths": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "settled",
+                    "waterMonths"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "LAT": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "neutralDelivered": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "neutralDelivered"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "LEI": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "liveCycles": {
+                      "type": "integer"
+                    },
+                    "taxSeats": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "liveCycles",
+                    "taxSeats"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "MIN": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "consentingCities": {
+                      "type": "integer"
+                    },
+                    "foodMonths": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "consentingCities",
+                    "foodMonths"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "RIM": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "minersSettled": {
+                      "type": "integer"
+                    },
+                    "orePaths": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "minersSettled",
+                    "orePaths"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "SAM": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "extractions": {
+                      "type": "integer"
+                    },
+                    "noneMissing": {
+                      "type": "integer"
+                    },
+                    "onTimeLines": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "extractions",
+                    "noneMissing",
+                    "onTimeLines"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "SAR": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "openConvoys": {
+                      "type": "integer"
+                    },
+                    "seals": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "openConvoys",
+                    "seals"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "SIE": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "cleanEvacTax": {
+                      "type": "integer"
+                    },
+                    "settled": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "cleanEvacTax",
+                    "settled"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "SIR": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "contractCities": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "contractCities"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "URS": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "supplyPaths": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "supplyPaths"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "VIC": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "dualCounties": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "dualCounties"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "YEN": {
+              "type": "object",
+              "properties": {
+                "allGte": {
+                  "type": "object",
+                  "properties": {
+                    "settled": {
+                      "type": "integer"
+                    },
+                    "tradeLines": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "settled",
+                    "tradeLines"
+                  ],
+                  "additionalProperties": false
+                },
+                "how": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "allGte",
+                "how",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "BOL",
+            "COL",
+            "HIG",
+            "IBR",
+            "KAZ",
+            "KJE",
+            "KZD",
+            "LAT",
+            "LEI",
+            "MIN",
+            "RIM",
+            "SAM",
+            "SAR",
+            "SIE",
+            "SIR",
+            "URS",
+            "VIC",
+            "YEN"
+          ],
+          "additionalProperties": false
+        },
+        "base": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "emptyDenominator": {
+          "type": "integer"
+        },
+        "review": {
+          "type": "integer"
+        },
+        "rolling": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "active",
+        "base",
+        "emptyDenominator",
+        "review",
+        "rolling"
+      ],
+      "additionalProperties": false
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "noHardEnd": {
+          "type": "boolean"
+        },
+        "partialMinimum": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "condition",
+        "noHardEnd",
+        "partialMinimum",
+        "target",
+        "weight"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "1029",
+    "1096",
+    "score"
+  ],
+  "additionalProperties": false
+}

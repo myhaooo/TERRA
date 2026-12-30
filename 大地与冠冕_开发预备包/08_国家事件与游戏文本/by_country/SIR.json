@@ -1,0 +1,429 @@
+[
+  {
+    "id": "B22",
+    "map": 1096,
+    "nation": "SIR",
+    "actor": "叙拉古",
+    "places": [
+      "SIR02",
+      "LAT01"
+    ],
+    "title": "议事厅的十二把空椅",
+    "body": "十二把椅子围成一圈，没人肯把武器放在门口。来自拉特兰的使者把第一张停火草案铺到桌上。",
+    "trigger": {
+      "window": "1039",
+      "rule": "familyTalk",
+      "condition": "各家族开始停火谈判，核对实际赴会与缺席者。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1039,
+        1039
+      ],
+      "all": [
+        {
+          "field": "ceasefireTalks",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B22.A",
+        "text": "接受城邦联合仲裁，开放家族控制的检查站。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "arbitration",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "openCheckpoint",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B22",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B22.B",
+        "text": "先交换在押人员，把通行条款留到下一轮。",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "exchangePOW",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.B22",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "只有履约者之间停止征收护路费。把积累的司法信用留给后续证人事件 B15。",
+    "basis": "家族、城市与独立法庭",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-SIR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B15",
+    "map": 1096,
+    "nation": "SIR",
+    "actor": "叙拉古",
+    "places": [
+      "SIR01",
+      "SIR02"
+    ],
+    "title": "证人的第二个姓氏",
+    "body": "一名证人同时接到两家法庭的传票，而去往两座城的道路都握在被诉家族手里。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "witnessSummons",
+      "condition": "两城法庭传唤同一证人，且道路由涉案家族控制。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "summons",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "field": "familyRoad",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B15.A",
+        "text": "让家族担保护送。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B15",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B15.B",
+        "text": "绕路走公证通道，承受庭期推迟。",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "hearingDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B15",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "若护送成功，城市之间可互认裁决。失败则触发港区停工。",
+    "basis": "家族、城市与独立法庭",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSIR01",
+    "map": 1096,
+    "nation": "SIR",
+    "actor": "叙拉古",
+    "places": [
+      "SIR01"
+    ],
+    "title": "沃尔西尼的陪审席",
+    "body": "开庭前，两个家族在同一张证人席上放了各自的铭牌。书记官拒绝宣读名单。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NSIR01.A",
+        "text": "撤掉铭牌",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIR01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NSIR02"
+        ],
+        "receipt": "沃尔西尼的经办人已签收“撤掉铭牌”的决定。"
+      },
+      {
+        "id": "NSIR01.B",
+        "text": "由邻城担保",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIR01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "沃尔西尼的经办人已签收“由邻城担保”的决定。"
+      }
+    ],
+    "followUps": [
+      "NSIR02"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "家族、城市与独立法庭。通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSIR02",
+    "map": 1096,
+    "nation": "SIR",
+    "actor": "叙拉古",
+    "places": [
+      "SIR02"
+    ],
+    "title": "七丘的码头秤",
+    "body": "三家行会量出的货重都不一样，法官要求一车原货留作证物。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NSIR01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NSIR02.A",
+        "text": "留样公证",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIR02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "七丘城的经办人已签收“留样公证”的决定。"
+      },
+      {
+        "id": "NSIR02.B",
+        "text": "购入公秤",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSIR02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "七丘城的经办人已签收“购入公秤”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "家族、城市与独立法庭。通行条款可依靠担保或公开契约。安全的街道未必等于可信的证词。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SIR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

@@ -1,0 +1,618 @@
+[
+  {
+    "id": "B24",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN01",
+      "YEN15"
+    ],
+    "title": "百灶的新名册",
+    "body": "百灶送来新一年的学额。边地需要能随队巡行的先生，留在旧址的孩子却已经两年没进过教室。",
+    "trigger": {
+      "window": "1055",
+      "rule": "academyGrant",
+      "condition": "朝廷拨款到达，边镇和受灾聚落同时申请增额。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1055,
+        1055
+      ],
+      "all": [
+        {
+          "field": "grantReceived",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B24.A",
+        "text": "优先培养外派教员，两年后提高边镇的行政效率。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 144,
+            "op": "delta",
+            "key": "civilEfficiency",
+            "value": 8
+          },
+          {
+            "op": "flag",
+            "key": "choice.B24",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B24.B",
+        "text": "保留流动学席，在迁城途中为离散学生接续学籍。",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B24",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "前者改善关隘与驿站调度，后者提高迁徙人口登记完整度，可简化 B17 的救援核对。",
+    "basis": "中央、地方总督与天灾应对机构",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B17",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN01",
+      "YEN16"
+    ],
+    "title": "只见城印，不见城",
+    "body": "公文追着车辙走到城外。路灯还亮着，盖章的办公室却在几星期前跟随城体离开了。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "movedOffice",
+      "condition": "城邦避灾后，两条驿路仍把公文送去旧址。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "cityMoved",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "oldMailRoutes",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B17.A",
+        "text": "重建驿网并承担军需延迟。",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "relay",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "reserveDelay",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B17",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B17.B",
+        "text": "留驻文书队确保流民领到赈粮。",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B17",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "下轮改变两处聚落的救援可达性。旧城址仍是有效的地理目标。",
+    "basis": "中央、地方总督与天灾应对机构",
+    "kind": "原创支线",
+    "sources": [
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D11",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN02",
+      "YEN16",
+      "URS07"
+    ],
+    "title": "错寄的检疫名册",
+    "body": "接触区两侧都收到了同一份转送名单。一辆救护车已经被登记两次。",
+    "trigger": {
+      "window": "现代",
+      "rule": "crisis36",
+      "condition": "行城改道且旧驿站仍在发放通行证",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "historyOrDecision": "B09",
+      "all": [
+        {
+          "field": "crisisActive",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D11.A",
+        "text": "建立两岸核验站，临时通行变慢",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D11.B",
+        "text": "由医疗组织统一转送，需许可",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "requireMedical",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "避免重复疏散，停机危机时解锁一次快速查验。",
+    "basis": "中央、地方总督与天灾应对机构",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NYEN01",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN02"
+    ],
+    "title": "龙门的双份关文",
+    "body": "两枚关印分别允许通人和通货，救护车里既有人也有源石制品。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NYEN01.A",
+        "text": "设检验专道",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NYEN02"
+        ],
+        "receipt": "龙门的经办人已签收“设检验专道”的决定。"
+      },
+      {
+        "id": "NYEN01.B",
+        "text": "由商会担保",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "龙门的经办人已签收“由商会担保”的决定。"
+      }
+    ],
+    "followUps": [
+      "NYEN02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "中央、地方总督与天灾应对机构。龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+    "kind": "原创支线",
+    "sources": [
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NYEN02",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN03"
+    ],
+    "title": "玉门的风向旗",
+    "body": "关外尘墙换了方向，停在北面的商队看不见城墙上的灯号。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NYEN01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NYEN02.A",
+        "text": "让出备用频段",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "玉门的经办人已签收“让出备用频段”的决定。"
+      },
+      {
+        "id": "NYEN02.B",
+        "text": "派骑队出城",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "玉门的经办人已签收“派骑队出城”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "中央、地方总督与天灾应对机构。龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+    "kind": "原创支线",
+    "sources": [
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NYEN03",
+    "map": 1096,
+    "nation": "YEN",
+    "actor": "炎",
+    "places": [
+      "YEN04"
+    ],
+    "title": "尚蜀的旧驿契",
+    "body": "旧地契上写着驿道可借宿三夜。迁来的家属已在院里过完一个冬季。",
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NYEN03.A",
+        "text": "换成常住文书",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "尚蜀的经办人已签收“换成常住文书”的决定。"
+      },
+      {
+        "id": "NYEN03.B",
+        "text": "另拨栈房",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "尚蜀的经办人已签收“另拨栈房”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "basis": "中央、地方总督与天灾应对机构。龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+    "kind": "原创支线",
+    "sources": [
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

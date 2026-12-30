@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · organizations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "authority": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "politicalOwner": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "authority",
+      "id",
+      "name",
+      "politicalOwner"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

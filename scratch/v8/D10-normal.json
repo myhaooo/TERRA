@@ -1,0 +1,1868 @@
+{
+  "eventId": "D10",
+  "mode": "normal",
+  "engineBuild": "v0.1.97",
+  "evidenceRefs": [
+    "samples/RIM-8.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "RIM",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "RIM",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 8,
+    "modernStartTurn": 8,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 3,
+      "echoDetected": 1,
+      "queueTurns": 2
+    },
+    "placeIds": [
+      "RIM09",
+      "RIM04",
+      "RIM06"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "RIM",
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 3,
+          "echoDetected": 1,
+          "queueTurns": 2
+        },
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.RIM09",
+        "value": null,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.RIM09",
+        "value": null,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.RIM04",
+        "value": null,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.RIM04",
+        "value": null,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.RIM06",
+        "value": {
+          "food": 25,
+          "timber": 15,
+          "iron": 14,
+          "steel": 7,
+          "ore": 15,
+          "energy": 15,
+          "supply": 19,
+          "gear": 7,
+          "med": 4
+        },
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.RIM06",
+        "value": null,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.RIM06.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.528755828738213,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.528755828738213,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                503,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/RIM-8.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+    "afterProbeHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+    "noMutationEvidenceRefs": [
+      "samples/RIM-8.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 2
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 2
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "11085b9ff56fa8e9db5069b551dd25cd3826baa5a96f7efc09409f66bef4eb64",
+      "afterProbeHash": "11085b9ff56fa8e9db5069b551dd25cd3826baa5a96f7efc09409f66bef4eb64",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 8,
+      "modernStartTurn": 8,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 2
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 2
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+      "afterProbeHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "afterOrders",
+      "year": 1095,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 2
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 2
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a3a9b9f70ce54f2716b79caf29fdf868d0f4ffb8493c0413d84a9ac9eacd08a3",
+      "afterProbeHash": "a3a9b9f70ce54f2716b79caf29fdf868d0f4ffb8493c0413d84a9ac9eacd08a3",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 8,
+      "modernStartTurn": 8,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 1
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 1
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "500e3ea6847d88135bf393f49244384266abe914a0da5a891472b6c23a171ba0",
+      "afterProbeHash": "500e3ea6847d88135bf393f49244384266abe914a0da5a891472b6c23a171ba0",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 8,
+      "modernStartTurn": 8,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 0
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 0
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "ee87dc029d02672976a1597698dba7f651a6e0a5eb5e4ccde08e2c0f9bf115ef",
+      "afterProbeHash": "ee87dc029d02672976a1597698dba7f651a6e0a5eb5e4ccde08e2c0f9bf115ef",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 8,
+      "modernStartTurn": 8,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 2
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 2
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "37c03ff447490efcea66f8e23541ba95c40fa95a70dd68e67059fb9be216b22e",
+      "afterProbeHash": "37c03ff447490efcea66f8e23541ba95c40fa95a70dd68e67059fb9be216b22e",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "queueTurns": {
+      "actualValue": 1,
+      "scenario": 1096,
+      "nation": "RIM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 8,
+      "modernStartTurn": 8,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 3,
+        "echoDetected": 1,
+        "queueTurns": 1
+      },
+      "placeIds": [
+        "RIM09",
+        "RIM04",
+        "RIM06"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "RIM",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 3,
+            "echoDetected": 1,
+            "queueTurns": 1
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM09",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM04",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.RIM06",
+          "value": {
+            "food": 25,
+            "timber": 15,
+            "iron": 14,
+            "steel": 7,
+            "ore": 15,
+            "energy": 15,
+            "supply": 19,
+            "gear": 7,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.RIM06",
+          "value": null,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.RIM06.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.528755828738213,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.528755828738213,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  503,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "500e3ea6847d88135bf393f49244384266abe914a0da5a891472b6c23a171ba0",
+      "afterProbeHash": "500e3ea6847d88135bf393f49244384266abe914a0da5a891472b6c23a171ba0",
+      "noMutationEvidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "D10.A",
+      "samePreStateHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+      "seed": 1,
+      "selectionReceipt": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "mineStop",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            8
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.RIM54.mineUntil",
+              "before": null,
+              "after": 16
+            }
+          ],
+          "receipt": {
+            "key": "mineStop",
+            "choice": "D10.A",
+            "turn": 8,
+            "text": "RIM54 暂停采矿 8 回合"
+          }
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "assignEng",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            1
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.RIM54.construction",
+              "before": null,
+              "after": 100
+            },
+            {
+              "sourcePath": "civic.projectsCrews",
+              "before": null,
+              "after": [
+                {
+                  "city": "RIM54",
+                  "sites": [
+                    "RIM09",
+                    "RIM04",
+                    "RIM06"
+                  ],
+                  "crew": 100,
+                  "groups": [],
+                  "until": 14
+                }
+              ]
+            }
+          ],
+          "receipt": {
+            "key": "assignEng",
+            "choice": "D10.A",
+            "turn": 8,
+            "text": "工程队 1 支，含地方工程人员 100 人，占用六回合"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.D10",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.D10",
+          "after": "A"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+        "afterHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "mineStop",
+          "choice": "D10.A",
+          "turn": 8,
+          "text": "RIM54 暂停采矿 8 回合"
+        },
+        {
+          "key": "assignEng",
+          "choice": "D10.A",
+          "turn": 8,
+          "text": "工程队 1 支，含地方工程人员 100 人，占用六回合"
+        },
+        {
+          "text": "工兵六期验收，矿区八期后复工"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "1fde562ed1d724aa984c58bf2c3da36a38c79ace717d607be68f6a21265376fa"
+    },
+    {
+      "choiceId": "D10.B",
+      "samePreStateHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+      "seed": 1,
+      "selectionReceipt": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "command",
+          "key": "split",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            "branch"
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "freight.shipments.0.quantity",
+              "before": 2,
+              "after": 1
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.roadId",
+              "before": "XR0652",
+              "after": "XR0303"
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.to",
+              "before": "RIM16",
+              "after": "RIM02"
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.length",
+              "before": 20,
+              "after": 17
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.capacity",
+              "before": 6,
+              "after": 12
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.1.1",
+              "before": 322,
+              "after": 323
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.2.0",
+              "before": 590,
+              "after": 591
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.2.1",
+              "before": 322,
+              "after": 324
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.3.0",
+              "before": 589,
+              "after": 590
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.3.1",
+              "before": 322,
+              "after": 325
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.4.0",
+              "before": 588,
+              "after": 590
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.4.1",
+              "before": 322,
+              "after": 326
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.5.0",
+              "before": 587,
+              "after": 589
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.5.1",
+              "before": 322,
+              "after": 327
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.6.0",
+              "before": 586,
+              "after": 590
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.6.1",
+              "before": 322,
+              "after": 328
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.7.0",
+              "before": 585,
+              "after": 590
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.7.1",
+              "before": 322,
+              "after": 329
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.8.0",
+              "before": 584,
+              "after": 591
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.8.1",
+              "before": 322,
+              "after": 330
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.9.0",
+              "before": 583,
+              "after": 591
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.9.1",
+              "before": 322,
+              "after": 331
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.10.0",
+              "before": 582,
+              "after": 592
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.10.1",
+              "before": 322,
+              "after": 332
+            }
+          ],
+          "receipt": {
+            "key": "split",
+            "choice": "D10.B",
+            "turn": 8,
+            "text": "分流 S1、S2 经 RIM09、RIM04"
+          }
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "capacity",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            -2,
+            8
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.network.adjustments",
+              "before": null,
+              "after": [
+                {
+                  "from": 8,
+                  "until": 16,
+                  "amount": -2,
+                  "choice": "D10.B"
+                }
+              ]
+            }
+          ],
+          "receipt": {
+            "key": "capacity",
+            "choice": "D10.B",
+            "turn": 8,
+            "text": "道路可用运量 -2，持续 8 回合"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.D10",
+          "status": "applied",
+          "appliedTurn": 8,
+          "receiptId": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+          "evidenceRefs": [
+            "samples/RIM-8.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.D10",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2932535016-1273856740-542469771-792436267\",\"RIM\",\"8-10-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+        "afterHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+        "evidenceRefs": [
+          "samples/RIM-8.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "split",
+          "choice": "D10.B",
+          "turn": 8,
+          "text": "分流 S1、S2 经 RIM09、RIM04"
+        },
+        {
+          "key": "capacity",
+          "choice": "D10.B",
+          "turn": 8,
+          "text": "道路可用运量 -2，持续 8 回合"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "fc8867c2ed6428179ef1e7eaf0f9b2884c6b189d837673dcd6a78610a1cb4abb"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "RIM",
+    "stateHash": "d240689797db7c5726b7ab0c7714019ad705ec5e14da4b0c670c8cfe29d5df66",
+    "evidenceRefs": [
+      "samples/RIM-8.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "d240689797db7c5726b7ab0c7714019ad705ec5e14da4b0c670c8cfe29d5df66",
+      "afterHash": "3ac09fc366820275285a0b497196a4caed173633ce486d28143be8690b6f3a2a",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "3ac09fc366820275285a0b497196a4caed173633ce486d28143be8690b6f3a2a",
+      "afterHash": "7559f9a4b9b950d99606cb4f03e540ed13eb4b966fd0479cf744216259a36294",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "7559f9a4b9b950d99606cb4f03e540ed13eb4b966fd0479cf744216259a36294",
+      "afterHash": "ede0d051f0878952ac751e9bf6ddbb6716a707ed37bbccc4519b7fe127865bb5",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "ede0d051f0878952ac751e9bf6ddbb6716a707ed37bbccc4519b7fe127865bb5",
+      "afterHash": "d23094a8c1e5166a17b87bc6dda319b60255d3bdcf841ad8f6d7f54fccaa9ce3",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "d23094a8c1e5166a17b87bc6dda319b60255d3bdcf841ad8f6d7f54fccaa9ce3",
+      "afterHash": "60b0d60fe56b420e2c6d9e1739ee05e350be59c7d8745c499dcd0b650f049418",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "60b0d60fe56b420e2c6d9e1739ee05e350be59c7d8745c499dcd0b650f049418",
+      "afterHash": "82989a54839e4ffa0e9cb964e917e259210659cd84607f833f4ef4b2802fe1ca",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "82989a54839e4ffa0e9cb964e917e259210659cd84607f833f4ef4b2802fe1ca",
+      "afterHash": "5e2cb61085027ebcf04dc59c5e076fa1120a9a3844e916161d7466676ff98ffd",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "5e2cb61085027ebcf04dc59c5e076fa1120a9a3844e916161d7466676ff98ffd",
+      "afterHash": "4066e52d07feff80bd243f27cf36970f4fee1a8f51541696c06e913cd4709b17",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "4066e52d07feff80bd243f27cf36970f4fee1a8f51541696c06e913cd4709b17",
+      "afterHash": "b2bd1606a4f3241e4a854ff24fe5d7eb77bfe1c03ea2c6e4c40f88d1ae875d29",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 8,
+      "beforeHash": "b2bd1606a4f3241e4a854ff24fe5d7eb77bfe1c03ea2c6e4c40f88d1ae875d29",
+      "afterHash": "d181890efe70b9d609bcdd8780a50cc7f7e278b7d24b9198b69c1b8e0e9a1a9c",
+      "evidenceRefs": [
+        "samples/RIM-8.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

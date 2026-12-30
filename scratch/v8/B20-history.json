@@ -1,0 +1,53 @@
+{
+  "eventId": "B20",
+  "mode": "historical",
+  "historyReadOnly": true,
+  "engineEligibleAtNormal1096Start": false,
+  "engineBuild": "v0.1.95",
+  "archive": {
+    "id": "B20",
+    "title": "未遂之后",
+    "body": "刺杀失败之后，刻着同一句话的陶片却出现在相邻的集市。今夜各城的信使都在等回复。",
+    "period": "1039",
+    "actor": "米诺斯",
+    "places": [
+      {
+        "id": "MIN01",
+        "name": "科林尼亚"
+      },
+      {
+        "id": "MIN04",
+        "name": "雅赛努斯"
+      }
+    ],
+    "condition": "读取 B19 的驻军与仓储。城内支持度足够时出现跨城动员。",
+    "alternatives": [
+      "借节庆集会传递消息，增加呼应城镇。",
+      "集中队伍保护粮仓，维持连续两期口粮。"
+    ],
+    "note": "前者改变协防范围，后者影响围困时间。军力悬殊时可改为撤离和组织互助，仍能进入 B21。"
+  },
+  "rejected": [
+    {
+      "accepted": false,
+      "reason": "已决或窗口未开启",
+      "before_hash": "aaf71e6c617c81d0ac58484d7a333fca04156996c094e08aa81d86191fe30f87",
+      "after_hash": "aaf71e6c617c81d0ac58484d7a333fca04156996c094e08aa81d86191fe30f87",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "accepted": false,
+      "reason": "已决或窗口未开启",
+      "before_hash": "aaf71e6c617c81d0ac58484d7a333fca04156996c094e08aa81d86191fe30f87",
+      "after_hash": "aaf71e6c617c81d0ac58484d7a333fca04156996c094e08aa81d86191fe30f87",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    }
+  ],
+  "replayedHash": "d7d4d357bd7dc1270618028f1f4dd351abd757bc85bb61ca404be59b10234acc",
+  "evidenceRefs": [
+    "v8-evidence.mjs#historyCheck",
+    "history.mjs#view"
+  ]
+}

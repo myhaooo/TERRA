@@ -1,0 +1,226 @@
+[
+  {
+    "id": "B03",
+    "map": 1096,
+    "nation": "KAZ",
+    "actor": "卡西米尔",
+    "places": [
+      "KAZ01",
+      "URS04",
+      "KAZ04"
+    ],
+    "title": "二十五块地契",
+    "body": "赔偿清册上写的是地块。工匠们知道，哪怕只交出一块动力底盘，相连的住区也可能在寒夜里一起熄灯。",
+    "trigger": {
+      "window": "1062 终局",
+      "rule": "reparation",
+      "condition": "按实控地块、撤离人口和补给通路核算议和筹码。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1062,
+        1062
+      ],
+      "all": [
+        {
+          "field": "peaceTalks",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "modulesDue",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B03.A",
+        "text": "接受分批交付，保住一个撤离窗口。",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              5,
+              5
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "B05"
+        ]
+      },
+      {
+        "id": "B03.B",
+        "text": "加快交付首批工业地块，提高边境对抗。",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "modules",
+            "args": [
+              10,
+              10,
+              5
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tension",
+            "value": 10
+          },
+          {
+            "op": "flag",
+            "key": "choice.B03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "B05"
+        ]
+      }
+    ],
+    "followUps": [
+      "B05"
+    ],
+    "afterText": "卡西米尔守胜则跳转双边停火，不强制赔偿。记录失地清单供 B05 读取。",
+    "basis": "征战骑士、监正会、商业联合会",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "RED",
+      "G-KAZ"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NKAZ01",
+    "map": 1096,
+    "nation": "KAZ",
+    "actor": "卡西米尔",
+    "places": [
+      "KAZ01"
+    ],
+    "title": "开幕日的征召",
+    "body": "一名征战骑士的队旗出现在广告上。边境需要这支队伍，赞助商只愿意为出场付钱。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NKAZ01.A",
+        "text": "买断合约",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "卡瓦莱利亚基的经办人已签收“买断合约”的决定。"
+      },
+      {
+        "id": "NKAZ01.B",
+        "text": "让替补参赛",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "卡瓦莱利亚基的经办人已签收“让替补参赛”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "征战骑士、监正会、商业联合会。骑士的出征期与竞技合同相撞。赛事承办收入能换取运输，但失约影响下季。",
+    "kind": "原创支线",
+    "sources": [
+      "G-KAZ"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

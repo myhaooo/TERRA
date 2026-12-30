@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · buildings",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "cost": {
+        "type": "object",
+        "properties": {
+          "cash": {
+            "type": "integer"
+          },
+          "ip": {
+            "type": "integer"
+          },
+          "labor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steel": {
+            "type": "integer"
+          },
+          "timber": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cash",
+          "ip",
+          "labor",
+          "steel",
+          "timber"
+        ],
+        "additionalProperties": false
+      },
+      "effect": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxLevel": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "target": {
+        "type": "string",
+        "enum": [
+          "城",
+          "既有陆路咽喉",
+          "格",
+          "边"
+        ]
+      },
+      "turns": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "upgrade": {
+        "type": "string"
+      },
+      "upkeep100": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "cost",
+      "effect",
+      "id",
+      "maxLevel",
+      "name",
+      "requires",
+      "target",
+      "turns",
+      "upgrade",
+      "upkeep100"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

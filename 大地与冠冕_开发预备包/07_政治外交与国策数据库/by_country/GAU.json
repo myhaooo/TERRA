@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "GAU",
+    "name": "高卢",
+    "factions": "皇室、军团与产业债权人",
+    "system": "林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "objective": "保全林贡斯或在流亡时保全设备与合法性",
+    "era": [
+      1029
+    ],
+    "source": "G-GAU",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "GAU",
+    "weights": {
+      "military": 52,
+      "economy": 30,
+      "diplomacy": 18
+    },
+    "goal": "保全林贡斯或在流亡时保全设备与合法性",
+    "priority": "老近卫纵队",
+    "technology": [
+      "GAU_T1",
+      "GAU_T2"
+    ],
+    "preferredBranch": "GAU_F2",
+    "riskCeiling": 0.76,
+    "supplyReserve": 6
+  },
+  "nationalFocus": [
+    {
+      "id": "GAU_F1",
+      "nation": "GAU",
+      "name": "林贡斯动员",
+      "description": "确认谈判席位。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "GAU_F1.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "GAU_F2",
+      "nation": "GAU",
+      "name": "三年预征",
+      "description": "提前兑现三年军票，首都工坊以战时票据支付工钱。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "GAU_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "GAU_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "GAU_F2.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "GAU_F3",
+      "nation": "GAU",
+      "name": "城市担保",
+      "description": "以城市名义担保借款，把可移动的机床拆成标准模块。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "GAU_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "GAU_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "GAU_F3.done",
+      "minYear": 1029,
+      "onComplete": {}
+    },
+    {
+      "id": "GAU_F4",
+      "nation": "GAU",
+      "name": "东线总攻",
+      "description": "老近卫纵队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，林贡斯军需署登记军需 +8。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "GAU_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "GAU_F4.done",
+      "minYear": 1029,
+      "onComplete": {
+        "supply": 8
+      }
+    },
+    {
+      "id": "GAU_F5",
+      "nation": "GAU",
+      "name": "保全工坊",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，林贡斯军需署登记信用 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "GAU_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "GAU_F5.done",
+      "minYear": 1029,
+      "onComplete": {
+        "credit": 4
+      }
+    },
+    {
+      "id": "GAU_F6",
+      "nation": "GAU",
+      "name": "帝国存续案",
+      "description": "把前一阶段的承诺兑现。保全林贡斯或在流亡时保全设备与合法性。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "GAU_F4",
+        "GAU_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "debtRateBP": -50,
+        "stability": 4
+      },
+      "setsFlag": "GAU_F6.done",
+      "minYear": 1029,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "GAU_T1",
+      "name": "行军总表",
+      "nation": "GAU",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1029,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "老近卫纵队的训练周期缩短 12%。"
+    },
+    {
+      "id": "GAU_T2",
+      "name": "炮车联运",
+      "nation": "GAU",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1029,
+      "requires": [
+        "GAU_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "老近卫纵队满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_GAU",
+    "name": "老近卫纵队",
+    "nation": "GAU",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "after_capture",
+      "stat": "defenseBP",
+      "bonus": 2400
+    }
+  },
+  "starts": [
+    {
+      "map": 1029,
+      "id": "GAU",
+      "name": "高卢",
+      "seat": "G1",
+      "cityCount": 60,
+      "population": 5789000,
+      "workers": 2431380,
+      "workforce": {
+        "farm": 429038,
+        "extract": 482371,
+        "factory": 416402,
+        "build": 223500,
+        "trade": 262732,
+        "military": 174867,
+        "free": 442470
+      },
+      "treasury": 410,
+      "pp": 50,
+      "stability": 68,
+      "researchSlots": 4,
+      "buildings": {
+        "CIV": 105,
+        "MIL": 39,
+        "MILL": 38,
+        "REFINE": 49,
+        "YARD": 3,
+        "DEPOT": 60,
+        "CLINIC": 40,
+        "LAB": 1
+      },
+      "stocks": {
+        "food": 2448,
+        "timber": 839,
+        "iron": 839,
+        "steel": 479,
+        "ore": 839,
+        "energy": 959,
+        "supply": 1199,
+        "gear": 479,
+        "med": 240
+      },
+      "maxCivilIP": 420,
+      "maxMilitaryIP": 117,
+      "taxBase": 311.31,
+      "strengthIndex": 287.8,
+      "specialty": [
+        "iron",
+        "food"
+      ],
+      "startingUnit": "SPEC_GAU",
+      "focus": "GAU_F1"
+    }
+  ]
+}

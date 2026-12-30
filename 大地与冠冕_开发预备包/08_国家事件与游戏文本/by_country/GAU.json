@@ -1,0 +1,3307 @@
+[
+  {
+    "id": "A01",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G4",
+      "G3",
+      "G5"
+    ],
+    "title": "开战前的两张运单",
+    "body": "仓里尚有十二箱军需，三条路都在等车。",
+    "trigger": {
+      "window": [
+        1,
+        1
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "beforeOrders",
+      "priority": 100,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A01.A",
+        "text": "八箱去东线，南北各两箱，首批车队立刻启程",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "dispatch",
+            "args": [
+              "G4",
+              8,
+              "G3",
+              2,
+              "G5",
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A11"
+        ]
+      },
+      {
+        "id": "A01.B",
+        "text": "各线平分，三处仓站均分四箱",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "dispatch",
+            "args": [
+              "G4",
+              4,
+              "G3",
+              4,
+              "G5",
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A11"
+        ]
+      }
+    ],
+    "followUps": [
+      "A11"
+    ],
+    "afterText": "实际抵达后入仓。抵押收入只能用尚未运走的货。",
+    "basis": "开战动员",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A03",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "title": "缴获的音准",
+    "body": "第一座完整高塔落入军团手中，塔芯仍在应答。",
+    "trigger": {
+      "window": [
+        1,
+        30
+      ],
+      "rule": "taken",
+      "condition": "首次夺取一座运转中的敌塔",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A03.A",
+        "text": "取两工业，保留塔芯供逆向研究",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A05"
+        ]
+      },
+      {
+        "id": "A03.B",
+        "text": "拆掉导管，至少十二回合不能修复",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "breakTower",
+            "args": [
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A05"
+        ]
+      }
+    ],
+    "followUps": [
+      "A05"
+    ],
+    "afterText": "只处理第一座易手的完好塔，冬季按真实连通情况重算。",
+    "basis": "缴塔",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A08",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G3",
+      "G5",
+      "G1"
+    ],
+    "title": "一座城的两份抵押",
+    "body": "两国压境，边城被切断，债主要求提前清偿。",
+    "trigger": {
+      "window": [
+        67,
+        138
+      ],
+      "rule": "coalition",
+      "condition": "至少两国与高卢交战且所列边城之一断供",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A08.A",
+        "text": "立刻拿六资金，后三个月各还两资金",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 6
+          },
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 18,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      },
+      {
+        "id": "A08.B",
+        "text": "疏散一批平民并暂停一处工场六回合",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      }
+    ],
+    "followUps": [
+      "C05"
+    ],
+    "afterText": "未还清的债务延续到停战。若已解围则转为短期救济。",
+    "basis": "战时抵押",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A09",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G1",
+      "G22",
+      "G21"
+    ],
+    "title": "林贡斯的最后一次报时",
+    "body": "档案员等最后一列车，城防官在等同一批机车。",
+    "trigger": {
+      "window": [
+        157,
+        161
+      ],
+      "rule": "crisis",
+      "condition": "高卢本土受威胁，主会战于第157回合必做分支检查",
+      "phase": "beforeOrders",
+      "priority": 100,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A09.A",
+        "text": "保持城防，消耗三军需抢修两段城墙",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "repairWalls",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A10"
+        ]
+      },
+      {
+        "id": "A09.B",
+        "text": "撤出工坊档案，九回合内不能修复城防",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "savePlans",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "freezeRepair",
+            "args": [
+              9
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A10"
+        ]
+      }
+    ],
+    "followUps": [
+      "A10"
+    ],
+    "afterText": "三国齐攻且威胁首都时才称四皇会战，160至161回合交锋。其余局势转入停火谈判。",
+    "basis": "会战动员",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A10",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "首个目标实控方",
+    "places": [
+      "G1",
+      "G22",
+      "G21"
+    ],
+    "title": "谁接收一座城",
+    "body": "会战结束后的第一张清单写满了人名和机器编号。",
+    "trigger": {
+      "window": [
+        162,
+        162
+      ],
+      "rule": "chapter",
+      "condition": "第 162 回合定局，依存续、占领或流亡状态选择接收人",
+      "phase": "afterOrders",
+      "priority": 100,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A10.A",
+        "text": "优先保全工坊，研究提前十二回合，安置队列延后六回合",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 12
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "resettleDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C01",
+          "C10"
+        ]
+      },
+      {
+        "id": "A10.B",
+        "text": "开放两条安全通道，技术随难民流动",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "openCorridor",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C01",
+          "C10"
+        ]
+      }
+    ],
+    "followUps": [
+      "C01",
+      "C10"
+    ],
+    "afterText": "首都未失则由高卢决定。写入战后存续及流亡人口，进入下一季，不自动退回标题。",
+    "basis": "战后安排",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A11",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G4",
+      "B3",
+      "G27"
+    ],
+    "title": "凡尔登的最后一列重车",
+    "body": "清晨，凡尔登的路基陷下去半尺。工务队只肯放行一批重型履带车，后面的车队已经排到了街口。",
+    "trigger": {
+      "window": [
+        2,
+        20
+      ],
+      "rule": "gateThreat",
+      "condition": "凡尔登受威胁或已发生限载",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A11.A",
+        "text": "消耗三工业加固，四回合后容量恢复到十六",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 4,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B3",
+              16
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A13",
+          "C11"
+        ]
+      },
+      {
+        "id": "A11.B",
+        "text": "保留两队工兵，重载道限载八，直到维修",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B3",
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A13",
+          "C11"
+        ]
+      }
+    ],
+    "followUps": [
+      "A13",
+      "C11"
+    ],
+    "afterText": "若路基已毁则先修复挡墙。容量不足的队伍按优先级排队。",
+    "basis": "坡道荷载",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A13",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "B2",
+      "G27",
+      "G44",
+      "B3"
+    ],
+    "title": "雨后第二条路",
+    "body": "中部交通断了，斯特拉斯堡的驮运商要求预付。",
+    "trigger": {
+      "window": [
+        6,
+        35
+      ],
+      "rule": "gateDown",
+      "condition": "凡尔登的重载运输中断或受到限载",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A13.A",
+        "text": "花两资金雇驮队六回合，转运量加三",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateBoost",
+            "args": [
+              "B2",
+              3,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A13",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A13.B",
+        "text": "走贡比涅，另派骑兵先探路况",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "scoutRoute",
+            "args": [
+              "B4"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A13",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "暴雪封山时退还未履行的租金。侦察结果向同盟共享。",
+    "basis": "北线转运",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A16",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G40",
+      "G5",
+      "G17"
+    ],
+    "title": "给谁的冬油",
+    "body": "油栈库存跌破一个月的配额，车城和军团各要一半以上。",
+    "trigger": {
+      "window": [
+        15,
+        36
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A16.A",
+        "text": "给行城三能源，骑兵停整两回合",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "cargo",
+            "args": [
+              "energy",
+              3,
+              "city"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "restCav",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A16",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A16.B",
+        "text": "军团先补给，车城改用自储能源",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "supplyFirst",
+            "args": [
+              "army"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A16",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "被迫停靠超过六回合，触发维修与住宿需求。",
+    "basis": "油栈",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A20",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G34",
+      "G41",
+      "G14"
+    ],
+    "title": "白桦树下的门牌",
+    "body": "一百多户人家只带回一块写有街名的木牌。",
+    "trigger": {
+      "window": [
+        26,
+        55
+      ],
+      "rule": "displaced",
+      "condition": "任一所列区域有待安置人口",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A20.A",
+        "text": "花四资金就地建临时街区，六回合后接纳两批人",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "shelter",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A20",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C06"
+        ]
+      },
+      {
+        "id": "A20.B",
+        "text": "调两辆车把人送往后方，断供时暂停",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacTrucks",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A20",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C06"
+        ]
+      }
+    ],
+    "followUps": [
+      "C06"
+    ],
+    "afterText": "登记姓名的家庭可战后返回旧址，未建街区则不得征收居住税。",
+    "basis": "接收所",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A24",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G22",
+      "G23",
+      "G19"
+    ],
+    "title": "空车也有重量",
+    "body": "矿区送来的产量单与工厂收到的矿石不符。",
+    "trigger": {
+      "window": [
+        33,
+        84
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A24.A",
+        "text": "调两支工兵修坡，六回合后每月增四工业",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "assignEng",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "monthlyIP",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.A24",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A24.B",
+        "text": "外购六工业，付八资金并欠一次运输",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -8
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "transportDebt",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A24",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "矿道中断即冻结增产。修路完工后解除。",
+    "basis": "矿车",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A28",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G7",
+      "P1",
+      "G26"
+    ],
+    "title": "孤立的山北",
+    "body": "尚贝里的烽火连续三天没有亮起。",
+    "trigger": {
+      "window": [
+        48,
+        100
+      ],
+      "rule": "cut",
+      "condition": "任一目标连续两回合不能接通友方仓站",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A28.A",
+        "text": "动用关北仓储，就地招募一队民兵",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A28",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A28.B",
+        "text": "让远征部队掉头，维持山路运输",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "supplyRoad",
+            "args": [
+              "P1"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A28",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "六回合后按北部营地存粮决定是否出现流亡队。",
+    "basis": "雪领",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A32",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G36",
+      "G4",
+      "G33"
+    ],
+    "title": "半副履带",
+    "body": "行城右侧传来了不规律的敲击。",
+    "trigger": {
+      "window": [
+        59,
+        118
+      ],
+      "rule": "moving",
+      "condition": "相关行城已启程且未接驳",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A32.A",
+        "text": "停靠四回合，花两工业检修，恢复正常速度。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "pauseCity",
+            "args": [
+              "G4",
+              4
+            ]
+          },
+          {
+            "after": 4,
+            "op": "command",
+            "key": "repairCity",
+            "args": [
+              "G4"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A32",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A32.B",
+        "text": "继续走，每回合只走一格，等救援牵引",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "speedLimit",
+            "args": [
+              "G4",
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A32",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "由真实坐标更新抵达时间，停靠地承担安置。",
+    "basis": "返修",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A36",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G21",
+      "G37",
+      "G1"
+    ],
+    "title": "印刷机还在转",
+    "body": "各地流传首都已经失守的消息。",
+    "trigger": {
+      "window": [
+        75,
+        132
+      ],
+      "rule": "coalition",
+      "condition": "至少两国与高卢交战且所列边城之一断供",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A36.A",
+        "text": "派出两队信使，抵达后澄清三地军情",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sendMessengers",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "intel",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A36",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      },
+      {
+        "id": "A36.B",
+        "text": "优先转移印版，后续可在外地发行债券",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "savePlates",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A36",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      }
+    ],
+    "followUps": [
+      "C05"
+    ],
+    "afterText": "按信使抵达时的真实城况更新，不发送过期捷报。",
+    "basis": "遗产",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A40",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G10",
+      "G30",
+      "G5"
+    ],
+    "title": "布卢瓦的新城门",
+    "body": "仓库外一批居民排队报名守城。",
+    "trigger": {
+      "window": [
+        97,
+        154
+      ],
+      "rule": "threat",
+      "condition": "目标周围十二格内出现敌军",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A40.A",
+        "text": "征募守备队，减少一批可用劳工",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "militia",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "laborLock",
+            "args": [
+              300
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A40",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A40.B",
+        "text": "开放南门撤离，六回合后撤走两批人",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 6,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A40",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "战争结束时核对留下的人数，禁止重复计人口。",
+    "basis": "后卫",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A44",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G22",
+      "G2",
+      "G21"
+    ],
+    "title": "最后一台量床",
+    "body": "新工厂的地基已经挖好，旧工厂却还有订单。",
+    "trigger": {
+      "window": [
+        121,
+        159
+      ],
+      "rule": "threat",
+      "condition": "目标周围十二格内出现敌军",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A44.A",
+        "text": "装车转运量床，十二回合内原厂停工",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "moveMachine",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A44",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      },
+      {
+        "id": "A44.B",
+        "text": "留厂完成订单，立即获得六工业",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.A44",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "C05"
+        ]
+      }
+    ],
+    "followUps": [
+      "C05"
+    ],
+    "afterText": "车队确实抵达西关才算技术外迁。被俘时记录接收者。",
+    "basis": "外迁",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A48",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G1",
+      "G34",
+      "G37"
+    ],
+    "title": "在钟声以前",
+    "body": "第三批撤离名单中，出现了已经离开城市的人。",
+    "trigger": {
+      "window": [
+        150,
+        161
+      ],
+      "rule": "crisis",
+      "condition": "高卢本土受威胁，主会战于第157回合必做分支检查",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A48.A",
+        "text": "用一个回合核验名单，释放多余车位",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "audit",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 1,
+            "op": "delta",
+            "key": "spareSeats",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A48",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A48.B",
+        "text": "先启运，下一站再核对",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "moveNow",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "auditNext",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A48",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "同一户籍永远只计一次。若首都安全转为回乡登记。",
+    "basis": "城门",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C01",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "首个目标实控方",
+    "places": [
+      "G1",
+      "G37",
+      "G22"
+    ],
+    "title": "城印交给谁",
+    "body": "城门上挂着新旗，旧地契还有效吗？",
+    "trigger": {
+      "window": [
+        163,
+        180
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C01.A",
+        "text": "承认旧地契，十二回合内放弃新增税",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "noNewTax",
+            "args": [
+              12
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C01.B",
+        "text": "复查工坊产权，获得两工业并冻结一笔订单",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "freezeOrder",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "决定后续人口回流率。主权未变时改为复查战时征用。",
+    "basis": "临时公署",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C05",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G21",
+      "G22",
+      "G2"
+    ],
+    "title": "刻有旧徽的机床",
+    "body": "海关扣下一台没有生产地证明的机器。",
+    "trigger": {
+      "window": [
+        170,
+        240
+      ],
+      "rule": "legacy",
+      "condition": "高卢政府存续或有流亡登记",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C05.A",
+        "text": "登记技术流向，向海外工场换取贸易特许",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeLicense",
+            "value": 1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "register",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C05.B",
+        "text": "运回尚存的工场，付两车军需",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -24
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recoverPlant",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "若高卢已失去全部城市则由流亡机构交涉。不可凭空重建原厂。",
+    "basis": "外迁档案",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C06",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "首个目标实控方",
+    "places": [
+      "G34",
+      "G25",
+      "G1"
+    ],
+    "title": "白桦树下的第二块门牌",
+    "body": "两户人家对同一栋房子的归属提出异议。",
+    "trigger": {
+      "window": [
+        181,
+        246
+      ],
+      "rule": "displaced",
+      "condition": "任一所列区域有待安置人口",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C06.A",
+        "text": "按原始户籍返还，另花三资金补建",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "restoreRights",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C06.B",
+        "text": "先共享两个供暖期，稳定减三",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "shareHeat",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "一年前采取登记方案的地区免一次纠纷，改为返乡集市。",
+    "basis": "返乡",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C10",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G15",
+      "G37",
+      "G1"
+    ],
+    "title": "一个名字的三种写法",
+    "body": "城邦需要决定是否共同沿用旧国名。",
+    "trigger": {
+      "window": [
+        218,
+        342
+      ],
+      "rule": "legacy",
+      "condition": "高卢政府存续或有流亡登记",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C10.A",
+        "text": "保留自治，签共同防务约",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "jointDefence",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C10.B",
+        "text": "争取复国，至少三城同意后公投",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "referendum",
+            "args": [
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "存续的高卢改为地方自治表决。投票失败不得强行复国。",
+    "basis": "复国辩论",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C11",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "首个目标实控方",
+    "places": [
+      "B3",
+      "B2",
+      "B5"
+    ],
+    "title": "第一班民用车",
+    "body": "工程师撬开旧收费站的木箱，发现里面有整整一季没能发出去的工资。",
+    "trigger": {
+      "window": [
+        259,
+        383
+      ],
+      "rule": "gateDown",
+      "condition": "凡尔登的重载运输中断或受到限载",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C11.A",
+        "text": "花六工业重开重载道",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B3",
+              16
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C11.B",
+        "text": "改修两处备用道口，各加三容量",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateRaise",
+            "args": [
+              "B2",
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateRaise",
+            "args": [
+              "B5",
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "至少一条路恢复后开放双向贸易，税款进入实际管制方。",
+    "basis": "道路复工",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C12",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "首个目标实控方",
+    "places": [
+      "G1",
+      "V1",
+      "L1",
+      "U1"
+    ],
+    "title": "在下一场战争以前",
+    "body": "各地代表要求重新审议复员和航行条款。",
+    "trigger": {
+      "window": [
+        301,
+        420
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C12.A",
+        "text": "召开联席会议，付六资金争取四方通行权",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "proposePass",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C12.B",
+        "text": "逐国谈判，以一处贸易特许换一年保证",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeLicense",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "guarantee",
+            "args": [
+              72
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "签约方变化决定长期局下一轮任务，条约到期仍可续约。",
+    "basis": "新约",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU01",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G1"
+    ],
+    "title": "先缴的第三年",
+    "body": "林贡斯的账房摊开了一张三年税票。末行还没有盖章，前线却已经按足额预征安排了采购。",
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU01.A",
+        "text": "先收最后一笔",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 18
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NGAU02"
+        ],
+        "receipt": "林贡斯的经办人已签收“先收最后一笔”的决定。"
+      },
+      {
+        "id": "NGAU01.B",
+        "text": "让行会担保",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "林贡斯的经办人已签收“让行会担保”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU02",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G22"
+    ],
+    "title": "谁的黄铜",
+    "body": "军械库和锅炉厂拿出了同一批金属的收据。今天只能有一辆车驶出库门。",
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU02.A",
+        "text": "交给卫队",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣艾蒂安的经办人已签收“交给卫队”的决定。"
+      },
+      {
+        "id": "NGAU02.B",
+        "text": "修居民锅炉",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣艾蒂安的经办人已签收“修居民锅炉”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU03",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G21"
+    ],
+    "title": "跨境清票",
+    "body": "外地的银行只肯兑现有旧王印的支票，而新税官手上只有本月的军令。",
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU03.A",
+        "text": "用现银赎回",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NGAU04"
+        ],
+        "receipt": "巴约讷的经办人已签收“用现银赎回”的决定。"
+      },
+      {
+        "id": "NGAU03.B",
+        "text": "准许以粮抵付",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "巴约讷的经办人已签收“准许以粮抵付”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU04"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU04",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G3"
+    ],
+    "title": "遗失的车次",
+    "body": "亚眠站长把一趟军列涂成了民车。车厢里一半是伤员，一半是待装的机床。",
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU04.A",
+        "text": "改派护卫",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "亚眠的经办人已签收“改派护卫”的决定。"
+      },
+      {
+        "id": "NGAU04.B",
+        "text": "先发机床",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "亚眠的经办人已签收“先发机床”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU05",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G11"
+    ],
+    "title": "议员的封条",
+    "body": "卡昂的议会把自卫队封存在仓库里，条件是医院不得被军方接收。",
+    "trigger": {
+      "window": [
+        52,
+        84
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU05.A",
+        "text": "医院继续自治",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NGAU06"
+        ],
+        "receipt": "卡昂的经办人已签收“医院继续自治”的决定。"
+      },
+      {
+        "id": "NGAU05.B",
+        "text": "强制换防",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "卡昂的经办人已签收“强制换防”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU06"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU06",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G4"
+    ],
+    "title": "兰斯的落脚点",
+    "body": "原址的井水够用，新址的地基却还没夯实。两边都在要最后一队工兵。",
+    "trigger": {
+      "window": [
+        62,
+        94
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU05",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU06.A",
+        "text": "先稳住旧址",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "兰斯的经办人已签收“先稳住旧址”的决定。"
+      },
+      {
+        "id": "NGAU06.B",
+        "text": "把钢材交给前队",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "兰斯的经办人已签收“把钢材交给前队”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU07",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G37"
+    ],
+    "title": "印版背面",
+    "body": "印刷工把地契刻在了军报的背面。城若失守，这些铅版就是几条街最后的户籍。",
+    "trigger": {
+      "window": [
+        72,
+        104
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU07.A",
+        "text": "交给流亡议会",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NGAU08"
+        ],
+        "receipt": "奥尔良的经办人已签收“交给流亡议会”的决定。"
+      },
+      {
+        "id": "NGAU07.B",
+        "text": "当场翻印",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "奥尔良的经办人已签收“当场翻印”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU08"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU08",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G25"
+    ],
+    "title": "酒窖封存令",
+    "body": "酒商愿意让出恒温库保存药剂，但要求以后三个收获季免交一部分税。",
+    "trigger": {
+      "window": [
+        82,
+        114
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU08.A",
+        "text": "签下减免",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "埃佩尔奈的经办人已签收“签下减免”的决定。"
+      },
+      {
+        "id": "NGAU08.B",
+        "text": "支付租金",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "埃佩尔奈的经办人已签收“支付租金”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU09",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G1"
+    ],
+    "title": "皇室的空车",
+    "body": "旧侍从把空着的礼车停进难民队列。司机说座位已经订满，车里却没有人。",
+    "trigger": {
+      "window": [
+        92,
+        124
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU09.A",
+        "text": "取消礼仪预留",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU09",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NGAU10"
+        ],
+        "receipt": "林贡斯的经办人已签收“取消礼仪预留”的决定。"
+      },
+      {
+        "id": "NGAU09.B",
+        "text": "让地方登记候补",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU09",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "林贡斯的经办人已签收“让地方登记候补”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU10"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU10",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G5"
+    ],
+    "title": "第二座司令部",
+    "body": "北方军团要求在当地留一套印鉴。遇到断路，他们就能自己调粮。",
+    "trigger": {
+      "window": [
+        102,
+        134
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU09",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU10.A",
+        "text": "授予副印",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU10",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "夏尔维尔的经办人已签收“授予副印”的决定。"
+      },
+      {
+        "id": "NGAU10.B",
+        "text": "坚持中央审批",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU10",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "夏尔维尔的经办人已签收“坚持中央审批”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU11",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G17"
+    ],
+    "title": "账单的继承人",
+    "body": "阿尔图瓦的织工拿着旧军装订单，要求停战后的政府先承认欠款再招工。",
+    "trigger": {
+      "window": [
+        243,
+        275
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NGAU11.A",
+        "text": "清偿工资",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU11",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NGAU12"
+        ],
+        "receipt": "阿尔图瓦的经办人已签收“清偿工资”的决定。"
+      },
+      {
+        "id": "NGAU11.B",
+        "text": "以税额抵扣",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU11",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "阿尔图瓦的经办人已签收“以税额抵扣”的决定。"
+      }
+    ],
+    "followUps": [
+      "NGAU12"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NGAU12",
+    "map": 1029,
+    "nation": "GAU",
+    "actor": "高卢",
+    "places": [
+      "G34"
+    ],
+    "title": "没有国籍的一班人",
+    "body": "欧塞尔安置处的孩子只认得父母的工号。三个办公室都不肯在空白国籍栏上盖章。",
+    "trigger": {
+      "window": [
+        249,
+        281
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NGAU11",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NGAU12.A",
+        "text": "按住址登记",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU12",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "欧塞尔的经办人已签收“按住址登记”的决定。"
+      },
+      {
+        "id": "NGAU12.B",
+        "text": "让工坊担保",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NGAU12",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "欧塞尔的经办人已签收“让工坊担保”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇室、军团与产业债权人。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+    "kind": "原创支线",
+    "sources": [
+      "G-GAU"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

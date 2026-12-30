@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · landships",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "ap": {
+        "type": "integer"
+      },
+      "attack": {
+        "type": "integer"
+      },
+      "base": {
+        "type": "string"
+      },
+      "cost": {
+        "type": "object",
+        "properties": {
+          "EQ_SHIP": {
+            "type": "integer"
+          },
+          "cash": {
+            "type": "integer"
+          },
+          "ip": {
+            "type": "integer"
+          },
+          "labor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steel": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "EQ_SHIP",
+          "cash",
+          "ip",
+          "labor",
+          "steel"
+        ],
+        "additionalProperties": false
+      },
+      "defense": {
+        "type": "integer"
+      },
+      "extraCarry": {
+        "type": "integer"
+      },
+      "facility": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minLevel": {
+        "type": "integer"
+      },
+      "movingEnergy": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "range": {
+        "type": "integer"
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "turns": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "ap",
+      "attack",
+      "base",
+      "cost",
+      "defense",
+      "extraCarry",
+      "facility",
+      "id",
+      "minLevel",
+      "movingEnergy",
+      "name",
+      "range",
+      "requires",
+      "turns"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

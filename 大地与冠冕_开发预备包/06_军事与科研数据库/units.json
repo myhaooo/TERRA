@@ -1,0 +1,863 @@
+[
+  {
+    "id": "INF",
+    "name": "线列步兵",
+    "nation": "*",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 3,
+    "labor": 700,
+    "cost": 4,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "GUARD",
+    "name": "持盾卫队",
+    "nation": "*",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 4,
+    "labor": 650,
+    "cost": 5,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "CAV",
+    "name": "机动骑兵",
+    "nation": "*",
+    "ap": 9,
+    "range": 1,
+    "attack": 40,
+    "defense": 13,
+    "resist": 0,
+    "hp": 96,
+    "train": 6,
+    "labor": 500,
+    "cost": 7,
+    "equipment": "EQ_CAV",
+    "requires": [],
+    "counters": [
+      "BOW"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "BOW",
+    "name": "弩手",
+    "nation": "*",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 4,
+    "labor": 450,
+    "cost": 5,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "CAST",
+    "name": "战场术师",
+    "nation": "*",
+    "ap": 5,
+    "range": 3,
+    "attack": 36,
+    "defense": 7,
+    "resist": 15,
+    "hp": 72,
+    "train": 7,
+    "labor": 300,
+    "cost": 8,
+    "equipment": "EQ_CAST",
+    "requires": [],
+    "counters": [
+      "GUARD"
+    ],
+    "counterBP": 2500,
+    "damageType": "arts",
+    "supply2": 1
+  },
+  {
+    "id": "ENG",
+    "name": "工兵",
+    "nation": "*",
+    "ap": 5,
+    "range": 1,
+    "attack": 18,
+    "defense": 9,
+    "resist": 5,
+    "hp": 85,
+    "train": 5,
+    "labor": 380,
+    "cost": 4,
+    "equipment": "EQ_ENG",
+    "requires": [],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "MED",
+    "name": "医疗队",
+    "nation": "*",
+    "ap": 5,
+    "range": 2,
+    "attack": 0,
+    "defense": 8,
+    "resist": 12,
+    "hp": 68,
+    "train": 6,
+    "labor": 240,
+    "cost": 5,
+    "equipment": "EQ_MED",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1
+  },
+  {
+    "id": "SHIP",
+    "name": "陆行战舰",
+    "nation": "*",
+    "ap": 3,
+    "range": 4,
+    "attack": 65,
+    "defense": 30,
+    "resist": 18,
+    "hp": 330,
+    "train": 36,
+    "labor": 1500,
+    "cost": 42,
+    "equipment": "EQ_SHIP",
+    "requires": [
+      "T08"
+    ],
+    "counters": [
+      "ARMOR"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 3
+  },
+  {
+    "id": "TRUCK",
+    "name": "运输队",
+    "nation": "*",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 5,
+    "resist": 0,
+    "hp": 65,
+    "train": 4,
+    "labor": 110,
+    "cost": 4,
+    "equipment": "EQ_TRUCK",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1
+  },
+  {
+    "id": "TOW",
+    "name": "牵引队",
+    "nation": "*",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 8,
+    "resist": 0,
+    "hp": 75,
+    "train": 5,
+    "labor": 160,
+    "cost": 5,
+    "equipment": "EQ_TOW",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1
+  },
+  {
+    "id": "SIEGE",
+    "name": "牵引炮兵",
+    "nation": "*",
+    "ap": 3,
+    "range": 5,
+    "attack": 54,
+    "defense": 6,
+    "resist": 0,
+    "hp": 65,
+    "train": 10,
+    "labor": 420,
+    "cost": 10,
+    "equipment": "EQ_SIEGE",
+    "requires": [
+      "T03"
+    ],
+    "counters": [
+      "GUARD"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "ARMOR",
+    "name": "装甲突击车",
+    "nation": "*",
+    "ap": 7,
+    "range": 2,
+    "attack": 45,
+    "defense": 24,
+    "resist": 8,
+    "hp": 150,
+    "train": 15,
+    "labor": 360,
+    "cost": 14,
+    "equipment": "EQ_ARMOR",
+    "requires": [
+      "T08"
+    ],
+    "counters": [
+      "BOW"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 3
+  },
+  {
+    "id": "EYE",
+    "name": "低空侦察队",
+    "nation": "*",
+    "ap": 10,
+    "range": 0,
+    "attack": 0,
+    "defense": 3,
+    "resist": 0,
+    "hp": 45,
+    "train": 8,
+    "labor": 130,
+    "cost": 8,
+    "equipment": "EQ_EYE",
+    "requires": [
+      "T13"
+    ],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1
+  },
+  {
+    "id": "AIR",
+    "name": "低空支援机组",
+    "nation": "*",
+    "ap": 9,
+    "range": 2,
+    "attack": 31,
+    "defense": 5,
+    "resist": 5,
+    "hp": 70,
+    "train": 15,
+    "labor": 210,
+    "cost": 13,
+    "equipment": "EQ_AIR",
+    "requires": [
+      "T13"
+    ],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 3
+  },
+  {
+    "id": "FLAK",
+    "name": "防空车组",
+    "nation": "*",
+    "ap": 4,
+    "range": 3,
+    "attack": 26,
+    "defense": 11,
+    "resist": 5,
+    "hp": 82,
+    "train": 9,
+    "labor": 290,
+    "cost": 9,
+    "equipment": "EQ_FLAK",
+    "requires": [
+      "T14"
+    ],
+    "counters": [
+      "AIR",
+      "EYE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1
+  },
+  {
+    "id": "SPEC_URS",
+    "name": "冻原戍卫",
+    "nation": "URS",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "snow",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "SPEC_KAZ",
+    "name": "征战骑士旗队",
+    "nation": "KAZ",
+    "ap": 9,
+    "range": 1,
+    "attack": 40,
+    "defense": 13,
+    "resist": 0,
+    "hp": 96,
+    "train": 8,
+    "labor": 500,
+    "cost": 9,
+    "equipment": "EQ_CAV",
+    "requires": [],
+    "counters": [
+      "BOW"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "CAV",
+    "ability": {
+      "condition": "open_charge",
+      "stat": "attackBP",
+      "bonus": 1800
+    }
+  },
+  {
+    "id": "SPEC_VIC",
+    "name": "蒸汽装甲卫队",
+    "nation": "VIC",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "adjacent_factory",
+      "stat": "defenseBP",
+      "bonus": 2100
+    }
+  },
+  {
+    "id": "SPEC_LEI",
+    "name": "高塔调律师",
+    "nation": "LEI",
+    "ap": 5,
+    "range": 3,
+    "attack": 36,
+    "defense": 7,
+    "resist": 15,
+    "hp": 72,
+    "train": 9,
+    "labor": 300,
+    "cost": 10,
+    "equipment": "EQ_CAST",
+    "requires": [],
+    "counters": [
+      "GUARD"
+    ],
+    "counterBP": 2500,
+    "damageType": "arts",
+    "supply2": 1,
+    "base": "CAST",
+    "ability": {
+      "condition": "powered_tower",
+      "stat": "range",
+      "bonus": 1
+    }
+  },
+  {
+    "id": "SPEC_YEN",
+    "name": "边关巡城营",
+    "nation": "YEN",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "own_territory",
+      "stat": "sight",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "SPEC_HIG",
+    "name": "两朝斥候",
+    "nation": "HIG",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "forest",
+      "stat": "sight",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "SPEC_KZD",
+    "name": "流散护送队",
+    "nation": "KZD",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "escorting_refugees",
+      "stat": "defenseBP",
+      "bonus": 2200
+    }
+  },
+  {
+    "id": "SPEC_SIR",
+    "name": "公证护卫",
+    "nation": "SIR",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "urban",
+      "stat": "attackBP",
+      "bonus": 1600
+    }
+  },
+  {
+    "id": "SPEC_LAT",
+    "name": "信使护卫",
+    "nation": "LAT",
+    "ap": 5,
+    "range": 3,
+    "attack": 35,
+    "defense": 8,
+    "resist": 5,
+    "hp": 75,
+    "train": 6,
+    "labor": 450,
+    "cost": 7,
+    "equipment": "EQ_BOW",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "BOW",
+    "ability": {
+      "condition": "escorting_envoy",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "SPEC_IBR",
+    "name": "海岸提灯队",
+    "nation": "IBR",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "coast",
+      "stat": "sight",
+      "bonus": 3
+    }
+  },
+  {
+    "id": "SPEC_RIM",
+    "name": "矿道工兵",
+    "nation": "RIM",
+    "ap": 5,
+    "range": 1,
+    "attack": 18,
+    "defense": 9,
+    "resist": 5,
+    "hp": 85,
+    "train": 7,
+    "labor": 380,
+    "cost": 6,
+    "equipment": "EQ_ENG",
+    "requires": [],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "ENG",
+    "ability": {
+      "condition": "repair_rail",
+      "stat": "repairBP",
+      "bonus": 3000
+    }
+  },
+  {
+    "id": "SPEC_SAR",
+    "name": "王酋驮队",
+    "nation": "SAR",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 5,
+    "resist": 0,
+    "hp": 65,
+    "train": 6,
+    "labor": 110,
+    "cost": 6,
+    "equipment": "EQ_TRUCK",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "TRUCK",
+    "ability": {
+      "condition": "desert",
+      "stat": "capacity",
+      "bonus": 5
+    }
+  },
+  {
+    "id": "SPEC_MIN",
+    "name": "城邦盾列",
+    "nation": "MIN",
+    "ap": 4,
+    "range": 1,
+    "attack": 24,
+    "defense": 22,
+    "resist": 15,
+    "hp": 130,
+    "train": 6,
+    "labor": 650,
+    "cost": 7,
+    "equipment": "EQ_GUARD",
+    "requires": [],
+    "counters": [
+      "INF"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "GUARD",
+    "ability": {
+      "condition": "adjacent_ally",
+      "stat": "defenseBP",
+      "bonus": 1900
+    }
+  },
+  {
+    "id": "SPEC_SIE",
+    "name": "火山疏散队",
+    "nation": "SIE",
+    "ap": 5,
+    "range": 2,
+    "attack": 0,
+    "defense": 8,
+    "resist": 12,
+    "hp": 68,
+    "train": 8,
+    "labor": 240,
+    "cost": 7,
+    "equipment": "EQ_MED",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "MED",
+    "ability": {
+      "condition": "disaster",
+      "stat": "recoveryBP",
+      "bonus": 4000
+    }
+  },
+  {
+    "id": "SPEC_BOL",
+    "name": "自治民兵",
+    "nation": "BOL",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "cut_supply",
+      "stat": "morale",
+      "bonus": 12
+    }
+  },
+  {
+    "id": "SPEC_COL",
+    "name": "拓荒机动队",
+    "nation": "COL",
+    "ap": 5,
+    "range": 1,
+    "attack": 18,
+    "defense": 9,
+    "resist": 5,
+    "hp": 85,
+    "train": 7,
+    "labor": 380,
+    "cost": 6,
+    "equipment": "EQ_ENG",
+    "requires": [],
+    "counters": [
+      "SIEGE"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "ENG",
+    "ability": {
+      "condition": "new_town",
+      "stat": "buildBP",
+      "bonus": 2500
+    }
+  },
+  {
+    "id": "SPEC_KJE",
+    "name": "雪线接力队",
+    "nation": "KJE",
+    "ap": 6,
+    "range": 0,
+    "attack": 0,
+    "defense": 5,
+    "resist": 0,
+    "hp": 65,
+    "train": 6,
+    "labor": 110,
+    "cost": 6,
+    "equipment": "EQ_TRUCK",
+    "requires": [],
+    "counters": [],
+    "counterBP": 2500,
+    "damageType": "support",
+    "supply2": 1,
+    "base": "TRUCK",
+    "ability": {
+      "condition": "mountain",
+      "stat": "ap",
+      "bonus": 2
+    }
+  },
+  {
+    "id": "SPEC_SAM",
+    "name": "树痕向导",
+    "nation": "SAM",
+    "ap": 9,
+    "range": 1,
+    "attack": 40,
+    "defense": 13,
+    "resist": 0,
+    "hp": 96,
+    "train": 8,
+    "labor": 500,
+    "cost": 9,
+    "equipment": "EQ_CAV",
+    "requires": [],
+    "counters": [
+      "BOW"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "CAV",
+    "ability": {
+      "condition": "stale_intel",
+      "stat": "sight",
+      "bonus": 3
+    }
+  },
+  {
+    "id": "SPEC_GAU",
+    "name": "老近卫纵队",
+    "nation": "GAU",
+    "ap": 6,
+    "range": 1,
+    "attack": 32,
+    "defense": 12,
+    "resist": 10,
+    "hp": 100,
+    "train": 5,
+    "labor": 700,
+    "cost": 6,
+    "equipment": "EQ_INF",
+    "requires": [],
+    "counters": [
+      "CAST"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "INF",
+    "ability": {
+      "condition": "after_capture",
+      "stat": "defenseBP",
+      "bonus": 2400
+    }
+  }
+]

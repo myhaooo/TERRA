@@ -1,0 +1,1939 @@
+[
+  {
+    "id": "A06",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V1",
+      "V5",
+      "B6",
+      "L31"
+    ],
+    "title": "议会里的运费单",
+    "body": "南线的第一份战争预算只够维持一条走廊。",
+    "trigger": {
+      "window": [
+        31,
+        66
+      ],
+      "rule": "neutral",
+      "condition": "决策方仍中立",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A06.A",
+        "text": "正式对高卢宣战，取得盟方通行同意后开通坎特伯雷线",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "war",
+            "args": [
+              "GAU"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "requestPass",
+            "args": [
+              "B6"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A42"
+        ]
+      },
+      {
+        "id": "A06.B",
+        "text": "花两资金缔结限期援助，保持中立",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "aid",
+            "args": [
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A42"
+        ]
+      }
+    ],
+    "followUps": [
+      "A42"
+    ],
+    "afterText": "未签署的条款不生效。缺少议会授权时可先护送两批民用物资。",
+    "basis": "南方介入",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A18",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V2",
+      "V27",
+      "P7"
+    ],
+    "title": "双面通行证",
+    "body": "商号带来敌对双方签发的通行证。",
+    "trigger": {
+      "window": [
+        18,
+        48
+      ],
+      "rule": "neutral",
+      "condition": "决策方仍中立",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A18.A",
+        "text": "两方都放行民车，获得两点信誉",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "civilPass",
+            "args": [
+              "both"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A18",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A06"
+        ]
+      },
+      {
+        "id": "A18.B",
+        "text": "只放本国商号，得四资金，信誉减二",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A18",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A06"
+        ]
+      }
+    ],
+    "followUps": [
+      "A06"
+    ],
+    "afterText": "保留通关记录。急救协定优先于后来的封关令。",
+    "basis": "商关",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A21",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V26",
+      "V1",
+      "V11"
+    ],
+    "title": "七张弃权票",
+    "body": "支持干预的议员要求保留一支本土守军。",
+    "trigger": {
+      "window": [
+        28,
+        58
+      ],
+      "rule": "neutral",
+      "condition": "决策方仍中立",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A21.A",
+        "text": "锁定一支守军十二回合，议会授权加三",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lockGuard",
+            "args": [
+              12
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A21",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A06"
+        ]
+      },
+      {
+        "id": "A21.B",
+        "text": "承诺只运送医疗，信誉加二",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "medOnly",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A21",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A06"
+        ]
+      }
+    ],
+    "followUps": [
+      "A06"
+    ],
+    "afterText": "违反承诺会在下一次表决扣四授权。已参战改为审查战费。",
+    "basis": "议会授权",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A23",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V21",
+      "V36",
+      "V4"
+    ],
+    "title": "同一台锅炉",
+    "body": "战舰的试车台与民用牵引机共用铸模。",
+    "trigger": {
+      "window": [
+        31,
+        75
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A23.A",
+        "text": "占用工厂十二回合修一艘受损战舰",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              12
+            ]
+          },
+          {
+            "after": 12,
+            "op": "command",
+            "key": "repairShip",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A23",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A23.B",
+        "text": "交付两辆民用牵引车，困车可拖离一次",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "tow",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A23",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "陆行舰厂失守只保留已完工进度。没有待修舰则改造为车队。",
+    "basis": "锅炉",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A27",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V35",
+      "V24",
+      "B6"
+    ],
+    "title": "换班前最后一张路条",
+    "body": "载伤员的民车和援军共用最后一个过关时段。",
+    "trigger": {
+      "window": [
+        44,
+        90
+      ],
+      "rule": "queue",
+      "condition": "目标道口出现跨两回合的候车队",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A27.A",
+        "text": "民车先行，救援加二，援军推迟一回合",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "reserveDelay",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A27",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A27.B",
+        "text": "重车先走，民车转移至救济所",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "moveCivilians",
+            "args": [
+              "V31"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A27",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "救济所也超载时出现跨区求援，不能凭空消除等待时间。",
+    "basis": "拥堵",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A31",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V3",
+      "V30",
+      "B7"
+    ],
+    "title": "普利茅斯的夜班",
+    "body": "坎特伯雷线挤满回程车，南部还有一条小路。",
+    "trigger": {
+      "window": [
+        56,
+        116
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A31.A",
+        "text": "花四工业把驿道扩到八运量，用时八回合",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 8,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B7",
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A31",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A31.B",
+        "text": "拆分车队，经两条山道分别送达",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "split",
+            "args": [
+              "B6",
+              "B7"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A31",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "阵地易手时停止施工，剩余预算退还一半。",
+    "basis": "南线驿道",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A35",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V32",
+      "V38",
+      "V18"
+    ],
+    "title": "熄灯表决",
+    "body": "矿工要求公布一张真正的轮班表。",
+    "trigger": {
+      "window": [
+        70,
+        126
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A35.A",
+        "text": "实行轮班，两个月工业月产各减二，稳定加十",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 10
+          },
+          {
+            "op": "flag",
+            "key": "choice.A35",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A35.B",
+        "text": "调军工储备付补贴，花五资金维持产量",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A35",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "未履约时工厂停三回合，军需合同信誉下降。",
+    "basis": "矿灯",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A39",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V10",
+      "P9",
+      "G5"
+    ],
+    "title": "达勒姆换防",
+    "body": "山口守军只剩两天的口粮，后备队尚在山脚。",
+    "trigger": {
+      "window": [
+        91,
+        144
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A39.A",
+        "text": "先派轻骑带两份军需进山",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "cargo",
+            "args": [
+              "supply",
+              2,
+              "P9"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A39",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A39.B",
+        "text": "守军分段后撤，工兵保留沿路仓储",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "withdrawPhases",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "keepDepot",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A39",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "真实控制改变后重算山口通行权，不能穿越中立国偷运。",
+    "basis": "南口",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A42",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V34",
+      "V27",
+      "V1"
+    ],
+    "title": "尚未盖章的纸",
+    "body": "中立商号送来一份不带印章的停火草案。",
+    "trigger": {
+      "window": [
+        109,
+        158
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A42.A",
+        "text": "派信使去各方，争取局部停火六回合",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "proposeCease",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A42",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A42.B",
+        "text": "坚持先换俘，需医院提供两批床位",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "bedsLock",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "exchangePOW",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A42",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "只约束实际签约方。未参战者可作担保，仍可取得外交目标。",
+    "basis": "停火草案",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A46",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V29",
+      "V31",
+      "P8"
+    ],
+    "title": "归来时走哪条路",
+    "body": "复员伤兵和新兵列队时互相让出了道路。",
+    "trigger": {
+      "window": [
+        139,
+        161
+      ],
+      "rule": "displaced",
+      "condition": "任一所列区域有待安置人口",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A46.A",
+        "text": "改军营为救护站，接收三批伤员",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "beds",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "convertBarracks",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A46",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A46.B",
+        "text": "分两批送回原籍，保留训练队",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "repatriate",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A46",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "记录伤员去向。收治方可在和谈中换取一次安全通行。",
+    "basis": "伤员",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C03",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V24",
+      "V30",
+      "B6"
+    ],
+    "title": "锅炉的第二张订单",
+    "body": "军方退订了十二台锅炉。",
+    "trigger": {
+      "window": [
+        166,
+        210
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C03.A",
+        "text": "改装两台民用牵引车，南线运量加二",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "convertTow",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "southCapacity",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C03.B",
+        "text": "回收八工业并安置失业钳工",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 8
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.C03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "每台牵引车只登记一次，未安置工人迁往邻郡。",
+    "basis": "牵引设备转产",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C07",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V27",
+      "P7",
+      "G39"
+    ],
+    "title": "临时关卡到期日",
+    "body": "撤走哨卡会减少本地财政，留下会增加过路费用。",
+    "trigger": {
+      "window": [
+        187,
+        272
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C07.A",
+        "text": "撤卡，两国商运时间减两回合",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "checkpointOff",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C07.B",
+        "text": "保税并分给守军，信誉减一",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "拒绝互认时车队由替代关隘进入。",
+    "basis": "关税",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC01",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V1"
+    ],
+    "title": "议事厅的煤烟",
+    "body": "动力炉的排烟遮住了议场。郡代表趁机递来一份停炉检修的联合提案。",
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NVIC01.A",
+        "text": "接受检修",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NVIC02"
+        ],
+        "receipt": "伦蒂尼姆的经办人已签收“接受检修”的决定。"
+      },
+      {
+        "id": "NVIC01.B",
+        "text": "让舰队订单插队",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伦蒂尼姆的经办人已签收“让舰队订单插队”的决定。"
+      }
+    ],
+    "followUps": [
+      "NVIC02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC02",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V21"
+    ],
+    "title": "试射的窗口",
+    "body": "伍尔维奇的工人在靶场看到一队撤离车。舰炮的检验期只剩今天。",
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NVIC01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NVIC02.A",
+        "text": "取消试射",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伍尔维奇的经办人已签收“取消试射”的决定。"
+      },
+      {
+        "id": "NVIC02.B",
+        "text": "租用另一块场地",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伍尔维奇的经办人已签收“租用另一块场地”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC03",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V3"
+    ],
+    "title": "装配间里的学徒",
+    "body": "利物浦的学校已经开课，牵引车厂却把最后一届学徒全留在了生产线上。",
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "government",
+      "condition": "可支配政治点至少 12",
+      "check": {
+        "field": "pp",
+        "op": "gte",
+        "value": 12
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NVIC03.A",
+        "text": "让学徒返校",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "mandate",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NVIC04"
+        ],
+        "receipt": "利物浦的经办人已签收“让学徒返校”的决定。"
+      },
+      {
+        "id": "NVIC03.B",
+        "text": "延长实习",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "pp",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "利物浦的经办人已签收“延长实习”的决定。"
+      }
+    ],
+    "followUps": [
+      "NVIC04"
+    ],
+    "afterText": "6 回合后，甲案中谈判纪要公开，乙案中使者向议事厅复命。第一案还会提高下一项关联议案的优先级。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC04",
+    "map": 1029,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "V10"
+    ],
+    "title": "特伦特的通行票",
+    "body": "内陆的拖运协会收到了两份议会命令，一份说军货优先，一份要求冬粮照发。",
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NVIC03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NVIC04.A",
+        "text": "按军令调度",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "特伦特的经办人已签收“按军令调度”的决定。"
+      },
+      {
+        "id": "NVIC04.B",
+        "text": "先发冬粮",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "特伦特的经办人已签收“先发冬粮”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC05",
+    "map": 1096,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "VIC01"
+    ],
+    "title": "伦蒂尼姆的空座",
+    "body": "城防署能控制进出的车辆，却拿不到郡代表选举的名单。一张旁听证在几方传递。",
+    "trigger": {
+      "window": [
+        42,
+        102
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NVIC05.A",
+        "text": "代收外郡请愿",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NVIC06"
+        ],
+        "receipt": "伦蒂尼姆的经办人已签收“代收外郡请愿”的决定。"
+      },
+      {
+        "id": "NVIC05.B",
+        "text": "换取伤员出城",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伦蒂尼姆的经办人已签收“换取伤员出城”的决定。"
+      }
+    ],
+    "followUps": [
+      "NVIC06"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC06",
+    "map": 1096,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "VIC13"
+    ],
+    "title": "阿什福德合约",
+    "body": "工人拒绝安装没有郡议会验章的舱门。厂主愿意承担一次重新评定的费用。",
+    "trigger": {
+      "window": [
+        50,
+        110
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NVIC05",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NVIC06.A",
+        "text": "保留验章",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "阿什福德的经办人已签收“保留验章”的决定。"
+      },
+      {
+        "id": "NVIC06.B",
+        "text": "引入公爵担保",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "阿什福德的经办人已签收“引入公爵担保”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC07",
+    "map": 1096,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "VIC02"
+    ],
+    "title": "街区的值夜表",
+    "body": "多伦的夜班队收到了从首都寄来的旧花名册。有些名字已在当地登记为失踪。",
+    "trigger": {
+      "window": [
+        58,
+        118
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NVIC07.A",
+        "text": "逐户核对",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NVIC08"
+        ],
+        "receipt": "多伦的经办人已签收“逐户核对”的决定。"
+      },
+      {
+        "id": "NVIC07.B",
+        "text": "先补齐岗哨",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "多伦的经办人已签收“先补齐岗哨”的决定。"
+      }
+    ],
+    "followUps": [
+      "NVIC08"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC08",
+    "map": 1096,
+    "nation": "VIC",
+    "actor": "维多利亚",
+    "places": [
+      "VIC05"
+    ],
+    "title": "两种口径的铆钉",
+    "body": "同一船坞使用两套郡标准。先换量规会误工，原样生产又会拖慢野战维修。",
+    "trigger": {
+      "window": [
+        66,
+        126
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NVIC07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NVIC08.A",
+        "text": "统一规格",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伯明翰的经办人已签收“统一规格”的决定。"
+      },
+      {
+        "id": "NVIC08.B",
+        "text": "保留两条线",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "伯明翰的经办人已签收“保留两条线”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "公爵、议会、工业郡。伦蒂尼姆的法理和驻防可能分离。自愿汇入的地方工厂决定舰队修复力。",
+    "kind": "原创支线",
+    "sources": [
+      "G-VIC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

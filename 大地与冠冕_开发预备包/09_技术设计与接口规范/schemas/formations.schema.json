@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · formations",
+  "type": "object",
+  "properties": {
+    "congestion": {
+      "type": "object",
+      "properties": {
+        "attack": {
+          "type": "number"
+        },
+        "attackFloor": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "speedFloor": {
+          "type": "number"
+        },
+        "supply": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "attack",
+        "attackFloor",
+        "speed",
+        "speedFloor",
+        "supply"
+      ],
+      "additionalProperties": false
+    },
+    "groupCap": {
+      "type": "object",
+      "properties": {
+        "ARM": {
+          "type": "integer"
+        },
+        "FLT": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ARM",
+        "FLT"
+      ],
+      "additionalProperties": false
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "accept": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "leaderSlots": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "accept",
+          "id",
+          "leaderSlots",
+          "max",
+          "min",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "orderDelay": {
+      "type": "integer"
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "softFront": {
+      "type": "object",
+      "properties": {
+        "HULL": {
+          "type": "integer"
+        },
+        "REG": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "HULL",
+        "REG"
+      ],
+      "additionalProperties": false
+    },
+    "softTheatre": {
+      "type": "object",
+      "properties": {
+        "HULL": {
+          "type": "integer"
+        },
+        "REG": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "HULL",
+        "REG"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "integer"
+    },
+    "width": {
+      "type": "object",
+      "properties": {
+        "HULL": {
+          "type": "integer"
+        },
+        "REG": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "HULL",
+        "REG"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "congestion",
+    "groupCap",
+    "levels",
+    "orderDelay",
+    "orders",
+    "roles",
+    "softFront",
+    "softTheatre",
+    "version",
+    "width"
+  ],
+  "additionalProperties": false
+}

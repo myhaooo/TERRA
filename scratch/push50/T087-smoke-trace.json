@@ -1,0 +1,752 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "c6fb0c921128ee35ccfaf9d4144839cc312ab1e36085d334a1f44cd4ad60c7ae",
+  "game_version": "v0.1.86",
+  "adapter_version": "V7.1",
+  "results": [
+    {
+      "case_id": "A25/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "624e85a544d40cc2a52b310f19a28fbbd25d6d775ccd389b555ad9ef8d306449",
+      "after_hash": "624e85a544d40cc2a52b310f19a28fbbd25d6d775ccd389b555ad9ef8d306449",
+      "turn": 35,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A25/before · 624e85a544d40cc2a52b310f19a28fbbd25d6d775ccd389b555ad9ef8d306449"
+    },
+    {
+      "case_id": "A25/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "6a4726a039e8d7490ea23eec2880f1c6df74aeda0040eae261f833088d4d871b",
+      "after_hash": "6a4726a039e8d7490ea23eec2880f1c6df74aeda0040eae261f833088d4d871b",
+      "turn": 40,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A25/inside · 6a4726a039e8d7490ea23eec2880f1c6df74aeda0040eae261f833088d4d871b"
+    },
+    {
+      "case_id": "A25/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "3e0b8d879b1af85b05e8f5066446bf54586c3536ea4a18e88a47b9b962b5942e",
+      "after_hash": "3e0b8d879b1af85b05e8f5066446bf54586c3536ea4a18e88a47b9b962b5942e",
+      "turn": 91,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A25/after · 3e0b8d879b1af85b05e8f5066446bf54586c3536ea4a18e88a47b9b962b5942e"
+    },
+    {
+      "case_id": "A25/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A25.A\",\"URS\",\"40-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "vision",
+          "args": [
+            2,
+            6
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A25",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "vision",
+          "choice": "A25.A",
+          "turn": 40,
+          "text": "本方视距 +2，持续 6 回合",
+          "until": 46
+        }
+      ],
+      "turn": 40,
+      "evidence": "node story-trace.mjs · A25/A/choose · [\"V7-case-A25.A\",\"URS\",\"40-0-National\"]"
+    },
+    {
+      "case_id": "A25/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A25.B\",\"URS\",\"40-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "boostNorth",
+          "args": [
+            3,
+            12
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A25",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "boostNorth",
+          "choice": "A25.B",
+          "turn": 40,
+          "text": "北线 15 条道路增容 3，持续 12 回合",
+          "until": 52
+        }
+      ],
+      "turn": 40,
+      "evidence": "node story-trace.mjs · A25/B/choose · [\"V7-case-A25.B\",\"URS\",\"40-0-National\"]"
+    },
+    {
+      "case_id": "A26/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "16345374803e12b587df6d2f505fff8957865d34187e31a0ddac48e9e2503a39",
+      "after_hash": "16345374803e12b587df6d2f505fff8957865d34187e31a0ddac48e9e2503a39",
+      "turn": 39,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A26/before · 16345374803e12b587df6d2f505fff8957865d34187e31a0ddac48e9e2503a39"
+    },
+    {
+      "case_id": "A26/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "889b3857df6e923db9f921522ed585bdcd78e7cdc3c02a4cd04cbf98a2366e74",
+      "after_hash": "889b3857df6e923db9f921522ed585bdcd78e7cdc3c02a4cd04cbf98a2366e74",
+      "turn": 62,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A26/inside · 889b3857df6e923db9f921522ed585bdcd78e7cdc3c02a4cd04cbf98a2366e74"
+    },
+    {
+      "case_id": "A26/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "851a61126e4b34789d7664a2dfeb00739af743be3ea40c9122d64b618122702e",
+      "after_hash": "851a61126e4b34789d7664a2dfeb00739af743be3ea40c9122d64b618122702e",
+      "turn": 96,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A26/after · 851a61126e4b34789d7664a2dfeb00739af743be3ea40c9122d64b618122702e"
+    },
+    {
+      "case_id": "A26/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A26.A\",\"LEI\",\"62-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "shelter",
+          "value": 1
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A26",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "text": "L6 恢复草场 1，临时街区已开放，按实际抵达顺序安置 1 批居民"
+        },
+        {
+          "text": "工业额度 -2"
+        },
+        {
+          "text": "储位批次 +1"
+        }
+      ],
+      "turn": 62,
+      "evidence": "node story-trace.mjs · A26/A/choose · [\"V7-case-A26.A\",\"LEI\",\"62-0-National\"]"
+    },
+    {
+      "case_id": "A26/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A26.B\",\"LEI\",\"62-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "relocate",
+          "args": [
+            "L6"
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A26",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 18,
+          "op": "command",
+          "key": "restoreFarm",
+          "args": [
+            1
+          ]
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "key": "relocate",
+          "choice": "A26.B",
+          "turn": 62,
+          "text": "M1 改派至 L6"
+        }
+      ],
+      "turn": 62,
+      "evidence": "node story-trace.mjs · A26/B/choose · [\"V7-case-A26.B\",\"LEI\",\"62-0-National\"]"
+    },
+    {
+      "case_id": "A27/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "76fbabcf07355c6650cb95244d86cec0c323d234273e1ad8487352ccc87d9f1c",
+      "after_hash": "76fbabcf07355c6650cb95244d86cec0c323d234273e1ad8487352ccc87d9f1c",
+      "turn": 43,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A27/before · 76fbabcf07355c6650cb95244d86cec0c323d234273e1ad8487352ccc87d9f1c"
+    },
+    {
+      "case_id": "A27/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "8ddfbdd05e8351f61a10c4aecdf9fc3ed15ecb590ad31918f7e28b829ddb9ea1",
+      "after_hash": "8ddfbdd05e8351f61a10c4aecdf9fc3ed15ecb590ad31918f7e28b829ddb9ea1",
+      "turn": 59,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A27/inside · 8ddfbdd05e8351f61a10c4aecdf9fc3ed15ecb590ad31918f7e28b829ddb9ea1"
+    },
+    {
+      "case_id": "A27/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "f04fe332112602164f319554bc1001728e80aab9f6edce491e0cae4de518e720",
+      "after_hash": "f04fe332112602164f319554bc1001728e80aab9f6edce491e0cae4de518e720",
+      "turn": 91,
+      "actor": "VIC",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A27/after · f04fe332112602164f319554bc1001728e80aab9f6edce491e0cae4de518e720"
+    },
+    {
+      "case_id": "A27/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A27.A\",\"VIC\",\"59-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "reserveDelay",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A27",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "text": "沿线民车优先，载粮车先过关，迁移车队优先行驶一回合。封路时保留名额"
+        },
+        {
+          "key": "reserveDelay",
+          "choice": "A27.A",
+          "turn": 59,
+          "text": "VIC2 暂缓增援 1 回合"
+        },
+        {
+          "text": "救助批次 +2"
+        }
+      ],
+      "turn": 59,
+      "evidence": "node story-trace.mjs · A27/A/choose · [\"V7-case-A27.A\",\"VIC\",\"59-0-National\"]"
+    },
+    {
+      "case_id": "A27/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A27.B\",\"VIC\",\"59-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "moveCivilians",
+          "args": [
+            "V31"
+          ]
+        },
+        {
+          "effect_index": 1,
+          "op": "flag",
+          "key": "choice.A27",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "moveCivilians",
+          "choice": "A27.B",
+          "turn": 59,
+          "text": "M1 改派至 V1 经 V31"
+        }
+      ],
+      "turn": 59,
+      "evidence": "node story-trace.mjs · A27/B/choose · [\"V7-case-A27.B\",\"VIC\",\"59-0-National\"]"
+    },
+    {
+      "case_id": "A28/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "07ada943ddf68647d370664e12ac5f6de85809f6058b66bb3dc13cebf44084d2",
+      "after_hash": "07ada943ddf68647d370664e12ac5f6de85809f6058b66bb3dc13cebf44084d2",
+      "turn": 47,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A28/before · 07ada943ddf68647d370664e12ac5f6de85809f6058b66bb3dc13cebf44084d2"
+    },
+    {
+      "case_id": "A28/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "858f8c260a93f080a3ae7028a84bf6df1fc0c87e6984f1024f8344bd7f5ae679",
+      "after_hash": "858f8c260a93f080a3ae7028a84bf6df1fc0c87e6984f1024f8344bd7f5ae679",
+      "turn": 72,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A28/inside · 858f8c260a93f080a3ae7028a84bf6df1fc0c87e6984f1024f8344bd7f5ae679"
+    },
+    {
+      "case_id": "A28/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "910d36539c5d3e519203d5a29fad1de85ca999b29509633ac68923f81e638b7e",
+      "after_hash": "910d36539c5d3e519203d5a29fad1de85ca999b29509633ac68923f81e638b7e",
+      "turn": 101,
+      "actor": "GAU",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A28/after · 910d36539c5d3e519203d5a29fad1de85ca999b29509633ac68923f81e638b7e"
+    },
+    {
+      "case_id": "A28/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A28.A\",\"GAU\",\"72-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "supply",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "militia",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A28",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "militia",
+          "choice": "A28.A",
+          "turn": 72,
+          "text": "G7 动员 1 支百人民兵，计入在役与本地防御"
+        },
+        {
+          "text": "军需 -3"
+        }
+      ],
+      "turn": 72,
+      "evidence": "node story-trace.mjs · A28/A/choose · [\"V7-case-A28.A\",\"GAU\",\"72-0-National\"]"
+    },
+    {
+      "case_id": "A28/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A28.B\",\"GAU\",\"72-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "recall",
+          "args": [
+            1
+          ]
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "command",
+          "key": "supplyRoad",
+          "args": [
+            "P1"
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A28",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "recall",
+          "choice": "A28.B",
+          "turn": 72,
+          "text": "召回至 G1 · GAU3"
+        },
+        {
+          "key": "supplyRoad",
+          "choice": "A28.B",
+          "turn": 72,
+          "text": "P1 补给山路优先通行"
+        }
+      ],
+      "turn": 72,
+      "evidence": "node story-trace.mjs · A28/B/choose · [\"V7-case-A28.B\",\"GAU\",\"72-0-National\"]"
+    },
+    {
+      "case_id": "A29/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "e4d34805f57c0f881abe10aa385228b26a39d8fb5ccbfaaa2e474b87510377fa",
+      "after_hash": "e4d34805f57c0f881abe10aa385228b26a39d8fb5ccbfaaa2e474b87510377fa",
+      "turn": 49,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A29/before · e4d34805f57c0f881abe10aa385228b26a39d8fb5ccbfaaa2e474b87510377fa"
+    },
+    {
+      "case_id": "A29/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "2f2398d6a16f42667b2d6a31ba7c86c9967993a3834fb3c918e2f20c3dbcc868",
+      "after_hash": "2f2398d6a16f42667b2d6a31ba7c86c9967993a3834fb3c918e2f20c3dbcc868",
+      "turn": 73,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A29/inside · 2f2398d6a16f42667b2d6a31ba7c86c9967993a3834fb3c918e2f20c3dbcc868"
+    },
+    {
+      "case_id": "A29/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "4ff823a895a960c2ddfe17e20638b32451cb6728ee4ca9afd0915e9c907ade74",
+      "after_hash": "4ff823a895a960c2ddfe17e20638b32451cb6728ee4ca9afd0915e9c907ade74",
+      "turn": 107,
+      "actor": "URS",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A29/after · 4ff823a895a960c2ddfe17e20638b32451cb6728ee4ca9afd0915e9c907ade74"
+    },
+    {
+      "case_id": "A29/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A29.A\",\"URS\",\"73-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "closeGate",
+          "args": [
+            "B1",
+            4
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A29",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 4,
+          "op": "command",
+          "key": "setGate",
+          "args": [
+            "B1",
+            10
+          ]
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "key": "closeGate",
+          "choice": "A29.A",
+          "turn": 73,
+          "text": "B1 封闭至第 77 回合"
+        }
+      ],
+      "turn": 73,
+      "evidence": "node story-trace.mjs · A29/A/choose · [\"V7-case-A29.A\",\"URS\",\"73-0-National\"]"
+    },
+    {
+      "case_id": "A29/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A29.B\",\"URS\",\"73-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "lightOnly",
+          "args": [
+            "B1",
+            4
+          ]
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A29",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 1,
+          "after": 4,
+          "op": "delta",
+          "key": "ip",
+          "value": -2
+        }
+      ],
+      "observe": [],
+      "observations": [
+        {
+          "key": "lightOnly",
+          "choice": "A29.B",
+          "turn": 73,
+          "text": "B1 限行轻车 4 回合"
+        }
+      ],
+      "turn": 73,
+      "evidence": "node story-trace.mjs · A29/B/choose · [\"V7-case-A29.B\",\"URS\",\"73-0-National\"]"
+    },
+    {
+      "case_id": "A30/before",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "107475950366b90ed224651dd32b67a963d5be3171bb43b418e4f0e940435876",
+      "after_hash": "107475950366b90ed224651dd32b67a963d5be3171bb43b418e4f0e940435876",
+      "turn": 52,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A30/before · 107475950366b90ed224651dd32b67a963d5be3171bb43b418e4f0e940435876"
+    },
+    {
+      "case_id": "A30/inside",
+      "status": "observed",
+      "eligible": true,
+      "before_hash": "0c4c37af528bbad1cbaca6dde61aaee1c18a1a93f47ee17a18b6f47f2fe2fec9",
+      "after_hash": "0c4c37af528bbad1cbaca6dde61aaee1c18a1a93f47ee17a18b6f47f2fe2fec9",
+      "turn": 75,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A30/inside · 0c4c37af528bbad1cbaca6dde61aaee1c18a1a93f47ee17a18b6f47f2fe2fec9"
+    },
+    {
+      "case_id": "A30/after",
+      "status": "observed",
+      "eligible": false,
+      "before_hash": "f593262161cbe9a19917b9fe1e9d406ec6b96caf847464b9832f4f55cc5fc801",
+      "after_hash": "f593262161cbe9a19917b9fe1e9d406ec6b96caf847464b9832f4f55cc5fc801",
+      "turn": 113,
+      "actor": "LEI",
+      "phase": "afterOrders",
+      "evidence": "node story-trace.mjs · A30/after · f593262161cbe9a19917b9fe1e9d406ec6b96caf847464b9832f4f55cc5fc801"
+    },
+    {
+      "case_id": "A30/A/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A30.A\",\"LEI\",\"75-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "autonomy",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "stability",
+          "value": 6
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A30",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "text": "地方审判即日生效，停战后须退还已签收征粮，辖内受控城镇信任 +2。仅战时由辖区调往首府的粮食计入征粮"
+        },
+        {
+          "text": "自治 +2"
+        },
+        {
+          "text": "稳定 +6"
+        }
+      ],
+      "turn": 75,
+      "evidence": "node story-trace.mjs · A30/A/choose · [\"V7-case-A30.A\",\"LEI\",\"75-0-National\"]"
+    },
+    {
+      "case_id": "A30/B/choose",
+      "status": "observed",
+      "accepted": true,
+      "receipt_id": "[\"V7-case-A30.B\",\"LEI\",\"75-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "command",
+          "key": "grainDelay",
+          "args": [
+            3
+          ]
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "justice",
+          "value": 2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.A30",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [],
+      "observe": [],
+      "observations": [
+        {
+          "key": "grainDelay",
+          "choice": "A30.B",
+          "turn": 75,
+          "text": "征粮暂缓至第 78 回合，交中央复核"
+        },
+        {
+          "text": "中央核验结束后生效，停战后按战时征收核销，辖内受控城镇信任 +2。仅战时由辖区调往首府的粮食计入征粮"
+        },
+        {
+          "text": "司法信任 +2"
+        }
+      ],
+      "turn": 75,
+      "evidence": "node story-trace.mjs · A30/B/choose · [\"V7-case-A30.B\",\"LEI\",\"75-0-National\"]"
+    }
+  ]
+}

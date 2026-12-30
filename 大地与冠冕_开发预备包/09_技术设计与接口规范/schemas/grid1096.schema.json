@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · grid1096",
+  "type": "object",
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 864,
+        "maxLength": 864
+      },
+      "minItems": 560,
+      "maxItems": 560
+    },
+    "codes": {
+      "const": [
+        "URS",
+        "KAZ",
+        "VIC",
+        "LEI",
+        "YEN",
+        "HIG",
+        "KZD",
+        "SIR",
+        "LAT",
+        "IBR",
+        "RIM",
+        "SAR",
+        "MIN",
+        "SIE",
+        "BOL",
+        "COL",
+        "KJE",
+        "SAM"
+      ]
+    },
+    "height": {
+      "const": 560
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "#": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        ".": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "?": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "c": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "d": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "f": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "h": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "i": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "m": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "p": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "w": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "~": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "#",
+        ".",
+        "?",
+        "c",
+        "d",
+        "f",
+        "h",
+        "i",
+        "m",
+        "p",
+        "w",
+        "~"
+      ],
+      "additionalProperties": false
+    },
+    "layout": {
+      "const": "odd-r"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 864,
+        "maxLength": 864
+      },
+      "minItems": 560,
+      "maxItems": 560
+    },
+    "width": {
+      "const": 864
+    },
+    "yDown": {
+      "const": true
+    }
+  },
+  "required": [
+    "claims",
+    "codes",
+    "height",
+    "key",
+    "layout",
+    "rows",
+    "width",
+    "yDown"
+  ],
+  "additionalProperties": false
+}

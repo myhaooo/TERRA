@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · units",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "ability": {
+        "type": "object",
+        "properties": {
+          "bonus": {
+            "type": "integer"
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stat": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bonus",
+          "condition",
+          "stat"
+        ],
+        "additionalProperties": false
+      },
+      "ap": {
+        "type": "integer"
+      },
+      "attack": {
+        "type": "integer"
+      },
+      "base": {
+        "type": "string"
+      },
+      "cost": {
+        "type": "integer"
+      },
+      "counterBP": {
+        "type": "integer"
+      },
+      "counters": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "damageType": {
+        "type": "string",
+        "enum": [
+          "arts",
+          "physical",
+          "support"
+        ]
+      },
+      "defense": {
+        "type": "integer"
+      },
+      "equipment": {
+        "type": "string"
+      },
+      "hp": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "labor": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "*",
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "range": {
+        "type": "integer"
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "resist": {
+        "type": "integer"
+      },
+      "supply2": {
+        "type": "integer"
+      },
+      "train": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "ap",
+      "attack",
+      "cost",
+      "counterBP",
+      "counters",
+      "damageType",
+      "defense",
+      "equipment",
+      "hp",
+      "id",
+      "labor",
+      "name",
+      "nation",
+      "range",
+      "requires",
+      "resist",
+      "supply2",
+      "train"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

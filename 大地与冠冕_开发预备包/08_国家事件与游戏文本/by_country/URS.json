@@ -1,0 +1,2313 @@
+[
+  {
+    "id": "A07",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U1",
+      "U2",
+      "U24",
+      "P2"
+    ],
+    "title": "北线的空车",
+    "body": "北境的最后一班运输车在等开往何处的命令。",
+    "trigger": {
+      "window": [
+        31,
+        66
+      ],
+      "rule": "neutral",
+      "condition": "决策方仍中立",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A07.A",
+        "text": "宣战并南调两支预备队，北境储备减二",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "war",
+            "args": [
+              "GAU"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "orderSouth",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A47"
+        ]
+      },
+      {
+        "id": "A07.B",
+        "text": "补足两份北境储备，保持边贸",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "A47"
+        ]
+      }
+    ],
+    "followUps": [
+      "A47"
+    ],
+    "afterText": "六回合后更新哨站缺口。与维多利亚分别决定参战。",
+    "basis": "北方介入",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-GAU",
+      "G-LEI"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A17",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U21",
+      "U27",
+      "U30"
+    ],
+    "title": "风把报信人吹回来了",
+    "body": "北境两处工棚只有一支雪橇队能赶上。",
+    "trigger": {
+      "window": [
+        19,
+        36
+      ],
+      "rule": "winter",
+      "condition": "年末雪季或冬季特报，A05 在第25回合必做条件检查",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A17.A",
+        "text": "向工棚运四军需，北境民心加八",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "cargo",
+            "args": [
+              "supply",
+              4,
+              "U27"
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "stability",
+            "value": 8
+          },
+          {
+            "op": "flag",
+            "key": "choice.A17",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A17.B",
+        "text": "向沃洛格达运四军需，前仓补一层防寒",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "cargo",
+            "args": [
+              "supply",
+              4,
+              "U30"
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "heat",
+            "value": 1
+          },
+          {
+            "op": "flag",
+            "key": "choice.A17",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "雪季结束按收货结果返还志愿兵或牲口，不在出发时发奖。",
+    "basis": "北部越冬",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A22",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "P2",
+      "P3",
+      "U24"
+    ],
+    "title": "地图上的两个冬天",
+    "body": "西线风雪比首都早到了几天，山口车轮冻住。",
+    "trigger": {
+      "window": [
+        30,
+        62
+      ],
+      "rule": "snow",
+      "condition": "目标隘口出现积雪或降雪预警",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A22.A",
+        "text": "花两工业清理弗拉季高加索，四回合后恢复",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 4,
+            "op": "command",
+            "key": "clearPass",
+            "args": [
+              "P2"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A22",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A22.B",
+        "text": "保持纳尔奇克畅通，把清雪队留给东路",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "clearPass",
+            "args": [
+              "P3"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A22",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "只清一个山口。雪停时取消双重清雪费用。",
+    "basis": "雪口",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A25",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U25",
+      "U19",
+      "U39"
+    ],
+    "title": "将军的冬马",
+    "body": "军马调度表上有两个重叠的印章。",
+    "trigger": {
+      "window": [
+        36,
+        90
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A25.A",
+        "text": "把坐骑交给先遣军，六回合侦察加二格",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "vision",
+            "args": [
+              2,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A25",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A25.B",
+        "text": "留给运输队，十二回合北线运量加三",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "boostNorth",
+            "args": [
+              3,
+              12
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A25",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "若冬马仍在前线，开春军垦地减收两份粮秣。",
+    "basis": "远征马匹",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A29",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "B1",
+      "U12",
+      "U18"
+    ],
+    "title": "解冻的前一夜",
+    "body": "纳尔瓦北坡开始解冻，挡石网的固定索松开了。清晨的第一队车正等在坡下。",
+    "trigger": {
+      "window": [
+        50,
+        106
+      ],
+      "rule": "gateThreat",
+      "condition": "目标道口六格内有敌军或收到塌方预警",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A29.A",
+        "text": "封路四回合，修复后容量恢复十",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "closeGate",
+            "args": [
+              "B1",
+              4
+            ]
+          },
+          {
+            "after": 4,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B1",
+              10
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A29",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A29.B",
+        "text": "限行轻车，四回合后需多付两工业",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "lightOnly",
+            "args": [
+              "B1",
+              4
+            ]
+          },
+          {
+            "after": 4,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A29",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "道路中断时，尚未上坡的车队在原地候命。",
+    "basis": "薄冰",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A34",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U29",
+      "U4",
+      "U8"
+    ],
+    "title": "一炉两用",
+    "body": "普斯科夫的锅炉和东坡炮厂在争用合金。",
+    "trigger": {
+      "window": [
+        65,
+        120
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A34.A",
+        "text": "留三工业修复城体，炮厂交付延后六回合",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "repairCity",
+            "args": [
+              "local"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "armsDelay",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A34",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A34.B",
+        "text": "先装备一队守军，行城停靠四回合",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "armGuard",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "dock",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A34",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "按实际工厂控制权交付，失守则暂停履约。",
+    "basis": "炉温",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A38",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U27",
+      "U31",
+      "U5"
+    ],
+    "title": "雪地里的旧收据",
+    "body": "第一年借出的几袋粮食，今天变成一沓手写账单。",
+    "trigger": {
+      "window": [
+        87,
+        138
+      ],
+      "rule": "winter",
+      "condition": "年末雪季或冬季特报，A05 在第25回合必做条件检查",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A38.A",
+        "text": "偿还四资金，两个区稳定加六",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.A38",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A38.B",
+        "text": "以春季粮食抵债，未来两月各少三军需",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A38",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "停战不能抹除旧账。无欠款改为自愿募捐。",
+    "basis": "征粮",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A43",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U24",
+      "U2",
+      "G3"
+    ],
+    "title": "军需署的另一串钥匙",
+    "body": "接管边城后，原来的仓库管理员带着账本回来了。",
+    "trigger": {
+      "window": [
+        115,
+        158
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A43.A",
+        "text": "恢复地方保管，驻防需求减一，税收入减二",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "guardNeed",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.A43",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A43.B",
+        "text": "军需署直管，付三军需提高短期运量",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              3,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A43",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "未占领亚眠则改为交换被扣商队。占领与法理分开记录。",
+    "basis": "占领",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "A47",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U1",
+      "U21",
+      "U39"
+    ],
+    "title": "北方寄来的雪样",
+    "body": "北境告急，南方部队却已看得见终点。",
+    "trigger": {
+      "window": [
+        143,
+        161
+      ],
+      "rule": "war",
+      "condition": "本方已经参战或仍处于交战状态",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "A47.A",
+        "text": "抽回一支机动军，返抵后储备加三",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.A47",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "A47.B",
+        "text": "坚持会战，付五军需在本地雇用守备",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "hireGuard",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.A47",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "只有实际到达的部队能守边。未回师的记录延续到下一章。",
+    "basis": "归期",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C04",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U24",
+      "U28",
+      "U5"
+    ],
+    "title": "换防名单",
+    "body": "远征军中有人申请驻留边镇。",
+    "trigger": {
+      "window": [
+        168,
+        218
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C04.A",
+        "text": "批准屯垦，边镇两月后增两粮",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "food",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "demobilize",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C04.B",
+        "text": "回师本土，抵达后储备加四",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "reserve",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.C04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "未归建的调令继续占用道路容量。",
+    "basis": "归队",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C08",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U21",
+      "U23",
+      "U27"
+    ],
+    "title": "雪落以前的最后一车",
+    "body": "封矿前的最后一队车要接工人还是送矿石？",
+    "trigger": {
+      "window": [
+        192,
+        284
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "C08.A",
+        "text": "先接工人，救援加三",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.C08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "C08.B",
+        "text": "先送矿石，入库四工业，需另派两辆车",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "truckLock",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "deliverOre",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.C08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "到下一场暴雪仍有人滞留则扣稳定，产生搜救任务。",
+    "basis": "北矿",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B06",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS01",
+      "URS04"
+    ],
+    "title": "两道调令",
+    "body": "一份调令要求集团军立刻回援，另一份要他们坚守驻地。两份文件上都是圣骏堡的印章。",
+    "trigger": {
+      "window": "1074—1076",
+      "rule": "conflictingOrders",
+      "condition": "集团军忠诚与中央命令发生冲突。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1074,
+        1076
+      ],
+      "all": [
+        {
+          "field": "conflictingOrders",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B06.A",
+        "text": "回师圣骏堡，撤空两处前哨。",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "recall",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "clearOutposts",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "B06.B",
+        "text": "守住西线，谈判争取第三方部队。",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "proposeAid",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.B06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "内战结果重分军权。旧边境的巡逻缺口在下一章继续存在。",
+    "basis": "皇帝、集团军与工业省",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "B09",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "切尔诺伯格",
+    "places": [
+      "URS07",
+      "YEN02"
+    ],
+    "title": "三十六小时",
+    "body": "联络站重新核定接触时间。三十六小时后，移动核心将逼近龙门。工程师和疏散队都要用同一条专道。",
+    "trigger": {
+      "window": "1096 年 12 月—1097 年 1 月",
+      "rule": "movingCore",
+      "condition": "仅在核心城脱离、具备动力且轨迹指向龙门时切换六个危机回合。",
+      "phase": "interrupt",
+      "priority": 100,
+      "once": true,
+      "years": [
+        1096,
+        1097
+      ],
+      "months": [
+        "1096-12",
+        "1097-01"
+      ],
+      "all": [
+        {
+          "field": "coreDetached",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "powered",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "headingToLungmen",
+          "op": "=",
+          "value": 1
+        },
+        {
+          "field": "alertHours",
+          "op": "=",
+          "value": 36
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B09.A",
+        "text": "集中工程资源停机。",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -8
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "stopCore",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D11"
+        ]
+      },
+      {
+        "id": "B09.B",
+        "text": "先清空接触区并保留交涉渠道。",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D11"
+        ]
+      }
+    ],
+    "followUps": [
+      "D11"
+    ],
+    "afterText": "分别结算城市损害、撤离和外交责任。若危机被提前解除，进入跨境调查。",
+    "basis": "皇帝、集团军与工业省",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "CAM",
+      "G-URS",
+      "G-YEN"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS01",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U1"
+    ],
+    "title": "先皇的暖炉",
+    "body": "宫廷拟下拨的燃料还在城外。军需官说，越过积雪的车只有一半能按时抵达。",
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NURS01.A",
+        "text": "优先给驻军",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NURS02"
+        ],
+        "receipt": "圣骏堡的经办人已签收“优先给驻军”的决定。"
+      },
+      {
+        "id": "NURS01.B",
+        "text": "先供工棚",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣骏堡的经办人已签收“先供工棚”的决定。"
+      }
+    ],
+    "followUps": [
+      "NURS02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS02",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U2"
+    ],
+    "title": "南调车次",
+    "body": "塔曼格勒德列出一排空车。调度员没有写明，这些车原本要接回多少伤员。",
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NURS01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NURS02.A",
+        "text": "调往南线",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "塔曼格勒德的经办人已签收“调往南线”的决定。"
+      },
+      {
+        "id": "NURS02.B",
+        "text": "继续接人",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "塔曼格勒德的经办人已签收“继续接人”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS03",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U27"
+    ],
+    "title": "一份未盖章的工伤单",
+    "body": "工棚将矿尘暴露写成了普通病假。厂医请求复核当月的记录。",
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NURS03.A",
+        "text": "承认工伤",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NURS04"
+        ],
+        "receipt": "梁赞的经办人已签收“承认工伤”的决定。"
+      },
+      {
+        "id": "NURS03.B",
+        "text": "先装临时隔板",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "梁赞的经办人已签收“先装临时隔板”的决定。"
+      }
+    ],
+    "followUps": [
+      "NURS04"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS04",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U30"
+    ],
+    "title": "冻住的调度盘",
+    "body": "沃洛格达的转辙机构冻住了，一支巡逻队可以带着工具沿线徒步。",
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NURS03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NURS04.A",
+        "text": "安排巡查",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "沃洛格达的经办人已签收“安排巡查”的决定。"
+      },
+      {
+        "id": "NURS04.B",
+        "text": "换上备用机件",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "沃洛格达的经办人已签收“换上备用机件”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS05",
+    "map": 1029,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "U1"
+    ],
+    "title": "首都的地脚螺栓",
+    "body": "测量局带来了移动平台草图，旧城工匠坚持先给每条管网编好号码。",
+    "trigger": {
+      "window": [
+        247,
+        279
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "choices": [
+      {
+        "id": "NURS05.A",
+        "text": "重测地基",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣骏堡的经办人已签收“重测地基”的决定。"
+      },
+      {
+        "id": "NURS05.B",
+        "text": "先做缩比试验",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣骏堡的经办人已签收“先做缩比试验”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS06",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS03"
+    ],
+    "title": "布列斯克的白名单",
+    "body": "矿车司机能获出城许可，家属却被留在城里。医务官要求全车核验。",
+    "trigger": {
+      "window": [
+        50,
+        110
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NURS06.A",
+        "text": "增派医务车",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "infectionStress",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "布列斯克的经办人已签收“增派医务车”的决定。"
+      },
+      {
+        "id": "NURS06.B",
+        "text": "开放家属登记",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "布列斯克的经办人已签收“开放家属登记”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS07",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS07"
+    ],
+    "title": "切城的第二张图纸",
+    "body": "晚班工程师在移动平台下找到一份过时的线路图。封口上的日期与新图对不上。",
+    "trigger": {
+      "window": [
+        2,
+        10
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NURS07.A",
+        "text": "交技术组对照",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NURS08"
+        ],
+        "receipt": "切尔诺伯格的经办人已签收“交技术组对照”的决定。"
+      },
+      {
+        "id": "NURS07.B",
+        "text": "先清空维修层",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "切尔诺伯格的经办人已签收“先清空维修层”的决定。"
+      }
+    ],
+    "followUps": [
+      "NURS08"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS08",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS01"
+    ],
+    "title": "集团军的密封信",
+    "body": "首都只收到了拆封后的副本。边防司令部声称正本随换防队伍滞留途中。",
+    "trigger": {
+      "window": [
+        66,
+        126
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NURS07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NURS08.A",
+        "text": "承认临时副本",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣骏堡的经办人已签收“承认临时副本”的决定。"
+      },
+      {
+        "id": "NURS08.B",
+        "text": "另派信使",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "圣骏堡的经办人已签收“另派信使”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS09",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS05"
+    ],
+    "title": "图利斯卡亚试压",
+    "body": "承压件提前开裂，工程师担心同批炉管都需重铸。停产会影响两个省的交付。",
+    "trigger": {
+      "window": [
+        74,
+        134
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NURS09.A",
+        "text": "整批返工",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NURS10"
+        ],
+        "receipt": "图利斯卡亚的经办人已签收“整批返工”的决定。"
+      },
+      {
+        "id": "NURS09.B",
+        "text": "限压使用",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS09",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "图利斯卡亚的经办人已签收“限压使用”的决定。"
+      }
+    ],
+    "followUps": [
+      "NURS10"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NURS10",
+    "map": 1096,
+    "nation": "URS",
+    "actor": "乌萨斯",
+    "places": [
+      "URS06"
+    ],
+    "title": "新城的通行簿",
+    "body": "一批退伍工兵想在旧矿址落户，省长却只愿意给他们季节通行证。",
+    "trigger": {
+      "window": [
+        82,
+        142
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NURS09",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NURS10.A",
+        "text": "登记常住",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "新彼得罗夫斯克的经办人已签收“登记常住”的决定。"
+      },
+      {
+        "id": "NURS10.B",
+        "text": "改编护路队",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NURS10",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "新彼得罗夫斯克的经办人已签收“改编护路队”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "basis": "皇帝、集团军与工业省。北方冻土中的工厂依靠南线补给。把精锐调向南线会留下无人值守的前哨。",
+    "kind": "原创支线",
+    "sources": [
+      "G-URS"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

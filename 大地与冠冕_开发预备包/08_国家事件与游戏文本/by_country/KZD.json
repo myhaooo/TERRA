@@ -1,0 +1,437 @@
+[
+  {
+    "id": "B08",
+    "map": 1096,
+    "nation": "KZD",
+    "actor": "卡兹戴尔",
+    "places": [
+      "KZD01",
+      "KZD03"
+    ],
+    "title": "一张通行证能带走谁",
+    "body": "出城医疗队在最后一个路口停下。城里等着修水管的人，也是仅有的几名合格司机。",
+    "trigger": {
+      "window": "1086—1094",
+      "rule": "rescueLines",
+      "condition": "城内外两条救援线同时告急。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1086,
+        1094
+      ],
+      "all": [
+        {
+          "field": "rescueRequests",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B08.A",
+        "text": "护送医护队出城。",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D09"
+        ]
+      },
+      {
+        "id": "B08.B",
+        "text": "留下修复供水并谈判换俘。",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "exchangePOW",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.B08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D09"
+        ]
+      }
+    ],
+    "followUps": [
+      "D09"
+    ],
+    "afterText": "跟踪流散家庭和医疗网络。若政权和解，改写后续委托与组织关系。",
+    "basis": "军事委员会、流散社群与重建者",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "MERC"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D09",
+    "map": 1096,
+    "nation": "KZD",
+    "actor": "卡兹戴尔",
+    "places": [
+      "KZD04",
+      "KZD05",
+      "KZD07"
+    ],
+    "title": "谁能替他们解约",
+    "body": "工匠带着三份相互冲突的雇佣契约回来。工场愿意垫资，商队却只剩半天可等。",
+    "trigger": {
+      "window": "现代",
+      "rule": "laborClaim",
+      "condition": "两支佣兵队在归乡路上接到续约通知",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "laborContracts",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D09.A",
+        "text": "由工场担保赎契，分三月偿付",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 18,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D09.B",
+        "text": "允许护送商队抵债",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "labourDebt",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "按真实返乡人口增加修复速度，未到达不计。",
+    "basis": "军事委员会、流散社群与重建者",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NKZD01",
+    "map": 1096,
+    "nation": "KZD",
+    "actor": "卡兹戴尔",
+    "places": [
+      "KZD01"
+    ],
+    "title": "流散者的工时",
+    "body": "归来的锻工带着三份海外契约。若要开炉，城里得先替他们结清最后半个月。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NKZD01.A",
+        "text": "代为赎契",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKZD01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [
+          "NKZD02"
+        ],
+        "receipt": "卡兹戴尔城的经办人已签收“代为赎契”的决定。"
+      },
+      {
+        "id": "NKZD01.B",
+        "text": "签分成合同",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKZD01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "卡兹戴尔城的经办人已签收“签分成合同”的决定。"
+      }
+    ],
+    "followUps": [
+      "NKZD02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "basis": "军事委员会、流散社群与重建者。海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+    "kind": "原创支线",
+    "sources": [
+      "G-KZD"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NKZD02",
+    "map": 1096,
+    "nation": "KZD",
+    "actor": "卡兹戴尔",
+    "places": [
+      "KZD03"
+    ],
+    "title": "没有落款的归途",
+    "body": "在布尔诺候车的几户人家说有一条回家的旧路，护送队却从未走过。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NKZD01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NKZD02.A",
+        "text": "派队踏勘",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKZD02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "布尔诺的经办人已签收“派队踏勘”的决定。"
+      },
+      {
+        "id": "NKZD02.B",
+        "text": "先给借住证明",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKZD02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "布尔诺的经办人已签收“先给借住证明”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "军事委员会、流散社群与重建者。海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+    "kind": "原创支线",
+    "sources": [
+      "G-KZD"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

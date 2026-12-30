@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · field_tasks",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "choice": {
+        "type": "string"
+      },
+      "condition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "consequence": {
+        "type": "string"
+      },
+      "cooldown": {
+        "type": "integer"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "choice",
+      "condition",
+      "consequence",
+      "cooldown",
+      "id",
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

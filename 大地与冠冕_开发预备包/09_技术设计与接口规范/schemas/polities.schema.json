@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · polities",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "era": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 1
+      },
+      "factions": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objective": {
+        "type": "string"
+      },
+      "origin": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "system": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "era",
+      "factions",
+      "id",
+      "name",
+      "objective",
+      "origin",
+      "source",
+      "system"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

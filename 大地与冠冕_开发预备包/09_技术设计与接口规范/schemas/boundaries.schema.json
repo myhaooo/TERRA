@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · boundaries",
+  "type": "object",
+  "properties": {
+    "fillRule": {
+      "type": "string"
+    },
+    "land": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "minItems": 1
+      },
+      "minItems": 1
+    },
+    "projection": {
+      "type": "string"
+    },
+    "water": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "minItems": 1
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "BOL",
+              "COL",
+              "GAU",
+              "HIG",
+              "IBR",
+              "KAZ",
+              "KJE",
+              "KZD",
+              "LAT",
+              "LEI",
+              "MIN",
+              "RIM",
+              "SAM",
+              "SAR",
+              "SIE",
+              "SIR",
+              "URS",
+              "VIC",
+              "YEN"
+            ]
+          },
+          "rings": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "color",
+          "name",
+          "region",
+          "rings"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "fillRule",
+    "land",
+    "projection",
+    "water",
+    "zones"
+  ],
+  "additionalProperties": false
+}

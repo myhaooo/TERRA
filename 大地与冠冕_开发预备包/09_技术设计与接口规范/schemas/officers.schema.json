@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · officers",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "availableUntil": {
+        "type": "integer"
+      },
+      "bio": {
+        "type": "string"
+      },
+      "command": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "logistics": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nation": {
+        "type": "string",
+        "minLength": 1,
+        "enum": [
+          "BOL",
+          "COL",
+          "GAU",
+          "HIG",
+          "IBR",
+          "KAZ",
+          "KJE",
+          "KZD",
+          "LAT",
+          "LEI",
+          "MIN",
+          "RIM",
+          "SAM",
+          "SAR",
+          "SIE",
+          "SIR",
+          "URS",
+          "VIC",
+          "YEN"
+        ]
+      },
+      "organization": {
+        "type": "string"
+      },
+      "period": {
+        "type": "integer"
+      },
+      "planning": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "role": {
+        "type": "string"
+      },
+      "skill": {
+        "type": "object",
+        "properties": {
+          "cooldown": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stat": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "integer"
+          },
+          "when": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cooldown",
+          "name",
+          "stat",
+          "text",
+          "value",
+          "when"
+        ],
+        "additionalProperties": false
+      },
+      "specialties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "trait": {
+        "type": "string"
+      },
+      "unlock": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "availableUntil",
+      "bio",
+      "command",
+      "id",
+      "logistics",
+      "name",
+      "nation",
+      "organization",
+      "period",
+      "planning",
+      "role",
+      "skill",
+      "specialties",
+      "trait",
+      "unlock"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · constants",
+  "type": "object",
+  "properties": {
+    "airRiskCapBP": {
+      "type": "integer"
+    },
+    "baseLaborBP": {
+      "type": "integer"
+    },
+    "buildingLevelCostBP": {
+      "type": "integer"
+    },
+    "buildingLevelTimeBP": {
+      "type": "integer"
+    },
+    "checkpoint": {
+      "type": "integer"
+    },
+    "citySpeed": {
+      "type": "integer"
+    },
+    "convoyLoad": {
+      "type": "integer"
+    },
+    "convoySpeed": {
+      "type": "integer"
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1
+    },
+    "energyPer6": {
+      "type": "integer"
+    },
+    "focusLanes": {
+      "type": "integer"
+    },
+    "formationCap": {
+      "type": "integer"
+    },
+    "garrisonCapBP": {
+      "type": "integer"
+    },
+    "hardStop": {
+      "type": "null"
+    },
+    "monthlyFocusPoints": {
+      "type": "integer"
+    },
+    "monthlyNetGrowthPPM": {
+      "type": "integer"
+    },
+    "monthlyPPBase": {
+      "type": "integer"
+    },
+    "officerExperience": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1
+    },
+    "ppLimit": {
+      "type": "integer"
+    },
+    "priceCeil": {
+      "type": "integer"
+    },
+    "priceFloor": {
+      "type": "number"
+    },
+    "seasonTurns": {
+      "type": "integer"
+    },
+    "tradeTariffBP": {
+      "type": "integer"
+    },
+    "turnsPerMonth": {
+      "type": "integer"
+    },
+    "warEpoch": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1
+    },
+    "worldEpoch": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "airRiskCapBP",
+    "baseLaborBP",
+    "buildingLevelCostBP",
+    "buildingLevelTimeBP",
+    "checkpoint",
+    "citySpeed",
+    "convoyLoad",
+    "convoySpeed",
+    "days",
+    "energyPer6",
+    "focusLanes",
+    "formationCap",
+    "garrisonCapBP",
+    "hardStop",
+    "monthlyFocusPoints",
+    "monthlyNetGrowthPPM",
+    "monthlyPPBase",
+    "officerExperience",
+    "ppLimit",
+    "priceCeil",
+    "priceFloor",
+    "seasonTurns",
+    "tradeTariffBP",
+    "turnsPerMonth",
+    "warEpoch",
+    "worldEpoch"
+  ],
+  "additionalProperties": false
+}

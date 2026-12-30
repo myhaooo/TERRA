@@ -1,0 +1,276 @@
+{
+  "polity": {
+    "id": "SAM",
+    "name": "萨米",
+    "factions": "部族、雪祀与北地向导",
+    "system": "不确定性来自观测过期。向导能保存撤退线，长期驻军会挤占补给。",
+    "objective": "让两线哨报按期回传并撤出失联队伍",
+    "era": [
+      1096
+    ],
+    "source": "G-SAM",
+    "origin": "制度背景参照，互动和目标为设计"
+  },
+  "ai": {
+    "nation": "SAM",
+    "weights": {
+      "military": 26,
+      "economy": 21,
+      "diplomacy": 53
+    },
+    "goal": "让两线哨报按期回传并撤出失联队伍",
+    "priority": "树痕向导",
+    "technology": [
+      "SAM_T1",
+      "SAM_T2"
+    ],
+    "preferredBranch": "SAM_F3",
+    "riskCeiling": 0.5,
+    "supplyReserve": 8
+  },
+  "nationalFocus": [
+    {
+      "id": "SAM_F1",
+      "nation": "SAM",
+      "name": "召集见证人",
+      "description": "确认谈判席位。不确定性来自观测过期。向导能保存撤退线，长期驻军会挤占补给。",
+      "turns": 12,
+      "pp": 8,
+      "allOf": [],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "setsFlag": "SAM_F1.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAM_F2",
+      "nation": "SAM",
+      "name": "封锁北地",
+      "description": "关掉北向的最后一座贸易哨，把补给交给回撤的斥候。军用加工提高 12%，稳定下降 5。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SAM_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SAM_F3"
+      ],
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "setsFlag": "SAM_F2.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAM_F3",
+      "nation": "SAM",
+      "name": "向导共巡",
+      "description": "各部族轮流派出见证人，一条路失联后仍有第二条路可用。民用加工提高 9%，每月少得 1 政治点。",
+      "turns": 24,
+      "pp": 16,
+      "allOf": [
+        "SAM_F1"
+      ],
+      "anyOf": [],
+      "exclusive": [
+        "SAM_F2"
+      ],
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "setsFlag": "SAM_F3.done",
+      "minYear": 1096,
+      "onComplete": {}
+    },
+    {
+      "id": "SAM_F4",
+      "nation": "SAM",
+      "name": "冰原退路",
+      "description": "树痕向导优先补员。动员加快 15%，维护支出提高 8%。 执行当天，北地引路团登记情报 +4。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SAM_F2"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "setsFlag": "SAM_F4.done",
+      "minYear": 1096,
+      "onComplete": {
+        "intel": 4
+      }
+    },
+    {
+      "id": "SAM_F5",
+      "nation": "SAM",
+      "name": "观察名册",
+      "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，北地引路团登记救助批次 +2。",
+      "turns": 30,
+      "pp": 20,
+      "allOf": [
+        "SAM_F3"
+      ],
+      "anyOf": [],
+      "exclusive": [],
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "setsFlag": "SAM_F5.done",
+      "minYear": 1096,
+      "onComplete": {
+        "rescue": 2
+      }
+    },
+    {
+      "id": "SAM_F6",
+      "nation": "SAM",
+      "name": "续燃篝火",
+      "description": "把前一阶段的承诺兑现。让两线哨报按期回传并撤出失联队伍。",
+      "turns": 36,
+      "pp": 28,
+      "allOf": [],
+      "anyOf": [
+        "SAM_F4",
+        "SAM_F5"
+      ],
+      "exclusive": [],
+      "effects": {
+        "intelAge": -3,
+        "stability": 4
+      },
+      "setsFlag": "SAM_F6.done",
+      "minYear": 1096,
+      "onComplete": {}
+    }
+  ],
+  "nationalTech": [
+    {
+      "id": "SAM_T1",
+      "name": "雪痕读图",
+      "nation": "SAM",
+      "branch": "专研",
+      "turns": 24,
+      "minYear": 1096,
+      "requires": [
+        "T01"
+      ],
+      "effect": {
+        "specialTrainBP": -1200
+      },
+      "description": "树痕向导的训练周期缩短 12%。"
+    },
+    {
+      "id": "SAM_T2",
+      "name": "冻夜接力",
+      "nation": "SAM",
+      "branch": "专研",
+      "turns": 36,
+      "minYear": 1096,
+      "requires": [
+        "SAM_T1",
+        "T03"
+      ],
+      "effect": {
+        "specialSkillBP": 2500
+      },
+      "description": "树痕向导满足专长条件时，专长数值提高四分之一。"
+    }
+  ],
+  "unit": {
+    "id": "SPEC_SAM",
+    "name": "树痕向导",
+    "nation": "SAM",
+    "ap": 9,
+    "range": 1,
+    "attack": 40,
+    "defense": 13,
+    "resist": 0,
+    "hp": 96,
+    "train": 8,
+    "labor": 500,
+    "cost": 9,
+    "equipment": "EQ_CAV",
+    "requires": [],
+    "counters": [
+      "BOW"
+    ],
+    "counterBP": 2500,
+    "damageType": "physical",
+    "supply2": 1,
+    "base": "CAV",
+    "ability": {
+      "condition": "stale_intel",
+      "stat": "sight",
+      "bonus": 3
+    }
+  },
+  "starts": [
+    {
+      "map": 1096,
+      "id": "SAM",
+      "name": "萨米",
+      "seat": "SAM01",
+      "cityCount": 4,
+      "population": 172000,
+      "workers": 72240,
+      "workforce": {
+        "farm": 13723,
+        "extract": 15169,
+        "factory": 10836,
+        "build": 6499,
+        "trade": 7945,
+        "military": 5054,
+        "free": 13014
+      },
+      "treasury": 85,
+      "pp": 61,
+      "stability": 61,
+      "researchSlots": 2,
+      "buildings": {
+        "CIV": 4,
+        "MIL": 0,
+        "MILL": 0,
+        "REFINE": 0,
+        "YARD": 0,
+        "DEPOT": 4,
+        "CLINIC": 2,
+        "LAB": 0
+      },
+      "stocks": {
+        "food": 76,
+        "timber": 46,
+        "iron": 46,
+        "steel": 22,
+        "ore": 46,
+        "energy": 54,
+        "supply": 70,
+        "gear": 22,
+        "med": 16
+      },
+      "maxCivilIP": 16,
+      "maxMilitaryIP": 0,
+      "taxBase": 12.93,
+      "strengthIndex": 28.9,
+      "specialty": [
+        "timber",
+        "ore"
+      ],
+      "startingUnit": "SPEC_SAM",
+      "focus": "SAM_F1"
+    }
+  ]
+}

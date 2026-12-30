@@ -1,0 +1,645 @@
+[
+  {
+    "id": "B02",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR07",
+      "IBR02",
+      "SIE01"
+    ],
+    "title": "灯次第灭去",
+    "body": "最后一座报平安的灯塔也熄灭了。港方拿到的清单分成军舰和民船两叠，没有一艘能确认返航时间。",
+    "trigger": {
+      "window": "1038",
+      "rule": "silenceSignal",
+      "condition": "关闭旧航路。舰队损失与平民损失分开判定。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "all": [
+        {
+          "field": "silence",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B02.A",
+        "text": "搜救失联船只，放弃本期海关收入。",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "searchFleet",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D01",
+          "D02"
+        ]
+      },
+      {
+        "id": "B02.B",
+        "text": "先转移居民，保住沿岸劳动力。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "evacuate",
+            "args": [
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D01",
+          "D02"
+        ]
+      }
+    ],
+    "followUps": [
+      "D01",
+      "D02"
+    ],
+    "afterText": "港镇被迫寻找陆运路线。不能把断航当短期减产。",
+    "basis": "沿岸聚落与审判庭",
+    "kind": "设定背景改编",
+    "sources": [
+      "Y",
+      "G-IBR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D01",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR07",
+      "IBR11",
+      "SIE01"
+    ],
+    "title": "潮汐表的空白页",
+    "body": "靠岸的快艇只送来半张航路表，标过的浮标在雾里一个也看不见。",
+    "trigger": {
+      "window": "1038",
+      "rule": "survivorBeacon",
+      "condition": "三处灯塔两次未回报",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "historyOrDecision": "B02",
+      "all": [
+        {
+          "field": "beaconUnknown",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D01.A",
+        "text": "派快船探测，消耗四燃料",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "survey",
+            "args": [
+              "SEA2"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D01.B",
+        "text": "改走陆路并留三批干粮",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "landConvoy",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "航线图留下确认时间，过期情报变为未知。",
+    "basis": "沿岸聚落与审判庭",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D02",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR08",
+      "IBR02",
+      "IBR09"
+    ],
+    "title": "阿尔梅里亚的淡水",
+    "body": "港镇水缸见了底，照旧取水的人群在井口排到了日落。",
+    "trigger": {
+      "window": "1038",
+      "rule": "waterShort",
+      "condition": "沿海移民挤满驿站",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1038,
+        1038
+      ],
+      "historyOrDecision": "B02",
+      "all": [
+        {
+          "field": "water",
+          "op": "<=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D02.A",
+        "text": "优先照顾病患，商队停运两期",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "tradeStop",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D02.B",
+        "text": "以护送名额向商队换水",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "前者腾出诊所，后者带来临时债务。",
+    "basis": "沿岸聚落与审判庭",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NIBR01",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR02"
+    ],
+    "title": "格兰法洛回声",
+    "body": "守灯人说，第三次回声比平常更近，登记簿上却没有任何归航记录。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NIBR01.A",
+        "text": "暂缓启航",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NIBR02"
+        ],
+        "receipt": "格兰法洛的经办人已签收“暂缓启航”的决定。"
+      },
+      {
+        "id": "NIBR01.B",
+        "text": "派无人信标",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "survey",
+            "args": [
+              "SEA2"
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "格兰法洛的经办人已签收“派无人信标”的决定。"
+      }
+    ],
+    "followUps": [
+      "NIBR02"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "basis": "沿岸聚落与审判庭。沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+    "kind": "原创支线",
+    "sources": [
+      "G-IBR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NIBR02",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR07"
+    ],
+    "title": "旧都仓单",
+    "body": "雷亚的库房接到一张黄金时代的索货单。地址还在，收货人只剩一个家族姓氏。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NIBR01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NIBR02.A",
+        "text": "查旧航运册",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "雷亚-伊比利亚的经办人已签收“查旧航运册”的决定。"
+      },
+      {
+        "id": "NIBR02.B",
+        "text": "将货物交救济所",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "雷亚-伊比利亚的经办人已签收“将货物交救济所”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "basis": "沿岸聚落与审判庭。沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+    "kind": "原创支线",
+    "sources": [
+      "G-IBR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NIBR03",
+    "map": 1096,
+    "nation": "IBR",
+    "actor": "伊比利亚",
+    "places": [
+      "IBR11"
+    ],
+    "title": "无灯船只",
+    "body": "近岸船队扑灭灯火请求靠泊。地方审查员不愿在没有船名的文件上签字。",
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NIBR03.A",
+        "text": "隔离靠泊",
+        "aiWeight": 61,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [],
+        "receipt": "桑坦德的经办人已签收“隔离靠泊”的决定。"
+      },
+      {
+        "id": "NIBR03.B",
+        "text": "在外海递送淡水",
+        "aiWeight": 39,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NIBR03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "桑坦德的经办人已签收“在外海递送淡水”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "basis": "沿岸聚落与审判庭。沉默的海岸需要淡水和可靠航标。救援优先可能造成贸易收入中断。",
+    "kind": "原创支线",
+    "sources": [
+      "G-IBR"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

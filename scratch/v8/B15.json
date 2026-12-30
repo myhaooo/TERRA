@@ -1,0 +1,2131 @@
+{
+  "eventId": "B15",
+  "mode": "fixture",
+  "engineBuild": "v0.1.94",
+  "evidenceRefs": [
+    "story-routes.mjs#B15",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "SIR",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "SIR",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 11,
+    "turn": 2,
+    "modernStartTurn": 2,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 4,
+      "summons": 2,
+      "familyRoad": 1
+    },
+    "placeIds": [
+      "SIR01",
+      "SIR02"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "SIR",
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.logistics.witness",
+        "value": {
+          "shipment": "S1",
+          "road": "XR0062",
+          "courts": [
+            "SIR01",
+            "SIR02"
+          ],
+          "turn": 1
+        },
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 4,
+          "summons": 2,
+          "familyRoad": 1
+        },
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.SIR01",
+        "value": {
+          "food": 102,
+          "timber": 11,
+          "iron": 11,
+          "steel": 8,
+          "ore": 11,
+          "energy": 13,
+          "supply": 15,
+          "gear": 8,
+          "med": 2
+        },
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.SIR01",
+        "value": null,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.SIR01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.SIR02",
+        "value": {
+          "food": 60,
+          "timber": 17,
+          "iron": 17,
+          "steel": 11,
+          "ore": 17,
+          "energy": 19,
+          "supply": 23,
+          "gear": 11,
+          "med": 4
+        },
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.SIR02",
+        "value": null,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.SIR02.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4387,
+          "season": "秋季",
+          "temperature": 2.4439536267891526,
+          "winter": false,
+          "warning": 3,
+          "snow": 0,
+          "events": [
+            {
+              "id": "1096/1096/belt",
+              "kind": "天灾带",
+              "month": 11,
+              "segment": 5,
+              "site": "URS07",
+              "radius": 1,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "start": 5,
+              "end": 7,
+              "name": "切尔诺伯格",
+              "origin": [
+                580,
+                138
+              ],
+              "confidence": 67.59272264386527,
+              "center": [
+                580,
+                138
+              ],
+              "last": [
+                582,
+                138
+              ]
+            }
+          ],
+          "roads": []
+        },
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "story-routes.mjs#B15",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+    "afterProbeHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+    "noMutationEvidenceRefs": [
+      "story-routes.mjs#B15",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 2,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 2,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d3f4638a295fa7749103cb0701974794a642e99f0c04360a67133b392f9aedcd",
+      "afterProbeHash": "d3f4638a295fa7749103cb0701974794a642e99f0c04360a67133b392f9aedcd",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 2,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 2,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+      "afterProbeHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1095,
+      "month": 12,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 2,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 2,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a0a5876a47e63a47f20c8beb7896139348f3b41a4c459bd2526a7f754f5b1795",
+      "afterProbeHash": "a0a5876a47e63a47f20c8beb7896139348f3b41a4c459bd2526a7f754f5b1795",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 1,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 1,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d6343018fb662de875d45eb9da5401fbdf847b6a23fa24bf00fc53836b52c4d2",
+      "afterProbeHash": "d6343018fb662de875d45eb9da5401fbdf847b6a23fa24bf00fc53836b52c4d2",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 0,
+        "familyRoad": 0
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 0,
+            "familyRoad": 0
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "01bb97b87b419958aad1c06c1ffd03004433b5d1455f94d8b4142db85552c1d5",
+      "afterProbeHash": "01bb97b87b419958aad1c06c1ffd03004433b5d1455f94d8b4142db85552c1d5",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 2,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 2,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "fb93d086b26eadd027af2775e5c5d2652ac930737bc29acfc09ae819c479b197",
+      "afterProbeHash": "fb93d086b26eadd027af2775e5c5d2652ac930737bc29acfc09ae819c479b197",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "summons": {
+      "actualValue": 1,
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 1,
+        "familyRoad": 1
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 1,
+            "familyRoad": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d6343018fb662de875d45eb9da5401fbdf847b6a23fa24bf00fc53836b52c4d2",
+      "afterProbeHash": "d6343018fb662de875d45eb9da5401fbdf847b6a23fa24bf00fc53836b52c4d2",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "familyRoad": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "SIR",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 11,
+      "turn": 2,
+      "modernStartTurn": 2,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4,
+        "summons": 2,
+        "familyRoad": 0
+      },
+      "placeIds": [
+        "SIR01",
+        "SIR02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SIR",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.logistics.witness",
+          "value": {
+            "shipment": "S1",
+            "road": "XR0062",
+            "courts": [
+              "SIR01",
+              "SIR02"
+            ],
+            "turn": 1
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4,
+            "summons": 2,
+            "familyRoad": 0
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR01",
+          "value": {
+            "food": 102,
+            "timber": 11,
+            "iron": 11,
+            "steel": 8,
+            "ore": 11,
+            "energy": 13,
+            "supply": 15,
+            "gear": 8,
+            "med": 2
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR01",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SIR02",
+          "value": {
+            "food": 60,
+            "timber": 17,
+            "iron": 17,
+            "steel": 11,
+            "ore": 17,
+            "energy": 19,
+            "supply": 23,
+            "gear": 11,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SIR02",
+          "value": null,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.SIR02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4387,
+            "season": "秋季",
+            "temperature": 2.4439536267891526,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1096/1096/belt",
+                "kind": "天灾带",
+                "month": 11,
+                "segment": 5,
+                "site": "URS07",
+                "radius": 1,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "start": 5,
+                "end": 7,
+                "name": "切尔诺伯格",
+                "origin": [
+                  580,
+                  138
+                ],
+                "confidence": 67.59272264386527,
+                "center": [
+                  580,
+                  138
+                ],
+                "last": [
+                  582,
+                  138
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e501814b12e1a9d2dab7967c3ebb6aa14d26a21d45872ebe40c74fe7d94678d5",
+      "afterProbeHash": "e501814b12e1a9d2dab7967c3ebb6aa14d26a21d45872ebe40c74fe7d94678d5",
+      "noMutationEvidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "B15.A",
+      "samePreStateHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.goodwill",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.goodwill",
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "escort",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            1
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "freight.shipments.0.priority",
+              "before": 1,
+              "after": 2
+            },
+            {
+              "sourcePath": "freight.shipments.0.escort",
+              "before": null,
+              "after": "B15.A"
+            }
+          ],
+          "receipt": {
+            "key": "escort",
+            "choice": "B15.A",
+            "turn": 2,
+            "text": "护送 S1，提升通行优先级"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B15",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B15",
+          "after": "A"
+        }
+      ],
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+        "afterHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "escort",
+          "choice": "B15.A",
+          "turn": 2,
+          "text": "护送 S1，提升通行优先级"
+        },
+        {
+          "text": "信誉 +2"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "c188577fc4b85c23ee6291a34bcbdd282c3d4473c625c4daae2f77543595d6f1"
+    },
+    {
+      "choiceId": "B15.B",
+      "samePreStateHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "justice",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.justice",
+          "before": 0,
+          "after": 4,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "justice": 4
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "command",
+          "key": "hearingDelay",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "args": [
+            6
+          ],
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.logistics.witness.notary",
+              "before": null,
+              "after": 2
+            },
+            {
+              "sourcePath": "civic.foreign.hearing",
+              "before": null,
+              "after": {
+                "due": 8,
+                "source": "B15.B",
+                "city": "SIR01",
+                "from": 2
+              }
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.to",
+              "before": "SIR02",
+              "after": "SIR01"
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.length",
+              "before": 10,
+              "after": 6
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.0.0",
+              "before": 514,
+              "after": 515
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.0.1",
+              "before": 261,
+              "after": 267
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.1.1",
+              "before": 262,
+              "after": 266
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.2.1",
+              "before": 263,
+              "after": 265
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.4.1",
+              "before": 265,
+              "after": 263
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.5.1",
+              "before": 266,
+              "after": 262
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.6.0",
+              "before": 515,
+              "after": 514
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.6.1",
+              "before": 267,
+              "after": 261
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.7",
+              "before": [
+                516,
+                268
+              ],
+              "after": null
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.8",
+              "before": [
+                515,
+                269
+              ],
+              "after": null
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.9",
+              "before": [
+                515,
+                270
+              ],
+              "after": null
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.path.10",
+              "before": [
+                514,
+                271
+              ],
+              "after": null
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.0.withdraw",
+              "before": null,
+              "after": true
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.1",
+              "before": null,
+              "after": {
+                "roadId": "XR0160",
+                "from": "SIR01",
+                "to": "SIR51",
+                "length": 13,
+                "capacity": 12,
+                "path": [
+                  [
+                    514,
+                    261
+                  ],
+                  [
+                    513,
+                    261
+                  ],
+                  [
+                    512,
+                    261
+                  ],
+                  [
+                    511,
+                    261
+                  ],
+                  [
+                    510,
+                    261
+                  ],
+                  [
+                    509,
+                    261
+                  ],
+                  [
+                    508,
+                    261
+                  ],
+                  [
+                    507,
+                    261
+                  ],
+                  [
+                    506,
+                    261
+                  ],
+                  [
+                    505,
+                    261
+                  ],
+                  [
+                    505,
+                    262
+                  ],
+                  [
+                    504,
+                    263
+                  ],
+                  [
+                    504,
+                    264
+                  ],
+                  [
+                    503,
+                    265
+                  ]
+                ],
+                "through": [
+                  "SIR"
+                ]
+              }
+            },
+            {
+              "sourcePath": "freight.shipments.0.segments.2",
+              "before": null,
+              "after": {
+                "roadId": "XR0500",
+                "from": "SIR51",
+                "to": "SIR02",
+                "length": 14,
+                "capacity": 12,
+                "path": [
+                  [
+                    503,
+                    265
+                  ],
+                  [
+                    504,
+                    265
+                  ],
+                  [
+                    505,
+                    265
+                  ],
+                  [
+                    506,
+                    265
+                  ],
+                  [
+                    507,
+                    265
+                  ],
+                  [
+                    508,
+                    265
+                  ],
+                  [
+                    509,
+                    265
+                  ],
+                  [
+                    510,
+                    266
+                  ],
+                  [
+                    510,
+                    267
+                  ],
+                  [
+                    511,
+                    268
+                  ],
+                  [
+                    511,
+                    269
+                  ],
+                  [
+                    512,
+                    269
+                  ],
+                  [
+                    513,
+                    269
+                  ],
+                  [
+                    514,
+                    270
+                  ],
+                  [
+                    514,
+                    271
+                  ]
+                ],
+                "through": [
+                  "SIR"
+                ]
+              }
+            },
+            {
+              "sourcePath": "freight.shipments.0.distance",
+              "before": 10,
+              "after": 33
+            },
+            {
+              "sourcePath": "freight.shipments.0.pathIndex",
+              "before": 6,
+              "after": 0
+            }
+          ],
+          "receipt": {
+            "key": "hearingDelay",
+            "choice": "B15.B",
+            "turn": 2,
+            "text": "公证听审改至第 8 回合"
+          }
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.B15",
+          "status": "applied",
+          "appliedTurn": 2,
+          "receiptId": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+          "evidenceRefs": [
+            "story-routes.mjs#B15",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.B15",
+          "after": "B"
+        }
+      ],
+      "evidenceRefs": [
+        "story-routes.mjs#B15",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-B15\",\"SIR\",\"2-2-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+        "afterHash": "ec14356ff8f25e02521433bcb4c8de761e747bdf3633647cfb3cefc8711e6dda",
+        "evidenceRefs": [
+          "story-routes.mjs#B15",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "key": "hearingDelay",
+          "choice": "B15.B",
+          "turn": 2,
+          "text": "公证听审改至第 8 回合"
+        },
+        {
+          "text": "司法信任 +4"
+        }
+      ],
+      "watch": [],
+      "actualEndStateHash": "ce78f78c68cf177461bb30e8121bb935486512cf2d1f5a8c7150d0cd8d7e44dd"
+    }
+  ],
+  "fixtureSetupDescription": "Controlled B15 opening in story-scenes.mjs, then actual engine and replay",
+  "fixtureSetupEvidenceRefs": [
+    "story-routes.mjs#B15",
+    "v8-evidence.mjs#context"
+  ]
+}

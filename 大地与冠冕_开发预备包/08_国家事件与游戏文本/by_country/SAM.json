@@ -1,0 +1,424 @@
+[
+  {
+    "id": "B16",
+    "map": 1096,
+    "nation": "SAM",
+    "actor": "萨米",
+    "places": [
+      "SAM02",
+      "SAM01"
+    ],
+    "title": "第七棵树没有影子",
+    "body": "连续两次报信，北方的记录都停在同一棵树。向导说那片林子里从来没有第七棵树。",
+    "trigger": {
+      "window": "现代沙盘",
+      "rule": "lostSignal",
+      "condition": "罗瓦涅米两期没有观测记录。",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "staleTurns",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "B16.A",
+        "text": "封锁路线，撤回调查队。",
+        "aiWeight": 40,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sealRoute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B16",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D08"
+        ]
+      },
+      {
+        "id": "B16.B",
+        "text": "与部族向导同行追查。",
+        "aiWeight": 60,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.B16",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": [
+          "D08"
+        ]
+      }
+    ],
+    "followUps": [
+      "D08"
+    ],
+    "afterText": "前者失去预警，后者可能保住营地，也可能丢失商路。",
+    "basis": "部族、雪祀与北地向导",
+    "kind": "原创支线",
+    "sources": [
+      "G"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D08",
+    "map": 1096,
+    "nation": "SAM",
+    "actor": "萨米",
+    "places": [
+      "SAM01",
+      "SAM06",
+      "SAM08"
+    ],
+    "title": "没有回声的先遣队",
+    "body": "最后一条回报重复了三次，连杂音的长度也完全相同。没有人能证实队伍仍在原地。",
+    "trigger": {
+      "window": "现代",
+      "rule": "staleScout",
+      "condition": "两条观测路线返回同一组异常坐标",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "staleTurns",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "id": "D08.A",
+        "text": "舍弃一站按旧标记撤离",
+        "aiWeight": 45,
+        "effects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sealRoute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      },
+      {
+        "id": "D08.B",
+        "text": "派向导复核，占用一支侦察队",
+        "aiWeight": 55,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "scoutsLock",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "followUps": []
+      }
+    ],
+    "followUps": [],
+    "afterText": "地图误差或侦察延迟发生变化，禁止揭开领外全部迷雾。",
+    "basis": "部族、雪祀与北地向导",
+    "kind": "原创支线",
+    "sources": [],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSAM01",
+    "map": 1096,
+    "nation": "SAM",
+    "actor": "萨米",
+    "places": [
+      "SAM01"
+    ],
+    "title": "树影缺一格",
+    "body": "旧图上的记号已经找不到了，向导只肯确认上一次回来时脚下的雪是实的。",
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "choices": [
+      {
+        "id": "NSAM01.A",
+        "text": "重走旧路",
+        "aiWeight": 52,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "followUps": [
+          "NSAM02"
+        ],
+        "receipt": "察帕特的经办人已签收“重走旧路”的决定。"
+      },
+      {
+        "id": "NSAM01.B",
+        "text": "暂缓并设回返点",
+        "aiWeight": 48,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "察帕特的经办人已签收“暂缓并设回返点”的决定。"
+      }
+    ],
+    "followUps": [
+      "NSAM02"
+    ],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。第一案还会提高下一项关联议案的优先级。",
+    "basis": "部族、雪祀与北地向导。不确定性来自观测过期。向导能保存撤退线，长期驻军会挤占补给。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SAM"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSAM02",
+    "map": 1096,
+    "nation": "SAM",
+    "actor": "萨米",
+    "places": [
+      "SAM08"
+    ],
+    "title": "归程的第四盏灯",
+    "body": "值夜人点了第四盏灯，却没有看见原定接班的身影。越过这道界标便没有下一座仓库。",
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NSAM01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "choices": [
+      {
+        "id": "NSAM02.A",
+        "text": "让向导带队",
+        "aiWeight": 57,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "瓦尔德的经办人已签收“让向导带队”的决定。"
+      },
+      {
+        "id": "NSAM02.B",
+        "text": "保持监听",
+        "aiWeight": 43,
+        "effects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "followUps": [],
+        "receipt": "瓦尔德的经办人已签收“保持监听”的决定。"
+      }
+    ],
+    "followUps": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "basis": "部族、雪祀与北地向导。不确定性来自观测过期。向导能保存撤退线，长期驻军会挤占补给。",
+    "kind": "原创支线",
+    "sources": [
+      "G-SAM"
+    ],
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

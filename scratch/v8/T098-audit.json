@@ -1,0 +1,842 @@
+[
+  {
+    "id": "D07",
+    "card": "T098",
+    "title": "雪崩以后的进口单",
+    "scenario": 1096,
+    "nation": "KJE",
+    "actorLabel": "谢拉格",
+    "placeRefs": [
+      {
+        "id": "KJE01",
+        "name": "图里卡姆",
+        "region": "KJE",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "KJE06",
+        "name": "洛桑",
+        "region": "KJE",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "COL03",
+        "name": "铸铁城",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "passSnow",
+      "condition": "关口封闭且药物余量小于六期",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "snowRisk",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "关口封闭且药物余量小于六期",
+    "system": "天气/医疗/运输",
+    "normalProbePlan": "封闭真实运输通道且医疗状态达到缺口时观测；只雪风险而无药物缺口作负例。",
+    "domainReadsRequired": "closed pass; medical stock-to-use; snow risk",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KJE01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "condition text may be stricter than basic rule/fields; resolve against original event and task",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D07.A",
+        "text": "开高山接力站，花四资金",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "relay",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D07.B",
+        "text": "用商队名额换一批急救药",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -1,
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T062"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "接力站明年仍可用，药品只能救这一次。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D08",
+    "card": "T098",
+    "title": "没有回声的先遣队",
+    "scenario": 1096,
+    "nation": "SAM",
+    "actorLabel": "萨米",
+    "placeRefs": [
+      {
+        "id": "SAM01",
+        "name": "察帕特",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "SAM06",
+        "name": "乌茨约基",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "SAM08",
+        "name": "瓦尔德",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "staleScout",
+      "condition": "两条观测路线返回同一组异常坐标",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "staleTurns",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "两条观测路线返回同一组异常坐标",
+    "system": "观察/信息",
+    "normalProbePlan": "实际观测返回重复坐标，核两条观察路径独立ID；单次迟报不足以证明条件。",
+    "domainReadsRequired": "distinct observation paths and staleness",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D08.A",
+        "text": "舍弃一站按旧标记撤离",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "sealRoute",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D08.B",
+        "text": "派向导复核，占用一支侦察队",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "scoutsLock",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T078"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "地图误差或侦察延迟发生变化，禁止揭开领外全部迷雾。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D09",
+    "card": "T098",
+    "title": "谁能替他们解约",
+    "scenario": 1096,
+    "nation": "KZD",
+    "actorLabel": "卡兹戴尔",
+    "placeRefs": [
+      {
+        "id": "KZD04",
+        "name": "奥洛穆茨",
+        "region": "KZD",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "KZD05",
+        "name": "科希策",
+        "region": "KZD",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "KZD07",
+        "name": "普尔曾",
+        "region": "KZD",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "laborClaim",
+      "condition": "两支佣兵队在归乡路上接到续约通知",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "laborContracts",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "两支佣兵队在归乡路上接到续约通知",
+    "system": "人口/劳动/合同",
+    "normalProbePlan": "真实在途组织收到不同合法合同请求，核对象ID与时间。",
+    "domainReadsRequired": "two distinct genuine renewal notices",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KZD01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "delayed outcome - scheduled is not settled",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D09.A",
+        "text": "由工场担保赎契，分三月偿付",
+        "expectedEffects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 18,
+            "op": "delta",
+            "key": "cash",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 4,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D09.B",
+        "text": "允许护送商队抵债",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "escort",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "labourDebt",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.D09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "按真实返乡人口增加修复速度，未到达不计。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D10",
+    "card": "T098",
+    "title": "车轮比矿石贵",
+    "scenario": 1096,
+    "nation": "RIM",
+    "actorLabel": "雷姆必拓",
+    "placeRefs": [
+      {
+        "id": "RIM09",
+        "name": "芒特艾萨",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "RIM04",
+        "name": "奥古斯塔",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "RIM06",
+        "name": "罗克汉普顿",
+        "region": "RIM",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "branchQueue",
+      "condition": "公路损坏且两矿同时招标",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "all": [
+        {
+          "field": "queueTurns",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    "ruleSource": "公路损坏且两矿同时招标",
+    "system": "基础设施/资源/合同",
+    "normalProbePlan": "正常公路受损且两处真实资源项目同时招标，核当前订单。",
+    "domainReadsRequired": "road damage; distinct project bids",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "RIM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D10.A",
+        "text": "暂停一矿八期，集中工兵",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "mineStop",
+            "args": [
+              8
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "assignEng",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T071",
+          "T074"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D10.B",
+        "text": "拆分车队，走支线并限制载重",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "split",
+            "args": [
+              "branch"
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "capacity",
+            "args": [
+              -2,
+              8
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.D10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T062",
+          "T066"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "修复后的重载路线降低后续维护费用。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D11",
+    "card": "T098",
+    "title": "错寄的检疫名册",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN02",
+        "name": "龙门",
+        "region": "YEN",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "YEN16",
+        "name": "江陵",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "URS07",
+        "name": "切尔诺伯格",
+        "region": "URS",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "crisis36",
+      "condition": "行城改道且旧驿站仍在发放通行证",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "historyOrDecision": "B09",
+      "all": [
+        {
+          "field": "crisisActive",
+          "op": "=",
+          "value": 1
+        }
+      ]
+    },
+    "ruleSource": "行城改道且旧驿站仍在发放通行证",
+    "system": "迁城/行政",
+    "normalProbePlan": "真实城体改道后核旧驿站签发通行记录；无权限时不触发。",
+    "domainReadsRequired": "actual city route change and old-site permits",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D11.A",
+        "text": "建立两岸核验站，临时通行变慢",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.D11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D11.B",
+        "text": "由医疗组织统一转送，需许可",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "requireMedical",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.D11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T078"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "避免重复疏散，停机危机时解锁一次快速查验。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "D12",
+    "card": "T098",
+    "title": "医院的备用电网",
+    "scenario": 1096,
+    "nation": "COL",
+    "actorLabel": "哥伦比亚",
+    "placeRefs": [
+      {
+        "id": "COL02",
+        "name": "特里蒙",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "COL03",
+        "name": "铸铁城",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "COL06",
+        "name": "丹佛",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "COL08",
+        "name": "提卡伦多",
+        "region": "COL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": "现代",
+      "rule": "gridOverload",
+      "condition": "科研、医院与军工同时请求超额供能",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true,
+      "years": [
+        1097,
+        null
+      ],
+      "historyOrDecision": "B12",
+      "all": [
+        {
+          "field": "gridLoad",
+          "op": ">=",
+          "value": 80
+        }
+      ]
+    },
+    "ruleSource": "科研、医院与军工同时请求超额供能",
+    "system": "能源/科研/医疗",
+    "normalProbePlan": "正常服务请求同时超出真实能源容量，核分项需求与可供量。",
+    "domainReadsRequired": "distinct demand sources; actual capacity",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "COL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "history must come from verified prior record OR explicitly documented independent scenario baseline",
+      "verify each explicit predicate field, including exact scope",
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "D12.A",
+        "text": "调两厂停工，保持医院全开",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "factoryStop",
+            "args": [
+              2,
+              6
+            ]
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -12
+          },
+          {
+            "op": "flag",
+            "key": "choice.D12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T071"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "D12.B",
+        "text": "分阶段测试，将科研推迟一月",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gridLoad",
+            "value": -6
+          },
+          {
+            "op": "flag",
+            "key": "choice.D12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "电网是否保留冗余会影响下一次特里蒙停电。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

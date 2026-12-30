@@ -1,0 +1,3583 @@
+{
+  "schema": "EXPW_proposals_v1",
+  "status": "design_only",
+  "sourceNotes": "V7原始polities.json/events.json核对国家、时代、旧事件引用，story_review_table.json核实关卡标题、ID、所属故事；本地剧情语料的关键词定位用于取材配合此前全量索引，未声称人工逐字通读。所有标题/台词以原创为主，不复制原著对白、不复演既定剧情。无最新游戏源码，所有接口与数值待核，不修改旧事件表、不等于60张任务卡、不等于真实游戏通过。",
+  "count": 60,
+  "distribution": {
+    "GAU": 6,
+    "URS": 7,
+    "VIC": 7,
+    "LEI": 7,
+    "KAZ": 7,
+    "SIR": 7,
+    "LAT": 6,
+    "IBR": 7,
+    "MIN": 6
+  },
+  "rows": [
+    {
+      "id": "EXPW_GAU_01",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "金线下的账簿",
+      "theme": "财政-债权",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-14",
+        "stageTitle": "一场相见",
+        "storyId": "main_11_level_main_11-12_beg",
+        "storyTxt": "obt/main/level_main_11-12_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "NGAU01",
+          "title": "先缴的第三年",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "下一个月结未至，地方商借到期额超过本国可动用金币的25%，且至少两家实际有待付款合约",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_01.A",
+          "decisionAndTradeoff": "开设三个月展期会谈，支付政治点3及金钱2，保留运单并接受月利息成本；签成前不更改到期日",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_01.B",
+          "decisionAndTradeoff": "按期偿付最早合约，花费账单实际金额，收缩可用投资资金但解除逾期风险",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月末按确实偿付或展期回执调整债权人信任；不足拒绝且不能删除债务；报纸仅刊已公开账目",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_GAU_02",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "两种签名的工牌",
+      "theme": "人口-技能",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_13",
+        "storyName": "恶兆湍流",
+        "stageCode": "13-18",
+        "stageTitle": "挺起胸膛",
+        "storyId": "main_13_level_main_13-16_end",
+        "storyTxt": "obt/main/level_main_13-16_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "NGAU06",
+          "title": "兰斯的落脚点",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "至少一个城市接收过实际搬迁人口，空闲劳力>0且工坊存在未填岗位，入住名单已经确认",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_02.A",
+          "decisionAndTradeoff": "拨款2开展短期技能登记与培训，冻结相关劳力两回合，结业才可填岗",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_02.B",
+          "decisionAndTradeoff": "直接提供一般岗位，节省培训经费，但仅适用基础岗位且专门岗位继续空缺",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "四回合后核对是否真实培训结业、是否有工作与人口仅登记一次，迁走或额满不虚增劳力",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_GAU_03",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "石碑旁的车辙",
+      "theme": "交通-地方税",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-14",
+        "stageTitle": "一场相见",
+        "storyId": "main_11_level_main_11-12_beg",
+        "storyTxt": "obt/main/level_main_11-12_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A11",
+          "title": "凡尔登的最后一列重车",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "同一条合法重载路的通行合同互相竞争且有拥堵等待至少两回合，现有城镇要求维护费",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_03.A",
+          "decisionAndTradeoff": "依照实际流量建立限期通行预约，支出2金钱和一回合行政工作，承运人等候公平但总量受限",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_03.B",
+          "decisionAndTradeoff": "让出维护拨款给地方并保留现有预约顺序，成本3金钱，若维护未完成不能获得新运力",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合核运输预约、维护实际完成和收入；撤约退款只一次，地方意见以记录为依据",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_GAU_04",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "没有敲响的午钟",
+      "theme": "劳工-民生",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_13",
+        "storyName": "恶兆湍流",
+        "stageCode": "13-18",
+        "stageTitle": "挺起胸膛",
+        "storyId": "main_13_level_main_13-16_end",
+        "storyTxt": "obt/main/level_main_13-16_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A08",
+          "title": "一座城的两份抵押",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已有民用工厂连续两回合缺粮或药，劳工未全部离岗，城市真实可支配货物不足以同时执行所有预约",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 9,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_04.A",
+          "decisionAndTradeoff": "先保障已登记居民和诊所消费，按实际消耗削减可供工厂的货物，产出短期下降",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_04.B",
+          "decisionAndTradeoff": "优先维持合法民用生产订单，在医疗/粮食底线以上延后非急需供应，保住合同但居民满意下降",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "二至六回合检查正常供货复归、消费和加工库存平衡；未恢复触发真实投诉而非固定每月加减",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_GAU_05",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "迁走的档案柜",
+      "theme": "行政-合法性",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-14",
+        "stageTitle": "一场相见",
+        "storyId": "main_11_level_main_11-12_beg",
+        "storyTxt": "obt/main/level_main_11-12_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "C10",
+          "title": "一个名字的三种写法",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "至少一座所属城市计划迁移，存在未完成地契/税额挂账，迁移前还能调度行政人员",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_05.A",
+          "decisionAndTradeoff": "用1金币和一回合处理核档，将原址档案与城市身份分开登记，推迟一回合出发",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_05.B",
+          "decisionAndTradeoff": "如期出发，把未处理项目记为迁移待办，不默认移转原址权利",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "抵达与重载时核地契拥有者、账本税收、cityId稳定；迟办不能消灭旧址债务",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_GAU_06",
+      "nation": "GAU",
+      "eligibleScenarioYears": [
+        1029
+      ],
+      "title": "刊于旧印之后",
+      "theme": "报刊-复盘",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_13",
+        "storyName": "恶兆湍流",
+        "stageCode": "13-18",
+        "stageTitle": "挺起胸膛",
+        "storyId": "main_13_level_main_13-16_end",
+        "storyTxt": "obt/main/level_main_13-16_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "C12",
+          "title": "在下一场战争以前",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "一个公开政策合同已经结清或到期未履行，且该事件未刊登季度报告",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_GAU_06.A",
+          "decisionAndTradeoff": "支付编辑成本1，公开履约结果、延误原因和修复期限，若结果不好仍如实显示",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_GAU_06.B",
+          "decisionAndTradeoff": "保留常规账务报告，将下一步纠偏计划延期至月结，不额外占用编辑预算但缺少及时反馈",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月末基于同一份实际回执核看是否有纠偏，不发虚假奖励；头条以事件ID去重并不泄露未公开资料",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；高卢对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_01",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "两炉之间的冬账",
+      "theme": "能源-医疗",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-3",
+        "stageTitle": "苦难的历程",
+        "storyId": "act55side_level_act55side_03_beg",
+        "storyTxt": "activities/act55side/level_act55side_03_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A34",
+          "title": "一炉两用",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NURS06",
+          "title": "布列斯克的白名单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "地方预测为严寒，最近两回合取暖与诊所订单合计需求超过可用能源，且有未满足的居民订单",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_01.A",
+          "decisionAndTradeoff": "优先发已预约的民生取暖额度，依法释放非急需工业预约并记实际退款，工业计划延期",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_01.B",
+          "decisionAndTradeoff": "保护现有工业交付且按真实数量采购外部取暖燃料，需付市场报价和运费，运输中不提前记入库存",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "预警期终结时比对实际供暖缺口、工业订单和能源预留状态，报纸仅引用可见交货回执",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_02",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "没有列入名册的班次",
+      "theme": "劳工-财政",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-4",
+        "stageTitle": "刻板的争论",
+        "storyId": "act55side_level_act55side_04_beg",
+        "storyTxt": "activities/act55side/level_act55side_04_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "NURS03",
+          "title": "一份未盖章的工伤单",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NURS06",
+          "title": "布列斯克的白名单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "一处本国工厂出现工伤/停工记录且替补不足，所在地区仍有未上岗劳力和可用医疗服务",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_02.A",
+          "decisionAndTradeoff": "支付2资金及真实药品费用评估与复工，间隔期保留停工状态，服务完成后才恢复出勤",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_02.B",
+          "decisionAndTradeoff": "暂时调动健康的登记空闲劳力处理已有订单，原人员保留治疗队列；支付重新排班的行政费用",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合检查实际医疗、劳力与产量，不得将受伤者与替补同时记活跃；费用不足拒绝",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_03",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "最后一页冬运时刻表",
+      "theme": "路网-运力",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-2",
+        "stageTitle": "孑遗的道路",
+        "storyId": "act55side_level_act55side_02_beg",
+        "storyTxt": "activities/act55side/level_act55side_02_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A22",
+          "title": "地图上的两个冬天",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NURS10",
+          "title": "新城的通行簿",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "两条地方供给线中一条因实际天气/路权失效，另一条已有合法运输预约排队",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_03.A",
+          "decisionAndTradeoff": "申请临时共同使用协议，花费政治点2及承运费用，未核准前不改变路权",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_03.B",
+          "decisionAndTradeoff": "按现有允许路线调整发货顺序，成本为实际路径/回合，交付更慢但不承担新协约",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "三至八回合后按真实签收、路权到期与撤销结果调整货运欠单；绝无穿越失效路线",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_04",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "求真报的冬季副刊",
+      "theme": "报刊-社会信任",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-6",
+        "stageTitle": "元音的长度",
+        "storyId": "act55side_level_act55side_06_beg",
+        "storyTxt": "activities/act55side/level_act55side_06_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NURS07",
+          "title": "切城的第二张图纸",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "现代已有两条可公开冲突的地方供暖或建设报表，实际完成量差距超过配置10%，未有已刊报道",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_04.A",
+          "decisionAndTradeoff": "请编辑部核查可公开仓单，支付1预算，下一期公布核实差异和当地回应；不能改写报表",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_04.B",
+          "decisionAndTradeoff": "仅刊现有官方已核准公告，节省调查预算，争议信息保留为待核，不申明不存在",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "核查结果在两回合后只取公开回执；报道不直接增加库存；按实际纠偏影响信任，不固定奖励",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_05",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "春天以前的空教室",
+      "theme": "教育-人口",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act10d5",
+        "storyName": "乌萨斯的孩子们",
+        "stageCode": null,
+        "stageTitle": "在春天之前",
+        "storyId": "act10d5_level_act10d5_st07",
+        "storyTxt": "activities/act10d5/level_act10d5_st07",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NURS06",
+          "title": "布列斯克的白名单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "某城区已有实际迁入居民，学校/培训容量小于登记申请数且存在财政可用额",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_05.A",
+          "decisionAndTradeoff": "投入3资金增辟临时培训名额，设施与工作人员必须实际分配，开课需两回合",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_05.B",
+          "decisionAndTradeoff": "保留现有学校容量，按原先登记时间安排候补，同时向合法教育伙伴申请协作，可能延期",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合后按真实入学/结业处理，不增加未入学人才，两个分支比较等待与经费",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_06",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "工业省的清晨意见簿",
+      "theme": "地方-政治",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-5",
+        "stageTitle": "轰鸣的沉默",
+        "storyId": "act55side_level_act55side_05_beg",
+        "storyTxt": "activities/act55side/level_act55side_05_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NURS08",
+          "title": "集团军的密封信",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "有地方工业区连续两期未履行服务承诺且正式申请协商，中央具合法管辖或合同议事资格",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_06.A",
+          "decisionAndTradeoff": "调出3政治点举行联席复议，重订可承担的目标并接受有限期财政监督",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_06.B",
+          "decisionAndTradeoff": "维持原合同，先支出可核实欠付金额并要求按既有期限复工，无法履约则保留欠单",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下期只有实际完成义务才缓解意见；未履约仍列原因与公开的地方反应",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_URS_07",
+      "nation": "URS",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "新城户籍的第二列",
+      "theme": "城市-身份",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act55side",
+        "storyName": "时间啊，向前！",
+        "stageCode": "TL-10",
+        "stageTitle": "活着的重量",
+        "storyId": "act55side_level_act55side_10_beg",
+        "storyTxt": "activities/act55side/level_act55side_10_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NURS10",
+          "title": "新城的通行簿",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际移动城到达新接驳站且有新迁入队列，居民挂账和原址税务记录未处理",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_URS_07.A",
+          "decisionAndTradeoff": "拨款2加开登记窗口，按现有身份核对原籍和接收城；预留工作人员一回合",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_URS_07.B",
+          "decisionAndTradeoff": "先用原合法身份维持居民服务，暂缓新籍核实并将地方税账待办写入档案",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下一月结核居民、税权、原址、接收城均无重复，登记不改变非本国人的身份",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；乌萨斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_01",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "公爵席后的公共预算",
+      "theme": "中央地方-财政",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act22side",
+        "storyName": "照我以火",
+        "stageCode": "FC-ST-2",
+        "stageTitle": "自灰烬之中",
+        "storyId": "act22side_level_act22side_st02",
+        "storyTxt": "activities/act22side/level_act22side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A21",
+          "title": "七张弃权票",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NVIC05",
+          "title": "伦蒂尼姆的空座",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际有两郡请求参加共同调度，至少一郡未授权中央直接征税且合同可独立协商",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_01.A",
+          "decisionAndTradeoff": "提出共同预算草案，支付政治点3，只有每郡正式签约才产生可调拨额度，保留地方留成",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_01.B",
+          "decisionAndTradeoff": "逐郡签短期服务合同，自付2金钱办手续，较少汇聚资源但不争议长期税权",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下个账期据各郡真实签约和支付核对协议，不因中央角色更改强制取得自治郡税权",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_02",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "蒸汽之后的学徒册",
+      "theme": "产业-科技",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-3",
+        "stageTitle": "蒸汽升腾",
+        "storyId": "main_11_level_main_11-03_beg",
+        "storyTxt": "obt/main/level_main_11-03_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A23",
+          "title": "同一台锅炉",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NVIC03",
+          "title": "装配间里的学徒",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "民用修理工坊具实际生产订单并缺合格工，财政有至少2金钱且培训岗位可用",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_02.A",
+          "decisionAndTradeoff": "出资2培训地方学徒，期间占用工坊教学工时；完成后才提高有资格工岗位填充",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_02.B",
+          "decisionAndTradeoff": "以真实合同聘用已合格流动工，支付市场工资/运费，快些补空但费用较高且受迁移许可",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "五回合检查工时投入、真实到岗及工坊产量；重复培训报名不重复给劳力",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_03",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "郡站的两份租契",
+      "theme": "城市-接驳",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act22side",
+        "storyName": "照我以火",
+        "stageCode": "FC-5",
+        "stageTitle": "祝福的歌谣",
+        "storyId": "act22side_level_act22side_05_beg",
+        "storyTxt": "activities/act22side/level_act22side_05_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A18",
+          "title": "双面通行证",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NVIC06",
+          "title": "阿什福德合约",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "移动城计划在所属或经许可地点停靠，接驳槽已被预约并有一个待协商租契",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_03.A",
+          "decisionAndTradeoff": "先签限期接驳使用合同，支付真实租金，必要时排队并保留当地所有权",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_03.B",
+          "decisionAndTradeoff": "选择另一处真实有容量且路权合法的站点，运输更远且需真实能源，跳过租契",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "停靠后按cityId与siteId分别统计人口、税收与预约，不能把地方土地交割给活动城",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_04",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "一厂两证",
+      "theme": "工业-合同",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-5",
+        "stageTitle": "等价交换",
+        "storyId": "main_11_level_main_11-04_beg",
+        "storyTxt": "obt/main/level_main_11-04_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "C03",
+          "title": "锅炉的第二张订单",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NVIC06",
+          "title": "阿什福德合约",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "至少一工厂同一回合的两个民用真实合约占用量合计超当前产能，且均未签收",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 9,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_04.A",
+          "decisionAndTradeoff": "按签约日与赔付规则安排先后，支付实际延期赔偿，保护先到订单",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_04.B",
+          "decisionAndTradeoff": "经双方同意改为分批履约，占用行政成本1，分批完成可能更慢但减少赔付",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "每批提交到真实产量及签收记录，不能结清两单相同货；报纸区分承诺与完成",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_05",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "谁给街区换灯",
+      "theme": "基础设施-民生",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act22side",
+        "storyName": "照我以火",
+        "stageCode": "FC-7",
+        "stageTitle": "生灵火花",
+        "storyId": "act22side_level_act22side_07_beg",
+        "storyTxt": "activities/act22side/level_act22side_07_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NVIC07",
+          "title": "街区的值夜表",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "有实际授权街区的公共用能低于配置下限连续两回合，维修单等待入账",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_05.A",
+          "decisionAndTradeoff": "拨款并预留维修材料，合法施工后才恢复供能，减去实际库存与可用工时",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_05.B",
+          "decisionAndTradeoff": "签合规临时备用供电合同，付市场价格、节约维修工时但需持续成本且到期失效",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "第四回合核实际恢复、备用服务到期及未授权街区不变化",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_06",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "议会之外的证词",
+      "theme": "报刊-行政监督",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_12",
+        "storyName": "惊霆无声",
+        "stageCode": "12-10",
+        "stageTitle": "广播热线正繁忙",
+        "storyId": "main_12_level_main_12-09_end",
+        "storyTxt": "obt/main/level_main_12-09_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NVIC05",
+          "title": "伦蒂尼姆的空座",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "一项公开郡预算被标记无验收回执且相关地方议事机构确实已提交质询",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_06.A",
+          "decisionAndTradeoff": "将已公开账单和回执提交议事复核，支付2政治点与编辑成本，纠偏在批准后才生效",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_06.B",
+          "decisionAndTradeoff": "可在下季度例会审查，省当期费用但公开列明未结问题、相关报告不得写已完成",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月末核真实审议是否启动，未处理列在后续议事清单，采访不能泄露隐藏情报",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_VIC_07",
+      "nation": "VIC",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "离港之前的货单",
+      "theme": "交通-贸易",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "main_11",
+        "storyName": "淬火尘霾",
+        "stageCode": "11-8",
+        "stageTitle": "停滞",
+        "storyId": "main_11_level_main_11-07_beg",
+        "storyTxt": "obt/main/level_main_11-07_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NVIC08",
+          "title": "两种口径的铆钉",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "合法海运/陆运订单到港逾期且已有部分货物在途；实际下一站受接驳状态影响",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_VIC_07.A",
+          "decisionAndTradeoff": "申请签署临时仓储合同，付仓租和搬运成本，货物仍在途；确认接收后才入库",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_VIC_07.B",
+          "decisionAndTradeoff": "依法取消未发出的余量并结清合同手续费，释放对应预留；已在途部分继续合法返回或签收",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "五回合检查待发、在途、签收与退回总量；拒绝取消后再次退款，公报区分有效/失效许可",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；维多利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_01",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "被漏写的休止符",
+      "theme": "塔网-数据",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act29side",
+        "storyName": "崔林特尔梅之金",
+        "stageCode": "ZT-ST-2",
+        "stageTitle": "间奏“未竟赋格”",
+        "storyId": "act29side_level_act29side_st02",
+        "storyTxt": "activities/act29side/level_act29side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A19",
+          "title": "中继塔的静音期",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "现有塔网一处连接真实断开，合法管辖区内供能尚有余量且已登记修复申请",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_01.A",
+          "decisionAndTradeoff": "在现有维护系统排入真实修复工单，消耗库存材料和人员；直到工单完成均不恢复连通",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_01.B",
+          "decisionAndTradeoff": "将当前民用需求改在真实仍可用的塔链登记，付临时转接费用；容量受真实负载约束",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "修复完成或转接到期后，比对旧连接、供能、库存与占用，无凭空恢复",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_02",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "两座塔的一张账",
+      "theme": "能源-地方治理",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act18side",
+        "storyName": "尘影余音",
+        "stageCode": "LE-ST-1",
+        "stageTitle": "华丽大圆舞曲",
+        "storyId": "act18side_level_act18side_st01",
+        "storyTxt": "activities/act18side/level_act18side_st01",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A19",
+          "title": "中继塔的静音期",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "两塔共同供能给实际服务区且两辖区都提出结算诉求，各方真实授权不一致",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_02.A",
+          "decisionAndTradeoff": "签共同维护分摊协议，支付政治点2，按实际完成量及各方份额结算，不能自动扣他区资金",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_02.B",
+          "decisionAndTradeoff": "给本国所属塔单独办理工作单，避免跨郡分摊但共享服务范围受限、要承担独立维护成本",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月结按实际供能总量及分摊款逐项核，重复上报同一区域服务不多记",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_03",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "未奏完的培训曲",
+      "theme": "科研-教育",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act18side",
+        "storyName": "尘影余音",
+        "stageCode": "LE-7",
+        "stageTitle": "升华之夜",
+        "storyId": "act18side_level_act18side_07_beg",
+        "storyTxt": "activities/act18side/level_act18side_07_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A41",
+          "title": "没有落款的手稿",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际研究或维修机构有可用槽但缺合格工作人员，且已有合法教育支出预算",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_03.A",
+          "decisionAndTradeoff": "拨款2与研究时段训练学员，结束前保持进度放缓，结业才可填岗位",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_03.B",
+          "decisionAndTradeoff": "只使用现有合格人员，暂停低优先研究或维护计划并节省培训支出",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合后核人员身份、研究进度和工单依赖；撤销返款按既有规则",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_04",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "迁城前的最后一次合奏",
+      "theme": "迁城-能源",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act29side",
+        "storyName": "崔林特尔梅之金",
+        "stageCode": "ZT-1",
+        "stageTitle": "清唱“晴空之歌”",
+        "storyId": "act29side_level_act29side_01_beg",
+        "storyTxt": "activities/act29side/level_act29side_01_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A02",
+          "title": "最后一班缆车",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "真实移动城区即将出发且连接塔网占用公共能源，预警状态仍有效",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_04.A",
+          "decisionAndTradeoff": "提前依法分批关闭非急需公共设施，实际省能源列账并延迟非急需服务",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_04.B",
+          "decisionAndTradeoff": "保持公共服务至规定离开时间，提前采购足额能源，付实际货款、运费和延误风险",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "出发与停靠后核塔网断接和能源实耗，只有实际供能才恢复公共服务",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_05",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1029,
+        1096
+      ],
+      "title": "选帝侯的第二份同意书",
+      "theme": "政治-地方同意",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act29side",
+        "storyName": "崔林特尔梅之金",
+        "stageCode": "ZT-ST-1",
+        "stageTitle": "前奏“意外归来”",
+        "storyId": "act29side_level_act29side_st01",
+        "storyTxt": "activities/act29side/level_act29side_st01",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "仅以现代作品中的叙事情境/标题启发架空机制；若在1029运行，禁止倒填后世刊名制度人物。"
+      },
+      "originalV7References": [
+        {
+          "id": "A04",
+          "title": "选帝侯的条件",
+          "map": 1029,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "中央提出跨辖区民事维护计划但至少一处地方没有授权，且合同余额能支持协商",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_05.A",
+          "decisionAndTradeoff": "请求各辖区逐一授权，花3政治点并接受本期地方财政分成，未同意处不变",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_05.B",
+          "decisionAndTradeoff": "仅在中央真实管辖区实施计划，减少协商支出但服务覆盖范围实际缩小",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下个账期核地方授权是否有效、撤销后及时停止相应维护额度",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_06",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "未见高塔的城市版",
+      "theme": "新闻-公共服务",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act29side",
+        "storyName": "崔林特尔梅之金",
+        "stageCode": "ZT-8",
+        "stageTitle": "夜歌“未见的高塔”",
+        "storyId": "act29side_level_act29side_08_beg",
+        "storyTxt": "activities/act29side/level_act29side_08_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "某现代城区可公开看到塔网供能服务降低，且两份地方公告对原因不一致",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_06.A",
+          "decisionAndTradeoff": "编辑支付1资金查验真实已公开维护记录，下一期注明已核/待核两类信息",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_06.B",
+          "decisionAndTradeoff": "仅汇总已核实服务进度并保留未决争议，减少编辑工时但不公布推测",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "二回合核公开回执、报道去重与未授权数据隔离，服务恢复后自然更新",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LEI_07",
+      "nation": "LEI",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "春日音乐会的公共席",
+      "theme": "文化-民生",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act18side",
+        "storyName": "尘影余音",
+        "stageCode": "LE-ST-2",
+        "stageTitle": "春之祭",
+        "storyId": "act18side_level_act18side_st02",
+        "storyTxt": "activities/act18side/level_act18side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B07",
+          "title": "城名与旧印",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际城市文化设施已运营且本期有未分配活动名额，医疗和公共用能底线已满足",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LEI_07.A",
+          "decisionAndTradeoff": "以真实文化预算继续开放部分公开席，付场地及人员费用，参与人数按实际容量统计",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LEI_07.B",
+          "decisionAndTradeoff": "缩减活动规模以节省预算，同时保留现有预约补偿，不把闲置席记为参与",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下期比较实到人数、民意和财政，只发布已举办结果，灾害停办不得重复消耗",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；莱塔尼亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，原V7 B07为历史背景，不是1096新事件触发；仅引用其时代隔离及既有系统，现代应选用真实合法本体接口。",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_01",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "金盏花之外的接驳点",
+      "theme": "移动城-赛事",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13side",
+        "storyName": "长夜临光",
+        "stageCode": "NL-1",
+        "stageTitle": "金盏花",
+        "storyId": "act13side_level_act13side_01_beg",
+        "storyTxt": "activities/act13side/level_act13side_01_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B03",
+          "title": "二十五块地契",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际赛事合同已签且另有合法配送预约竞争接驳槽，至少两个可排期城体",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_01.A",
+          "decisionAndTradeoff": "给公共客货优先保留一部分有效容量，支付赛事延期赔偿；合并仅按真实预约",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_01.B",
+          "decisionAndTradeoff": "按已签赛事时段优先排接驳，提前为其他货运订单签合法替代站付运费",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "赛事后核各城人口与运输回执，组合城ID和仓储只登记一次",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_02",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "玫瑰报业的履约版",
+      "theme": "新闻-商会",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13d5",
+        "storyName": "玛莉娅·临光",
+        "stageCode": "MN-3",
+        "stageTitle": "玫瑰报业",
+        "storyId": "act13d5_level_act13d5_03_beg",
+        "storyTxt": "activities/act13d5/level_act13d5_03_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "有公开赛事赞助合同发生延期且官方/承包人各自已提交不同声明",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_02.A",
+          "decisionAndTradeoff": "调查赛事实际完成量和可公开合同摘要，编辑成本1；无证据的说法标待核",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_02.B",
+          "decisionAndTradeoff": "常规公布已核准公告，保留对账提示并节省编辑费用，不宣布全部履约",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下一期刊载真实合同收据，不直接更改收益/声誉，商会与居民可见反应分列",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_03",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "开放平台上的诊所",
+      "theme": "医疗-文化",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13side",
+        "storyName": "长夜临光",
+        "stageCode": "NL-ST-2",
+        "stageTitle": "权与力",
+        "storyId": "act13side_level_act13side_st02",
+        "storyTxt": "activities/act13side/level_act13side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B03",
+          "title": "二十五块地契",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际登记感染居民申请医疗，现有服务容量小于申请数，公共预算可支用且身份权限有效",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_03.A",
+          "decisionAndTradeoff": "扩充公共预约窗口、买真实医疗物资并支付班次，未有服务前不虚增满意度",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_03.B",
+          "decisionAndTradeoff": "保留规模并采用统一等候规则，节省费用，候诊持续且公开容量限制",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "五回合核真实接诊数、疗养床位与物资，所有居民身份仍单独登记",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_04",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "筹备日的工坊合同",
+      "theme": "产业-商业",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13side",
+        "storyName": "长夜临光",
+        "stageCode": "NL-3",
+        "stageTitle": "筹备着",
+        "storyId": "act13side_level_act13side_03_beg",
+        "storyTxt": "activities/act13side/level_act13side_03_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "赛事准备期间民用工坊实际订单需同时满足赛事和日常居民消费，总需求超有效产能",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 9,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_04.A",
+          "decisionAndTradeoff": "与赛事方协商分批交付，支出政治点2并留足民用订单；收益按实际交付",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_04.B",
+          "decisionAndTradeoff": "执行原赛事合同，另从合法市场采购民用产品补缺，价格与路径实际影响成本",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "四回合检查订单欠付、居民消费、现金及实际获利；约定收入不在未交货时入账",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_05",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "酣眠城市的公开账",
+      "theme": "财务-地方税",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13side",
+        "storyName": "长夜临光",
+        "stageCode": "NL-ST-3",
+        "stageTitle": "酣眠的城市",
+        "storyId": "act13side_level_act13side_st03",
+        "storyTxt": "activities/act13side/level_act13side_st03",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B03",
+          "title": "二十五块地契",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "至少两场馆所在城市合并期内实际服务账单有重复疑案，合法审计窗口可用",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_05.A",
+          "decisionAndTradeoff": "花2资金按城体身份与服务日期查账，重复收取经确认后仅退还一次",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_05.B",
+          "decisionAndTradeoff": "保留现账本并暂缓相关新结算，待合并期结束统一核；短期可用现金受限",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月末守恒检查财务与服务收入，报纸更正有引用的旧记录，不删除原账",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_06",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "商业联合的公益承诺",
+      "theme": "商贸-社会",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13d5",
+        "storyName": "玛莉娅·临光",
+        "stageCode": "MN-8",
+        "stageTitle": "商业联合",
+        "storyId": "act13d5_level_act13d5_08_beg",
+        "storyTxt": "activities/act13d5/level_act13d5_08_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已获许可的公开商业活动合同注明公益承诺，真实活动已完成但公共服务订单尚未履约",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_06.A",
+          "decisionAndTradeoff": "付1行政费依法复议合同，要求完成既定义务，只有正式承诺才设新期限",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_06.B",
+          "decisionAndTradeoff": "按现有合同结算已履行项目并登记未完成责任，暂停相关下一期优惠但不否定已完成部分",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "合同到期核真实服务量和应付款，不能把赞助公报当库存，未履约才触发相应信用后果",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_KAZ_07",
+      "nation": "KAZ",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "看台之外的新生意",
+      "theme": "经济-贸易",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act13side",
+        "storyName": "长夜临光",
+        "stageCode": "NL-ST-4",
+        "stageTitle": "未知与未来",
+        "storyId": "act13side_level_act13side_st04",
+        "storyTxt": "activities/act13side/level_act13side_st04",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NKAZ01",
+          "title": "开幕日的征召",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "赛事结束后至少一个真实服务岗位闲置且市场存在合法运输/工坊订单",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_KAZ_07.A",
+          "decisionAndTradeoff": "拨款2举办转岗咨询与技能培训，短期占用工时，实际合格人员可进入岗位",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_KAZ_07.B",
+          "decisionAndTradeoff": "鼓励现有合规经营者接短期服务单，资金来自市场履约而非政策直接奖励，岗位稳定性较低",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合按实际就业与合同收入验证，未实现新岗位必须标待办而非直接加劳力",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；卡西米尔对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_01",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "公证桌上的第二把椅子",
+      "theme": "司法-契约",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act21side",
+        "storyName": "叙拉古人",
+        "stageCode": "IS-2",
+        "stageTitle": "荣誉之人",
+        "storyId": "act21side_level_act21side_02_beg",
+        "storyTxt": "activities/act21side/level_act21side_02_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NSIR01",
+          "title": "沃尔西尼的陪审席",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "有效跨家族合同出现真实争议且双方可通过现有法庭提交材料，合同回执与支付不匹配",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_01.A",
+          "decisionAndTradeoff": "支付1手续成本提请独立复议，暂停争议部分结算，履约结果按实际裁决",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_01.B",
+          "decisionAndTradeoff": "由双方同意担保人介入并签短期处理约定，避免复杂审理但需担保费与失约责任",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "期限结束核真实裁决、担保签名及结算；不能把独立法庭当无条件控制他城",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_02",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "雨落后的道路账册",
+      "theme": "贸易-地方许可",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act21side",
+        "storyName": "叙拉古人",
+        "stageCode": "IS-1",
+        "stageTitle": "雨落无声",
+        "storyId": "act21side_level_act21side_01_beg",
+        "storyTxt": "activities/act21side/level_act21side_01_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NSIR02",
+          "title": "七丘的码头秤",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "跨城合法民事货运因一处地方许可过期而等待，另一路线合法但更远",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 9,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_02.A",
+          "decisionAndTradeoff": "重新申请该辖区书面通行许可，付手续与等待时间，批准前不通过",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_02.B",
+          "decisionAndTradeoff": "转走合法备用路，成本为实际距离与承运费、延误可能增加",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "按真实路权、实际到货与费用比较，禁止将家族担保等同有效行政许可",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_03",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "新议程之前的市场",
+      "theme": "治理-商业",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act38side",
+        "storyName": "揭幕者们",
+        "stageCode": "PV-ST-4",
+        "stageTitle": "《管理法修正案》",
+        "storyId": "act38side_level_act38side_st04",
+        "storyTxt": "activities/act38side/level_act38side_st04",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B22",
+          "title": "议事厅的十二把空椅",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NSIR01",
+          "title": "沃尔西尼的陪审席",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "某现行合法城邦议事机构收到已公开的市场维护议题，至少两份真实民事申请竞争场地",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_03.A",
+          "decisionAndTradeoff": "依法举行公开预算听证，支付政治点2与行政费，审批完成后按配置排期",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_03.B",
+          "decisionAndTradeoff": "维持已经登记的市场申请顺序，暂缓新拓建议案，保护短期经营但延后服务改善",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下季统计实际批准、施工、收益；只涉及当下现有城邦，新沃尔西尼等未来城市未建不得出现",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_04",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "旧日秤上的第三枚砝码",
+      "theme": "贸易-审计",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act21side",
+        "storyName": "叙拉古人",
+        "stageCode": "IS-6",
+        "stageTitle": "旧日碾轧",
+        "storyId": "act21side_level_act21side_06_beg",
+        "storyTxt": "activities/act21side/level_act21side_06_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NSIR02",
+          "title": "七丘的码头秤",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "两个实际跨城市场的同货账本报出不同数量且均引用同样货运标识，争议份额未结",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_04.A",
+          "decisionAndTradeoff": "花2资金共同对账，核实实际交货量并依法调整欠单；不直接补差",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_04.B",
+          "decisionAndTradeoff": "按当前确认的最小签收量进行部分结算，将差额挂账待调查，保留真实欠单",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "四回合检查货物守恒、退款/追加支付只发生一次；报纸在核证后才更正",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_05",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "谁可以读懂契据",
+      "theme": "文化-司法",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act21side",
+        "storyName": "叙拉古人",
+        "stageCode": "IS-5",
+        "stageTitle": "恒久法则",
+        "storyId": "act21side_level_act21side_05_beg",
+        "storyTxt": "activities/act21side/level_act21side_05_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B15",
+          "title": "证人的第二个姓氏",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NSIR01",
+          "title": "沃尔西尼的陪审席",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "现有城市居民公开咨询关于合法合同与文书，服务登记容量不足且有财政预算",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_05.A",
+          "decisionAndTradeoff": "增开公共法律说明窗口，花2金钱与合法法务人员工时，实际办件才形成效果",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_05.B",
+          "decisionAndTradeoff": "保持现有服务而发布普通指南，编辑成本1，减少解释等待但不增加实际公证容量",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合统计咨询和实际公证积压，不凭文书阅读直接赋予资格或提高信用",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_06",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "体面来宾的另一张票",
+      "theme": "外交-契约",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act38side",
+        "storyName": "揭幕者们",
+        "stageCode": "PV-4",
+        "stageTitle": "体面来宾",
+        "storyId": "act38side_level_act38side_04_beg",
+        "storyTxt": "activities/act38side/level_act38side_04_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B22",
+          "title": "议事厅的十二把空椅",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "一名实际取得来访许可的商业代表提出共享仓储协议；对方不是本国可直接操作角色",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_06.A",
+          "decisionAndTradeoff": "通过现有外交和地方程序提出互惠合同，付2政治点及真实使用费，双方签署才开放服务",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_06.B",
+          "decisionAndTradeoff": "拒绝新增契约，维持已有合法交易条件与自主容量，不自动填补机会缺口",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "协议到期后核双方合法授权、使用费及仓储实际占用，拒绝后不更改外交状态除已有规则",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_SIR_07",
+      "nation": "SIR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "同一消息的不同署名",
+      "theme": "新闻-公共信任",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act21side",
+        "storyName": "叙拉古人",
+        "stageCode": "IS-9",
+        "stageTitle": "文明的谎言",
+        "storyId": "act21side_level_act21side_09_beg",
+        "storyTxt": "activities/act21side/level_act21side_09_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B15",
+          "title": "证人的第二个姓氏",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已有确实公开的城际合同纠纷，至少两处媒体或公告给出不同解释而证据信息不足",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_SIR_07.A",
+          "decisionAndTradeoff": "出资独立核查，报道分事实、意见、待核，合法公开证据相同且不替法庭裁决",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_SIR_07.B",
+          "decisionAndTradeoff": "只刊已确认合同状态，注明争议未结，节省成本但不产生调查结论",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "两回合后按真实公开回执更新，记录更正链；不读隐藏信息，不以新闻直接裁定案件",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；叙拉古对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_01",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "封蜡下的公开附件",
+      "theme": "公证-贸易",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act16side",
+        "storyName": "吾导先路",
+        "stageCode": "GA-2",
+        "stageTitle": "散步时光",
+        "storyId": "act16side_level_act16side_02_beg",
+        "storyTxt": "activities/act16side/level_act16side_02_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NLAT01",
+          "title": "封蜡上的裂纹",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "两份已登记中立合约即将到期，至少一份尚缺交付验收而可依法请求补证",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_01.A",
+          "decisionAndTradeoff": "支付2行政资源延展公开核验窗口；仅双方同意才延约，担保责任继续",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_01.B",
+          "decisionAndTradeoff": "按原期限结清已履约部分，登记其余违约/未结，依据真实担保规则处理",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下一期核实际交付、资金与契约状态，不以公证盖章创造货物或信用",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_02",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "灯下的过境清单",
+      "theme": "中立-交通",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act16side",
+        "storyName": "吾导先路",
+        "stageCode": "GA-1",
+        "stageTitle": "灯下黑",
+        "storyId": "act16side_level_act16side_01_beg",
+        "storyTxt": "activities/act16side/level_act16side_01_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B04",
+          "title": "信使免检权",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "合法中立许可即将到期且有真实在途民事订单，至少一方重新审批未完成",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 9,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_02.A",
+          "decisionAndTradeoff": "依法申请临时续期，付政治点2和明确通行费用，未批准不穿越边界",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_02.B",
+          "decisionAndTradeoff": "提前改用合法备用线路或退回未发货物，付实际运费/退单费，原许可到期仍关闭",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "到期后核在途与已签收区分、延期须有双方批准，不能将中立许可扩大成无限通行",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_03",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "共用的祷告时刻",
+      "theme": "宗教-文化",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act26side",
+        "storyName": "空想花庭",
+        "stageCode": "HE-ST-2",
+        "stageTitle": "在花园里",
+        "storyId": "act26side_level_act26side_st02",
+        "storyTxt": "activities/act26side/level_act26side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NLAT02",
+          "title": "避难者的席次",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已有实际登记访问者请求参与公共文化活动，设施容量不足且身份许可与活动日有效",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_03.A",
+          "decisionAndTradeoff": "拨款2在合法公共设施开临时预约场次，占用人员工时，只实际参与才计",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_03.B",
+          "decisionAndTradeoff": "维持现有场次与公平候补，降低支出但等候压力继续公开显示",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "四回合核名额、实到人员及经费，活动取消不能计参与或重复扣款",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_04",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "从花园寄出的燃料单",
+      "theme": "救援-移动地块",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act26side",
+        "storyName": "空想花庭",
+        "stageCode": "HE-ST-3",
+        "stageTitle": "慈光引导",
+        "storyId": "act26side_level_act26side_st03",
+        "storyTxt": "activities/act26side/level_act26side_st03",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NLAT02",
+          "title": "避难者的席次",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "邻近合法小型移动地块确实申请民用启动能源援助，借用接收点及路径已明确",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_04.A",
+          "decisionAndTradeoff": "以现有援助流程预留并配送真实能源，付实际运费和行政资源，签收才启动",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_04.B",
+          "decisionAndTradeoff": "不直接给能源，提供合法站点协商或市场报价，付小额行政成本，地块须自行筹集燃料",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "核预留、在途、签收和启动能源消费，未获燃料不允许提前迁移",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_05",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "万国会场的延期通知",
+      "theme": "外交-舆论",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act16side",
+        "storyName": "吾导先路",
+        "stageCode": "GA-ST-1",
+        "stageTitle": "风云际会",
+        "storyId": "act16side_level_act16side_st01",
+        "storyTxt": "activities/act16side/level_act16side_st01",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B11",
+          "title": "万国的空椅",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际开放中立会议存在参会者合法延期请求且一项原议程尚未完成签约",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_05.A",
+          "decisionAndTradeoff": "通过已有多方会谈程序申请另一期会议，支付政治点3与安排费；只同意者进入新议程",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_05.B",
+          "decisionAndTradeoff": "按期结束已完成事项，未签事项登记关闭或待后续，不假造一致结果",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下期核真实签字国、已开放协议、未决项和可见回执；新闻区分会议与契约",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_LAT_06",
+      "nation": "LAT",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "鸢尾花旁的更正栏",
+      "theme": "新闻-信用",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act16side",
+        "storyName": "吾导先路",
+        "stageCode": "GA-ST-2",
+        "stageTitle": "鸢尾花",
+        "storyId": "act16side_level_act16side_st02",
+        "storyTxt": "activities/act16side/level_act16side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NLAT01",
+          "title": "封蜡上的裂纹",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "公开中立调停公告与新确认的正式回执不一致（例如延期或部分履行），且旧公告实际已发布",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_LAT_06.A",
+          "decisionAndTradeoff": "付1编辑费刊更正并连接旧公告与新回执，调整读者反馈依据真实更正",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_LAT_06.B",
+          "decisionAndTradeoff": "留原公告并加待核标记，下一次例行出版注明真实进度，短期省预算",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "二回合核更新前后两份记录、已确认与未证据区分，不能用公告覆盖真实条约",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；拉特兰对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_01",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "古井边的第二份订单",
+      "theme": "水源-医疗",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-ST-1",
+        "stageTitle": "古井",
+        "storyId": "act17side_level_act17side_st01",
+        "storyTxt": "activities/act17side/level_act17side_st01",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "D02",
+          "title": "阿尔梅里亚的淡水",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NIBR02",
+          "title": "旧都仓单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "本国港点真实淡水补给不足、已有诊所与居民预约且水源安全检查可用",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_01.A",
+          "decisionAndTradeoff": "先按实际需求购买并配送清洁水，支付货款运费，签收前仍保留缺口",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_01.B",
+          "decisionAndTradeoff": "安排真实合法水源设施检查和修复，支出材料与工时，可能较慢但减少长期采购依赖",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合后以实际库存、水质有效状态、医疗订单结算，严禁未到货记供水恢复",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_02",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "无人回答的观测所",
+      "theme": "预警-通信",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-8",
+        "stageTitle": "观测所",
+        "storyId": "act17side_level_act17side_08_end",
+        "storyTxt": "activities/act17side/level_act17side_08_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "D01",
+          "title": "潮汐表的空白页",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NIBR03",
+          "title": "无灯船只",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际海岸观测站连续两回合缺通信或维护，相关公开预警置信度降低",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_02.A",
+          "decisionAndTradeoff": "预留实际维修材料并安排人员，完成后按真实观测回执恢复信息",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_02.B",
+          "decisionAndTradeoff": "临时申请合法民间/邻近站预警服务，支付合约费，覆盖范围仅限实际可达接收者",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "至下个预警周期核消息来源、到达、状态和成本；不能补造未观察事实",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_03",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "灯塔入口的民用账",
+      "theme": "基础设施-能源",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-4",
+        "stageTitle": "灯塔入口",
+        "storyId": "act17side_level_act17side_04_end",
+        "storyTxt": "activities/act17side/level_act17side_04_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B02",
+          "title": "灯次第灭去",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NIBR01",
+          "title": "格兰法洛回声",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "现有合法灯塔或航标站用能不足且有合法维护申请，地方已确认民用恢复目标",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_03.A",
+          "decisionAndTradeoff": "从本国真实可用能源预留维护份额，其他非急需用能待排队，并付维护工时",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_03.B",
+          "decisionAndTradeoff": "采购运输充足能源或临时委托合法维护，付市场价、运费，恢复依赖真实签收",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "四回合核实际供电、合法维护状态，灯塔可用不自动使封闭海路开启",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_04",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "海滨小道上的借宿名册",
+      "theme": "人口-社会",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-ST-2",
+        "stageTitle": "海滨小道",
+        "storyId": "act17side_level_act17side_st02",
+        "storyTxt": "activities/act17side/level_act17side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "D02",
+          "title": "阿尔梅里亚的淡水",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NIBR01",
+          "title": "格兰法洛回声",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "实际灾害疏散人口抵达沿岸接收城，合法临时住宿容量少于已登记申请且有服务预算",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_04.A",
+          "decisionAndTradeoff": "拨款3开放具备合法设施的真实居住名额、分配工作人员，实际入住才计安置",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_04.B",
+          "decisionAndTradeoff": "与其他授权适格已有人口政策的城市申请接收，付真实转运费，人员必须实际抵达",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合核在途、入住、待定总人口不多记，未安置人保留登记而非凭空消失",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_05",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "黄金回廊的陆路铺子",
+      "theme": "产业-贸易",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-7",
+        "stageTitle": "黄金回廊",
+        "storyId": "act17side_level_act17side_07_end",
+        "storyTxt": "activities/act17side/level_act17side_07_end",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NIBR02",
+          "title": "旧都仓单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "港口合法海贸仍受限且现有民生商户有真实陆运市场订单、尚未签订海运",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_05.A",
+          "decisionAndTradeoff": "支持合法陆路货运订单，付手续和实际承运成本，收益以真实交货计，资金短期占用",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_05.B",
+          "decisionAndTradeoff": "保留预算等待合法复航并先保障已确认本地订单，无新远途收益但避免新增在途风险",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "月结核运输合法性、有效交货与实际收入，不以黄金时代史料凭空恢复海路",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_06",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "临海长街的整修表",
+      "theme": "区划-财政",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-ST-4",
+        "stageTitle": "临海长街",
+        "storyId": "act17side_level_act17side_st04",
+        "storyTxt": "activities/act17side/level_act17side_st04",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "D01",
+          "title": "潮汐表的空白页",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NIBR01",
+          "title": "格兰法洛回声",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已有港城街区维护申请与民用服务欠账，实际资金不能支付全部修缮计划",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_06.A",
+          "decisionAndTradeoff": "根据已确认公共需求先安排供水/公共设施修复，材料和工时据账单扣除，商业门面等待",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_06.B",
+          "decisionAndTradeoff": "与合法商户共同出资修复已同意的街区，需真实签约且公共设施采用正常队列",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "六回合观察实际维修与公共服务、商户投入，未同意街区不自动纳入",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_IBR_07",
+      "nation": "IBR",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "格兰法洛的天气专刊",
+      "theme": "报刊-海岸运输",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act17side",
+        "storyName": "愚人号",
+        "stageCode": "SN-ST-12",
+        "stageTitle": "格兰法洛",
+        "storyId": "act17side_level_act17side_st12",
+        "storyTxt": "activities/act17side/level_act17side_st12",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NIBR01",
+          "title": "格兰法洛回声",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "真实港点已有可公开的预警与停航公告，部分已登记民事订单未收到有效更新",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_IBR_07.A",
+          "decisionAndTradeoff": "经现有公开渠道发行临时报刊，付编辑和合法发送成本，仅已核实天气与通行状态",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_IBR_07.B",
+          "decisionAndTradeoff": "保留常规公告，等待下一期可达消息，节省成本；记录尚未通知的订单，不声称已送达",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "两回合核消息真实到达及订单更新，预警不自动改变航线或制造物资",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；伊比利亚对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_01",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "粮仓外的第二次表决",
+      "theme": "城邦-粮食",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-1",
+        "stageTitle": "工作与时日",
+        "storyId": "act48side_level_act48side_01_beg",
+        "storyTxt": "activities/act48side/level_act48side_01_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NMIN01",
+          "title": "钟声之后开仓",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "两个现有城邦同时有合法开仓申请，其中一方议事许可未通过，中央/联盟有合法协调资格",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_01.A",
+          "decisionAndTradeoff": "逐城发起共同公粮协商，支付政治点2，保留地方库存所有权，审核通过才可配送",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_01.B",
+          "decisionAndTradeoff": "仅执行已授权城邦供粮，其他城继续原有合法采购渠道，覆盖范围有限但无需延误已获许可订单",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "两至六回合核授权、签收与居民实际领取，不能把一次投票泛化为所有城同意",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_02",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "涉河之前的旧地图",
+      "theme": "基础设施-地理",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-ST-1",
+        "stageTitle": "涉过流淌的河",
+        "storyId": "act48side_level_act48side_st01",
+        "storyTxt": "activities/act48side/level_act48side_st01",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "D03",
+          "title": "闸门与神殿",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NMIN04",
+          "title": "最后一段水渠",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "固定神殿旁存在实际水渠维护申请，附近移动城的停靠位置变更且连接状态不同",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_02.A",
+          "decisionAndTradeoff": "按真实地点ID维修固定水渠，耗用实际材料和工时；城体接驳另排期",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_02.B",
+          "decisionAndTradeoff": "优先保证当前合法移动城接驳，付真实站点费用；固定水渠维护仍挂账",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "入库、重载和迁移后分别核固定设施和城市状态，不凭迁城动作迁走神殿",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_03",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "旧诗背面的学额",
+      "theme": "文化-教育",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-6",
+        "stageTitle": "旧日诗篇",
+        "storyId": "act48side_level_act48side_06_beg",
+        "storyTxt": "activities/act48side/level_act48side_06_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "B21",
+          "title": "神殿以外",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        },
+        {
+          "id": "NMIN03",
+          "title": "议事厅外的盾",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "已有城邦文化机构收到超容量的合法劳工学习登记，地方议事预算能支持至少一期",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_03.A",
+          "decisionAndTradeoff": "拨款2增开真实教育时段，师资及工作岗位暂时占用；结业才完成技能记录",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_03.B",
+          "decisionAndTradeoff": "保留正常容量按先后安排候补，可以节省地方预算但延长等待",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下期核实到、结业、工时与财政；背景诗篇不产生研究点奖励",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_04",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "汇流时的三张车单",
+      "theme": "运输-城际合同",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-5",
+        "stageTitle": "汇流",
+        "storyId": "act48side_level_act48side_05_beg",
+        "storyTxt": "activities/act48side/level_act48side_05_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NMIN02",
+          "title": "酒神节的借车单",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "有至少两个真实城邦已批准文化活动共同运输，但民用粮单和活动用品竞争有限合法运力",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 12,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_04.A",
+          "decisionAndTradeoff": "先保障地方民生的真实粮单，活动用品改期并按既有合同支付延期成本",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_04.B",
+          "decisionAndTradeoff": "请求另外合法承运方增加运输，付真实报价与运费，若不签则维持等待",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "活动日核实际到货和预留，缺货不得凭活动名义补发奖励",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_05",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "无声夜晚的修缮款",
+      "theme": "财政-地方治理",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-ST-2",
+        "stageTitle": "一个无声的夜晚",
+        "storyId": "act48side_level_act48side_st02",
+        "storyTxt": "activities/act48side/level_act48side_st02",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NMIN04",
+          "title": "最后一段水渠",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "一处已登记公共设施停用且至少两座城有共同维护协议，任一城款项到期未付",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_05.A",
+          "decisionAndTradeoff": "召集各法定议事机构复议分摊，支出2政治点，未付份额挂账并继续依法维护其余项目",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_05.B",
+          "decisionAndTradeoff": "本期只执行资金实际到位部分，减少风险但设施恢复延缓，保留未付款记录",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "下月核资金支付、维修完工与本地使用权；禁止取消未付款就视为结清",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "EXPW_MIN_06",
+      "nation": "MIN",
+      "eligibleScenarioYears": [
+        1096
+      ],
+      "title": "神殿外的城市通讯",
+      "theme": "新闻-城市文化",
+      "status": "NOT_INTEGRATED_UNBOUND",
+      "origin": "original_design",
+      "inspiration": {
+        "storyGroup": "act48side",
+        "storyName": "雅赛努斯复仇记",
+        "stageCode": "ME-8",
+        "stageTitle": "神谕示显",
+        "storyId": "act48side_level_act48side_08_beg",
+        "storyTxt": "activities/act48side/level_act48side_08_beg",
+        "referenceKind": "verified_title_and_thematic_inspiration_not_canon_event",
+        "eraRestriction": "标题/主题启发，事件由模拟中的真实前置产生，不强制复演原著。"
+      },
+      "originalV7References": [
+        {
+          "id": "NMIN03",
+          "title": "议事厅外的盾",
+          "map": 1096,
+          "role": "existing_data_reference_not_trigger"
+        }
+      ],
+      "triggerProposal": {
+        "dynamicState": "至少两城邦已公开不同投票结果且共同政策尚未达成，居民实际受影响的服务数据可发布",
+        "when": "正常回合推进时且实装能力具备；不得依据真实活动上线日期触发",
+        "scope": "真实授权的本国实体或依法双边合同；非本国AI自行决策",
+        "cooldownTurnsSuggested": 18,
+        "repeatPolicy": "同一对象+同一问题周期仅触发一次；真实状态变化且冷却结束才可再触发。已拒绝的决策不被消耗。"
+      },
+      "choices": [
+        {
+          "id": "EXPW_MIN_06.A",
+          "decisionAndTradeoff": "发行联席通讯，用同一口径列各地议事结果与服务缺口，编辑费1，不透露闭门记录",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        },
+        {
+          "id": "EXPW_MIN_06.B",
+          "decisionAndTradeoff": "仅发布各地方正式公告，保留差异与未决定事项，省共同编辑成本",
+          "binding": "先核实已有真实域API、费用与权限，禁止文本假回执"
+        }
+      ],
+      "delayedResolutionAndNews": "季度复盘从真实签字与服务数据判断结果；公告绝不代替政治同意或修改他国权限",
+      "dependencyAndIntegration": "先保留T086–T137原任务边界；米诺斯对应T099–117国别联动、T118地方事务或T123界面/T134治理时再按真实接口选择试点。扩展提案优先不抢占当前T086，",
+      "acceptance": {
+        "prepare": "使用真实合法状态复现前置；缺模块标BLOCKED，不写虚构字段。",
+        "A_B": "同seed同存档独立执行两案，比较实际回执和收益/代价；权利、库存/现金、人口身份、订单状态和地方账分别核对。",
+        "negative": "条件未满或无权限/资金/物料时不得发放效果；双击/重复提交及跨期读档不能重复扣款、奖励、消费或新闻。",
+        "followUp": "按延迟记录与真实事件结果判定是否结清、失败、挂账或更正；未完成的不可当成功。",
+        "status": "NOT_RUN"
+      }
+    }
+  ]
+}

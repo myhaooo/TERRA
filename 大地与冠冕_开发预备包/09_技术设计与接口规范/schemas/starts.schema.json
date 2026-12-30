@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · starts",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "buildings": {
+        "type": "object",
+        "properties": {
+          "CIV": {
+            "type": "integer"
+          },
+          "CLINIC": {
+            "type": "integer"
+          },
+          "DEPOT": {
+            "type": "integer"
+          },
+          "LAB": {
+            "type": "integer"
+          },
+          "MIL": {
+            "type": "integer"
+          },
+          "MILL": {
+            "type": "integer"
+          },
+          "REFINE": {
+            "type": "integer"
+          },
+          "YARD": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "CIV",
+          "CLINIC",
+          "DEPOT",
+          "LAB",
+          "MIL",
+          "MILL",
+          "REFINE",
+          "YARD"
+        ],
+        "additionalProperties": false
+      },
+      "cityCount": {
+        "type": "integer"
+      },
+      "focus": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "map": {
+        "type": "integer",
+        "enum": [
+          1029,
+          1096
+        ]
+      },
+      "maxCivilIP": {
+        "type": "integer"
+      },
+      "maxMilitaryIP": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "population": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "pp": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "researchSlots": {
+        "type": "integer"
+      },
+      "seat": {
+        "type": "string"
+      },
+      "specialty": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "stability": {
+        "type": "integer",
+        "maximum": 100
+      },
+      "startingUnit": {
+        "type": "string"
+      },
+      "stocks": {
+        "type": "object",
+        "properties": {
+          "energy": {
+            "type": "integer"
+          },
+          "food": {
+            "type": "integer"
+          },
+          "gear": {
+            "type": "integer"
+          },
+          "iron": {
+            "type": "integer"
+          },
+          "med": {
+            "type": "integer"
+          },
+          "ore": {
+            "type": "integer"
+          },
+          "steel": {
+            "type": "integer"
+          },
+          "supply": {
+            "type": "integer"
+          },
+          "timber": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "energy",
+          "food",
+          "gear",
+          "iron",
+          "med",
+          "ore",
+          "steel",
+          "supply",
+          "timber"
+        ],
+        "additionalProperties": false
+      },
+      "strengthIndex": {
+        "type": "number"
+      },
+      "taxBase": {
+        "type": "number"
+      },
+      "treasury": {
+        "type": "integer"
+      },
+      "workers": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "workforce": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "integer"
+          },
+          "extract": {
+            "type": "integer"
+          },
+          "factory": {
+            "type": "integer"
+          },
+          "farm": {
+            "type": "integer"
+          },
+          "free": {
+            "type": "integer"
+          },
+          "military": {
+            "type": "integer"
+          },
+          "trade": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "build",
+          "extract",
+          "factory",
+          "farm",
+          "free",
+          "military",
+          "trade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "buildings",
+      "cityCount",
+      "focus",
+      "id",
+      "map",
+      "maxCivilIP",
+      "maxMilitaryIP",
+      "name",
+      "population",
+      "pp",
+      "researchSlots",
+      "seat",
+      "specialty",
+      "stability",
+      "startingUnit",
+      "stocks",
+      "strengthIndex",
+      "taxBase",
+      "treasury",
+      "workers",
+      "workforce"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

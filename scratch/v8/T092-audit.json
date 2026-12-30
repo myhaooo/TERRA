@@ -1,0 +1,774 @@
+[
+  {
+    "id": "C07",
+    "card": "T092",
+    "title": "临时关卡到期日",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V27",
+        "name": "布里斯托",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "P7",
+        "name": "卡莱尔",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "G39",
+        "name": "特鲁瓦",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        187,
+        272
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "到达窗口且存在决策方",
+    "system": "时钟/决策",
+    "normalProbePlan": "按真实开局推进至窗口，核实决策人及事件面板。",
+    "domainReadsRequired": "event clock; actor existence",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "C07.A",
+        "text": "撤卡，两国商运时间减两回合",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "checkpointOff",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C07.B",
+        "text": "保税并分给守军，信誉减一",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "拒绝互认时车队由替代关隘进入。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C08",
+    "card": "T092",
+    "title": "雪落以前的最后一车",
+    "scenario": 1029,
+    "nation": "URS",
+    "actorLabel": "乌萨斯",
+    "placeRefs": [
+      {
+        "id": "U21",
+        "name": "彼得罗扎沃茨克",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "U23",
+        "name": "诺里尔斯克",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "U27",
+        "name": "梁赞",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        192,
+        284
+      ],
+      "rule": "low",
+      "condition": "所列区域任一关键库存不足六回合用量",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "所列区域任一关键库存不足六回合用量",
+    "system": "经济/库存",
+    "normalProbePlan": "真实生产/民用消费改变实际库存，计算所列区域的供需比；库存充足作反例。",
+    "domainReadsRequired": "local stock and actual period consumption",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "U1",
+      "startingDataHint": {
+        "stockKeys": [
+          "energy",
+          "food",
+          "gear",
+          "iron",
+          "med",
+          "ore",
+          "steel",
+          "supply",
+          "timber"
+        ],
+        "note": "国家库存不能代替局部使用量"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "arrival is actual receipt, not elapsed time",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "C08.A",
+        "text": "先接工人，救援加三",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.C08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C08.B",
+        "text": "先送矿石，入库四工业，需另派两辆车",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "truckLock",
+            "args": [
+              2
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "deliverOre",
+            "args": [
+              1
+            ]
+          },
+          {
+            "after": "arrival",
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.C08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T062",
+          "T063"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "到下一场暴雪仍有人滞留则扣稳定，产生搜救任务。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C09",
+    "card": "T092",
+    "title": "加盖印章的借款",
+    "scenario": 1029,
+    "nation": "LEI",
+    "actorLabel": "莱塔尼亚",
+    "placeRefs": [
+      {
+        "id": "L7",
+        "name": "施彤",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "L36",
+        "name": "奥格斯堡",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "L13",
+        "name": "奥施登海姆",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        203,
+        306
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "到达窗口且存在决策方",
+    "system": "时钟/决策",
+    "normalProbePlan": "按真实开局推进至窗口，核实决策人及事件面板。",
+    "domainReadsRequired": "event clock; actor existence",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "L1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "C09.A",
+        "text": "兑现旧特权，两区各获得一票否决权",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "veto",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.C09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C09.B",
+        "text": "分三个月赎回，各付四资金",
+        "expectedEffects": [
+          {
+            "after": 6,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 12,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 18,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.C09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "未曾割让税权时改为统一粮秣标准，不生成旧债。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C10",
+    "card": "T092",
+    "title": "一个名字的三种写法",
+    "scenario": 1029,
+    "nation": "GAU",
+    "actorLabel": "高卢",
+    "placeRefs": [
+      {
+        "id": "G15",
+        "name": "梅斯",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "G37",
+        "name": "奥尔良",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "G1",
+        "name": "林贡斯",
+        "region": "GAU",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        218,
+        342
+      ],
+      "rule": "legacy",
+      "condition": "高卢政府存续或有流亡登记",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "高卢政府存续或有流亡登记",
+    "system": "政权/历史",
+    "normalProbePlan": "只使用真实政府存续或合法流亡记录，到窗口后验证实际接收者。",
+    "domainReadsRequired": "government existence or exile record",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "G1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "C10.A",
+        "text": "保留自治，签共同防务约",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "jointDefence",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C10.B",
+        "text": "争取复国，至少三城同意后公投",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "referendum",
+            "args": [
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 1,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "存续的高卢改为地方自治表决。投票失败不得强行复国。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C11",
+    "card": "T092",
+    "title": "第一班民用车",
+    "scenario": 1029,
+    "nation": "GAU",
+    "actorLabel": "首个目标实控方",
+    "placeRefs": [
+      {
+        "id": "B3",
+        "name": "凡尔登",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "B2",
+        "name": "斯特拉斯堡",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      },
+      {
+        "id": "B5",
+        "name": "索瓦松",
+        "region": "GAU",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        259,
+        383
+      ],
+      "rule": "gateDown",
+      "condition": "凡尔登的重载运输中断或受到限载",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "凡尔登重载运输中断或受限",
+    "system": "运输/风险",
+    "normalProbePlan": "正常路网出现中断或限载后检查原定对象，禁止直接写触发标记。",
+    "domainReadsRequired": "actual gate capacity and status",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "G1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "compound condition; do not equate generic rule boolean with domain state",
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "C11.A",
+        "text": "花六工业重开重载道",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "setGate",
+            "args": [
+              "B3",
+              16
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T069"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C11.B",
+        "text": "改修两处备用道口，各加三容量",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateRaise",
+            "args": [
+              "B2",
+              3
+            ]
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "gateRaise",
+            "args": [
+              "B5",
+              3
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T070"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "至少一条路恢复后开放双向贸易，税款进入实际管制方。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "C12",
+    "card": "T092",
+    "title": "在下一场战争以前",
+    "scenario": 1029,
+    "nation": "GAU",
+    "actorLabel": "首个目标实控方",
+    "placeRefs": [
+      {
+        "id": "G1",
+        "name": "林贡斯",
+        "region": "GAU",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      },
+      {
+        "id": "V1",
+        "name": "伦蒂尼姆",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "L1",
+        "name": "维杜尼亚",
+        "region": "LEI",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      },
+      {
+        "id": "U1",
+        "name": "圣骏堡",
+        "region": "URS",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        301,
+        420
+      ],
+      "rule": "open",
+      "condition": "到达窗口且存在决策方",
+      "phase": "afterOrders",
+      "priority": 40,
+      "once": true
+    },
+    "ruleSource": "到达窗口且存在决策方",
+    "system": "时钟/决策",
+    "normalProbePlan": "按真实开局推进至窗口，核实决策人及事件面板。",
+    "domainReadsRequired": "event clock; actor existence",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "G1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "domain handler return not enough; verify real state/ledger"
+    ],
+    "choices": [
+      {
+        "id": "C12.A",
+        "text": "召开联席会议，付六资金争取四方通行权",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "proposePass",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "C12.B",
+        "text": "逐国谈判，以一处贸易特许换一年保证",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tradeLicense",
+            "value": -1
+          },
+          {
+            "after": 0,
+            "op": "command",
+            "key": "guarantee",
+            "args": [
+              72
+            ]
+          },
+          {
+            "op": "flag",
+            "key": "choice.C12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "operatorCards": [
+          "T057"
+        ],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 2,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "签约方变化决定长期局下一轮任务，条约到期仍可续约。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

@@ -1,0 +1,471 @@
+{
+  "eventId": "NURS07",
+  "mode": "fixture",
+  "fixtureSetupDescription": "Synthetic abstract state for checker only. Not an engine export.",
+  "fixtureSetupEvidenceRefs": [
+    "SYNTHETIC"
+  ],
+  "engineBuild": "SYNTHETIC_NOT_GAME",
+  "singlePlayerFaction": "URS",
+  "seed": 42,
+  "evidenceRefs": [
+    "SYNTHETIC"
+  ],
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "URS",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 1,
+    "turn": 3,
+    "modernStartTurn": 3,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "totalCIV": 1
+    },
+    "placeIds": [
+      "URS07"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "synthetic.domain",
+        "value": true,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "SYNTHETIC"
+    ],
+    "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "branches": [
+    {
+      "choiceId": "NURS07.A",
+      "samePreStateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seed": 42,
+      "selectionReceipt": "SYNTHETIC0",
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "energy",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.energy",
+          "receiptId": "SYNTHETIC0-0",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 18
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.intel",
+          "receiptId": "SYNTHETIC0-1",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 24
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NURS07",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.choice.NURS07",
+          "receiptId": "SYNTHETIC0-2",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "study",
+          "status": "applied",
+          "appliedTurn": 15,
+          "sourcePath": "actual.example.study",
+          "receiptId": "SYNTHETIC0-3",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 22
+        }
+      ],
+      "actualEndStateHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "retry": {
+        "selectionReceipt": "SYNTHETIC0",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      },
+      "failureProbe": {
+        "beforeHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "afterHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rejected": true,
+        "mutationCount": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      },
+      "delayedReplay": {
+        "uninterruptedHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "reloadedHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "duplicateSettlementCount": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      }
+    },
+    {
+      "choiceId": "NURS07.B",
+      "samePreStateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seed": 42,
+      "selectionReceipt": "SYNTHETIC1",
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "ip",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.ip",
+          "receiptId": "SYNTHETIC1-0",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 18
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "rescue",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.rescue",
+          "receiptId": "SYNTHETIC1-1",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 23
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NURS07",
+          "status": "applied",
+          "appliedTurn": 3,
+          "sourcePath": "actual.example.choice.NURS07",
+          "receiptId": "SYNTHETIC1-2",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "repair",
+          "status": "applied",
+          "appliedTurn": 15,
+          "sourcePath": "actual.example.repair",
+          "receiptId": "SYNTHETIC1-3",
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ],
+          "before": 20,
+          "after": 22
+        }
+      ],
+      "actualEndStateHash": "4444444444444444444444444444444444444444444444444444444444444444",
+      "retry": {
+        "selectionReceipt": "SYNTHETIC1",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      },
+      "failureProbe": {
+        "beforeHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "afterHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rejected": true,
+        "mutationCount": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      },
+      "delayedReplay": {
+        "uninterruptedHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "reloadedHash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "duplicateSettlementCount": 0,
+        "evidenceRefs": [
+          "SYNTHETIC"
+        ]
+      }
+    }
+  ],
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 3,
+      "modernStartTurn": 3,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 3,
+      "modernStartTurn": 3,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 3,
+      "modernStartTurn": 3,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 3,
+      "modernStartTurn": 3,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "URS",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 1,
+      "turn": 11,
+      "modernStartTurn": 11,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "totalCIV": 1
+      },
+      "placeIds": [
+        "URS07"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "synthetic.domain",
+          "value": true,
+          "evidenceRefs": [
+            "SYNTHETIC"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ],
+      "stateHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "afterProbeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "noMutationEvidenceRefs": [
+        "SYNTHETIC"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "totalCIV": {
+      "actualValue": 0,
+      "engineEligible": false,
+      "evidenceRefs": [
+        "SYNTHETIC"
+      ]
+    }
+  }
+}

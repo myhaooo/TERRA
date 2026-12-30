@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "大地与冠冕 v7 · eras",
+  "type": "object",
+  "properties": {
+    "defaultRules": {
+      "type": "string"
+    },
+    "inactiveBefore": {
+      "type": "object",
+      "properties": {
+        "KMC": {
+          "type": "integer"
+        },
+        "URS07": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "KMC",
+        "URS07"
+      ],
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "admin": {
+            "type": "object",
+            "properties": {
+              "BOL01": {
+                "type": "string"
+              },
+              "BOL02": {
+                "type": "string"
+              },
+              "MIN": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "LEI01": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "LEI01"
+            ],
+            "additionalProperties": false
+          },
+          "applyIndex": {
+            "type": "integer"
+          },
+          "at": {
+            "type": "string"
+          },
+          "base": {
+            "type": "integer"
+          },
+          "before": {
+            "type": "object",
+            "properties": {
+              "LEI01": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "LEI01"
+            ],
+            "additionalProperties": false
+          },
+          "citySpawn": {
+            "type": "boolean"
+          },
+          "coastalPatch": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "count": {
+            "type": "integer"
+          },
+          "enable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "fallback": {
+            "type": "string"
+          },
+          "fixed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "groups": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ifFlag": {
+            "type": "string"
+          },
+          "landTerminal": {
+            "type": "string"
+          },
+          "ledger": {
+            "type": "string"
+          },
+          "legal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "VIC01": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "VIC01"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "metric": {
+            "type": "string"
+          },
+          "modules": {
+            "type": "integer"
+          },
+          "names": {
+            "type": "object",
+            "properties": {
+              "L1": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "L1"
+            ],
+            "additionalProperties": false
+          },
+          "occupier": {
+            "type": "object",
+            "properties": {
+              "VIC01": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "VIC01"
+            ],
+            "additionalProperties": false
+          },
+          "override": {
+            "type": "string"
+          },
+          "patchFrom": {
+            "type": "string"
+          },
+          "portsClosed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "precondition": {
+            "type": "string"
+          },
+          "proposal": {
+            "type": "object",
+            "properties": {
+              "G1": {
+                "type": "string"
+              },
+              "G11": {
+                "type": "string"
+              },
+              "G3": {
+                "type": "string"
+              },
+              "G4": {
+                "type": "string"
+              },
+              "G5": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "G1",
+              "G11",
+              "G3",
+              "G4",
+              "G5"
+            ],
+            "additionalProperties": false
+          },
+          "railOverride": {
+            "type": "integer"
+          },
+          "read": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "seaRoutesEnabled": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "setMobile": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "survey": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "tickHours": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "war": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "watch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "at",
+          "base",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "semantics": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "defaultRules",
+    "inactiveBefore",
+    "layers",
+    "semantics"
+  ],
+  "additionalProperties": false
+}
