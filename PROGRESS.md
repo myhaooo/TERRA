@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T104 · v0.1.103
+# 《泰拉：帝国时代》当前交接 · T105 · v0.1.104
 
-原工程 earth-and-crown。下一项 T105。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T106。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -515,3 +515,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T104 · v0.1.103
 
 通过。HIG 东 `NHIG01`（1096，`service` 在役编队检查）、国策 `HIG_F1..6`/专研 `HIG_T1..2`/军官 `HIG_O1..2`/开局驻地 `HIG01`、`SPEC_HIG`（`forest`）专长、通畅与封路履约及 `domain_ui.py T104`（导出 `HIG-10.json`）通过。定向 7 项、原验收 40/40、V8 审阅 2/2（`NHIG01` + `NHIG01-normal`）、全量 `npm test` 668/668 通过。独立证据见 `evidence/T104-run01/`。下一卡 T105。回退基准：commit `5ebd039`（T103 v0.1.102）。
+
+## T105 · v0.1.104
+
+通过。KZD 卡兹戴尔 `NKZD01–02`（1096，`work` 民用产线与 `service` 在役部队检查；`country-audit.mjs` 允许 `water` 交付保持 `待接水源`）、国策 `KZD_F1..6`/专研 `KZD_T1..2`/军官 `KZD_O1..2`/开局驻地（`KZD01` 受限，可调度 `KZD53`）、`SPEC_KZD`（`escorting_refugees`）专长、通畅与封路履约及 `domain_ui.py T105`（导出 `KZD-10.json`）通过。定向 9 项、原验收 60/60、V8 审阅 3/3（`NKZD01–02` + `NKZD01-normal`）、全量 `npm test` 677/677 通过。独立证据见 `evidence/T105-run01/`。下一卡 T106。回退基准：commit `bade653`（T104 v0.1.103）。

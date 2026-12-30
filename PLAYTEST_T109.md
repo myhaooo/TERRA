@@ -71,3 +71,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T104 · 东（两朝斥候）
 
 定向 7 项（`country-cards.test.mjs` 含 `NHIG01` 双案、国策 `HIG_F1..6`/专研 `HIG_T1..2`/军官 `HIG_O1..2`/开局驻地 `HIG01`、`SPEC_HIG` `forest` 专长与通畅/封路履约）、原验收 40/40（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 2/2（`NHIG01` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NHIG01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 668/668 通过（独立证据见 `evidence/T104-run01/`）。浏览器 UI 实测（`domain_ui.py T104`）：1096 东（`HIG01`）核验 `HIG_F1` / `HIG_F2` 启用与前置限制、军官任免、专研与 `SPEC_HIG` 专长及国家目标显示；开局启动 `HIG_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NHIG01` 窗口，确认 `NHIG01.A`（`supply -3`、`loyalty 4`、6 回合后 `reserve 1`）与 `NHIG01.B`（`pp -5`、`goodwill 5`、6 回合后 `intel 2`）预览与选项均可用，导出 `HIG-10.json` 后执行 `NHIG01.A` 并存档刷新推进一回合确认 `已决 NHIG01.A` 持久留存且不可重复提交。
+
+### T105 · 卡兹戴尔（流散护送队）
+
+定向 9 项（`country-cards.test.mjs` 含 `NKZD01–02` 双案、国策 `KZD_F1..6` 含 `KZD_F5` `water` `待接水源` 校验、专研 `KZD_T1..2`/军官 `KZD_O1..2`/开局驻地 `KZD01`、`SPEC_KZD` `escorting_refugees` 专长与通畅/封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NKZD01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NKZD01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 677/677 通过（独立证据见 `evidence/T105-run01/`）。浏览器 UI 实测（`domain_ui.py T105`）：1096 卡兹戴尔因 `KZD01` 开局受限从可调度仓站 `KZD53` 核验 `KZD_F1` / `KZD_F2`、军官、专研与 `SPEC_KZD` 专长及国家目标显示；开局启动 `KZD_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NKZD01` 窗口，确认 `NKZD01.A`（`cash -6`、`repair 5`、12 回合后 `study 2`）与 `NKZD01.B`（`autonomy 3`、`ip 2`、12 回合后 `repair 2`）预览与选项均可用，导出 `KZD-10.json` 后执行 `NKZD01.A` 并存档刷新推进一回合确认 `已决 NKZD01.A` 持久留存且不可重复提交。同步核对 `NKZD01–02` 不干扰 `D09` 迁移与维修班登记。

@@ -1,0 +1,497 @@
+{
+  "actor": "KZD",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "KZD_F1",
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"1-0-National\"]",
+      "received": {
+        "id": "KZD_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "KZD_F2",
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"13-13-National\"]",
+      "received": {
+        "id": "KZD_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "KZD_F4",
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"37-38-National\"]",
+      "received": {
+        "id": "KZD_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "supply",
+            "n": 7,
+            "status": "入库 KZD51"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "KZD_F6",
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"67-69-National\"]",
+      "received": {
+        "id": "KZD_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "housing": 3000,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "KZD_F1",
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"1-0-National\"]",
+      "received": {
+        "id": "KZD_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "KZD_F3",
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"13-13-National\"]",
+      "received": {
+        "id": "KZD_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "KZD_F5",
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"37-38-National\"]",
+      "received": {
+        "id": "KZD_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "water",
+            "n": 4,
+            "status": "待接水源"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "KZD_F6",
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"67-69-National\"]",
+      "received": {
+        "id": "KZD_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "housing": 3000,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T105/KZD_F1/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F1/complete",
+      "completed": true,
+      "focus_id": "KZD_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "KZD_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T105/KZD_F2/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F2/complete",
+      "completed": true,
+      "focus_id": "KZD_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KZD_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T105/KZD_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KZD_F1",
+      "before_hash": "59c04950d6b87b2a87a705f35690ae218516f9dc720e6f02b5dca0542ab4dc26",
+      "after_hash": "59c04950d6b87b2a87a705f35690ae218516f9dc720e6f02b5dca0542ab4dc26"
+    },
+    {
+      "case_id": "T105/KZD_F2/exclusive/KZD_F3",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F2/exclusive/KZD_F3",
+      "eligible": false,
+      "reason": "互斥 KZD_F2",
+      "before_hash": "2b6c1f0c299d76863243369ea10297acf2a0668acbbeb6d273376b41f0b6087d",
+      "after_hash": "2b6c1f0c299d76863243369ea10297acf2a0668acbbeb6d273376b41f0b6087d"
+    },
+    {
+      "case_id": "T105/KZD_F3/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F3/complete",
+      "completed": true,
+      "focus_id": "KZD_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KZD_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T105/KZD_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KZD_F1",
+      "before_hash": "2fb34989c9c73ce0e46e861b112dbfea2c87a1587aef07e1a47474b14ba2aaa9",
+      "after_hash": "2fb34989c9c73ce0e46e861b112dbfea2c87a1587aef07e1a47474b14ba2aaa9"
+    },
+    {
+      "case_id": "T105/KZD_F3/exclusive/KZD_F2",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F3/exclusive/KZD_F2",
+      "eligible": false,
+      "reason": "互斥 KZD_F3",
+      "before_hash": "f9a86b20478dddc124c42db2f34a7963e5a55cbc9b23d2510e329f9454d1eb7a",
+      "after_hash": "f9a86b20478dddc124c42db2f34a7963e5a55cbc9b23d2510e329f9454d1eb7a"
+    },
+    {
+      "case_id": "T105/KZD_F4/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F4/complete",
+      "completed": true,
+      "focus_id": "KZD_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KZD_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "supply": 7
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-2\",\"KZD\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "supply",
+          "n": 7,
+          "status": "入库 KZD51"
+        }
+      ]
+    },
+    {
+      "case_id": "T105/KZD_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KZD_F2",
+      "before_hash": "7c35540f8c57fa35cb2918575f64bdc37510c9a71c6817dac447ae3016ad1237",
+      "after_hash": "7c35540f8c57fa35cb2918575f64bdc37510c9a71c6817dac447ae3016ad1237"
+    },
+    {
+      "case_id": "T105/KZD_F5/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F5/complete",
+      "completed": true,
+      "focus_id": "KZD_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KZD_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "water": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "water",
+          "n": 4,
+          "status": "待接水源"
+        }
+      ]
+    },
+    {
+      "case_id": "T105/KZD_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KZD_F3",
+      "before_hash": "ec7b0f48d98befaa9f6577eaf5f863a202acf69a506def159101a9e614f1eb34",
+      "after_hash": "ec7b0f48d98befaa9f6577eaf5f863a202acf69a506def159101a9e614f1eb34"
+    },
+    {
+      "case_id": "T105/KZD_F6/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F6/complete",
+      "completed": true,
+      "focus_id": "KZD_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "KZD_F6.done",
+      "effects": {
+        "housing": 3000,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KZD-3\",\"KZD\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T105/KZD_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 KZD_F4 或 KZD_F5",
+      "before_hash": "c33e45f4d485bb4b5db18f9be3196c56e69cc238fe3ed8a22a154cd88b9b8c9b",
+      "after_hash": "c33e45f4d485bb4b5db18f9be3196c56e69cc238fe3ed8a22a154cd88b9b8c9b"
+    },
+    {
+      "case_id": "T105/KZD_T1/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_T1/complete",
+      "completed": true,
+      "tech_id": "KZD_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "KZD_T1"
+    },
+    {
+      "case_id": "T105/KZD_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "780d1a87b19c894fe89eb7595762b16cff6a9161d7bd51cf755aab1cd808664e",
+      "after_hash": "780d1a87b19c894fe89eb7595762b16cff6a9161d7bd51cf755aab1cd808664e"
+    },
+    {
+      "case_id": "T105/KZD_T2/complete",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_T2/complete",
+      "completed": true,
+      "tech_id": "KZD_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "KZD_T2"
+    },
+    {
+      "case_id": "T105/KZD_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T105-national.json#KZD_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 KZD_T1、T03",
+      "before_hash": "5d41cf22bc60ff90a8658bec5a1b8c46cf186a26d4f2de82df7b8c3d67c68c0a",
+      "after_hash": "5d41cf22bc60ff90a8658bec5a1b8c46cf186a26d4f2de82df7b8c3d67c68c0a"
+    },
+    {
+      "case_id": "T105/ability/active",
+      "status": "observed",
+      "evidence": "T105-national.json#ability/active",
+      "active": true,
+      "stat": "defenseBP",
+      "observed_bonus": 2200,
+      "context": {
+        "escort": "refugees",
+        "together": true
+      },
+      "condition": "escorting_refugees"
+    },
+    {
+      "case_id": "T105/ability/inactive",
+      "status": "observed",
+      "evidence": "T105-national.json#ability/inactive",
+      "active": false,
+      "stat": "defenseBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "escorting_refugees"
+    },
+    {
+      "case_id": "T105/start/1096",
+      "status": "observed",
+      "evidence": "T105-national.json#start/1096",
+      "seat": "KZD01",
+      "station": "KZD01",
+      "starting_unit": "SPEC_KZD",
+      "focus": "KZD_F1",
+      "objective_visible": true,
+      "goal": "让三批流散人员获得住处并维持供水",
+      "roster_ids": [
+        "KZD_O1",
+        "KZD_O2"
+      ],
+      "roles": [
+        {
+          "id": "KZD_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "KZD_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "KZD_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "c790e8b640aa6e548816fbe9ce54edb65d82888f5b20752c0be19716751f7fec"
+    },
+    {
+      "case_id": "T105/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T105-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KZD-0\",\"KZD\",\"1-0-National\"]",
+      "route": {
+        "city": "KZD51",
+        "target": "DKZD03",
+        "roads": [
+          "XR0958"
+        ],
+        "distance": 27
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-KZD-0\",\"KZD\",\"6-6-National\"]",
+        "turn": 6,
+        "quantity": 1,
+        "receiver": "DKZD03"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "96a3326f5c5ed09d366adb94d822e0fa6519d16cb00392e25f170fef7192b389"
+    },
+    {
+      "case_id": "T105/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T105-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KZD-1\",\"KZD\",\"1-0-National\"]",
+      "route": {
+        "city": "KZD51",
+        "target": "DKZD03",
+        "roads": [
+          "XR0958"
+        ],
+        "distance": 27
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "f521d92ea591ff4e9129ac42d12f79b54c5943036f46551a6bb0e6882ef35168"
+    }
+  ]
+}

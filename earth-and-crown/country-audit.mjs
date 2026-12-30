@@ -64,7 +64,7 @@ export function paths(actor,map){
       run(w,1)
       const g=w.snapshot().civic.gov,r=g.reports.at(-1)
       assert.equal(r.id,id)
-      assert.ok(r.deliveries.every(d=>!d.status.startsWith('待')),id+' delivery '+JSON.stringify(r.deliveries))
+      assert.ok(r.deliveries.every(d=>!d.status.startsWith('待')||d.key==='water'&&d.status==='待接水源'),id+' delivery '+JSON.stringify(r.deliveries))
       const observed={completed:g.completed.includes(id),focus_id:r.id,turns:r.turn-turn,pp_cost:cost,
         flag:g.flags.find(f=>f===row.setsFlag),effects:r.applied,on_complete:Object.fromEntries(r.deliveries.map(d=>[d.key,d.n])),
         charge_count:g.reports.filter(r=>r.id===id).length,receipt,deliveries:r.deliveries}

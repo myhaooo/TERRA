@@ -1,0 +1,1573 @@
+{
+  "card": "T105",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 60,
+  "cases": [
+    {
+      "case_id": "T105/KZD_F1/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F1",
+        "definition": {
+          "id": "KZD_F1",
+          "nation": "KZD",
+          "name": "重开归乡簿",
+          "description": "确认谈判席位。海外驻军和家园复建共用技工。解约者需要运力，不能按纯人口增加。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "KZD_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "KZD_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F2/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F2",
+        "definition": {
+          "id": "KZD_F2",
+          "nation": "KZD",
+          "name": "王庭军约",
+          "description": "委员会征调重建车辆，先保城外集结地。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KZD_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KZD_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "KZD_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "KZD_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F2/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KZD_F2",
+        "definition": {
+          "id": "KZD_F2",
+          "nation": "KZD",
+          "name": "王庭军约",
+          "description": "委员会征调重建车辆，先保城外集结地。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KZD_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KZD_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "KZD_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F2/exclusive/KZD_F3",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "KZD_F2",
+        "try": "KZD_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F3/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F3",
+        "definition": {
+          "id": "KZD_F3",
+          "nation": "KZD",
+          "name": "自治工坊",
+          "description": "由返乡者分配作坊，赎契可换取用水配额。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KZD_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KZD_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "KZD_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "KZD_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F3/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KZD_F3",
+        "definition": {
+          "id": "KZD_F3",
+          "nation": "KZD",
+          "name": "自治工坊",
+          "description": "由返乡者分配作坊，赎契可换取用水配额。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KZD_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KZD_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "KZD_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F3/exclusive/KZD_F2",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "KZD_F3",
+        "try": "KZD_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F4/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F4",
+        "definition": {
+          "id": "KZD_F4",
+          "nation": "KZD",
+          "name": "城外集结",
+          "description": "流散护送队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，归乡护送团登记军需 +7。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KZD_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "KZD_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "supply": 7
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "KZD_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "supply": 7
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F4/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KZD_F4",
+        "definition": {
+          "id": "KZD_F4",
+          "nation": "KZD",
+          "name": "城外集结",
+          "description": "流散护送队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，归乡护送团登记军需 +7。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KZD_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "KZD_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "supply": 7
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F5/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F5",
+        "definition": {
+          "id": "KZD_F5",
+          "nation": "KZD",
+          "name": "赎契议事",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，归乡护送团登记供水 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KZD_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "KZD_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "water": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "KZD_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "water": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F5/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KZD_F5",
+        "definition": {
+          "id": "KZD_F5",
+          "nation": "KZD",
+          "name": "赎契议事",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，归乡护送团登记供水 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KZD_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "KZD_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "water": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_F6/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KZD_F6",
+        "definition": {
+          "id": "KZD_F6",
+          "nation": "KZD",
+          "name": "旧址重建会",
+          "description": "把前一阶段的承诺兑现。让三批流散人员获得住处并维持供水。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "KZD_F4",
+            "KZD_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "housing": 3000,
+            "stability": 4
+          },
+          "setsFlag": "KZD_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KZD_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "KZD_F6.done",
+        "effects": {
+          "housing": 3000,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_F6/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KZD_F6",
+        "definition": {
+          "id": "KZD_F6",
+          "nation": "KZD",
+          "name": "旧址重建会",
+          "description": "把前一阶段的承诺兑现。让三批流散人员获得住处并维持供水。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "KZD_F4",
+            "KZD_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "housing": 3000,
+            "stability": 4
+          },
+          "setsFlag": "KZD_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_T1/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "KZD_T1",
+          "name": "离散名册",
+          "nation": "KZD",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "流散护送队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "KZD_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_T1/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "KZD_T1",
+          "name": "离散名册",
+          "nation": "KZD",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "流散护送队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/KZD_T2/complete",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "KZD_T2",
+          "name": "野外净水",
+          "nation": "KZD",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "KZD_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "流散护送队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "KZD_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T105/KZD_T2/missing_prereq",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "KZD_T2",
+          "name": "野外净水",
+          "nation": "KZD",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "KZD_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "流散护送队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T105/ability/active",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_KZD",
+        "condition": "escorting_refugees",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "defenseBP",
+        "observed_bonus": 2200
+      }
+    },
+    {
+      "case_id": "T105/ability/inactive",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_KZD",
+        "condition": "escorting_refugees",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "defenseBP",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T105/start/1096",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "KZD",
+        "canonical_start": {
+          "map": 1096,
+          "id": "KZD",
+          "name": "卡兹戴尔",
+          "seat": "KZD01",
+          "cityCount": 12,
+          "population": 407000,
+          "workers": 170940,
+          "workforce": {
+            "farm": 32477,
+            "extract": 35896,
+            "factory": 25641,
+            "build": 15383,
+            "trade": 18802,
+            "military": 11964,
+            "free": 30777
+          },
+          "treasury": 110,
+          "pp": 52,
+          "stability": 36,
+          "researchSlots": 2,
+          "buildings": {
+            "CIV": 9,
+            "MIL": 1,
+            "MILL": 1,
+            "REFINE": 2,
+            "YARD": 0,
+            "DEPOT": 8,
+            "CLINIC": 4,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 172,
+            "timber": 99,
+            "iron": 99,
+            "steel": 51,
+            "ore": 99,
+            "energy": 115,
+            "supply": 147,
+            "gear": 51,
+            "med": 32
+          },
+          "maxCivilIP": 36,
+          "maxMilitaryIP": 3,
+          "taxBase": 28.38,
+          "strengthIndex": 34.1,
+          "specialty": [
+            "ore",
+            "iron"
+          ],
+          "startingUnit": "SPEC_KZD",
+          "focus": "KZD_F1"
+        },
+        "objective": {
+          "label": "让三批流散人员获得住处并维持供水",
+          "how": "接收三批流离者且水量能供全城一个月",
+          "allGte": {
+            "settled": 3,
+            "waterMonths": 1
+          }
+        },
+        "roster_candidates": [
+          "KZD_O1",
+          "KZD_O2"
+        ],
+        "officers": [
+          {
+            "id": "KZD_O1",
+            "name": "米拉",
+            "nation": "KZD",
+            "period": 1096,
+            "organization": "归乡护送团",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_KZD",
+              "INF"
+            ],
+            "trait": "城外集结",
+            "skill": {
+              "name": "离散名册",
+              "when": "escorting_refugees",
+              "stat": "defenseBP",
+              "value": 1100,
+              "cooldown": 6,
+              "text": "编队与在途流离者车队同格且存在有效护送单。防御+11%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "米拉在归乡护送团负责指挥。委员会征调重建车辆，先保城外集结地。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "KZD_O2",
+            "name": "伊凡克",
+            "nation": "KZD",
+            "period": 1096,
+            "organization": "归乡护送团",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_KZD",
+              "TRUCK"
+            ],
+            "trait": "赎契议事",
+            "skill": {
+              "name": "野外净水",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "KZD_F1",
+            "bio": "伊凡克在归乡护送团负责后勤。由返乡者分配作坊，赎契可换取用水配额。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "KZD01",
+        "starting_unit": "SPEC_KZD",
+        "focus": "KZD_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "KZD_O1",
+          "KZD_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T105/fulfillment/clear",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T105/fulfillment/blocked",
+      "nation": "KZD",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/before",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/inside",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/rule_false",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/wrong_map",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/wrong_phase",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/already_chosen",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/after",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/all_false_0",
+      "event_id": "NKZD01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD01/A/choose",
+      "event_id": "NKZD01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKZD01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKZD01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NKZD02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NKZD01/A/retry",
+      "event_id": "NKZD01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/A/reject",
+      "event_id": "NKZD01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/A/reload",
+      "event_id": "NKZD01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/A/delay",
+      "event_id": "NKZD01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/B/choose",
+      "event_id": "NKZD01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKZD01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKZD01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NKZD01/B/retry",
+      "event_id": "NKZD01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/B/reject",
+      "event_id": "NKZD01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/B/reload",
+      "event_id": "NKZD01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD01/B/delay",
+      "event_id": "NKZD01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/before",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/inside",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/rule_false",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/wrong_map",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/wrong_phase",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/already_chosen",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/after",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/all_false_0",
+      "event_id": "NKZD02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKZD02/priority_boosted",
+      "event_id": "NKZD02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NKZD01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NKZD02/priority_plain",
+      "event_id": "NKZD02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NKZD01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NKZD02/A/choose",
+      "event_id": "NKZD02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKZD02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKZD02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NKZD02/A/retry",
+      "event_id": "NKZD02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/A/reject",
+      "event_id": "NKZD02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/A/reload",
+      "event_id": "NKZD02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/A/delay",
+      "event_id": "NKZD02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/B/choose",
+      "event_id": "NKZD02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKZD02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKZD02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NKZD02/B/retry",
+      "event_id": "NKZD02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/B/reject",
+      "event_id": "NKZD02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/B/reload",
+      "event_id": "NKZD02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKZD02/B/delay",
+      "event_id": "NKZD02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKZD02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}
