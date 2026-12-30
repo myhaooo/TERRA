@@ -55,3 +55,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T100 · 卡西米尔（征战骑士旗队）
 
 定向 7 项（`country-cards.test.mjs`）、原验收 40/40（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 2/2（`NKAZ01` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NKAZ01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 594/594 通过（独立证据见 `evidence/T100-run01/`）。浏览器 UI 实测（`domain_ui.py T100`）：1096 卡西米尔（`KAZ01`）核验 `KAZ_F1` / `KAZ_F2` 启用与前置限制、军官任免、专研与 `SPEC_KAZ`（`open_charge` 条件专长）及国家目标显示；开局启动 `KAZ_F1` 与科研并推进至第 10 回合进入 `NKAZ01` 窗口，确认 `NKAZ01.A`（买断合约：`cash -7`、`reserve +3`、6 回合后 `credit +2`）与 `NKAZ01.B`（让替补参赛：`credit +2`、`loyalty -2`、6 回合后 `intel +2`）预览与按钮均可用，导出 `KAZ-10.json` 后执行 `NKAZ01.A`，存读档刷新并推进一回合确认 `已决 NKAZ01.A` 持久留存且不可重复提交。同步实测 `merchant` 规则在通路阻断时 `reachable = 0`、通畅与封路物流履约及 `KAZ_F1..6` / `KAZ_T1..2` 数值。
+
+### T101 · 维多利亚（蒸汽装甲卫队）
+
+定向 24 项（`country-cards.test.mjs` 含 1029 与 1096 双图国策/专研/物流；全表 60/60）、原验收 175/175（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 10/10（`NVIC01–08` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NVIC01-normal` 与 `NVIC05-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 621/621 通过（独立证据见 `evidence/T101-run01/`）。浏览器 UI 实测（`domain_ui.py T101`）覆盖双年代开局：1029 维多利亚（`V1` 开局检查 `VIC_F1` / `VIC_F2`、军官、`SPEC_VIC` `adjacent_factory` 专长与国家目标，因 `V1` 满仓切换至有空仓容的 `V3` 启动 `VIC_F1`、专研与 `REC01` 并推进至第 12 回合导出 `VIC-12.json`，验证 `NVIC01.A/B` 预览后决选 `NVIC01.A` 并存档刷新推进复核）；1096 维多利亚（`VIC01` 开局受限，经可调度仓站 `VIC03` 核验开局界面并推进至第 42 回合导出 `VIC-42.json`，验证 `NVIC05.A/B` 预览后决选 `NVIC05.A` 并存档刷新推进复核）。同步核验 `border`/`government` 规则及 `NVIC02.A` 负向 `study -2` 与延迟回补结算。

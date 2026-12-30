@@ -1,0 +1,554 @@
+{
+  "actor": "VIC",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "VIC_F1",
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"1-0-National\"]",
+      "received": {
+        "id": "VIC_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "VIC_F2",
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"13-13-National\"]",
+      "received": {
+        "id": "VIC_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "VIC_F4",
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"37-38-National\"]",
+      "received": {
+        "id": "VIC_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "repair",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "VIC_F6",
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"67-69-National\"]",
+      "received": {
+        "id": "VIC_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "repairBP": 1250,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "VIC_F1",
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"1-0-National\"]",
+      "received": {
+        "id": "VIC_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "VIC_F3",
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"13-13-National\"]",
+      "received": {
+        "id": "VIC_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "VIC_F5",
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"37-38-National\"]",
+      "received": {
+        "id": "VIC_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "mandate",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "VIC_F6",
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"67-69-National\"]",
+      "received": {
+        "id": "VIC_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "repairBP": 1250,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T101/VIC_F1/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F1/complete",
+      "completed": true,
+      "focus_id": "VIC_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "VIC_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T101/VIC_F2/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F2/complete",
+      "completed": true,
+      "focus_id": "VIC_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "VIC_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T101/VIC_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 VIC_F1",
+      "before_hash": "cffec4bc4a6d3d94516a96f1b61abff968cd874b5d14162dfd83b1682847d4b4",
+      "after_hash": "cffec4bc4a6d3d94516a96f1b61abff968cd874b5d14162dfd83b1682847d4b4"
+    },
+    {
+      "case_id": "T101/VIC_F2/exclusive/VIC_F3",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F2/exclusive/VIC_F3",
+      "eligible": false,
+      "reason": "互斥 VIC_F2",
+      "before_hash": "7ef5fa51c2f8c7e081679f4f3bdcadc568faf2210418f5d3647dce219fd47a6d",
+      "after_hash": "7ef5fa51c2f8c7e081679f4f3bdcadc568faf2210418f5d3647dce219fd47a6d"
+    },
+    {
+      "case_id": "T101/VIC_F3/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F3/complete",
+      "completed": true,
+      "focus_id": "VIC_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "VIC_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T101/VIC_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 VIC_F1",
+      "before_hash": "04c3376b2e6d909348f9993bbae3a440d36ca3c20297c2577a33a4e7b21675dc",
+      "after_hash": "04c3376b2e6d909348f9993bbae3a440d36ca3c20297c2577a33a4e7b21675dc"
+    },
+    {
+      "case_id": "T101/VIC_F3/exclusive/VIC_F2",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F3/exclusive/VIC_F2",
+      "eligible": false,
+      "reason": "互斥 VIC_F3",
+      "before_hash": "00be85ceb356eeca14cfc9c629f33c98008686753641d20f026eabdbde2200f4",
+      "after_hash": "00be85ceb356eeca14cfc9c629f33c98008686753641d20f026eabdbde2200f4"
+    },
+    {
+      "case_id": "T101/VIC_F4/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F4/complete",
+      "completed": true,
+      "focus_id": "VIC_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "VIC_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "repair": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-2\",\"VIC\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "repair",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T101/VIC_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 VIC_F2",
+      "before_hash": "63fa231d1e88c01e09e47b4afd7a8bacb177e5ca858a15141f2c89a8f22c9fd2",
+      "after_hash": "63fa231d1e88c01e09e47b4afd7a8bacb177e5ca858a15141f2c89a8f22c9fd2"
+    },
+    {
+      "case_id": "T101/VIC_F5/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F5/complete",
+      "completed": true,
+      "focus_id": "VIC_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "VIC_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "mandate": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "mandate",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T101/VIC_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 VIC_F3",
+      "before_hash": "06855345526d88d4992d58f4b91eeb71ba27998726fb0161b652f997b1a68bc2",
+      "after_hash": "06855345526d88d4992d58f4b91eeb71ba27998726fb0161b652f997b1a68bc2"
+    },
+    {
+      "case_id": "T101/VIC_F6/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F6/complete",
+      "completed": true,
+      "focus_id": "VIC_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "VIC_F6.done",
+      "effects": {
+        "repairBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-VIC-3\",\"VIC\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T101/VIC_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 VIC_F4 或 VIC_F5",
+      "before_hash": "02b368609d3b34d2c1136659d72073893b3d78db21407892fa04f9a4923634a8",
+      "after_hash": "02b368609d3b34d2c1136659d72073893b3d78db21407892fa04f9a4923634a8"
+    },
+    {
+      "case_id": "T101/VIC_T1/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_T1/complete",
+      "completed": true,
+      "tech_id": "VIC_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "VIC_T1"
+    },
+    {
+      "case_id": "T101/VIC_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "17faac26655d5e7d6300dca5ddae368d65ed2c7582d8cf1415396ed0a70efa57",
+      "after_hash": "17faac26655d5e7d6300dca5ddae368d65ed2c7582d8cf1415396ed0a70efa57"
+    },
+    {
+      "case_id": "T101/VIC_T2/complete",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_T2/complete",
+      "completed": true,
+      "tech_id": "VIC_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "VIC_T2"
+    },
+    {
+      "case_id": "T101/VIC_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T101-national.json#VIC_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 VIC_T1、T03",
+      "before_hash": "0abc0f7efffa1973a3a2a14b4a8976b43b1ed1d1be50590e9b53ba5d92175bfa",
+      "after_hash": "0abc0f7efffa1973a3a2a14b4a8976b43b1ed1d1be50590e9b53ba5d92175bfa"
+    },
+    {
+      "case_id": "T101/ability/active",
+      "status": "observed",
+      "evidence": "T101-national.json#ability/active",
+      "active": true,
+      "stat": "defenseBP",
+      "observed_bonus": 2100,
+      "context": {
+        "runningFactory": true
+      },
+      "condition": "adjacent_factory"
+    },
+    {
+      "case_id": "T101/ability/inactive",
+      "status": "observed",
+      "evidence": "T101-national.json#ability/inactive",
+      "active": false,
+      "stat": "defenseBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "adjacent_factory"
+    },
+    {
+      "case_id": "T101/start/1096",
+      "status": "observed",
+      "evidence": "T101-national.json#start/1096",
+      "seat": "VIC01",
+      "station": "VIC01",
+      "starting_unit": "SPEC_VIC",
+      "focus": "VIC_F1",
+      "objective_visible": true,
+      "goal": "争取三个郡的税收与共同调度许可",
+      "roster_ids": [
+        "VIC_O5",
+        "VIC_O6"
+      ],
+      "roles": [
+        {
+          "id": "VIC_O5",
+          "period": 1096,
+          "role": "指挥兼运输",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "VIC_O6",
+          "period": 1096,
+          "role": "医务",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "0faa6b44a9aca4d94f2e08b0efca6965e1f28cd21405378c1a1409ba5868bd88"
+    },
+    {
+      "case_id": "T101/start/1029",
+      "status": "observed",
+      "evidence": "T101-national.json#start/1029",
+      "seat": "V1",
+      "station": "V3",
+      "starting_unit": "SPEC_VIC",
+      "focus": "VIC_F1",
+      "objective_visible": true,
+      "goal": "援助两批或落实停火监督",
+      "roster_ids": [
+        "VIC_O1",
+        "VIC_O2",
+        "VIC_O3",
+        "VIC_O4"
+      ],
+      "roles": [
+        {
+          "id": "VIC_O1",
+          "period": 1029,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "VIC_O2",
+          "period": 1029,
+          "role": "后勤",
+          "unlock": "VIC_F1",
+          "available": false
+        },
+        {
+          "id": "VIC_O3",
+          "period": 1029,
+          "role": "工务",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "VIC_O4",
+          "period": 1029,
+          "role": "侦察",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "d77a2a08087abeb1da4d77a8e466631c862d26328cbc61ecdbd16e13ac71f804"
+    },
+    {
+      "case_id": "T101/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T101-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-VIC-0\",\"VIC\",\"1-0-National\"]",
+      "route": {
+        "city": "VIC02",
+        "target": "DVIC15",
+        "roads": [
+          "XR0021",
+          "XR0024",
+          "XR0075",
+          "XR0106",
+          "XR0073",
+          "XR0896"
+        ],
+        "distance": 65
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-VIC-0\",\"VIC\",\"12-12-National\"]",
+        "turn": 12,
+        "quantity": 1,
+        "receiver": "DVIC15"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "c9e9ff5aca223ca990b682ecfb8ee0541bd80856d1d5455c865fd17c41c9d505"
+    },
+    {
+      "case_id": "T101/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T101-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-VIC-1\",\"VIC\",\"1-0-National\"]",
+      "route": {
+        "city": "VIC02",
+        "target": "DVIC15",
+        "roads": [
+          "XR0021",
+          "XR0024",
+          "XR0075",
+          "XR0106",
+          "XR0073",
+          "XR0896"
+        ],
+        "distance": 65
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "9aa4dc0a3943b7af46c0f7224fb2d8a9d668c9a2f5eddf6b55a17d3d01c10a99"
+    }
+  ]
+}

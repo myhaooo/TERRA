@@ -14,7 +14,7 @@ import {types} from './forces.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
   const card='T'+String(i+99).padStart(3,'0')
-  const map=actor==='GAU'?1029:1096
+  const maps=openings.starts.filter(x=>x.id===actor).map(x=>x.map)
   for(const event of ids)for(const side of ['A','B']){
     const choice=event+'.'+side
     test(card+' '+choice+' rights, rollback, one receipt and correct successors',()=>{
@@ -62,32 +62,34 @@ for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
     assert.equal(specialty(type,true).observed_bonus,types.get(type).ability.bonus)
     assert.equal(specialty(type,false).observed_bonus,0)
   })
-  test(card+' focus choices and real permanent modifiers survive reload',()=>{
-    const {out}=paths(actor,map)
-    for(const node of focus.filter(x=>x.nation===actor)){
-      const r=out[node.id+'/complete']
-      assert.equal(r.turns,node.turns)
-      assert.equal(r.pp_cost,node.pp)
-      assert.equal(r.flag,node.setsFlag)
-      assert.deepEqual(r.effects,node.effects)
-      assert.deepEqual(r.on_complete,node.onComplete)
-    }
-  })
-  test(card+' national research completes exactly once and applies to special units',()=>{
-    const out=techs(actor,map)
-    for(const topic of studies.topics.filter(x=>x.nation===actor)){
-      const r=out[topic.id+'/complete']
-      assert.equal(r.completion_count,1)
-      assert.equal(r.turns,topic.turns)
-      assert.deepEqual(r.applied_effect,topic.effect)
-    }
-  })
-  test(card+' fulfilled transport against closed road and retry',()=>{
-    const [clear,blocked]=logisticsProbe(actor,map)
-    assert.ok(clear.signed?.id&&clear.delivery_count===1&&!clear.duplicate_debit_count)
-    assert.ok(!blocked.signed&&blocked.wait&&blocked.delivery_count===0&&!blocked.duplicate_debit_count)
-    assert.deepEqual(clear.route,blocked.route)
-  })
+  for(const map of maps){
+    test(card+' ('+map+') focus choices and real permanent modifiers survive reload',()=>{
+      const {out}=paths(actor,map)
+      for(const node of focus.filter(x=>x.nation===actor)){
+        const r=out[node.id+'/complete']
+        assert.equal(r.turns,node.turns)
+        assert.equal(r.pp_cost,node.pp)
+        assert.equal(r.flag,node.setsFlag)
+        assert.deepEqual(r.effects,node.effects)
+        assert.deepEqual(r.on_complete,node.onComplete)
+      }
+    })
+    test(card+' ('+map+') national research completes exactly once and applies to special units',()=>{
+      const out=techs(actor,map)
+      for(const topic of studies.topics.filter(x=>x.nation===actor)){
+        const r=out[topic.id+'/complete']
+        assert.equal(r.completion_count,1)
+        assert.equal(r.turns,topic.turns)
+        assert.deepEqual(r.applied_effect,topic.effect)
+      }
+    })
+    test(card+' ('+map+') fulfilled transport against closed road and retry',()=>{
+      const [clear,blocked]=logisticsProbe(actor,map)
+      assert.ok(clear.signed?.id&&clear.delivery_count===1&&!clear.duplicate_debit_count)
+      assert.ok(!blocked.signed&&blocked.wait&&blocked.delivery_count===0&&!blocked.duplicate_debit_count)
+      assert.deepEqual(clear.route,blocked.route)
+    })
+  }
 }
 
 test('T099 empty c.followUps preserves [] in watch and priority never substitutes for prerequisites',()=>{

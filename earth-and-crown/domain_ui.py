@@ -1156,3 +1156,21 @@ elif card=='T100':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('KAZ',1096,'KAZ01','NKAZ01',10,'A')
+
+elif card=='T101':
+    national_open('VIC',1029,'V1')
+    p.select_option('#book-city','V3')
+    assert not p.locator('#event-NVIC01-A').count()
+    show('focus')
+    click('#focus-VIC_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(11)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('VIC',1029,'V3','NVIC01',12,'A')
+    national_open('VIC',1096,'VIC03')
+    assert not p.locator('#event-NVIC05-A').count()
+    advance(41)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('VIC',1096,'VIC03','NVIC05',42,'A')

@@ -1,0 +1,1065 @@
+[
+  {
+    "id": "NVIC01",
+    "card": "T101",
+    "title": "议事厅的煤烟",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V1",
+        "name": "伦蒂尼姆",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        12,
+        44
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 111,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC01.A",
+        "text": "接受检修",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 6
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NVIC02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC01.B",
+        "text": "让舰队订单插队",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NVIC02"
+    ],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC02",
+    "card": "T101",
+    "title": "试射的窗口",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V21",
+        "name": "伍尔维奇",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        22,
+        54
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NVIC01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {
+        "startingBuildings.CIV": 111,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC02.A",
+        "text": "取消试射",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC02.B",
+        "text": "租用另一块场地",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC03",
+    "card": "T101",
+    "title": "装配间里的学徒",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V3",
+        "name": "利物浦",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        32,
+        64
+      ],
+      "rule": "government",
+      "condition": "可支配政治点至少 12",
+      "check": {
+        "field": "pp",
+        "op": "gte",
+        "value": 12
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true
+    },
+    "ruleSource": "可支配政治点至少 12",
+    "system": "政务/预算",
+    "normalProbePlan": "正常推进至可支配政治点门槛；保留预算和授权记录，不改变量。",
+    "domainReadsRequired": "unreserved political points",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {
+        "startingPP": 50,
+        "note": "政治点余额不等于未预定可支配额度"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC03.A",
+        "text": "让学徒返校",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "study",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "mandate",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NVIC04"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC03.B",
+        "text": "延长实习",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "pp",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NVIC04"
+    ],
+    "afterText": "6 回合后，甲案中谈判纪要公开，乙案中使者向议事厅复命。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC04",
+    "card": "T101",
+    "title": "特伦特的通行票",
+    "scenario": 1029,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "V10",
+        "name": "特伦特",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        42,
+        74
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "boostIf": {
+        "flag": "choice.NVIC03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "V1",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC04.A",
+        "text": "按军令调度",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC04.B",
+        "text": "先发冬粮",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC05",
+    "card": "T101",
+    "title": "伦蒂尼姆的空座",
+    "scenario": 1096,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "VIC01",
+        "name": "伦蒂尼姆",
+        "region": "VIC",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        42,
+        102
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "至少一个可联系的外部主体",
+    "system": "外交/外部联系",
+    "normalProbePlan": "按正常外交/贸易接触系统核合法可联系主体，不直接操作外国。",
+    "domainReadsRequired": "foreignContact, visibility permission and legal relation",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "VIC01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC05.A",
+        "text": "代收外郡请愿",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC05",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NVIC06"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC05.B",
+        "text": "换取伤员出城",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC05",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NVIC06"
+    ],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC06",
+    "card": "T101",
+    "title": "阿什福德合约",
+    "scenario": 1096,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "VIC13",
+        "name": "阿什福德",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        50,
+        110
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NVIC05",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "VIC01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 116,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC06.A",
+        "text": "保留验章",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC06",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC06.B",
+        "text": "引入公爵担保",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC06",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC07",
+    "card": "T101",
+    "title": "街区的值夜表",
+    "scenario": 1096,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "VIC02",
+        "name": "多伦",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        58,
+        118
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "VIC01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC07.A",
+        "text": "逐户核对",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC07",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NVIC08"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC07.B",
+        "text": "先补齐岗哨",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC07",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NVIC08"
+    ],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NVIC08",
+    "card": "T101",
+    "title": "两种口径的铆钉",
+    "scenario": 1096,
+    "nation": "VIC",
+    "actorLabel": "维多利亚",
+    "placeRefs": [
+      {
+        "id": "VIC05",
+        "name": "伯明翰",
+        "region": "VIC",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        66,
+        126
+      ],
+      "rule": "work",
+      "condition": "至少一条可用民用线",
+      "check": {
+        "field": "totalCIV",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NVIC07",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一条可用民用线",
+    "system": "民用工业",
+    "normalProbePlan": "正常生产和建设下检查至少一条可用民用线；建筑数量不等于可运转线。",
+    "domainReadsRequired": "usable civil industry lines totalCIV",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "VIC01",
+      "startingDataHint": {
+        "startingBuildings.CIV": 116,
+        "note": "仅存在建成数量；实际可用线未证明"
+      }
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NVIC08.A",
+        "text": "统一规格",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC08",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NVIC08.B",
+        "text": "保留两条线",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NVIC08",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "12 回合后，甲案中技术组回传班次记录，乙案中产线余量转交市政。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

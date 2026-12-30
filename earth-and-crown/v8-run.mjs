@@ -8,7 +8,7 @@ const load=path=>JSON.parse(readFileSync(dir+'/'+path,'utf8'))
 const save=(path,data)=>writeFileSync(dir+'/'+path,JSON.stringify(data,null,2))
 const {cases,manifest_sha256}=load(card+'-full.json')
 const results=[]
-const samples={A31:'VIC-56',A32:'GAU-59',A37:'LEI-103',A43:'URS-115',A47:'URS-143',C01:'GAU-163',C07:'VIC-187',B09:'URS-12',B10:'KJE-13',B11:'LAT-85',B12:'COL-13',B13:'SAR-44',B14:'BOL-11',B15:'SIR-2',B16:'SAM-3',B17:'YEN-25',B18:'RIM-7',D07:'KJE-14',D08:'SAM-2',D09:'KZD-2',D10:'RIM-8',D12:'COL-14',NURS07:'URS-7',NKAZ01:'KAZ-10'}
+const samples={A31:'VIC-56',A32:'GAU-59',A37:'LEI-103',A43:'URS-115',A47:'URS-143',C01:'GAU-163',C07:'VIC-187',B09:'URS-12',B10:'KJE-13',B11:'LAT-85',B12:'COL-13',B13:'SAR-44',B14:'BOL-11',B15:'SIR-2',B16:'SAM-3',B17:'YEN-25',B18:'RIM-7',D07:'KJE-14',D08:'SAM-2',D09:'KZD-2',D10:'RIM-8',D12:'COL-14',NURS07:'URS-7',NKAZ01:'KAZ-10',NVIC01:'VIC-12',NVIC05:'VIC-42'}
 let bad=0
 const national=cases.filter(r=>r.kind==='national')
 if(national.length&&(!filter||filter==='country')){

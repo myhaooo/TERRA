@@ -384,3 +384,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T100 · v0.1.99
 
 通过。`prepare.py` 推至 `storyCard=100` 并修复按最后一条 `SPEC_XXX` 解析当前卡国家键；`country-stories.mjs` 接入 `merchant` 规则（基于 `finance.mjs` 的 `reach(s, seat)` 核对本方另有在控、未封锁且 `DEPOT > 0` 的可达城市，并写入 `f.reachable`，缺省字段已做最小状态守护）；`country-fixtures.mjs` 补齐 `merchant` 的 `rule_false` 断路构造；`domain_ui.py` 与 `v8-run.mjs` 接入 `T100` 与 `NKAZ01: 'KAZ-10'`。定向 7 项、原验收 40/40、V8 审阅 2/2、全量 `npm test` 594/594 通过，独立证据见 `evidence/T100-run01/`。下一卡 T101。回退基准：commit `4eca53d`（T099 v0.1.98）。
+
+## T101 · v0.1.100
+
+通过。`prepare.py` 推至 `storyCard=101`；`country-stories.mjs` 接入 `border`（`otherCountries(s)` + `relation(s, o.id)` 统计 `!war && !embargo` 写入 `f.foreignContact`）与 `government`（写入 `f.pp = a.gov.pp`）；`decisions.mjs` 放行 `N*` 的负向 `overrideIfMissing` 调整（`study`/`tax`/`unrest`）；`country-cards.test.mjs` 按国家全部开局地图分别测试国策/专研/物流；`country-fixtures.mjs` 补齐 `border`/`government` 的 `rule_false`；`domain_ui.py` 与 `v8-run.mjs` 接入 `T101`（`VIC-12.json` 1029 与 `VIC-42.json` 1096）。定向 24 项、原验收 175/175、V8 审阅 10/10、全量 `npm test` 621/621 通过，独立证据见 `evidence/T101-run01/`。下一卡 T102。回退基准：commit `6e9e45f`（T100 v0.1.99）。

@@ -170,7 +170,7 @@ function effect(s,x,meta,e){
   if(stats[key].mode==='overrideIfMissing'&&key!=='veto'&&!goods[key]){
     const grants=s.civic.gov.grants??={}
     const amount=(grants[key]??s.civic.events.fields[key]??stats[key].initial)+value
-    if(amount<0&&!(key==='study'&&meta.choice==='D12.B')&&key!=='tradeTime'&&!(key==='tax'&&['A43.A','B23.A'].includes(meta.choice)))throw Error(stats[key].name+'不足')
+    if(amount<0&&!(key==='study'&&meta.choice==='D12.B')&&key!=='tradeTime'&&!(key==='tax'&&['A43.A','B23.A'].includes(meta.choice))&&!(e.id[0]==='N'&&['study','tax','unrest'].includes(key)))throw Error(stats[key].name+'不足')
     grants[key]=amount
     if(e.id[0]==='N')countryEffect(s,e,meta,key,value)
     if(Object.hasOwn(d.fields,key))d.fields[key]=amount

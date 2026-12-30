@@ -7,6 +7,7 @@ import {execute} from './vendor/dot/commands.mjs'
 import {domainOrder} from './domains.mjs'
 import {openCampaign} from './warehouse.mjs'
 import {traffic} from './traffic.mjs'
+import {otherCountries,update} from './relations.mjs'
 
 function operateIndustry(s){
   let made=0
@@ -32,6 +33,8 @@ export function nationScene(s,e,probe='inside'){
       const roads=[...traffic(s.map,s.turn,s.sky,a.network).roads.values()].filter(r=>r.ends.includes(a.finance.seat)).map(r=>r.id)
       ;(a.network.gateRules??=[]).push({from:s.turn,until:s.turn+1,roads,closed:true})
     }
+    if(t.rule==='border')for(const o of otherCountries(s))update(s,o.id,{war:true,embargo:true})
+    if(t.rule==='government')a.gov.pp=0
   }
   if(on&&e.choices.some(c=>c.effects.some(x=>x.key==='ip'&&x.value<0)))operateIndustry(s)
   scan(s,t.phase)

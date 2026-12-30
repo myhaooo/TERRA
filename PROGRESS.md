@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T100 · v0.1.99
+# 《泰拉：帝国时代》当前交接 · T101 · v0.1.100
 
-原工程 earth-and-crown。下一项 T101。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T102。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -499,3 +499,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T100 · v0.1.99
 
 通过。KAZ 卡西米尔 NKAZ01（`merchant` 连通本方另一在控且未封锁仓站）双案、国策 `KAZ_F1..6`/专研 `KAZ_T1..2`/军官/开局驻地 `KAZ01`、`SPEC_KAZ`（`open_charge`）专长、通畅与封路履约及 `domain_ui.py T100` 导出 `KAZ-10.json` 通过。定向 7 项、原验收 40/40、V8 审阅 2/2（`NKAZ01` + `NKAZ01-normal`）、全量 `npm test` 594/594 通过。独立证据见 `evidence/T100-run01/`。下一卡 T101。回退基准：commit `4eca53d`（T099 v0.1.98）。
+
+## T101 · v0.1.100
+
+通过。VIC 维多利亚 NVIC01–08（覆盖 1029 `NVIC01–04` 与 1096 `NVIC05–08`；接入 `border` `f.foreignContact >= 1` 与 `government` `f.pp >= 12` 及 `N*` 负向 `study`/`tax`/`unrest` 修正）、双图国策/专研/军官/开局驻地（`V1` / `VIC01`）、`SPEC_VIC`（`adjacent_factory`）专长、双图通畅与封路履约及 `domain_ui.py T101`（导出 `VIC-12.json` 与 `VIC-42.json`）通过。定向 24 项（全表 60/60）、原验收 175/175、V8 审阅 10/10（含 `NVIC01-normal` 与 `NVIC05-normal`）、全量 `npm test` 621/621 通过。独立证据见 `evidence/T101-run01/`。下一卡 T102。回退基准：commit `6e9e45f`（T100 v0.1.99）。
