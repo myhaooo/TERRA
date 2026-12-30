@@ -1,0 +1,872 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.106",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T107/LAT_F1/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F1/complete",
+      "completed": true,
+      "focus_id": "LAT_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "LAT_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F2/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/complete",
+      "completed": true,
+      "focus_id": "LAT_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LAT_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F1",
+      "before_hash": "bf602d5f79b4c3e525f55f7f421971db76d2bd9842f63d784ac02ef8fdef7b8a",
+      "after_hash": "bf602d5f79b4c3e525f55f7f421971db76d2bd9842f63d784ac02ef8fdef7b8a"
+    },
+    {
+      "case_id": "T107/LAT_F2/exclusive/LAT_F3",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/exclusive/LAT_F3",
+      "eligible": false,
+      "reason": "互斥 LAT_F2",
+      "before_hash": "2a371b13f53339e1610004844e01aa468e9b16b066429906ecb6aa4c91852e4b",
+      "after_hash": "2a371b13f53339e1610004844e01aa468e9b16b066429906ecb6aa4c91852e4b"
+    },
+    {
+      "case_id": "T107/LAT_F3/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/complete",
+      "completed": true,
+      "focus_id": "LAT_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LAT_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F1",
+      "before_hash": "39b8f1178716174fa08bb4ae54acc68ac7cf4c5b85b4b28363c9f45de211fe55",
+      "after_hash": "39b8f1178716174fa08bb4ae54acc68ac7cf4c5b85b4b28363c9f45de211fe55"
+    },
+    {
+      "case_id": "T107/LAT_F3/exclusive/LAT_F2",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/exclusive/LAT_F2",
+      "eligible": false,
+      "reason": "互斥 LAT_F3",
+      "before_hash": "4f6bd014ad8fb6ff5632ab95fe464b4b148ece9fc3b47016d7d31cfb8ebc1ec0",
+      "after_hash": "4f6bd014ad8fb6ff5632ab95fe464b4b148ece9fc3b47016d7d31cfb8ebc1ec0"
+    },
+    {
+      "case_id": "T107/LAT_F4/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F4/complete",
+      "completed": true,
+      "focus_id": "LAT_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LAT_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "intel": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "intel",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T107/LAT_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F2",
+      "before_hash": "8b725deaf27ac6a52fe1989b0b600108d72769431bbd4227cb00af85ba980546",
+      "after_hash": "8b725deaf27ac6a52fe1989b0b600108d72769431bbd4227cb00af85ba980546"
+    },
+    {
+      "case_id": "T107/LAT_F5/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F5/complete",
+      "completed": true,
+      "focus_id": "LAT_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LAT_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "goodwill": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "goodwill",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T107/LAT_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F3",
+      "before_hash": "8b7cd6047b03cbaf6bc5d29bfac7db2132f775e83658a6a735864407b28002b7",
+      "after_hash": "8b7cd6047b03cbaf6bc5d29bfac7db2132f775e83658a6a735864407b28002b7"
+    },
+    {
+      "case_id": "T107/LAT_F6/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F6/complete",
+      "completed": true,
+      "focus_id": "LAT_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "LAT_F6.done",
+      "effects": {
+        "goodwill": 8,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 LAT_F4 或 LAT_F5",
+      "before_hash": "c3b2f2e5694e48afe695d26e50e95f9df431c4c24d913c162aa8783849eba8ce",
+      "after_hash": "c3b2f2e5694e48afe695d26e50e95f9df431c4c24d913c162aa8783849eba8ce"
+    },
+    {
+      "case_id": "T107/LAT_T1/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T1/complete",
+      "completed": true,
+      "tech_id": "LAT_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "LAT_T1"
+    },
+    {
+      "case_id": "T107/LAT_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "1de40548ba5c3d035d620d639a56aeea493767d1bc767dfd201e9d8ee24dca73",
+      "after_hash": "1de40548ba5c3d035d620d639a56aeea493767d1bc767dfd201e9d8ee24dca73"
+    },
+    {
+      "case_id": "T107/LAT_T2/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T2/complete",
+      "completed": true,
+      "tech_id": "LAT_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "LAT_T2"
+    },
+    {
+      "case_id": "T107/LAT_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 LAT_T1、T03",
+      "before_hash": "cb8f32f8a90d960d81d35884938e9d2c760c0619d323f650e2a74bd2c6445010",
+      "after_hash": "cb8f32f8a90d960d81d35884938e9d2c760c0619d323f650e2a74bd2c6445010"
+    },
+    {
+      "case_id": "T107/ability/active",
+      "status": "observed",
+      "evidence": "T107-national.json#ability/active",
+      "active": true,
+      "stat": "ap",
+      "observed_bonus": 2,
+      "context": {
+        "escort": "envoy",
+        "together": true
+      },
+      "condition": "escorting_envoy"
+    },
+    {
+      "case_id": "T107/ability/inactive",
+      "status": "observed",
+      "evidence": "T107-national.json#ability/inactive",
+      "active": false,
+      "stat": "ap",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "escorting_envoy"
+    },
+    {
+      "case_id": "T107/start/1096",
+      "status": "observed",
+      "evidence": "T107-national.json#start/1096",
+      "seat": "LAT01",
+      "station": "LAT01",
+      "starting_unit": "SPEC_LAT",
+      "focus": "LAT_F1",
+      "objective_visible": true,
+      "goal": "促成两份有实际交付的中立协议",
+      "roster_ids": [
+        "LAT_O1",
+        "LAT_O2"
+      ],
+      "roles": [
+        {
+          "id": "LAT_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "LAT_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "LAT_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "d69823452c2456871b3e22fe44a3218d5ca42af7b6ed641d2052882127f249e8"
+    },
+    {
+      "case_id": "T107/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T107-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LAT-0\",\"LAT\",\"1-0-National\"]",
+      "route": {
+        "city": "LAT51",
+        "target": "DLAT02",
+        "roads": [
+          "XR0053",
+          "XR0971"
+        ],
+        "distance": 76
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-LAT-0\",\"LAT\",\"14-14-National\"]",
+        "turn": 14,
+        "quantity": 1,
+        "receiver": "DLAT02"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "9f0ab8c55f08c0cd5171fbd21af8f1aace5bb227a83ab4b1c359ca6d166ab19e"
+    },
+    {
+      "case_id": "T107/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T107-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LAT-1\",\"LAT\",\"1-0-National\"]",
+      "route": {
+        "city": "LAT51",
+        "target": "DLAT02",
+        "roads": [
+          "XR0053",
+          "XR0971"
+        ],
+        "distance": 76
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "b29dad1424b0b4abcfbb07dcaf80464b3449fd380009a41bba25dcf09a3511b4"
+    },
+    {
+      "case_id": "NLAT01/before",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/before",
+      "eligible": false,
+      "before_hash": "5678641d528cccc36a4166a190a886eb86101f6a7e87bdf998967d1f28759b1d",
+      "after_hash": "5678641d528cccc36a4166a190a886eb86101f6a7e87bdf998967d1f28759b1d"
+    },
+    {
+      "case_id": "NLAT01/inside",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/inside",
+      "eligible": true,
+      "before_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "after_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d"
+    },
+    {
+      "case_id": "NLAT01/rule_false",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/rule_false",
+      "eligible": false,
+      "before_hash": "965d7d02ca81605f1198c9ae4fa52a27305a0368f669ebc8f24586cf2b278197",
+      "after_hash": "965d7d02ca81605f1198c9ae4fa52a27305a0368f669ebc8f24586cf2b278197"
+    },
+    {
+      "case_id": "NLAT01/wrong_map",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/wrong_map",
+      "eligible": false,
+      "before_hash": "e52c2d7655b5ae6f1c371b09f7eab5a82db7c45cbe25f0a9f47290bbedf12da9",
+      "after_hash": "e52c2d7655b5ae6f1c371b09f7eab5a82db7c45cbe25f0a9f47290bbedf12da9"
+    },
+    {
+      "case_id": "NLAT01/wrong_phase",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/wrong_phase",
+      "eligible": false,
+      "before_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "after_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d"
+    },
+    {
+      "case_id": "NLAT01/already_chosen",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/already_chosen",
+      "eligible": false,
+      "before_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41",
+      "after_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41"
+    },
+    {
+      "case_id": "NLAT01/after",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/after",
+      "eligible": false,
+      "before_hash": "c9bef5524c9cf04e168e46f0559accf7423355f6789ff8e2e24ffc7f0729b1b3",
+      "after_hash": "c9bef5524c9cf04e168e46f0559accf7423355f6789ff8e2e24ffc7f0729b1b3"
+    },
+    {
+      "case_id": "NLAT01/all_false_0",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/all_false_0",
+      "eligible": false,
+      "before_hash": "6ab9c738629cb564308b4eca208c1e3872d496f723864eb924028fcd4cc9a775",
+      "after_hash": "6ab9c738629cb564308b4eca208c1e3872d496f723864eb924028fcd4cc9a775"
+    },
+    {
+      "case_id": "NLAT01/A/choose",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NLAT01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NLAT02"
+      ]
+    },
+    {
+      "case_id": "NLAT01/A/retry",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/A/retry",
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41",
+      "after_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41",
+      "replay_receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/A/reject",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "after_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/A/reload",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/A/reload",
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41",
+      "after_hash": "28811151e081922e029c069ab48135a33ba857c48ff7c606a8cf9f79760b7a41",
+      "replay_receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/A/delay",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "study",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NLAT01/B/choose",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "intel",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NLAT01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NLAT01/B/retry",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/B/retry",
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "fa4a0a076e22adce30166ce207646f08ec4f7d00f0d8089254ab165713371e6a",
+      "after_hash": "fa4a0a076e22adce30166ce207646f08ec4f7d00f0d8089254ab165713371e6a",
+      "replay_receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/B/reject",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "after_hash": "2956e67dddf2e23cf8c6dffba55b8f8ec00b004a7ffa6a51959d7ed6e33f4c6d",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/B/reload",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/B/reload",
+      "receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "fa4a0a076e22adce30166ce207646f08ec4f7d00f0d8089254ab165713371e6a",
+      "after_hash": "fa4a0a076e22adce30166ce207646f08ec4f7d00f0d8089254ab165713371e6a",
+      "replay_receipt_id": "[\"fixture-NLAT01\",\"LAT\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT01/B/delay",
+      "status": "observed",
+      "evidence": "NLAT01.json#NLAT01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "repair",
+          "after": 12,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NLAT02/before",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/before",
+      "eligible": false,
+      "before_hash": "8d4ed904ffd9a6bc7a2e5b34ec8de1b2eeaaf79a400febfde1e4000814db5cda",
+      "after_hash": "8d4ed904ffd9a6bc7a2e5b34ec8de1b2eeaaf79a400febfde1e4000814db5cda"
+    },
+    {
+      "case_id": "NLAT02/inside",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/inside",
+      "eligible": true,
+      "before_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "after_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f"
+    },
+    {
+      "case_id": "NLAT02/rule_false",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/rule_false",
+      "eligible": false,
+      "before_hash": "5a866183adfc13435af3ddadbfbfac9c6f19b1e2f127fb228abe8262c256068d",
+      "after_hash": "5a866183adfc13435af3ddadbfbfac9c6f19b1e2f127fb228abe8262c256068d"
+    },
+    {
+      "case_id": "NLAT02/wrong_map",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/wrong_map",
+      "eligible": false,
+      "before_hash": "e52c2d7655b5ae6f1c371b09f7eab5a82db7c45cbe25f0a9f47290bbedf12da9",
+      "after_hash": "e52c2d7655b5ae6f1c371b09f7eab5a82db7c45cbe25f0a9f47290bbedf12da9"
+    },
+    {
+      "case_id": "NLAT02/wrong_phase",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/wrong_phase",
+      "eligible": false,
+      "before_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "after_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f"
+    },
+    {
+      "case_id": "NLAT02/already_chosen",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/already_chosen",
+      "eligible": false,
+      "before_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e",
+      "after_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e"
+    },
+    {
+      "case_id": "NLAT02/after",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/after",
+      "eligible": false,
+      "before_hash": "0f280dc0a8db910103367856bd0759ff3bc8f3193a7e3a54b451c076f13ca54c",
+      "after_hash": "0f280dc0a8db910103367856bd0759ff3bc8f3193a7e3a54b451c076f13ca54c"
+    },
+    {
+      "case_id": "NLAT02/all_false_0",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/all_false_0",
+      "eligible": false,
+      "before_hash": "8e97bd01f532fcb3bad000ddae9d996091f0b7b7df1f09286e85b3187f0c7a85",
+      "after_hash": "8e97bd01f532fcb3bad000ddae9d996091f0b7b7df1f09286e85b3187f0c7a85"
+    },
+    {
+      "case_id": "NLAT02/priority_boosted",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/priority_boosted",
+      "before_hash": "3f3231c4b088727ba69efa562b7df9e0baddf79b20b097390c969d1f3c00090a",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NLAT02\",\"LAT\",\"NLAT01.A\"]",
+      "after_hash": "3f3231c4b088727ba69efa562b7df9e0baddf79b20b097390c969d1f3c00090a"
+    },
+    {
+      "case_id": "NLAT02/priority_plain",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/priority_plain",
+      "before_hash": "2505626f1c58f2eef4dd8e3d9e77b2b158f66a7e936578285896f72a032531fe",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "2505626f1c58f2eef4dd8e3d9e77b2b158f66a7e936578285896f72a032531fe"
+    },
+    {
+      "case_id": "NLAT02/A/choose",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NLAT02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NLAT02/A/retry",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/A/retry",
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e",
+      "after_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e",
+      "replay_receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/A/reject",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "after_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/A/reload",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/A/reload",
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e",
+      "after_hash": "8afdc1288ec5a2fa3830989ca0af3886332feb18be6cf68b0a848e967d464a9e",
+      "replay_receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/A/delay",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NLAT02/B/choose",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "med",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NLAT02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NLAT02/B/retry",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/B/retry",
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "bdf197b882b2b494858f7a834a890b644ffd68dc0bb6ac022a0bb26bd3266375",
+      "after_hash": "bdf197b882b2b494858f7a834a890b644ffd68dc0bb6ac022a0bb26bd3266375",
+      "replay_receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/B/reject",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "after_hash": "d5b4f79960bba7951869c606337b76d5cb5774ed6d7afe092852948a185d780f",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/B/reload",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/B/reload",
+      "receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "bdf197b882b2b494858f7a834a890b644ffd68dc0bb6ac022a0bb26bd3266375",
+      "after_hash": "bdf197b882b2b494858f7a834a890b644ffd68dc0bb6ac022a0bb26bd3266375",
+      "replay_receipt_id": "[\"fixture-NLAT02\",\"LAT\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NLAT02/B/delay",
+      "status": "observed",
+      "evidence": "NLAT02.json#NLAT02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

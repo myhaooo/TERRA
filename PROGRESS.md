@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T106 · v0.1.105
+# 《泰拉：帝国时代》当前交接 · T107 · v0.1.106
 
-原工程 earth-and-crown。下一项 T107。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T108。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -523,3 +523,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T106 · v0.1.105
 
 通过。SIR 叙拉古 `NSIR01–02`（1096，`border` 外部联系与 `work` 民用产线检查，兼容 `B15` 证人车队路径与签收）、国策 `SIR_F1..6`/专研 `SIR_T1..2`/军官 `SIR_O1..2`/开局驻地 `SIR01`、`SPEC_SIR`（`urban`）专长、通畅与封路履约及 `domain_ui.py T106`（导出 `SIR-10.json`）通过。定向 9 项、原验收 60/60、V8 审阅 3/3（`NSIR01–02` + `NSIR01-normal`）、全量 `npm test` 686/686 通过。独立证据见 `evidence/T106-run01/`。下一卡 T107。回退基准：commit `d7c9207`（T105 v0.1.104）。
+
+## T107 · v0.1.106
+
+通过（M3 里程碑 `T103–T107` 收口）。LAT 拉特兰 `NLAT01–02`（1096，`work` 民用产线与 `local` 地方行政/救济组织检查，确认 `B11` 会谈邀请未签署前不入有效条约；修复 `focus.mjs` `after()` 在 `deliver` 前结算 `applied` 避免 `LAT_F5` `onComplete.goodwill` 重复计入 `effects`）、国策 `LAT_F1..6`/专研 `LAT_T1..2`/军官 `LAT_O1..2`/开局驻地 `LAT01`、`SPEC_LAT`（`escorting_envoy`）专长、通畅与封路履约及 `domain_ui.py T107`（导出 `LAT-10.json`）通过。定向 9 项（全表 134/134）、原验收 60/60、V8 审阅 3/3（`NLAT01–02` + `NLAT01-normal`）、全量 `npm test` 695/695 通过。独立证据见 `evidence/T107-run01/`，M3 可试玩包位于 `play/M03_T107/`。下一卡 T108。回退基准：commit `447f1a7`（T106 v0.1.105）。

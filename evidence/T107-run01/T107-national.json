@@ -1,0 +1,499 @@
+{
+  "actor": "LAT",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "LAT_F1",
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"1-0-National\"]",
+      "received": {
+        "id": "LAT_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "LAT_F2",
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"13-13-National\"]",
+      "received": {
+        "id": "LAT_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "LAT_F4",
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"37-38-National\"]",
+      "received": {
+        "id": "LAT_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "intel",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "LAT_F6",
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"67-69-National\"]",
+      "received": {
+        "id": "LAT_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "goodwill": 8,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "LAT_F1",
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"1-0-National\"]",
+      "received": {
+        "id": "LAT_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "LAT_F3",
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"13-13-National\"]",
+      "received": {
+        "id": "LAT_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "LAT_F5",
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"37-38-National\"]",
+      "received": {
+        "id": "LAT_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "goodwill",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "LAT_F6",
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"67-69-National\"]",
+      "received": {
+        "id": "LAT_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "goodwill": 8,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T107/LAT_F1/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F1/complete",
+      "completed": true,
+      "focus_id": "LAT_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "LAT_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F2/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/complete",
+      "completed": true,
+      "focus_id": "LAT_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LAT_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F1",
+      "before_hash": "bf602d5f79b4c3e525f55f7f421971db76d2bd9842f63d784ac02ef8fdef7b8a",
+      "after_hash": "bf602d5f79b4c3e525f55f7f421971db76d2bd9842f63d784ac02ef8fdef7b8a"
+    },
+    {
+      "case_id": "T107/LAT_F2/exclusive/LAT_F3",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F2/exclusive/LAT_F3",
+      "eligible": false,
+      "reason": "互斥 LAT_F2",
+      "before_hash": "2a371b13f53339e1610004844e01aa468e9b16b066429906ecb6aa4c91852e4b",
+      "after_hash": "2a371b13f53339e1610004844e01aa468e9b16b066429906ecb6aa4c91852e4b"
+    },
+    {
+      "case_id": "T107/LAT_F3/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/complete",
+      "completed": true,
+      "focus_id": "LAT_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "LAT_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F1",
+      "before_hash": "39b8f1178716174fa08bb4ae54acc68ac7cf4c5b85b4b28363c9f45de211fe55",
+      "after_hash": "39b8f1178716174fa08bb4ae54acc68ac7cf4c5b85b4b28363c9f45de211fe55"
+    },
+    {
+      "case_id": "T107/LAT_F3/exclusive/LAT_F2",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F3/exclusive/LAT_F2",
+      "eligible": false,
+      "reason": "互斥 LAT_F3",
+      "before_hash": "4f6bd014ad8fb6ff5632ab95fe464b4b148ece9fc3b47016d7d31cfb8ebc1ec0",
+      "after_hash": "4f6bd014ad8fb6ff5632ab95fe464b4b148ece9fc3b47016d7d31cfb8ebc1ec0"
+    },
+    {
+      "case_id": "T107/LAT_F4/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F4/complete",
+      "completed": true,
+      "focus_id": "LAT_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LAT_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "intel": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-2\",\"LAT\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "intel",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T107/LAT_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F2",
+      "before_hash": "8b725deaf27ac6a52fe1989b0b600108d72769431bbd4227cb00af85ba980546",
+      "after_hash": "8b725deaf27ac6a52fe1989b0b600108d72769431bbd4227cb00af85ba980546"
+    },
+    {
+      "case_id": "T107/LAT_F5/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F5/complete",
+      "completed": true,
+      "focus_id": "LAT_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "LAT_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "goodwill": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "goodwill",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T107/LAT_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 LAT_F3",
+      "before_hash": "8b7cd6047b03cbaf6bc5d29bfac7db2132f775e83658a6a735864407b28002b7",
+      "after_hash": "8b7cd6047b03cbaf6bc5d29bfac7db2132f775e83658a6a735864407b28002b7"
+    },
+    {
+      "case_id": "T107/LAT_F6/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F6/complete",
+      "completed": true,
+      "focus_id": "LAT_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "LAT_F6.done",
+      "effects": {
+        "goodwill": 8,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-LAT-3\",\"LAT\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T107/LAT_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 LAT_F4 或 LAT_F5",
+      "before_hash": "c3b2f2e5694e48afe695d26e50e95f9df431c4c24d913c162aa8783849eba8ce",
+      "after_hash": "c3b2f2e5694e48afe695d26e50e95f9df431c4c24d913c162aa8783849eba8ce"
+    },
+    {
+      "case_id": "T107/LAT_T1/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T1/complete",
+      "completed": true,
+      "tech_id": "LAT_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "LAT_T1"
+    },
+    {
+      "case_id": "T107/LAT_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "1de40548ba5c3d035d620d639a56aeea493767d1bc767dfd201e9d8ee24dca73",
+      "after_hash": "1de40548ba5c3d035d620d639a56aeea493767d1bc767dfd201e9d8ee24dca73"
+    },
+    {
+      "case_id": "T107/LAT_T2/complete",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T2/complete",
+      "completed": true,
+      "tech_id": "LAT_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "LAT_T2"
+    },
+    {
+      "case_id": "T107/LAT_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T107-national.json#LAT_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 LAT_T1、T03",
+      "before_hash": "cb8f32f8a90d960d81d35884938e9d2c760c0619d323f650e2a74bd2c6445010",
+      "after_hash": "cb8f32f8a90d960d81d35884938e9d2c760c0619d323f650e2a74bd2c6445010"
+    },
+    {
+      "case_id": "T107/ability/active",
+      "status": "observed",
+      "evidence": "T107-national.json#ability/active",
+      "active": true,
+      "stat": "ap",
+      "observed_bonus": 2,
+      "context": {
+        "escort": "envoy",
+        "together": true
+      },
+      "condition": "escorting_envoy"
+    },
+    {
+      "case_id": "T107/ability/inactive",
+      "status": "observed",
+      "evidence": "T107-national.json#ability/inactive",
+      "active": false,
+      "stat": "ap",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "escorting_envoy"
+    },
+    {
+      "case_id": "T107/start/1096",
+      "status": "observed",
+      "evidence": "T107-national.json#start/1096",
+      "seat": "LAT01",
+      "station": "LAT01",
+      "starting_unit": "SPEC_LAT",
+      "focus": "LAT_F1",
+      "objective_visible": true,
+      "goal": "促成两份有实际交付的中立协议",
+      "roster_ids": [
+        "LAT_O1",
+        "LAT_O2"
+      ],
+      "roles": [
+        {
+          "id": "LAT_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "LAT_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "LAT_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "d69823452c2456871b3e22fe44a3218d5ca42af7b6ed641d2052882127f249e8"
+    },
+    {
+      "case_id": "T107/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T107-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LAT-0\",\"LAT\",\"1-0-National\"]",
+      "route": {
+        "city": "LAT51",
+        "target": "DLAT02",
+        "roads": [
+          "XR0053",
+          "XR0971"
+        ],
+        "distance": 76
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-LAT-0\",\"LAT\",\"14-14-National\"]",
+        "turn": 14,
+        "quantity": 1,
+        "receiver": "DLAT02"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "9f0ab8c55f08c0cd5171fbd21af8f1aace5bb227a83ab4b1c359ca6d166ab19e"
+    },
+    {
+      "case_id": "T107/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T107-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-LAT-1\",\"LAT\",\"1-0-National\"]",
+      "route": {
+        "city": "LAT51",
+        "target": "DLAT02",
+        "roads": [
+          "XR0053",
+          "XR0971"
+        ],
+        "distance": 76
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "b29dad1424b0b4abcfbb07dcaf80464b3449fd380009a41bba25dcf09a3511b4"
+    }
+  ]
+}

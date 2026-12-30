@@ -1,0 +1,1572 @@
+{
+  "card": "T107",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 60,
+  "cases": [
+    {
+      "case_id": "T107/LAT_F1/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F1",
+        "definition": {
+          "id": "LAT_F1",
+          "nation": "LAT",
+          "name": "召集代表",
+          "description": "确认谈判席位。小规模治理由独立调停拓展影响。条约背书一旦违约会拉低第二年的席位。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "LAT_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "LAT_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F2/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F2",
+        "definition": {
+          "id": "LAT_F2",
+          "nation": "LAT",
+          "name": "武装护信",
+          "description": "给携带停战文本的信使配武装随员，过境时要另行申报。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "LAT_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "LAT_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "LAT_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "LAT_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F2/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "LAT_F2",
+        "definition": {
+          "id": "LAT_F2",
+          "nation": "LAT",
+          "name": "武装护信",
+          "description": "给携带停战文本的信使配武装随员，过境时要另行申报。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "LAT_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "LAT_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "LAT_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F2/exclusive/LAT_F3",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "LAT_F2",
+        "try": "LAT_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F3/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F3",
+        "definition": {
+          "id": "LAT_F3",
+          "nation": "LAT",
+          "name": "中立见证",
+          "description": "公证人以中立身份查验药物和伤员清单。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "LAT_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "LAT_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "LAT_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "LAT_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F3/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "LAT_F3",
+        "definition": {
+          "id": "LAT_F3",
+          "nation": "LAT",
+          "name": "中立见证",
+          "description": "公证人以中立身份查验药物和伤员清单。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "LAT_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "LAT_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "LAT_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F3/exclusive/LAT_F2",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "LAT_F3",
+        "try": "LAT_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F4/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F4",
+        "definition": {
+          "id": "LAT_F4",
+          "nation": "LAT",
+          "name": "跨境专车",
+          "description": "信使护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，公证传递处登记情报 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "LAT_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "LAT_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "intel": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "LAT_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "intel": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F4/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "LAT_F4",
+        "definition": {
+          "id": "LAT_F4",
+          "nation": "LAT",
+          "name": "跨境专车",
+          "description": "信使护卫优先补员。动员加快 15%，维护支出提高 8%。 执行当天，公证传递处登记情报 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "LAT_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "LAT_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "intel": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F5/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F5",
+        "definition": {
+          "id": "LAT_F5",
+          "nation": "LAT",
+          "name": "救援仲裁",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，公证传递处登记信誉 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "LAT_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "LAT_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "goodwill": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "LAT_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "goodwill": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F5/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "LAT_F5",
+        "definition": {
+          "id": "LAT_F5",
+          "nation": "LAT",
+          "name": "救援仲裁",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，公证传递处登记信誉 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "LAT_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "LAT_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "goodwill": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_F6/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "LAT_F6",
+        "definition": {
+          "id": "LAT_F6",
+          "nation": "LAT",
+          "name": "万国议席",
+          "description": "把前一阶段的承诺兑现。促成两份有实际交付的中立协议。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "LAT_F4",
+            "LAT_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "goodwill": 8,
+            "stability": 4
+          },
+          "setsFlag": "LAT_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "LAT_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "LAT_F6.done",
+        "effects": {
+          "goodwill": 8,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_F6/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "LAT_F6",
+        "definition": {
+          "id": "LAT_F6",
+          "nation": "LAT",
+          "name": "万国议席",
+          "description": "把前一阶段的承诺兑现。促成两份有实际交付的中立协议。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "LAT_F4",
+            "LAT_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "goodwill": 8,
+            "stability": 4
+          },
+          "setsFlag": "LAT_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_T1/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "LAT_T1",
+          "name": "通行印鉴",
+          "nation": "LAT",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "信使护卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "LAT_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_T1/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "LAT_T1",
+          "name": "通行印鉴",
+          "nation": "LAT",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "信使护卫的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/LAT_T2/complete",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "LAT_T2",
+          "name": "加急投递",
+          "nation": "LAT",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "LAT_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "信使护卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "LAT_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T107/LAT_T2/missing_prereq",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "LAT_T2",
+          "name": "加急投递",
+          "nation": "LAT",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "LAT_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "信使护卫满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T107/ability/active",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_LAT",
+        "condition": "escorting_envoy",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "ap",
+        "observed_bonus": 2
+      }
+    },
+    {
+      "case_id": "T107/ability/inactive",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_LAT",
+        "condition": "escorting_envoy",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "ap",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T107/start/1096",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "LAT",
+        "canonical_start": {
+          "map": 1096,
+          "id": "LAT",
+          "name": "拉特兰",
+          "seat": "LAT01",
+          "cityCount": 6,
+          "population": 991000,
+          "workers": 416220,
+          "workforce": {
+            "farm": 59382,
+            "extract": 70521,
+            "factory": 93387,
+            "build": 40272,
+            "trade": 42969,
+            "military": 31948,
+            "free": 77741
+          },
+          "treasury": 175,
+          "pp": 69,
+          "stability": 81,
+          "researchSlots": 4,
+          "buildings": {
+            "CIV": 9,
+            "MIL": 5,
+            "MILL": 4,
+            "REFINE": 4,
+            "YARD": 0,
+            "DEPOT": 4,
+            "CLINIC": 3,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 404,
+            "timber": 62,
+            "iron": 62,
+            "steel": 38,
+            "ore": 62,
+            "energy": 70,
+            "supply": 86,
+            "gear": 38,
+            "med": 16
+          },
+          "maxCivilIP": 36,
+          "maxMilitaryIP": 15,
+          "taxBase": 46.79,
+          "strengthIndex": 64.0,
+          "specialty": [
+            "ore",
+            "food"
+          ],
+          "startingUnit": "SPEC_LAT",
+          "focus": "LAT_F1"
+        },
+        "objective": {
+          "label": "促成两份有实际交付的中立协议",
+          "how": "两个不同中立协议分别有至少一份已签收货单",
+          "allGte": {
+            "neutralDelivered": 2
+          }
+        },
+        "roster_candidates": [
+          "LAT_O1",
+          "LAT_O2"
+        ],
+        "officers": [
+          {
+            "id": "LAT_O1",
+            "name": "卢卡",
+            "nation": "LAT",
+            "period": 1096,
+            "organization": "公证传递处",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_LAT",
+              "BOW"
+            ],
+            "trait": "跨境专车",
+            "skill": {
+              "name": "通行印鉴",
+              "when": "escorting_envoy",
+              "stat": "ap",
+              "value": 1,
+              "cooldown": 6,
+              "text": "有效使节订单在同格。行动点+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "卢卡在公证传递处负责指挥。给携带停战文本的信使配武装随员，过境时要另行申报。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "LAT_O2",
+            "name": "薇奥拉",
+            "nation": "LAT",
+            "period": 1096,
+            "organization": "公证传递处",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_LAT",
+              "TRUCK"
+            ],
+            "trait": "救援仲裁",
+            "skill": {
+              "name": "加急投递",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "LAT_F1",
+            "bio": "薇奥拉在公证传递处负责后勤。公证人以中立身份查验药物和伤员清单。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "LAT01",
+        "starting_unit": "SPEC_LAT",
+        "focus": "LAT_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "LAT_O1",
+          "LAT_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T107/fulfillment/clear",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T107/fulfillment/blocked",
+      "nation": "LAT",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/before",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/inside",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/rule_false",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/wrong_map",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/wrong_phase",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/already_chosen",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/after",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/all_false_0",
+      "event_id": "NLAT01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT01/A/choose",
+      "event_id": "NLAT01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NLAT01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NLAT01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NLAT02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NLAT01/A/retry",
+      "event_id": "NLAT01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/A/reject",
+      "event_id": "NLAT01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/A/reload",
+      "event_id": "NLAT01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/A/delay",
+      "event_id": "NLAT01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/B/choose",
+      "event_id": "NLAT01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NLAT01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NLAT01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NLAT01/B/retry",
+      "event_id": "NLAT01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/B/reject",
+      "event_id": "NLAT01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/B/reload",
+      "event_id": "NLAT01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT01/B/delay",
+      "event_id": "NLAT01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/before",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/inside",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/rule_false",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/wrong_map",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/wrong_phase",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/already_chosen",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/after",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/all_false_0",
+      "event_id": "NLAT02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "localOpen",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NLAT02/priority_boosted",
+      "event_id": "NLAT02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NLAT01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NLAT02/priority_plain",
+      "event_id": "NLAT02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NLAT01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NLAT02/A/choose",
+      "event_id": "NLAT02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NLAT02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NLAT02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NLAT02/A/retry",
+      "event_id": "NLAT02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/A/reject",
+      "event_id": "NLAT02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/A/reload",
+      "event_id": "NLAT02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/A/delay",
+      "event_id": "NLAT02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/B/choose",
+      "event_id": "NLAT02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NLAT02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NLAT02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NLAT02/B/retry",
+      "event_id": "NLAT02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/B/reject",
+      "event_id": "NLAT02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/B/reload",
+      "event_id": "NLAT02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NLAT02/B/delay",
+      "event_id": "NLAT02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NLAT02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

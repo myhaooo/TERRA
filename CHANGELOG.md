@@ -408,3 +408,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T106 · v0.1.105
 
 通过。`prepare.py` 推至 `storyCard=106`；接入叙拉古 `NSIR01–02`（`border`/`work` 规则，保持 `B15` 证人车队路径与签收兼容）并核对 `SIR_F1..6`、`SIR_T1..2`、`SIR_O1..2`、`SIR01` 与 `SPEC_SIR`（`urban`）；`domain_ui.py` 与 `v8-run.mjs` 接入 `T106` 与 `NSIR01: 'SIR-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 686/686 通过，独立证据见 `evidence/T106-run01/`。下一卡 T107。回退基准：commit `d7c9207`（T105 v0.1.104）。
+
+## T107 · v0.1.106
+
+通过（M3 里程碑 `T103–T107`）。`prepare.py` 推至 `storyCard=107`；`focus.mjs` 修复在 `onComplete` 交付前统计 `applied` 以消除 `LAT_F5` 的 `goodwill` 重复计数；接入 `NLAT01–02`（`work`/`local`）并复核 `B11` 会谈邀请未签署不入有效条约；`domain_ui.py` 与 `v8-run.mjs` 接入 `T107` 与 `NLAT01: 'LAT-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 695/695 通过，独立证据见 `evidence/T107-run01/`；另构建并打包 `play/M03_T107/`。下一卡 T108。回退基准：commit `447f1a7`（T106 v0.1.105）。

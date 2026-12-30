@@ -98,10 +98,10 @@ function after(s){
     if(!['pp','stability','goodwill'].includes(key))g.permanent[key]=(g.permanent[key]??0)+n
   }
   applyEffects(s,r.effects)
-  const deliveries=Object.entries(r.onComplete).map(([key,n])=>deliver(s,r.id,key,n))
   if(r.effects.railCapacity)s.civic.network.railBonus=(s.civic.research.effects.railCapacity??0)+g.modifiers.railCapacity
-  g.reports??=[]
   const applied=Object.fromEntries(keys.map((k,i)=>[k,read(k)-prior[i]]))
+  const deliveries=Object.entries(r.onComplete).map(([key,n])=>deliver(s,r.id,key,n))
+  g.reports??=[]
   g.reports.push({id:p.id,turn,paid:p.cost,credited:g.pp-before,deliveries,applied})
   g.focus=null
 }

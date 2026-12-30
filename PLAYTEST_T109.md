@@ -79,3 +79,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T106 · 叙拉古（公证护卫）
 
 定向 9 项（`country-cards.test.mjs` 含 `NSIR01–02` 双案、国策 `SIR_F1..6`/专研 `SIR_T1..2`/军官 `SIR_O1..2`/开局驻地 `SIR01`、`SPEC_SIR` `urban` 专长与通畅/封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NSIR01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NSIR01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 686/686 通过（独立证据见 `evidence/T106-run01/`）。浏览器 UI 实测（`domain_ui.py T106`）：1096 叙拉古（`SIR01`）核验 `SIR_F1` / `SIR_F2` 启用与前置限制、军官任免、专研与 `SPEC_SIR` 专长及国家目标显示；开局启动 `SIR_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NSIR01` 窗口，确认 `NSIR01.A`（`pp -5`、`justice 4`、6 回合后 `goodwill 2`）与 `NSIR01.B`（`cash -3`、`goodwill 3`、6 回合后 `archive 2`）预览与选项均可用，导出 `SIR-10.json` 后执行 `NSIR01.A` 并存档刷新推进一回合确认 `已决 NSIR01.A` 持久留存且不可重复提交。同步核对 `NSIR01–02` 与 `B15` 证人车队路线和签收兼容。
+
+### T107 · 拉特兰（信使护卫）
+
+定向 9 项（`country-cards.test.mjs` 含 `NLAT01–02` 双案、国策 `LAT_F1..6` 含 `LAT_F5` `goodwill` 修复、专研 `LAT_T1..2`/军官 `LAT_O1..2`/开局驻地 `LAT01`、`SPEC_LAT` `escorting_envoy` 专长与通畅/封路履约；全表 134/134）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NLAT01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NLAT01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 695/695 通过（独立证据见 `evidence/T107-run01/`）。浏览器 UI 实测（`domain_ui.py T107`）：1096 拉特兰（`LAT01`）核验 `LAT_F1` / `LAT_F2` 启用与前置限制、军官任免、专研与 `SPEC_LAT` 专长及国家目标显示；开局启动 `LAT_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NLAT01` 窗口，确认 `NLAT01.A`（`cash -4`、`goodwill 4`、12 回合后 `study 2`）与 `NLAT01.B`（`pp -3`、`intel 3`、12 回合后 `repair 2`）预览与选项均可用，导出 `LAT-10.json` 后执行 `NLAT01.A` 并存档刷新推进一回合确认 `已决 NLAT01.A` 持久留存且不可重复提交。同步构建打包 M3 试玩目录 `play/M03_T107/`。
