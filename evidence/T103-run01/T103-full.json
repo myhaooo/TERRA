@@ -1,0 +1,1925 @@
+{
+  "card": "T103",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 78,
+  "cases": [
+    {
+      "case_id": "T103/YEN_F1/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F1",
+        "definition": {
+          "id": "YEN_F1",
+          "nation": "YEN",
+          "name": "百灶会审",
+          "description": "确认谈判席位。龙门有单独的归口权限。远地城邦转移与粮队通行需要协调。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "YEN_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "YEN_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F2/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F2",
+        "definition": {
+          "id": "YEN_F2",
+          "nation": "YEN",
+          "name": "边镇都督令",
+          "description": "总督可以越境征用驿车，事后必须逐站核验。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "YEN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "YEN_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "YEN_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "YEN_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F2/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "YEN_F2",
+        "definition": {
+          "id": "YEN_F2",
+          "nation": "YEN",
+          "name": "边镇都督令",
+          "description": "总督可以越境征用驿车，事后必须逐站核验。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "YEN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "YEN_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "YEN_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F2/exclusive/YEN_F3",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "YEN_F2",
+        "try": "YEN_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F3/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F3",
+        "definition": {
+          "id": "YEN_F3",
+          "nation": "YEN",
+          "name": "地方便宜权",
+          "description": "各地依天灾预报分别调车，改走民用关文。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "YEN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "YEN_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "YEN_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "YEN_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F3/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "YEN_F3",
+        "definition": {
+          "id": "YEN_F3",
+          "nation": "YEN",
+          "name": "地方便宜权",
+          "description": "各地依天灾预报分别调车，改走民用关文。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "YEN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "YEN_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "YEN_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F3/exclusive/YEN_F2",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "YEN_F3",
+        "try": "YEN_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F4/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F4",
+        "definition": {
+          "id": "YEN_F4",
+          "nation": "YEN",
+          "name": "北道戍粮",
+          "description": "边关巡城营优先补员。动员加快 15%，维护支出提高 8%。 执行当天，北道巡城使署登记情报 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "YEN_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "YEN_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "intel": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "YEN_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "intel": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F4/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "YEN_F4",
+        "definition": {
+          "id": "YEN_F4",
+          "nation": "YEN",
+          "name": "北道戍粮",
+          "description": "边关巡城营优先补员。动员加快 15%，维护支出提高 8%。 执行当天，北道巡城使署登记情报 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "YEN_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "YEN_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "intel": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F5/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F5",
+        "definition": {
+          "id": "YEN_F5",
+          "nation": "YEN",
+          "name": "驿递通票",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，北道巡城使署登记救助批次 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "YEN_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "YEN_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "rescue": 2
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "YEN_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "rescue": 2
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F5/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "YEN_F5",
+        "definition": {
+          "id": "YEN_F5",
+          "nation": "YEN",
+          "name": "驿递通票",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，北道巡城使署登记救助批次 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "YEN_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "YEN_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "rescue": 2
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_F6/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "YEN_F6",
+        "definition": {
+          "id": "YEN_F6",
+          "nation": "YEN",
+          "name": "诸城联防",
+          "description": "把前一阶段的承诺兑现。让两批灾民完成安置，保持两条边贸线。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "YEN_F4",
+            "YEN_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "forecast": 2,
+            "stability": 4
+          },
+          "setsFlag": "YEN_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "YEN_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "YEN_F6.done",
+        "effects": {
+          "forecast": 2,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_F6/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "YEN_F6",
+        "definition": {
+          "id": "YEN_F6",
+          "nation": "YEN",
+          "name": "诸城联防",
+          "description": "把前一阶段的承诺兑现。让两批灾民完成安置，保持两条边贸线。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "YEN_F4",
+            "YEN_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "forecast": 2,
+            "stability": 4
+          },
+          "setsFlag": "YEN_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_T1/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "YEN_T1",
+          "name": "天灾刻度",
+          "nation": "YEN",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "边关巡城营的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "YEN_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_T1/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "YEN_T1",
+          "name": "天灾刻度",
+          "nation": "YEN",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "边关巡城营的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/YEN_T2/complete",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "YEN_T2",
+          "name": "接驳章程",
+          "nation": "YEN",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "YEN_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "边关巡城营满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "YEN_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T103/YEN_T2/missing_prereq",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "YEN_T2",
+          "name": "接驳章程",
+          "nation": "YEN",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "YEN_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "边关巡城营满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T103/ability/active",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_YEN",
+        "condition": "own_territory",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "sight",
+        "observed_bonus": 2
+      }
+    },
+    {
+      "case_id": "T103/ability/inactive",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_YEN",
+        "condition": "own_territory",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "sight",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T103/start/1096",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "YEN",
+        "canonical_start": {
+          "map": 1096,
+          "id": "YEN",
+          "name": "炎",
+          "seat": "YEN01",
+          "cityCount": 65,
+          "population": 4399000,
+          "workers": 1847580,
+          "workforce": {
+            "farm": 268734,
+            "extract": 317451,
+            "factory": 406442,
+            "build": 178032,
+            "trade": 191472,
+            "military": 141073,
+            "free": 344376
+          },
+          "treasury": 410,
+          "pp": 67,
+          "stability": 77,
+          "researchSlots": 5,
+          "buildings": {
+            "CIV": 116,
+            "MIL": 58,
+            "MILL": 42,
+            "REFINE": 43,
+            "YARD": 2,
+            "DEPOT": 43,
+            "CLINIC": 30,
+            "LAB": 15
+          },
+          "stocks": {
+            "food": 1848,
+            "timber": 686,
+            "iron": 686,
+            "steel": 428,
+            "ore": 686,
+            "energy": 772,
+            "supply": 944,
+            "gear": 428,
+            "med": 172
+          },
+          "maxCivilIP": 464,
+          "maxMilitaryIP": 174,
+          "taxBase": 254.06,
+          "strengthIndex": 302.7,
+          "specialty": [
+            "food",
+            "ore"
+          ],
+          "startingUnit": "SPEC_YEN",
+          "focus": "YEN_F1"
+        },
+        "objective": {
+          "label": "让两批灾民完成安置，保持两条边贸线",
+          "how": "两批灾民完成签收，同时有两条本月实际到货的边贸线",
+          "allGte": {
+            "settled": 2,
+            "tradeLines": 2
+          }
+        },
+        "roster_candidates": [
+          "YEN_O1",
+          "YEN_O2"
+        ],
+        "officers": [
+          {
+            "id": "YEN_O1",
+            "name": "顾衡",
+            "nation": "YEN",
+            "period": 1096,
+            "organization": "北道巡城使署",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_YEN",
+              "INF"
+            ],
+            "trait": "北道戍粮",
+            "skill": {
+              "name": "天灾刻度",
+              "when": "own_territory",
+              "stat": "sight",
+              "value": 1,
+              "cooldown": 6,
+              "text": "脚下格为己方法理且行政权有效。视野+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "顾衡在北道巡城使署负责指挥。总督可以越境征用驿车，事后必须逐站核验。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "YEN_O2",
+            "name": "沈照",
+            "nation": "YEN",
+            "period": 1096,
+            "organization": "北道巡城使署",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_YEN",
+              "TRUCK"
+            ],
+            "trait": "驿递通票",
+            "skill": {
+              "name": "接驳章程",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "YEN_F1",
+            "bio": "沈照在北道巡城使署负责后勤。各地依天灾预报分别调车，改走民用关文。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "YEN01",
+        "starting_unit": "SPEC_YEN",
+        "focus": "YEN_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "YEN_O1",
+          "YEN_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T103/fulfillment/clear",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T103/fulfillment/blocked",
+      "nation": "YEN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/before",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/inside",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/rule_false",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/wrong_map",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/wrong_phase",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/already_chosen",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/after",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/all_false_0",
+      "event_id": "NYEN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN01/A/choose",
+      "event_id": "NYEN01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NYEN02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NYEN01/A/retry",
+      "event_id": "NYEN01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/A/reject",
+      "event_id": "NYEN01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/A/reload",
+      "event_id": "NYEN01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/A/delay",
+      "event_id": "NYEN01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/B/choose",
+      "event_id": "NYEN01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NYEN01/B/retry",
+      "event_id": "NYEN01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/B/reject",
+      "event_id": "NYEN01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/B/reload",
+      "event_id": "NYEN01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN01/B/delay",
+      "event_id": "NYEN01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/before",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/inside",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/rule_false",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/wrong_map",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/wrong_phase",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/already_chosen",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/after",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/all_false_0",
+      "event_id": "NYEN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN02/priority_boosted",
+      "event_id": "NYEN02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NYEN01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NYEN02/priority_plain",
+      "event_id": "NYEN02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NYEN01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NYEN02/A/choose",
+      "event_id": "NYEN02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NYEN02/A/retry",
+      "event_id": "NYEN02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/A/reject",
+      "event_id": "NYEN02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/A/reload",
+      "event_id": "NYEN02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/A/delay",
+      "event_id": "NYEN02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/B/choose",
+      "event_id": "NYEN02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NYEN02/B/retry",
+      "event_id": "NYEN02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/B/reject",
+      "event_id": "NYEN02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/B/reload",
+      "event_id": "NYEN02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN02/B/delay",
+      "event_id": "NYEN02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/before",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/inside",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/rule_false",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/wrong_map",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/wrong_phase",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/already_chosen",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/after",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/all_false_0",
+      "event_id": "NYEN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "localOpen",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NYEN03/A/choose",
+      "event_id": "NYEN03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NYEN03/A/retry",
+      "event_id": "NYEN03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/A/reject",
+      "event_id": "NYEN03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/A/reload",
+      "event_id": "NYEN03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/A/delay",
+      "event_id": "NYEN03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/B/choose",
+      "event_id": "NYEN03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NYEN03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NYEN03/B/retry",
+      "event_id": "NYEN03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/B/reject",
+      "event_id": "NYEN03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/B/reload",
+      "event_id": "NYEN03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NYEN03/B/delay",
+      "event_id": "NYEN03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NYEN03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

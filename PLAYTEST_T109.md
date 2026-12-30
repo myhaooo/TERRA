@@ -63,3 +63,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T102 · 莱塔尼亚（高塔调律师）
 
 定向 29 项（`country-cards.test.mjs` 含 `NLEI01–10` 双案、1029/1096 双图国策/专研/物流及 `NLEI07.A/B` `capacity` 运量变更与到期恢复断言；全表 89/89）、原验收 213/213（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 11/11（`NLEI01–10` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NLEI01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 650/650 通过（独立证据见 `evidence/T102-run01/`）。浏览器 UI 实测（`domain_ui.py T102`）：1029 莱塔尼亚（`L1`）核验 `LEI_F1` / `LEI_F2` 启用与前置限制、军官任免、专研与 `SPEC_LEI`（`powered_tower` 专长）及国家目标显示；开局启动 `LEI_F1`、专研与 `REC01` 并推进至第 12 回合进入 `NLEI01` 窗口，确认 `NLEI01.A/B` 预览与选项均可用，导出 `LEI-12.json` 后执行 `NLEI01.A` 并存档刷新推进一回合确认 `已决 NLEI01.A` 持久留存且不可重复提交。同步构建打包 M2 试玩目录 `play/M02_T102/`。
+
+### T103 · 炎（边关巡城营）
+
+定向 11 项（`country-cards.test.mjs` 含 `NYEN01–03` 双案、国策 `YEN_F1..6`/专研 `YEN_T1..2`/军官/开局驻地 `YEN01`、`SPEC_YEN` `own_territory` 专长与通畅/封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NYEN01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NYEN01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 661/661 通过（独立证据见 `evidence/T103-run01/`）。浏览器 UI 实测（`domain_ui.py T103`）：1096 炎（`YEN01`）核验 `YEN_F1` / `YEN_F2` 启用与前置限制、军官任免、专研与 `SPEC_YEN` 专长及国家目标显示；开局启动 `YEN_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NYEN01` 窗口，确认 `NYEN01.A`（`med -2`、`quarantine 4`、6 回合后 `credit 2`）与 `NYEN01.B`（`credit -2`、`goodwill 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `YEN-10.json` 后执行 `NYEN01.A` 并存档刷新推进一回合确认 `已决 NYEN01.A` 持久留存且不可重复提交。

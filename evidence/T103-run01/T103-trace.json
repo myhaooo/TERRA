@@ -1,0 +1,1126 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.102",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T103/YEN_F1/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F1/complete",
+      "completed": true,
+      "focus_id": "YEN_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "YEN_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F2/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/complete",
+      "completed": true,
+      "focus_id": "YEN_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "YEN_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F1",
+      "before_hash": "dd4a833d65bdc893c319e99afa20d268939a3abfecf5959f47e5ae85c0ddbff4",
+      "after_hash": "dd4a833d65bdc893c319e99afa20d268939a3abfecf5959f47e5ae85c0ddbff4"
+    },
+    {
+      "case_id": "T103/YEN_F2/exclusive/YEN_F3",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/exclusive/YEN_F3",
+      "eligible": false,
+      "reason": "互斥 YEN_F2",
+      "before_hash": "6a5f3fd8c5533eb5ef5fa19882166a94ab48e524d3d28ca3bfe9f8a30342f132",
+      "after_hash": "6a5f3fd8c5533eb5ef5fa19882166a94ab48e524d3d28ca3bfe9f8a30342f132"
+    },
+    {
+      "case_id": "T103/YEN_F3/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/complete",
+      "completed": true,
+      "focus_id": "YEN_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "YEN_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F1",
+      "before_hash": "250ac695eb7dbe8d8b9537c1da74a777ba8c3496bfe5695f3e6708deabd09716",
+      "after_hash": "250ac695eb7dbe8d8b9537c1da74a777ba8c3496bfe5695f3e6708deabd09716"
+    },
+    {
+      "case_id": "T103/YEN_F3/exclusive/YEN_F2",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/exclusive/YEN_F2",
+      "eligible": false,
+      "reason": "互斥 YEN_F3",
+      "before_hash": "c646ca8517e0a3ef9a9818e1fc8e8db648e14cdcf34367a2fbf2559f974afde7",
+      "after_hash": "c646ca8517e0a3ef9a9818e1fc8e8db648e14cdcf34367a2fbf2559f974afde7"
+    },
+    {
+      "case_id": "T103/YEN_F4/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F4/complete",
+      "completed": true,
+      "focus_id": "YEN_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "YEN_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "intel": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "intel",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T103/YEN_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F2",
+      "before_hash": "05790bb9218f921f4f4bd18ca64486075b43fa28b0ddfe0582915694bead3fcc",
+      "after_hash": "05790bb9218f921f4f4bd18ca64486075b43fa28b0ddfe0582915694bead3fcc"
+    },
+    {
+      "case_id": "T103/YEN_F5/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F5/complete",
+      "completed": true,
+      "focus_id": "YEN_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "YEN_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "rescue": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "rescue",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T103/YEN_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F3",
+      "before_hash": "4e053ba631beeaf0a3ecfe424e22a3773d3c8ab5c207f6ad723029c0a743056a",
+      "after_hash": "4e053ba631beeaf0a3ecfe424e22a3773d3c8ab5c207f6ad723029c0a743056a"
+    },
+    {
+      "case_id": "T103/YEN_F6/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F6/complete",
+      "completed": true,
+      "focus_id": "YEN_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "YEN_F6.done",
+      "effects": {
+        "forecast": 2,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 YEN_F4 或 YEN_F5",
+      "before_hash": "aa14bfb29e7323c6379431cb17680553b0b7bc473be9f740013860d58ff26eeb",
+      "after_hash": "aa14bfb29e7323c6379431cb17680553b0b7bc473be9f740013860d58ff26eeb"
+    },
+    {
+      "case_id": "T103/YEN_T1/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T1/complete",
+      "completed": true,
+      "tech_id": "YEN_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "YEN_T1"
+    },
+    {
+      "case_id": "T103/YEN_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "0752a17fc2ed2ad87125116b7e9f990f949cb1d6d297a424c72fe1d44b155b0d",
+      "after_hash": "0752a17fc2ed2ad87125116b7e9f990f949cb1d6d297a424c72fe1d44b155b0d"
+    },
+    {
+      "case_id": "T103/YEN_T2/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T2/complete",
+      "completed": true,
+      "tech_id": "YEN_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "YEN_T2"
+    },
+    {
+      "case_id": "T103/YEN_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 YEN_T1、T03",
+      "before_hash": "7c73723d04d822612f915f6868a32122c661847629ca5ce56002cb1c24cf9ec5",
+      "after_hash": "7c73723d04d822612f915f6868a32122c661847629ca5ce56002cb1c24cf9ec5"
+    },
+    {
+      "case_id": "T103/ability/active",
+      "status": "observed",
+      "evidence": "T103-national.json#ability/active",
+      "active": true,
+      "stat": "sight",
+      "observed_bonus": 2,
+      "context": {
+        "legal": true,
+        "admin": true
+      },
+      "condition": "own_territory"
+    },
+    {
+      "case_id": "T103/ability/inactive",
+      "status": "observed",
+      "evidence": "T103-national.json#ability/inactive",
+      "active": false,
+      "stat": "sight",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "own_territory"
+    },
+    {
+      "case_id": "T103/start/1096",
+      "status": "observed",
+      "evidence": "T103-national.json#start/1096",
+      "seat": "YEN01",
+      "station": "YEN01",
+      "starting_unit": "SPEC_YEN",
+      "focus": "YEN_F1",
+      "objective_visible": true,
+      "goal": "让两批灾民完成安置，保持两条边贸线",
+      "roster_ids": [
+        "YEN_O1",
+        "YEN_O2"
+      ],
+      "roles": [
+        {
+          "id": "YEN_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "YEN_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "YEN_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "d98337063d0bec760c904de933f916a17caa56e4c304def7832eb5cb242d333b"
+    },
+    {
+      "case_id": "T103/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T103-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-YEN-0\",\"YEN\",\"1-0-National\"]",
+      "route": {
+        "city": "YEN01",
+        "target": "DYEN20",
+        "roads": [
+          "XR0280",
+          "XR0358",
+          "XR0324",
+          "XR0943"
+        ],
+        "distance": 65
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-YEN-0\",\"YEN\",\"12-12-National\"]",
+        "turn": 12,
+        "quantity": 1,
+        "receiver": "DYEN20"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "e1f3ea808167784483765df012b334d903e1dccef1c725f4d533d2ada5cd133e"
+    },
+    {
+      "case_id": "T103/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T103-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-YEN-1\",\"YEN\",\"1-0-National\"]",
+      "route": {
+        "city": "YEN01",
+        "target": "DYEN20",
+        "roads": [
+          "XR0280",
+          "XR0358",
+          "XR0324",
+          "XR0943"
+        ],
+        "distance": 65
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "b83136c14f0076b27e967d5f7c41cbbcb3ff2b8c18116d2afe71ff7ead8d5660"
+    },
+    {
+      "case_id": "NYEN01/before",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/before",
+      "eligible": false,
+      "before_hash": "da0fbb62e9e1fb3024c426fb43e077beee4bea40328640f987ca36bc138d54e1",
+      "after_hash": "da0fbb62e9e1fb3024c426fb43e077beee4bea40328640f987ca36bc138d54e1"
+    },
+    {
+      "case_id": "NYEN01/inside",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/inside",
+      "eligible": true,
+      "before_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "after_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7"
+    },
+    {
+      "case_id": "NYEN01/rule_false",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/rule_false",
+      "eligible": false,
+      "before_hash": "bcc304fb9189e1ff47976236a4a9d561741efc082ac78a57afbbbe0a42e67ed9",
+      "after_hash": "bcc304fb9189e1ff47976236a4a9d561741efc082ac78a57afbbbe0a42e67ed9"
+    },
+    {
+      "case_id": "NYEN01/wrong_map",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/wrong_map",
+      "eligible": false,
+      "before_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005",
+      "after_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005"
+    },
+    {
+      "case_id": "NYEN01/wrong_phase",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/wrong_phase",
+      "eligible": false,
+      "before_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "after_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7"
+    },
+    {
+      "case_id": "NYEN01/already_chosen",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/already_chosen",
+      "eligible": false,
+      "before_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76",
+      "after_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76"
+    },
+    {
+      "case_id": "NYEN01/after",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/after",
+      "eligible": false,
+      "before_hash": "76d1df823b1551afc485581f2cdc3ff3aeb0c66699cab6f2620c45a0912c896d",
+      "after_hash": "76d1df823b1551afc485581f2cdc3ff3aeb0c66699cab6f2620c45a0912c896d"
+    },
+    {
+      "case_id": "NYEN01/all_false_0",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/all_false_0",
+      "eligible": false,
+      "before_hash": "bf7a1e4b3f9e938a2596cbd2a04f6bd3bc0d9f052ecd211eaa59a671c55f424b",
+      "after_hash": "bf7a1e4b3f9e938a2596cbd2a04f6bd3bc0d9f052ecd211eaa59a671c55f424b"
+    },
+    {
+      "case_id": "NYEN01/A/choose",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "med",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "quarantine",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": [
+        "NYEN02"
+      ]
+    },
+    {
+      "case_id": "NYEN01/A/retry",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/A/retry",
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76",
+      "after_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76",
+      "replay_receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/A/reject",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "after_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/A/reload",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/A/reload",
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76",
+      "after_hash": "e6f1a658ca1aecc4fd4a5a43cfc88640bca6f4179d11ab314e77c304d3b71f76",
+      "replay_receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/A/delay",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NYEN01/B/choose",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "credit",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NYEN01/B/retry",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/B/retry",
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "ccdd1e450730f5118ae77b48f5ca9d89972fb927733acc544eea28640bd9b0ea",
+      "after_hash": "ccdd1e450730f5118ae77b48f5ca9d89972fb927733acc544eea28640bd9b0ea",
+      "replay_receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/B/reject",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "after_hash": "4af149b12d12e7d6cec83cfcb0bdb1bdd56ec7b16226e9eb8673ccebe24797c7",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/B/reload",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/B/reload",
+      "receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "ccdd1e450730f5118ae77b48f5ca9d89972fb927733acc544eea28640bd9b0ea",
+      "after_hash": "ccdd1e450730f5118ae77b48f5ca9d89972fb927733acc544eea28640bd9b0ea",
+      "replay_receipt_id": "[\"fixture-NYEN01\",\"YEN\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN01/B/delay",
+      "status": "observed",
+      "evidence": "NYEN01.json#NYEN01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NYEN02/before",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/before",
+      "eligible": false,
+      "before_hash": "d1f4fc4abd005d080392e4878eaf7e171865c3d1ab8dd034f55d123878136793",
+      "after_hash": "d1f4fc4abd005d080392e4878eaf7e171865c3d1ab8dd034f55d123878136793"
+    },
+    {
+      "case_id": "NYEN02/inside",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/inside",
+      "eligible": true,
+      "before_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "after_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470"
+    },
+    {
+      "case_id": "NYEN02/rule_false",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/rule_false",
+      "eligible": false,
+      "before_hash": "19567768bea63341959bd2c5c685a130dbfd2135188114ed38915389310bd946",
+      "after_hash": "19567768bea63341959bd2c5c685a130dbfd2135188114ed38915389310bd946"
+    },
+    {
+      "case_id": "NYEN02/wrong_map",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/wrong_map",
+      "eligible": false,
+      "before_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005",
+      "after_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005"
+    },
+    {
+      "case_id": "NYEN02/wrong_phase",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/wrong_phase",
+      "eligible": false,
+      "before_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "after_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470"
+    },
+    {
+      "case_id": "NYEN02/already_chosen",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/already_chosen",
+      "eligible": false,
+      "before_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7",
+      "after_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7"
+    },
+    {
+      "case_id": "NYEN02/after",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/after",
+      "eligible": false,
+      "before_hash": "3f49926638442a31a292bf89b2e6a1037461ab33a472a6e2af2bfee30ab74ffa",
+      "after_hash": "3f49926638442a31a292bf89b2e6a1037461ab33a472a6e2af2bfee30ab74ffa"
+    },
+    {
+      "case_id": "NYEN02/all_false_0",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/all_false_0",
+      "eligible": false,
+      "before_hash": "5aef5f1c6c9027531e1c257fb053da43828bf627755e82cc2f944ee0e16ae417",
+      "after_hash": "5aef5f1c6c9027531e1c257fb053da43828bf627755e82cc2f944ee0e16ae417"
+    },
+    {
+      "case_id": "NYEN02/priority_boosted",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/priority_boosted",
+      "before_hash": "ef0b917c698dfae032918cf5922a9a8e0af287e90c0b0e8e4c6a4e19a0d7d99f",
+      "eligible": true,
+      "priority": 40,
+      "priorReceipt": "[\"priority-NYEN02\",\"YEN\",\"NYEN01.A\"]",
+      "after_hash": "ef0b917c698dfae032918cf5922a9a8e0af287e90c0b0e8e4c6a4e19a0d7d99f"
+    },
+    {
+      "case_id": "NYEN02/priority_plain",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/priority_plain",
+      "before_hash": "1aa0ed0b97f3f591ef3dd821ac9e4406e6fe3938c1cfc3660a093dc358b5ec69",
+      "eligible": true,
+      "priority": 25,
+      "after_hash": "1aa0ed0b97f3f591ef3dd821ac9e4406e6fe3938c1cfc3660a093dc358b5ec69"
+    },
+    {
+      "case_id": "NYEN02/A/choose",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "energy",
+          "value": -2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "forecast",
+          "value": 2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN02",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NYEN02/A/retry",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/A/retry",
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7",
+      "after_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7",
+      "replay_receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/A/reject",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "after_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/A/reload",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/A/reload",
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7",
+      "after_hash": "15148475e56bbe26489a8fe55b9af21261c755a8433d19ff23456d5fc9bc13f7",
+      "replay_receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/A/delay",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NYEN02/B/choose",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "supply",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "rescue",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN02",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NYEN02/B/retry",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/B/retry",
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "bcd71f51d04f83a9236a62a14021601da95ab9d6265b6379f201054a02b99a6d",
+      "after_hash": "bcd71f51d04f83a9236a62a14021601da95ab9d6265b6379f201054a02b99a6d",
+      "replay_receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/B/reject",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "after_hash": "c91f2150c05e0c1fd96b49923101b99c222548950e7db0e26d068be748e94470",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/B/reload",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/B/reload",
+      "receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "accepted": true,
+      "before_hash": "bcd71f51d04f83a9236a62a14021601da95ab9d6265b6379f201054a02b99a6d",
+      "after_hash": "bcd71f51d04f83a9236a62a14021601da95ab9d6265b6379f201054a02b99a6d",
+      "replay_receipt_id": "[\"fixture-NYEN02\",\"YEN\",\"18-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN02/B/delay",
+      "status": "observed",
+      "evidence": "NYEN02.json#NYEN02/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NYEN03/before",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/before",
+      "eligible": false,
+      "before_hash": "32d6452e2d8768233a396ddb9d3a6723ae85453b0ab6e7fe89cf0b51135971d1",
+      "after_hash": "32d6452e2d8768233a396ddb9d3a6723ae85453b0ab6e7fe89cf0b51135971d1"
+    },
+    {
+      "case_id": "NYEN03/inside",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/inside",
+      "eligible": true,
+      "before_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "after_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f"
+    },
+    {
+      "case_id": "NYEN03/rule_false",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/rule_false",
+      "eligible": false,
+      "before_hash": "e3ac7302c0fe2f3171aaab535141f2c7cfd5bece48aeb688502c9a291e4e9115",
+      "after_hash": "e3ac7302c0fe2f3171aaab535141f2c7cfd5bece48aeb688502c9a291e4e9115"
+    },
+    {
+      "case_id": "NYEN03/wrong_map",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/wrong_map",
+      "eligible": false,
+      "before_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005",
+      "after_hash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005"
+    },
+    {
+      "case_id": "NYEN03/wrong_phase",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/wrong_phase",
+      "eligible": false,
+      "before_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "after_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f"
+    },
+    {
+      "case_id": "NYEN03/already_chosen",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/already_chosen",
+      "eligible": false,
+      "before_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b",
+      "after_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b"
+    },
+    {
+      "case_id": "NYEN03/after",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/after",
+      "eligible": false,
+      "before_hash": "d8ca9b4cc1362d246a715cd225bd1ff17da84983fbd0beea57cc7d5ee281b99a",
+      "after_hash": "d8ca9b4cc1362d246a715cd225bd1ff17da84983fbd0beea57cc7d5ee281b99a"
+    },
+    {
+      "case_id": "NYEN03/all_false_0",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/all_false_0",
+      "eligible": false,
+      "before_hash": "a892676660fd1b8516329faa355d5dee55322a7739c4fc0a14c1795408f7c5d6",
+      "after_hash": "a892676660fd1b8516329faa355d5dee55322a7739c4fc0a14c1795408f7c5d6"
+    },
+    {
+      "case_id": "NYEN03/A/choose",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -4
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "shelter",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN03",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NYEN03/A/retry",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/A/retry",
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b",
+      "after_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b",
+      "replay_receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/A/reject",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "after_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/A/reload",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/A/reload",
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b",
+      "after_hash": "2e212156c6d8abdef01b367e348d8b42d0634b0b4db6067fb2306816b9e3736b",
+      "replay_receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/A/delay",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "justice",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NYEN03/B/choose",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "stability",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NYEN03",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NYEN03/B/retry",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/B/retry",
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "a6be3f208cf00faf86f2e8a8579beb838236cf72f432d393be1e793673cfc67f",
+      "after_hash": "a6be3f208cf00faf86f2e8a8579beb838236cf72f432d393be1e793673cfc67f",
+      "replay_receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/B/reject",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "after_hash": "f4725e3eccfa545e3d5762d93fa094f94c26909362afce4106047daaea19bb8f",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/B/reload",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/B/reload",
+      "receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "accepted": true,
+      "before_hash": "a6be3f208cf00faf86f2e8a8579beb838236cf72f432d393be1e793673cfc67f",
+      "after_hash": "a6be3f208cf00faf86f2e8a8579beb838236cf72f432d393be1e793673cfc67f",
+      "replay_receipt_id": "[\"fixture-NYEN03\",\"YEN\",\"26-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NYEN03/B/delay",
+      "status": "observed",
+      "evidence": "NYEN03.json#NYEN03/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

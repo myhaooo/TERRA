@@ -392,3 +392,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T102 · v0.1.101
 
 通过（M2 里程碑 `T100–T102`）。`prepare.py` 推至 `storyCard=102`；核验 `convoys.mjs` 与 `traffic.mjs` 对 `NLEI07.A/B` `capacity` 命令的逐回合运量增减与到期恢复并在 `country-cards.test.mjs` 增补定向断言；`domain_ui.py` 与 `v8-run.mjs` 接入 `T102` 与 `NLEI01: 'LEI-12'`。定向 29 项、原验收 213/213、V8 审阅 11/11、全量 `npm test` 650/650 通过，独立证据见 `evidence/T102-run01/`；另构建并打包 `play/M02_T102/`。下一卡 T103。回退基准：commit `46dda1e`（T101 v0.1.100）。
+
+## T103 · v0.1.102
+
+通过。`prepare.py` 推至 `storyCard=103`；`departments.mjs` 补充 `quarantine: '隔离'` 名称映射；`domain_ui.py` 与 `v8-run.mjs` 接入 `T103` 与 `NYEN01: 'YEN-10'`。定向 11 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 661/661 通过，独立证据见 `evidence/T103-run01/`。下一卡 T104。回退基准：commit `09d7a08`（T102 v0.1.101）。

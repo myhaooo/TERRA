@@ -1,0 +1,1702 @@
+{
+  "eventId": "NYEN01",
+  "mode": "normal",
+  "engineBuild": "v0.1.102",
+  "evidenceRefs": [
+    "samples/YEN-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "YEN",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "YEN",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "localOpen": 1,
+      "reachable": 1,
+      "activeFormations": 7
+    },
+    "placeIds": [
+      "YEN02"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "YEN",
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "localOpen": 1,
+          "reachable": 1,
+          "activeFormations": 7
+        },
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.YEN02",
+        "value": {
+          "food": 48,
+          "timber": 15,
+          "iron": 15,
+          "steel": 9,
+          "ore": 15,
+          "energy": 17,
+          "supply": 21,
+          "gear": 9,
+          "med": 4
+        },
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.YEN02",
+        "value": null,
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.YEN02.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/YEN-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+    "afterProbeHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+    "noMutationEvidenceRefs": [
+      "samples/YEN-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005",
+      "afterProbeHash": "e9036cb34d317971b17e031fad325d52478cc64a0200d077dc6b483c1b1b6005",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+      "afterProbeHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d26a3c9fe1ced33e782e7bd9c27c3f6fa5ec29cc6a399b70da9a1fd2f9f309c0",
+      "afterProbeHash": "d26a3c9fe1ced33e782e7bd9c27c3f6fa5ec29cc6a399b70da9a1fd2f9f309c0",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "5f4b75a736533f1354f991e57a887f51722e733fa5f17782d8a8b587981dae00",
+      "afterProbeHash": "5f4b75a736533f1354f991e57a887f51722e733fa5f17782d8a8b587981dae00",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 0,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 0,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b1527942329c5018f45da9b442a5d470207aa556f88cda1d0cb8be7e1c82466a",
+      "afterProbeHash": "b1527942329c5018f45da9b442a5d470207aa556f88cda1d0cb8be7e1c82466a",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 0,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 0,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "bcc304fb9189e1ff47976236a4a9d561741efc082ac78a57afbbbe0a42e67ed9",
+      "afterProbeHash": "bcc304fb9189e1ff47976236a4a9d561741efc082ac78a57afbbbe0a42e67ed9",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 1,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 1,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "6aa97c733caf8a902afb93392ad1470db784ac726f47601b5c7168f57a973bf3",
+      "afterProbeHash": "6aa97c733caf8a902afb93392ad1470db784ac726f47601b5c7168f57a973bf3",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "reachable": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "YEN",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "localOpen": 1,
+        "reachable": 0,
+        "activeFormations": 7
+      },
+      "placeIds": [
+        "YEN02"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "YEN",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "localOpen": 1,
+            "reachable": 0,
+            "activeFormations": 7
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.YEN02",
+          "value": {
+            "food": 48,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 17,
+            "supply": 21,
+            "gear": 9,
+            "med": 4
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.YEN02",
+          "value": null,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.YEN02.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b1527942329c5018f45da9b442a5d470207aa556f88cda1d0cb8be7e1c82466a",
+      "afterProbeHash": "b1527942329c5018f45da9b442a5d470207aa556f88cda1d0cb8be7e1c82466a",
+      "noMutationEvidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NYEN01.A",
+      "samePreStateHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+      "seed": 1,
+      "selectionReceipt": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "med",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.YEN01.med",
+          "before": 3,
+          "after": 1,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.YEN01.med",
+              "before": 3,
+              "after": 1
+            },
+            {
+              "sourcePath": "civic.cities.YEN01.flows.2",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "med",
+                "n": -2,
+                "reason": "NYEN01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "quarantine",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.quarantine",
+          "before": 0,
+          "after": 4,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "quarantine": 4
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NYEN01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NYEN01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+        "afterHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "医疗物资 -2"
+        },
+        {
+          "text": "检疫 +4"
+        }
+      ],
+      "watch": [
+        "NYEN02"
+      ],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "3bfb74437392d00e148931ffb677eb5ee2e9dd1496c0fb5182aac8e9da6383a9",
+        "reloadedHash": "3bfb74437392d00e148931ffb677eb5ee2e9dd1496c0fb5182aac8e9da6383a9",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "520ef489bbb7bbb807e48e5a2a4fb210b353fdb1b5d90000df376379862b6f6a",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "31b2c1d26b4c45ca7d87f27e0661e5943228ff2eec3a380d79b01158a6ddb6e7",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "3bfb74437392d00e148931ffb677eb5ee2e9dd1496c0fb5182aac8e9da6383a9"
+    },
+    {
+      "choiceId": "NYEN01.B",
+      "samePreStateHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+      "seed": 1,
+      "selectionReceipt": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 98,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 98
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "goodwill",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.goodwill",
+          "before": 0,
+          "after": 3,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.goodwill",
+              "before": 0,
+              "after": 3
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NYEN01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NYEN01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/YEN-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "intel": 2
+              }
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"330020391-815528477-686560397-2914790790\",\"YEN\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+        "afterHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "信用 -2"
+        },
+        {
+          "text": "信誉 +3"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/YEN-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "2db5c6b00715ba2420650c83441130b6a60945067840f1cfdc7be3af60b80577",
+        "reloadedHash": "2db5c6b00715ba2420650c83441130b6a60945067840f1cfdc7be3af60b80577",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "9c308300d801f2f0e501f8ef7e2c66dbe746b8144c9a5947c1a5c54c31d628af",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "a4babc6f3aa3b31db5cc8352ff75f60a493481d51d437dc28dd14d05927995d2",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "2db5c6b00715ba2420650c83441130b6a60945067840f1cfdc7be3af60b80577"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "YEN",
+    "stateHash": "848a7c7be398972ea16152e56c4dbf85f84b610e925032811109327c0d404a3d",
+    "evidenceRefs": [
+      "samples/YEN-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "848a7c7be398972ea16152e56c4dbf85f84b610e925032811109327c0d404a3d",
+      "afterHash": "3b043b9e296c3fa03183287fb47f65e8d040b3cae68e71396936a5ff75c7e999",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "3b043b9e296c3fa03183287fb47f65e8d040b3cae68e71396936a5ff75c7e999",
+      "afterHash": "aae625ed77ff69c60235ad8c1389d1c01f2a815e7d34efd3f673bd05bcd4f6c7",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "aae625ed77ff69c60235ad8c1389d1c01f2a815e7d34efd3f673bd05bcd4f6c7",
+      "afterHash": "f0d1f9edb5ce9ad886bcf678e3addfc7728c50e72d0c2c565dd5047873f69bd3",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "f0d1f9edb5ce9ad886bcf678e3addfc7728c50e72d0c2c565dd5047873f69bd3",
+      "afterHash": "eb1c24e34ddfb414a37e8c63ae9128615a404c462a77a497c0c09887d0cd06fd",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "eb1c24e34ddfb414a37e8c63ae9128615a404c462a77a497c0c09887d0cd06fd",
+      "afterHash": "da50b21cf1ba2908f47b46eeeb6fb475830df468e754dc8c24352e273d6f9163",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "da50b21cf1ba2908f47b46eeeb6fb475830df468e754dc8c24352e273d6f9163",
+      "afterHash": "398bc7ae1c455f2157c30cf798ec8b2b03c830357dd3880ade27ece25e4aca24",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "398bc7ae1c455f2157c30cf798ec8b2b03c830357dd3880ade27ece25e4aca24",
+      "afterHash": "dd65338dabee97be80bf91fbcf5c6f7161f4c932587531dfefff594f81074a1e",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "dd65338dabee97be80bf91fbcf5c6f7161f4c932587531dfefff594f81074a1e",
+      "afterHash": "c7d27e7137a09fcaa8638f5666f566aa0e1dbf322400a9b188e6ad1f1264722a",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "c7d27e7137a09fcaa8638f5666f566aa0e1dbf322400a9b188e6ad1f1264722a",
+      "afterHash": "06e5b107e590a19be2056585ef27e6a953c2a699e1dc14d5c758a49c9b83f2e5",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "06e5b107e590a19be2056585ef27e6a953c2a699e1dc14d5c758a49c9b83f2e5",
+      "afterHash": "1d19bbef1fc294ed61dc72d6f3d8418cd81465c4b629f039283e5af6171f9098",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "1d19bbef1fc294ed61dc72d6f3d8418cd81465c4b629f039283e5af6171f9098",
+      "afterHash": "20c35b77a4df0f5415e1b6ed8e6ebba924549db226a2cae220c3e9f44d6da493",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "20c35b77a4df0f5415e1b6ed8e6ebba924549db226a2cae220c3e9f44d6da493",
+      "afterHash": "bf22d7f1310833dd39b1e1cb33c39cbd35ded66543fc6d1ef2c53d635005bc5c",
+      "evidenceRefs": [
+        "samples/YEN-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

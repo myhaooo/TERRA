@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T102 · v0.1.101
+# 《泰拉：帝国时代》当前交接 · T103 · v0.1.102
 
-原工程 earth-and-crown。下一项 T103。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T104。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -507,3 +507,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T102 · v0.1.101
 
 通过（M2 里程碑 `T100–T102` 收口）。LEI 莱塔尼亚 `NLEI01–10`（1029 单图事件，`NLEI07.A/B` `capacity` 运量调整按精确时长生效并在到期回合恢复，不重复结算）、双图开局与国策 `LEI_F1..6`/专研 `LEI_T1..2`/军官/开局驻地（`L1` / `LEI01`）、`SPEC_LEI`（`powered_tower`）专长、双图通畅与封路履约及 `domain_ui.py T102`（导出 `LEI-12.json`）通过。定向 29 项（全表 89/89）、原验收 213/213、V8 审阅 11/11（含 `NLEI01-normal`）、全量 `npm test` 650/650 通过。独立证据见 `evidence/T102-run01/`，M2 可试玩包位于 `play/M02_T102/`。下一卡 T103。回退基准：commit `46dda1e`（T101 v0.1.100）。
+
+## T103 · v0.1.102
+
+通过（M3 首卡）。YEN 炎 `NYEN01–03`（1096，`merchant` 连通本方仓站与 `local` 地方行政/救济组织；`departments.mjs` 补充 `quarantine: '隔离'` 中文显示）、国策 `YEN_F1..6`/专研 `YEN_T1..2`/军官/开局驻地 `YEN01`、`SPEC_YEN`（`own_territory`）专长、通畅与封路履约及 `domain_ui.py T103`（导出 `YEN-10.json`）通过。定向 11 项、原验收 78/78、V8 审阅 4/4（`NYEN01–03` + `NYEN01-normal`）、全量 `npm test` 661/661 通过。独立证据见 `evidence/T103-run01/`。下一卡 T104。回退基准：commit `09d7a08`（T102 v0.1.101）。

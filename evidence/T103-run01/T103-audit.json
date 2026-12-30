@@ -1,0 +1,399 @@
+[
+  {
+    "id": "NYEN01",
+    "card": "T103",
+    "title": "龙门的双份关文",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN02",
+        "name": "龙门",
+        "region": "YEN",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NYEN01.A",
+        "text": "设检验专道",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "quarantine",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NYEN02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NYEN01.B",
+        "text": "由商会担保",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NYEN02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NYEN02",
+    "card": "T103",
+    "title": "玉门的风向旗",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN03",
+        "name": "玉门",
+        "region": "YEN",
+        "originalMobileFlag": true,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NYEN01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NYEN02.A",
+        "text": "让出备用频段",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NYEN02.B",
+        "text": "派骑队出城",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NYEN03",
+    "card": "T103",
+    "title": "尚蜀的旧驿契",
+    "scenario": 1096,
+    "nation": "YEN",
+    "actorLabel": "炎",
+    "placeRefs": [
+      {
+        "id": "YEN04",
+        "name": "尚蜀",
+        "region": "YEN",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "当地仍有行政或救济组织",
+    "system": "地方治理",
+    "normalProbePlan": "保持本地合法行政/救济组织，核真实开闭状态与权限；仅有城市名不证明组织开门。",
+    "domainReadsRequired": "local administrative or relief organization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "YEN01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NYEN03.A",
+        "text": "换成常住文书",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NYEN03.B",
+        "text": "另拨栈房",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NYEN03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

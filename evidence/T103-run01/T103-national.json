@@ -1,0 +1,503 @@
+{
+  "actor": "YEN",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "YEN_F1",
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"1-0-National\"]",
+      "received": {
+        "id": "YEN_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "YEN_F2",
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"13-13-National\"]",
+      "received": {
+        "id": "YEN_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "YEN_F4",
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"37-38-National\"]",
+      "received": {
+        "id": "YEN_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "intel",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "YEN_F6",
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"67-69-National\"]",
+      "received": {
+        "id": "YEN_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "forecast": 2,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "YEN_F1",
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"1-0-National\"]",
+      "received": {
+        "id": "YEN_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "YEN_F3",
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"13-13-National\"]",
+      "received": {
+        "id": "YEN_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "YEN_F5",
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"37-38-National\"]",
+      "received": {
+        "id": "YEN_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "rescue",
+            "n": 2,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "YEN_F6",
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"67-69-National\"]",
+      "received": {
+        "id": "YEN_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "forecast": 2,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T103/YEN_F1/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F1/complete",
+      "completed": true,
+      "focus_id": "YEN_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "YEN_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F2/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/complete",
+      "completed": true,
+      "focus_id": "YEN_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "YEN_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F1",
+      "before_hash": "dd4a833d65bdc893c319e99afa20d268939a3abfecf5959f47e5ae85c0ddbff4",
+      "after_hash": "dd4a833d65bdc893c319e99afa20d268939a3abfecf5959f47e5ae85c0ddbff4"
+    },
+    {
+      "case_id": "T103/YEN_F2/exclusive/YEN_F3",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F2/exclusive/YEN_F3",
+      "eligible": false,
+      "reason": "互斥 YEN_F2",
+      "before_hash": "6a5f3fd8c5533eb5ef5fa19882166a94ab48e524d3d28ca3bfe9f8a30342f132",
+      "after_hash": "6a5f3fd8c5533eb5ef5fa19882166a94ab48e524d3d28ca3bfe9f8a30342f132"
+    },
+    {
+      "case_id": "T103/YEN_F3/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/complete",
+      "completed": true,
+      "focus_id": "YEN_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "YEN_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F1",
+      "before_hash": "250ac695eb7dbe8d8b9537c1da74a777ba8c3496bfe5695f3e6708deabd09716",
+      "after_hash": "250ac695eb7dbe8d8b9537c1da74a777ba8c3496bfe5695f3e6708deabd09716"
+    },
+    {
+      "case_id": "T103/YEN_F3/exclusive/YEN_F2",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F3/exclusive/YEN_F2",
+      "eligible": false,
+      "reason": "互斥 YEN_F3",
+      "before_hash": "c646ca8517e0a3ef9a9818e1fc8e8db648e14cdcf34367a2fbf2559f974afde7",
+      "after_hash": "c646ca8517e0a3ef9a9818e1fc8e8db648e14cdcf34367a2fbf2559f974afde7"
+    },
+    {
+      "case_id": "T103/YEN_F4/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F4/complete",
+      "completed": true,
+      "focus_id": "YEN_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "YEN_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "intel": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-2\",\"YEN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "intel",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T103/YEN_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F2",
+      "before_hash": "05790bb9218f921f4f4bd18ca64486075b43fa28b0ddfe0582915694bead3fcc",
+      "after_hash": "05790bb9218f921f4f4bd18ca64486075b43fa28b0ddfe0582915694bead3fcc"
+    },
+    {
+      "case_id": "T103/YEN_F5/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F5/complete",
+      "completed": true,
+      "focus_id": "YEN_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "YEN_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "rescue": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "rescue",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T103/YEN_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 YEN_F3",
+      "before_hash": "4e053ba631beeaf0a3ecfe424e22a3773d3c8ab5c207f6ad723029c0a743056a",
+      "after_hash": "4e053ba631beeaf0a3ecfe424e22a3773d3c8ab5c207f6ad723029c0a743056a"
+    },
+    {
+      "case_id": "T103/YEN_F6/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F6/complete",
+      "completed": true,
+      "focus_id": "YEN_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "YEN_F6.done",
+      "effects": {
+        "forecast": 2,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-YEN-3\",\"YEN\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T103/YEN_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 YEN_F4 或 YEN_F5",
+      "before_hash": "aa14bfb29e7323c6379431cb17680553b0b7bc473be9f740013860d58ff26eeb",
+      "after_hash": "aa14bfb29e7323c6379431cb17680553b0b7bc473be9f740013860d58ff26eeb"
+    },
+    {
+      "case_id": "T103/YEN_T1/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T1/complete",
+      "completed": true,
+      "tech_id": "YEN_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "YEN_T1"
+    },
+    {
+      "case_id": "T103/YEN_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "0752a17fc2ed2ad87125116b7e9f990f949cb1d6d297a424c72fe1d44b155b0d",
+      "after_hash": "0752a17fc2ed2ad87125116b7e9f990f949cb1d6d297a424c72fe1d44b155b0d"
+    },
+    {
+      "case_id": "T103/YEN_T2/complete",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T2/complete",
+      "completed": true,
+      "tech_id": "YEN_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "YEN_T2"
+    },
+    {
+      "case_id": "T103/YEN_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T103-national.json#YEN_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 YEN_T1、T03",
+      "before_hash": "7c73723d04d822612f915f6868a32122c661847629ca5ce56002cb1c24cf9ec5",
+      "after_hash": "7c73723d04d822612f915f6868a32122c661847629ca5ce56002cb1c24cf9ec5"
+    },
+    {
+      "case_id": "T103/ability/active",
+      "status": "observed",
+      "evidence": "T103-national.json#ability/active",
+      "active": true,
+      "stat": "sight",
+      "observed_bonus": 2,
+      "context": {
+        "legal": true,
+        "admin": true
+      },
+      "condition": "own_territory"
+    },
+    {
+      "case_id": "T103/ability/inactive",
+      "status": "observed",
+      "evidence": "T103-national.json#ability/inactive",
+      "active": false,
+      "stat": "sight",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "own_territory"
+    },
+    {
+      "case_id": "T103/start/1096",
+      "status": "observed",
+      "evidence": "T103-national.json#start/1096",
+      "seat": "YEN01",
+      "station": "YEN01",
+      "starting_unit": "SPEC_YEN",
+      "focus": "YEN_F1",
+      "objective_visible": true,
+      "goal": "让两批灾民完成安置，保持两条边贸线",
+      "roster_ids": [
+        "YEN_O1",
+        "YEN_O2"
+      ],
+      "roles": [
+        {
+          "id": "YEN_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "YEN_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "YEN_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "d98337063d0bec760c904de933f916a17caa56e4c304def7832eb5cb242d333b"
+    },
+    {
+      "case_id": "T103/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T103-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-YEN-0\",\"YEN\",\"1-0-National\"]",
+      "route": {
+        "city": "YEN01",
+        "target": "DYEN20",
+        "roads": [
+          "XR0280",
+          "XR0358",
+          "XR0324",
+          "XR0943"
+        ],
+        "distance": 65
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-YEN-0\",\"YEN\",\"12-12-National\"]",
+        "turn": 12,
+        "quantity": 1,
+        "receiver": "DYEN20"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "e1f3ea808167784483765df012b334d903e1dccef1c725f4d533d2ada5cd133e"
+    },
+    {
+      "case_id": "T103/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T103-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-YEN-1\",\"YEN\",\"1-0-National\"]",
+      "route": {
+        "city": "YEN01",
+        "target": "DYEN20",
+        "roads": [
+          "XR0280",
+          "XR0358",
+          "XR0324",
+          "XR0943"
+        ],
+        "distance": 65
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "b83136c14f0076b27e967d5f7c41cbbcb3ff2b8c18116d2afe71ff7ead8d5660"
+    }
+  ]
+}

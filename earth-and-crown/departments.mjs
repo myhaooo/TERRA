@@ -67,7 +67,7 @@ function policy(ui){
     }
   }
 }
-Object.assign(names,{heat:'供暖',intel:'情报',repair:'维修',steel:'钢铁',food:'粮食',energy:'能源',med:'医疗',supply:'军需',water:'水源',study:'研究',forecast:'预警',credit:'信用',guardNeed:'卫戍需求',justice:'公正',beds:'床位',rescue:'救助',reserve:'预备',tradeLicense:'商照',autonomy:'自治',mandate:'授权',shelter:'安置',mobilizeBP:'动员',upkeepBP:'维护',winterCostBP:'冬季消耗',researchBP:'科研',debtRateBP:'债息',railCapacity:'铁路容量',repairBP:'维修',housing:'住房',towerPowerBP:'塔网供能',desertCapacity:'荒漠运量',taxLeakBP:'漏税',surveyTurns:'测量耗时',intelAge:'情报时效',jointTurns:'联合行动'})
+Object.assign(names,{heat:'供暖',intel:'情报',repair:'维修',steel:'钢铁',food:'粮食',energy:'能源',med:'医疗',supply:'军需',water:'水源',study:'研究',forecast:'预警',credit:'信用',guardNeed:'卫戍需求',justice:'公正',beds:'床位',rescue:'救助',reserve:'预备',tradeLicense:'商照',autonomy:'自治',mandate:'授权',shelter:'安置',quarantine:'隔离',mobilizeBP:'动员',upkeepBP:'维护',winterCostBP:'冬季消耗',researchBP:'科研',debtRateBP:'债息',railCapacity:'铁路容量',repairBP:'维修',housing:'住房',towerPowerBP:'塔网供能',desertCapacity:'荒漠运量',taxLeakBP:'漏税',surveyTurns:'测量耗时',intelAge:'情报时效',jointTurns:'联合行动'})
 function focus(ui){
   const {view,button,line,node}=controls(ui,'focus')
   const {pp,current,rows,reports}=view()
