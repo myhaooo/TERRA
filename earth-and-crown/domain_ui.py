@@ -1198,3 +1198,15 @@ elif card=='T103':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('YEN',1096,'YEN01','NYEN01',10,'A')
+
+elif card=='T104':
+    national_open('HIG',1096,'HIG01')
+    assert not p.locator('#event-NHIG01-A').count()
+    show('focus')
+    click('#focus-HIG_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('HIG',1096,'HIG01','NHIG01',10,'A')

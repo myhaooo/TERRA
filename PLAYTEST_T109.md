@@ -67,3 +67,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T103 · 炎（边关巡城营）
 
 定向 11 项（`country-cards.test.mjs` 含 `NYEN01–03` 双案、国策 `YEN_F1..6`/专研 `YEN_T1..2`/军官/开局驻地 `YEN01`、`SPEC_YEN` `own_territory` 专长与通畅/封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NYEN01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NYEN01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 661/661 通过（独立证据见 `evidence/T103-run01/`）。浏览器 UI 实测（`domain_ui.py T103`）：1096 炎（`YEN01`）核验 `YEN_F1` / `YEN_F2` 启用与前置限制、军官任免、专研与 `SPEC_YEN` 专长及国家目标显示；开局启动 `YEN_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NYEN01` 窗口，确认 `NYEN01.A`（`med -2`、`quarantine 4`、6 回合后 `credit 2`）与 `NYEN01.B`（`credit -2`、`goodwill 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `YEN-10.json` 后执行 `NYEN01.A` 并存档刷新推进一回合确认 `已决 NYEN01.A` 持久留存且不可重复提交。
+
+### T104 · 东（两朝斥候）
+
+定向 7 项（`country-cards.test.mjs` 含 `NHIG01` 双案、国策 `HIG_F1..6`/专研 `HIG_T1..2`/军官 `HIG_O1..2`/开局驻地 `HIG01`、`SPEC_HIG` `forest` 专长与通畅/封路履约）、原验收 40/40（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 2/2（`NHIG01` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NHIG01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 668/668 通过（独立证据见 `evidence/T104-run01/`）。浏览器 UI 实测（`domain_ui.py T104`）：1096 东（`HIG01`）核验 `HIG_F1` / `HIG_F2` 启用与前置限制、军官任免、专研与 `SPEC_HIG` 专长及国家目标显示；开局启动 `HIG_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NHIG01` 窗口，确认 `NHIG01.A`（`supply -3`、`loyalty 4`、6 回合后 `reserve 1`）与 `NHIG01.B`（`pp -5`、`goodwill 5`、6 回合后 `intel 2`）预览与选项均可用，导出 `HIG-10.json` 后执行 `NHIG01.A` 并存档刷新推进一回合确认 `已决 NHIG01.A` 持久留存且不可重复提交。

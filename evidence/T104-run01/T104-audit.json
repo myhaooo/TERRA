@@ -1,0 +1,131 @@
+[
+  {
+    "id": "NHIG01",
+    "card": "T104",
+    "title": "两把门钥",
+    "scenario": 1096,
+    "nation": "HIG",
+    "actorLabel": "东",
+    "placeRefs": [
+      {
+        "id": "HIG01",
+        "name": "锁川城",
+        "region": "HIG",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "HIG01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NHIG01.A",
+        "text": "两班同值",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NHIG01.B",
+        "text": "重谈交接",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

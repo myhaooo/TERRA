@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T103 · v0.1.102
+# 《泰拉：帝国时代》当前交接 · T104 · v0.1.103
 
-原工程 earth-and-crown。下一项 T104。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T105。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -511,3 +511,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T103 · v0.1.102
 
 通过（M3 首卡）。YEN 炎 `NYEN01–03`（1096，`merchant` 连通本方仓站与 `local` 地方行政/救济组织；`departments.mjs` 补充 `quarantine: '隔离'` 中文显示）、国策 `YEN_F1..6`/专研 `YEN_T1..2`/军官/开局驻地 `YEN01`、`SPEC_YEN`（`own_territory`）专长、通畅与封路履约及 `domain_ui.py T103`（导出 `YEN-10.json`）通过。定向 11 项、原验收 78/78、V8 审阅 4/4（`NYEN01–03` + `NYEN01-normal`）、全量 `npm test` 661/661 通过。独立证据见 `evidence/T103-run01/`。下一卡 T104。回退基准：commit `09d7a08`（T102 v0.1.101）。
+
+## T104 · v0.1.103
+
+通过。HIG 东 `NHIG01`（1096，`service` 在役编队检查）、国策 `HIG_F1..6`/专研 `HIG_T1..2`/军官 `HIG_O1..2`/开局驻地 `HIG01`、`SPEC_HIG`（`forest`）专长、通畅与封路履约及 `domain_ui.py T104`（导出 `HIG-10.json`）通过。定向 7 项、原验收 40/40、V8 审阅 2/2（`NHIG01` + `NHIG01-normal`）、全量 `npm test` 668/668 通过。独立证据见 `evidence/T104-run01/`。下一卡 T105。回退基准：commit `5ebd039`（T103 v0.1.102）。

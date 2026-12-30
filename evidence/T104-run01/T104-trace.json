@@ -1,0 +1,600 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.103",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T104/HIG_F1/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F1/complete",
+      "completed": true,
+      "focus_id": "HIG_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "HIG_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-3\",\"HIG\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T104/HIG_F2/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F2/complete",
+      "completed": true,
+      "focus_id": "HIG_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "HIG_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-2\",\"HIG\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T104/HIG_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 HIG_F1",
+      "before_hash": "b9c0d26d83640acd89d0d54537b8e73a50ca392b0d7189808561ea45803c2c87",
+      "after_hash": "b9c0d26d83640acd89d0d54537b8e73a50ca392b0d7189808561ea45803c2c87"
+    },
+    {
+      "case_id": "T104/HIG_F2/exclusive/HIG_F3",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F2/exclusive/HIG_F3",
+      "eligible": false,
+      "reason": "互斥 HIG_F2",
+      "before_hash": "d236a307f97eaae090d23c5bda7103b146645f7cdc9166ee467a5412db4e0cc8",
+      "after_hash": "d236a307f97eaae090d23c5bda7103b146645f7cdc9166ee467a5412db4e0cc8"
+    },
+    {
+      "case_id": "T104/HIG_F3/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F3/complete",
+      "completed": true,
+      "focus_id": "HIG_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "HIG_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-3\",\"HIG\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T104/HIG_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 HIG_F1",
+      "before_hash": "6d394e42aa5294b51485dc141f1d08430c8caa2d1a1cafaa546dc36d537b9663",
+      "after_hash": "6d394e42aa5294b51485dc141f1d08430c8caa2d1a1cafaa546dc36d537b9663"
+    },
+    {
+      "case_id": "T104/HIG_F3/exclusive/HIG_F2",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F3/exclusive/HIG_F2",
+      "eligible": false,
+      "reason": "互斥 HIG_F3",
+      "before_hash": "b7449027fbb93af696ecd49b3e0960e0e8ec6b1de846022a2c3ba17b256b8bb1",
+      "after_hash": "b7449027fbb93af696ecd49b3e0960e0e8ec6b1de846022a2c3ba17b256b8bb1"
+    },
+    {
+      "case_id": "T104/HIG_F4/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F4/complete",
+      "completed": true,
+      "focus_id": "HIG_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "HIG_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "reserve": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-2\",\"HIG\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "reserve",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T104/HIG_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 HIG_F2",
+      "before_hash": "5eaeeb2900018636a2df08c431abb1cb22c6ac1211f503ff1ab18723930b54d0",
+      "after_hash": "5eaeeb2900018636a2df08c431abb1cb22c6ac1211f503ff1ab18723930b54d0"
+    },
+    {
+      "case_id": "T104/HIG_F5/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F5/complete",
+      "completed": true,
+      "focus_id": "HIG_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "HIG_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "autonomy": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-3\",\"HIG\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "autonomy",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T104/HIG_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 HIG_F3",
+      "before_hash": "d670b5b390d7e6ea790de6ea5bf0ee360d851dfb6026530e07021c72fced9c4f",
+      "after_hash": "d670b5b390d7e6ea790de6ea5bf0ee360d851dfb6026530e07021c72fced9c4f"
+    },
+    {
+      "case_id": "T104/HIG_F6/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F6/complete",
+      "completed": true,
+      "focus_id": "HIG_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "HIG_F6.done",
+      "effects": {
+        "jointTurns": 18,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-HIG-3\",\"HIG\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T104/HIG_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 HIG_F4 或 HIG_F5",
+      "before_hash": "3e337f3d221a5107e5ee231cd8e2142b85899d60cc4ec6c0ed88665b0c6cd183",
+      "after_hash": "3e337f3d221a5107e5ee231cd8e2142b85899d60cc4ec6c0ed88665b0c6cd183"
+    },
+    {
+      "case_id": "T104/HIG_T1/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_T1/complete",
+      "completed": true,
+      "tech_id": "HIG_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "HIG_T1"
+    },
+    {
+      "case_id": "T104/HIG_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "79d41a92667c75f49115f39ddadd4565d6eb29260dc6a32773a04b022e3791ac",
+      "after_hash": "79d41a92667c75f49115f39ddadd4565d6eb29260dc6a32773a04b022e3791ac"
+    },
+    {
+      "case_id": "T104/HIG_T2/complete",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_T2/complete",
+      "completed": true,
+      "tech_id": "HIG_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "HIG_T2"
+    },
+    {
+      "case_id": "T104/HIG_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T104-national.json#HIG_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 HIG_T1、T03",
+      "before_hash": "b91c33bda0257d49fa2385c9a8e33769d9eefd6a7b28d999445331ea25c8944e",
+      "after_hash": "b91c33bda0257d49fa2385c9a8e33769d9eefd6a7b28d999445331ea25c8944e"
+    },
+    {
+      "case_id": "T104/ability/active",
+      "status": "observed",
+      "evidence": "T104-national.json#ability/active",
+      "active": true,
+      "stat": "sight",
+      "observed_bonus": 2,
+      "context": {
+        "terrain": "f"
+      },
+      "condition": "forest"
+    },
+    {
+      "case_id": "T104/ability/inactive",
+      "status": "observed",
+      "evidence": "T104-national.json#ability/inactive",
+      "active": false,
+      "stat": "sight",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "forest"
+    },
+    {
+      "case_id": "T104/start/1096",
+      "status": "observed",
+      "evidence": "T104-national.json#start/1096",
+      "seat": "HIG01",
+      "station": "HIG01",
+      "starting_unit": "SPEC_HIG",
+      "focus": "HIG_F1",
+      "objective_visible": true,
+      "goal": "统一两个方向的守备时刻表并保留自治承诺",
+      "roster_ids": [
+        "HIG_O1",
+        "HIG_O2"
+      ],
+      "roles": [
+        {
+          "id": "HIG_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "HIG_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "HIG_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "0a20ed5d967624a0b06c81543e26d83aba074cd36836d41a98fbaba8722e28d1"
+    },
+    {
+      "case_id": "T104/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T104-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-HIG-0\",\"HIG\",\"1-0-National\"]",
+      "route": {
+        "city": "HIG01",
+        "target": "DHIG07",
+        "roads": [
+          "XR0371",
+          "XR0952"
+        ],
+        "distance": 39
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-HIG-0\",\"HIG\",\"8-8-National\"]",
+        "turn": 8,
+        "quantity": 1,
+        "receiver": "DHIG07"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "da7ef3cb04d1b17c3393bb90b0c42098f87866ae8f64960ea2d95048a63a9eac"
+    },
+    {
+      "case_id": "T104/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T104-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-HIG-1\",\"HIG\",\"1-0-National\"]",
+      "route": {
+        "city": "HIG01",
+        "target": "DHIG07",
+        "roads": [
+          "XR0371",
+          "XR0952"
+        ],
+        "distance": 39
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "6e5a5ed0fa73fb4935647081f74108d861b3e475784f216072eee720e81386fe"
+    },
+    {
+      "case_id": "NHIG01/before",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/before",
+      "eligible": false,
+      "before_hash": "fc76798e7c1b3969b0234a1b4af93eeef9cf419831cc43dcad14c3f05c391089",
+      "after_hash": "fc76798e7c1b3969b0234a1b4af93eeef9cf419831cc43dcad14c3f05c391089"
+    },
+    {
+      "case_id": "NHIG01/inside",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/inside",
+      "eligible": true,
+      "before_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "after_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30"
+    },
+    {
+      "case_id": "NHIG01/rule_false",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/rule_false",
+      "eligible": false,
+      "before_hash": "d53366fe1ec00656b0d8cabfd416ff4d8c224b513a95f0c5a8f91ff683a1f33a",
+      "after_hash": "d53366fe1ec00656b0d8cabfd416ff4d8c224b513a95f0c5a8f91ff683a1f33a"
+    },
+    {
+      "case_id": "NHIG01/wrong_map",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/wrong_map",
+      "eligible": false,
+      "before_hash": "f2dc027fdbcdc6e90786e713023730ac2b4c39395df115127a5ffdc78fce8a34",
+      "after_hash": "f2dc027fdbcdc6e90786e713023730ac2b4c39395df115127a5ffdc78fce8a34"
+    },
+    {
+      "case_id": "NHIG01/wrong_phase",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/wrong_phase",
+      "eligible": false,
+      "before_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "after_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30"
+    },
+    {
+      "case_id": "NHIG01/already_chosen",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/already_chosen",
+      "eligible": false,
+      "before_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930",
+      "after_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930"
+    },
+    {
+      "case_id": "NHIG01/after",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/after",
+      "eligible": false,
+      "before_hash": "691383dace93c88cfcf79b942c5bee970fb64932cb36dfc90c213b3a8ba59580",
+      "after_hash": "691383dace93c88cfcf79b942c5bee970fb64932cb36dfc90c213b3a8ba59580"
+    },
+    {
+      "case_id": "NHIG01/all_false_0",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/all_false_0",
+      "eligible": false,
+      "before_hash": "8d31092e654ccb38d0621e4dd4dac05598c5b9309fb5140c379744ad1373c3a5",
+      "after_hash": "8d31092e654ccb38d0621e4dd4dac05598c5b9309fb5140c379744ad1373c3a5"
+    },
+    {
+      "case_id": "NHIG01/A/choose",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "supply",
+          "value": -3
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "loyalty",
+          "value": 4
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NHIG01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NHIG01/A/retry",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/A/retry",
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930",
+      "after_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930",
+      "replay_receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/A/reject",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "after_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/A/reload",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/A/reload",
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930",
+      "after_hash": "4e8a0611eda0e99fb04b8acf93fd05367ba3f43898f1c0f42bbd5aa14070c930",
+      "replay_receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/A/delay",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "after": 6,
+          "value": 1
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NHIG01/B/choose",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "pp",
+          "value": -5
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "goodwill",
+          "value": 5
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NHIG01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NHIG01/B/retry",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/B/retry",
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "89bf5669040dbec216e0b135ef091c49e779dda9b30f0cb0cc03c51b9c7460ab",
+      "after_hash": "89bf5669040dbec216e0b135ef091c49e779dda9b30f0cb0cc03c51b9c7460ab",
+      "replay_receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/B/reject",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "after_hash": "27fe2a491230211f4878dc4007e34b4f5ca32297e53fc78de6dcd60f27f5ac30",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/B/reload",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/B/reload",
+      "receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "89bf5669040dbec216e0b135ef091c49e779dda9b30f0cb0cc03c51b9c7460ab",
+      "after_hash": "89bf5669040dbec216e0b135ef091c49e779dda9b30f0cb0cc03c51b9c7460ab",
+      "replay_receipt_id": "[\"fixture-NHIG01\",\"HIG\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NHIG01/B/delay",
+      "status": "observed",
+      "evidence": "NHIG01.json#NHIG01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

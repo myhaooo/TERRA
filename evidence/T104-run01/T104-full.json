@@ -1,0 +1,1179 @@
+{
+  "card": "T104",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 40,
+  "cases": [
+    {
+      "case_id": "T104/HIG_F1/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F1",
+        "definition": {
+          "id": "HIG_F1",
+          "nation": "HIG",
+          "name": "互送国书",
+          "description": "确认谈判席位。面对外敌可以临时联合。危机后对军令的双重承认会失效。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "HIG_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "HIG_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F2/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F2",
+        "definition": {
+          "id": "HIG_F2",
+          "nation": "HIG",
+          "name": "边军共印",
+          "description": "军奉行要求共用巡查暗号，南北文书的生效日仍有差异。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "HIG_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "HIG_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "HIG_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "HIG_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F2/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "HIG_F2",
+        "definition": {
+          "id": "HIG_F2",
+          "nation": "HIG",
+          "name": "边军共印",
+          "description": "军奉行要求共用巡查暗号，南北文书的生效日仍有差异。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "HIG_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "HIG_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "HIG_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F2/exclusive/HIG_F3",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "HIG_F2",
+        "try": "HIG_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F3/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F3",
+        "definition": {
+          "id": "HIG_F3",
+          "nation": "HIG",
+          "name": "诸家自守",
+          "description": "将核验交给地方家族，允许集市日的车队共用驿道。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "HIG_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "HIG_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "HIG_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "HIG_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F3/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "HIG_F3",
+        "definition": {
+          "id": "HIG_F3",
+          "nation": "HIG",
+          "name": "诸家自守",
+          "description": "将核验交给地方家族，允许集市日的车队共用驿道。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "HIG_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "HIG_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "HIG_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F3/exclusive/HIG_F2",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "HIG_F3",
+        "try": "HIG_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F4/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F4",
+        "definition": {
+          "id": "HIG_F4",
+          "nation": "HIG",
+          "name": "联合军奉行",
+          "description": "两朝斥候优先补员。动员加快 15%，维护支出提高 8%。 执行当天，两朝联络所登记北境预备 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "HIG_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "HIG_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 2
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "HIG_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "reserve": 2
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F4/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "HIG_F4",
+        "definition": {
+          "id": "HIG_F4",
+          "nation": "HIG",
+          "name": "联合军奉行",
+          "description": "两朝斥候优先补员。动员加快 15%，维护支出提高 8%。 执行当天，两朝联络所登记北境预备 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "HIG_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "HIG_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 2
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F5/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F5",
+        "definition": {
+          "id": "HIG_F5",
+          "nation": "HIG",
+          "name": "定期互市",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，两朝联络所登记自治 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "HIG_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "HIG_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "autonomy": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "HIG_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "autonomy": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F5/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "HIG_F5",
+        "definition": {
+          "id": "HIG_F5",
+          "nation": "HIG",
+          "name": "定期互市",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，两朝联络所登记自治 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "HIG_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "HIG_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "autonomy": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_F6/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "HIG_F6",
+        "definition": {
+          "id": "HIG_F6",
+          "nation": "HIG",
+          "name": "南北误报公约",
+          "description": "把前一阶段的承诺兑现。统一两个方向的守备时刻表并保留自治承诺。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "HIG_F4",
+            "HIG_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "jointTurns": 18,
+            "stability": 4
+          },
+          "setsFlag": "HIG_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "HIG_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "HIG_F6.done",
+        "effects": {
+          "jointTurns": 18,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_F6/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "HIG_F6",
+        "definition": {
+          "id": "HIG_F6",
+          "nation": "HIG",
+          "name": "南北误报公约",
+          "description": "把前一阶段的承诺兑现。统一两个方向的守备时刻表并保留自治承诺。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "HIG_F4",
+            "HIG_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "jointTurns": 18,
+            "stability": 4
+          },
+          "setsFlag": "HIG_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_T1/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "HIG_T1",
+          "name": "换旗信号",
+          "nation": "HIG",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "两朝斥候的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "HIG_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_T1/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "HIG_T1",
+          "name": "换旗信号",
+          "nation": "HIG",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "两朝斥候的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/HIG_T2/complete",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "HIG_T2",
+          "name": "密林驮载",
+          "nation": "HIG",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "HIG_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "两朝斥候满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "HIG_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T104/HIG_T2/missing_prereq",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "HIG_T2",
+          "name": "密林驮载",
+          "nation": "HIG",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "HIG_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "两朝斥候满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T104/ability/active",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_HIG",
+        "condition": "forest",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "sight",
+        "observed_bonus": 2
+      }
+    },
+    {
+      "case_id": "T104/ability/inactive",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_HIG",
+        "condition": "forest",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "sight",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T104/start/1096",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "HIG",
+        "canonical_start": {
+          "map": 1096,
+          "id": "HIG",
+          "name": "东",
+          "seat": "HIG01",
+          "cityCount": 29,
+          "population": 2046000,
+          "workers": 859320,
+          "workforce": {
+            "farm": 141625,
+            "extract": 161905,
+            "factory": 162900,
+            "build": 80424,
+            "trade": 91429,
+            "military": 63236,
+            "free": 157801
+          },
+          "treasury": 215,
+          "pp": 58,
+          "stability": 51,
+          "researchSlots": 3,
+          "buildings": {
+            "CIV": 31,
+            "MIL": 9,
+            "MILL": 9,
+            "REFINE": 12,
+            "YARD": 0,
+            "DEPOT": 19,
+            "CLINIC": 14,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 860,
+            "timber": 256,
+            "iron": 256,
+            "steel": 142,
+            "ore": 256,
+            "energy": 294,
+            "supply": 370,
+            "gear": 142,
+            "med": 76
+          },
+          "maxCivilIP": 124,
+          "maxMilitaryIP": 27,
+          "taxBase": 114.29,
+          "strengthIndex": 100.2,
+          "specialty": [
+            "timber",
+            "food"
+          ],
+          "startingUnit": "SPEC_HIG",
+          "focus": "HIG_F1"
+        },
+        "objective": {
+          "label": "统一两个方向的守备时刻表并保留自治承诺",
+          "how": "两地连续六回合共用守备时刻表且自治承诺仍有效",
+          "allGte": {
+            "sharedTurns": 6,
+            "autonomyPacts": 1
+          }
+        },
+        "roster_candidates": [
+          "HIG_O1",
+          "HIG_O2"
+        ],
+        "officers": [
+          {
+            "id": "HIG_O1",
+            "name": "藤野澄",
+            "nation": "HIG",
+            "period": 1096,
+            "organization": "两朝联络所",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_HIG",
+              "BOW"
+            ],
+            "trait": "联合军奉行",
+            "skill": {
+              "name": "换旗信号",
+              "when": "forest",
+              "stat": "sight",
+              "value": 1,
+              "cooldown": 6,
+              "text": "站在森林格。视野+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "藤野澄在两朝联络所负责指挥。军奉行要求共用巡查暗号，南北文书的生效日仍有差异。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "HIG_O2",
+            "name": "石井律",
+            "nation": "HIG",
+            "period": 1096,
+            "organization": "两朝联络所",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_HIG",
+              "TRUCK"
+            ],
+            "trait": "定期互市",
+            "skill": {
+              "name": "密林驮载",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "HIG_F1",
+            "bio": "石井律在两朝联络所负责后勤。将核验交给地方家族，允许集市日的车队共用驿道。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "HIG01",
+        "starting_unit": "SPEC_HIG",
+        "focus": "HIG_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "HIG_O1",
+          "HIG_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T104/fulfillment/clear",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T104/fulfillment/blocked",
+      "nation": "HIG",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/before",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/inside",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/rule_false",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/wrong_map",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/wrong_phase",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/already_chosen",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/after",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/all_false_0",
+      "event_id": "NHIG01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NHIG01/A/choose",
+      "event_id": "NHIG01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NHIG01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NHIG01/A/retry",
+      "event_id": "NHIG01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/A/reject",
+      "event_id": "NHIG01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/A/reload",
+      "event_id": "NHIG01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/A/delay",
+      "event_id": "NHIG01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/B/choose",
+      "event_id": "NHIG01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NHIG01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NHIG01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NHIG01/B/retry",
+      "event_id": "NHIG01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/B/reject",
+      "event_id": "NHIG01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/B/reload",
+      "event_id": "NHIG01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NHIG01/B/delay",
+      "event_id": "NHIG01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NHIG01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

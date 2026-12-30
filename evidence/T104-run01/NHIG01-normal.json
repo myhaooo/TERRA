@@ -1,0 +1,1669 @@
+{
+  "eventId": "NHIG01",
+  "mode": "normal",
+  "engineBuild": "v0.1.103",
+  "evidenceRefs": [
+    "samples/HIG-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "HIG",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "HIG",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "activeFormations": 4
+    },
+    "placeIds": [
+      "HIG01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "HIG",
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "activeFormations": 4
+        },
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.HIG01",
+        "value": {
+          "food": 100,
+          "timber": 9,
+          "iron": 9,
+          "steel": 6,
+          "ore": 9,
+          "energy": 10,
+          "supply": 13,
+          "gear": 6,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.HIG01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.HIG01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/HIG-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+    "afterProbeHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+    "noMutationEvidenceRefs": [
+      "samples/HIG-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "f2dc027fdbcdc6e90786e713023730ac2b4c39395df115127a5ffdc78fce8a34",
+      "afterProbeHash": "f2dc027fdbcdc6e90786e713023730ac2b4c39395df115127a5ffdc78fce8a34",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+      "afterProbeHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "da278fd1a975b5c1ed748c311d70eb9f08dc21e32965647c55500cc97f2e028d",
+      "afterProbeHash": "da278fd1a975b5c1ed748c311d70eb9f08dc21e32965647c55500cc97f2e028d",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "306157c60d692ce77104dd9fbccbc1398cff589e9fc4360c9fdcbdc096689f84",
+      "afterProbeHash": "306157c60d692ce77104dd9fbccbc1398cff589e9fc4360c9fdcbdc096689f84",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b3fd730c7b9db925236af357f2128624032e280b1816a9858c4c47818fa8f675",
+      "afterProbeHash": "b3fd730c7b9db925236af357f2128624032e280b1816a9858c4c47818fa8f675",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 124,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 11,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d53366fe1ec00656b0d8cabfd416ff4d8c224b513a95f0c5a8f91ff683a1f33a",
+      "afterProbeHash": "d53366fe1ec00656b0d8cabfd416ff4d8c224b513a95f0c5a8f91ff683a1f33a",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 4
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 4
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 10,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "cef4d5aa1af4d3306f275bf7e3507e41b82bcf6e2002c866565dcbfdfe01a692",
+      "afterProbeHash": "cef4d5aa1af4d3306f275bf7e3507e41b82bcf6e2002c866565dcbfdfe01a692",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "activeFormations": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "HIG",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "HIG01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "HIG",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.HIG01",
+          "value": {
+            "food": 100,
+            "timber": 9,
+            "iron": 9,
+            "steel": 6,
+            "ore": 9,
+            "energy": 10,
+            "supply": 13,
+            "gear": 6,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.HIG01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.HIG01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b3fd730c7b9db925236af357f2128624032e280b1816a9858c4c47818fa8f675",
+      "afterProbeHash": "b3fd730c7b9db925236af357f2128624032e280b1816a9858c4c47818fa8f675",
+      "noMutationEvidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NHIG01.A",
+      "samePreStateHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+      "seed": 1,
+      "selectionReceipt": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "supply",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.HIG01.supply",
+          "before": 13,
+          "after": 10,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.HIG01.supply",
+              "before": 13,
+              "after": 10
+            },
+            {
+              "sourcePath": "civic.cities.HIG01.flows.4",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "supply",
+                "n": -3,
+                "reason": "NHIG01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "loyalty",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.loyalty",
+          "before": 5,
+          "after": 9,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.HIG01.trust",
+              "before": 50,
+              "after": 54
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "loyalty": 9
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NHIG01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NHIG01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.reserve",
+          "before": 5,
+          "after": 6,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants.reserve",
+              "before": null,
+              "after": 6
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+        "afterHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "军需 -3"
+        },
+        {
+          "text": "忠诚 +4"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "fdd4e277df69566f383b625f583a0e8b9cc89c4a512e8b3d934906e69fdc12b6",
+        "reloadedHash": "fdd4e277df69566f383b625f583a0e8b9cc89c4a512e8b3d934906e69fdc12b6",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "2ee09086293a969eb2dd53e308c1b603bd927fd61db3f3d7170e2b6b028f5a29",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "5a1c382fca4ea5f59bbd6656a4f848bf8a919cd264be06031166a8fbc1d46787",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "fdd4e277df69566f383b625f583a0e8b9cc89c4a512e8b3d934906e69fdc12b6"
+    },
+    {
+      "choiceId": "NHIG01.B",
+      "samePreStateHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+      "seed": 1,
+      "selectionReceipt": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "pp",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.pp",
+          "before": 55,
+          "after": 50,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.pp",
+              "before": 55,
+              "after": 50
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "goodwill",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.goodwill",
+          "before": 0,
+          "after": 5,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.goodwill",
+              "before": 0,
+              "after": 5
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NHIG01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NHIG01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/HIG-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "intel": 2
+              }
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2090649162-3645158514-3408249241-4227519989\",\"HIG\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+        "afterHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "政治点 -5"
+        },
+        {
+          "text": "信誉 +5"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/HIG-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "d67a319f7a49b84296abf09c8a991b56ef53021b6f868df2bf8c2d10d5be9f8e",
+        "reloadedHash": "d67a319f7a49b84296abf09c8a991b56ef53021b6f868df2bf8c2d10d5be9f8e",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "6b175c1d15654f03cc2a269baa43c7efa3fb229e87bf77fd1b9eca4c7e95fd7f",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "4da0004d4ab961c1f521fa8a30618243a4624714be706451b9114f079a76a40a",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "d67a319f7a49b84296abf09c8a991b56ef53021b6f868df2bf8c2d10d5be9f8e"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "HIG",
+    "stateHash": "3944331bed10890bf6f09171e8e32c27ed228b4f7892799ee860cc68d8fa00d2",
+    "evidenceRefs": [
+      "samples/HIG-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "3944331bed10890bf6f09171e8e32c27ed228b4f7892799ee860cc68d8fa00d2",
+      "afterHash": "19b22bb1db87ed63a51d9ab0aeecb3d17efed23a8626bf5703bf81800909e1b4",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "19b22bb1db87ed63a51d9ab0aeecb3d17efed23a8626bf5703bf81800909e1b4",
+      "afterHash": "02a4958775605a983a9ebd41e391a6ba694c44eadc988a3162db7c79433e7a1b",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "02a4958775605a983a9ebd41e391a6ba694c44eadc988a3162db7c79433e7a1b",
+      "afterHash": "aa1392c1ee13dd918a3b9405dba9aeb1dc8dd85a24b1473efd6e331c8ed291ec",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "aa1392c1ee13dd918a3b9405dba9aeb1dc8dd85a24b1473efd6e331c8ed291ec",
+      "afterHash": "28a793468eb2266d229966b12b6a2eeea40c7425c643b898e023c88a8fc734e5",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "28a793468eb2266d229966b12b6a2eeea40c7425c643b898e023c88a8fc734e5",
+      "afterHash": "13fd57a6a3742dbab45c71bad91a19b10d3c06fe81d60621758ee554f9eaf96c",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "13fd57a6a3742dbab45c71bad91a19b10d3c06fe81d60621758ee554f9eaf96c",
+      "afterHash": "22ccd1ad16968ae8ff82c2958ebd4db893f90b9a0b4ead18eab5df13c7e6664f",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "22ccd1ad16968ae8ff82c2958ebd4db893f90b9a0b4ead18eab5df13c7e6664f",
+      "afterHash": "ea2fae488573e0c3361b400da86b719d620891695f026d2d40f6e12bc34e1e14",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "ea2fae488573e0c3361b400da86b719d620891695f026d2d40f6e12bc34e1e14",
+      "afterHash": "1c940be610414bee65ecb563a32150fa69f9372003fc3652c914df99f90b96f5",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "1c940be610414bee65ecb563a32150fa69f9372003fc3652c914df99f90b96f5",
+      "afterHash": "239d19f2f631f6b57b51ded367491db9c5febe85998e39d6fbdcf9241d328255",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "239d19f2f631f6b57b51ded367491db9c5febe85998e39d6fbdcf9241d328255",
+      "afterHash": "3eabff6fa24e7479b71140b1606e9dab76eb6014a534c115ca8ad593d74f2540",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "3eabff6fa24e7479b71140b1606e9dab76eb6014a534c115ca8ad593d74f2540",
+      "afterHash": "5a424fab73fd08a5261112936749eb86a97a40e549d0f4781330cffad5d6f112",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "5a424fab73fd08a5261112936749eb86a97a40e549d0f4781330cffad5d6f112",
+      "afterHash": "e82a42dd9fd2bf0414619379cd4d51856abb4362b9978396a8979b2c03bca873",
+      "evidenceRefs": [
+        "samples/HIG-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

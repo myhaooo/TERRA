@@ -396,3 +396,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T103 · v0.1.102
 
 通过。`prepare.py` 推至 `storyCard=103`；`departments.mjs` 补充 `quarantine: '隔离'` 名称映射；`domain_ui.py` 与 `v8-run.mjs` 接入 `T103` 与 `NYEN01: 'YEN-10'`。定向 11 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 661/661 通过，独立证据见 `evidence/T103-run01/`。下一卡 T104。回退基准：commit `09d7a08`（T102 v0.1.101）。
+
+## T104 · v0.1.103
+
+通过。`prepare.py` 推至 `storyCard=104`；接入东 `NHIG01`（`service` 规则）并核对 `HIG_F1..6`、`HIG_T1..2`、`HIG_O1..2`、`HIG01` 与 `SPEC_HIG`（`forest`）；`domain_ui.py` 与 `v8-run.mjs` 接入 `T104` 与 `NHIG01: 'HIG-10'`。定向 7 项、原验收 40/40、V8 审阅 2/2、全量 `npm test` 668/668 通过，独立证据见 `evidence/T104-run01/`。下一卡 T105。回退基准：commit `5ebd039`（T103 v0.1.102）。
