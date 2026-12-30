@@ -1,0 +1,131 @@
+[
+  {
+    "id": "NKAZ01",
+    "card": "T100",
+    "title": "开幕日的征召",
+    "scenario": 1096,
+    "nation": "KAZ",
+    "actorLabel": "卡西米尔",
+    "placeRefs": [
+      {
+        "id": "KAZ01",
+        "name": "卡瓦莱利亚基",
+        "region": "KAZ",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "KAZ01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NKAZ01.A",
+        "text": "买断合约",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NKAZ01.B",
+        "text": "让替补参赛",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": -2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

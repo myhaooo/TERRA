@@ -1,0 +1,603 @@
+{
+  "trace_kind": "game_runtime",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "game_version": "v0.1.99",
+  "adapter_version": "V8.1",
+  "results": [
+    {
+      "case_id": "T100/KAZ_F1/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F1/complete",
+      "completed": true,
+      "focus_id": "KAZ_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "KAZ_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-3\",\"KAZ\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T100/KAZ_F2/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F2/complete",
+      "completed": true,
+      "focus_id": "KAZ_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KAZ_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-2\",\"KAZ\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T100/KAZ_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KAZ_F1",
+      "before_hash": "322e482c7f649e152ab5b1a5fab98ef4a5ff5fad1af97e6da9697c3a8114e79f",
+      "after_hash": "322e482c7f649e152ab5b1a5fab98ef4a5ff5fad1af97e6da9697c3a8114e79f"
+    },
+    {
+      "case_id": "T100/KAZ_F2/exclusive/KAZ_F3",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F2/exclusive/KAZ_F3",
+      "eligible": false,
+      "reason": "互斥 KAZ_F2",
+      "before_hash": "9e84272a02b9b5abe06ea8dff475defb92558b63c2597a6e44e64f9f6ad74faa",
+      "after_hash": "9e84272a02b9b5abe06ea8dff475defb92558b63c2597a6e44e64f9f6ad74faa"
+    },
+    {
+      "case_id": "T100/KAZ_F3/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F3/complete",
+      "completed": true,
+      "focus_id": "KAZ_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KAZ_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-3\",\"KAZ\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T100/KAZ_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KAZ_F1",
+      "before_hash": "1345e05197ec8bbb840b05df22632c6ea726d781b865a7ca28ddc7f0480550e0",
+      "after_hash": "1345e05197ec8bbb840b05df22632c6ea726d781b865a7ca28ddc7f0480550e0"
+    },
+    {
+      "case_id": "T100/KAZ_F3/exclusive/KAZ_F2",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F3/exclusive/KAZ_F2",
+      "eligible": false,
+      "reason": "互斥 KAZ_F3",
+      "before_hash": "3cfd60de9f6003d35cc23f227f7ea0bf79c66758de8790944fc77e2ac789d714",
+      "after_hash": "3cfd60de9f6003d35cc23f227f7ea0bf79c66758de8790944fc77e2ac789d714"
+    },
+    {
+      "case_id": "T100/KAZ_F4/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F4/complete",
+      "completed": true,
+      "focus_id": "KAZ_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KAZ_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "reserve": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-2\",\"KAZ\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "reserve",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T100/KAZ_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KAZ_F2",
+      "before_hash": "0397ce58599a0ba84fd9efe2a1755b68d7475d69fc77cfea26b26592e2133661",
+      "after_hash": "0397ce58599a0ba84fd9efe2a1755b68d7475d69fc77cfea26b26592e2133661"
+    },
+    {
+      "case_id": "T100/KAZ_F5/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F5/complete",
+      "completed": true,
+      "focus_id": "KAZ_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KAZ_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "credit": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-3\",\"KAZ\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "credit",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T100/KAZ_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KAZ_F3",
+      "before_hash": "9eb03788f99485cc25192b2199d867be23dcd79ac9fabb74af745b56af0273b9",
+      "after_hash": "9eb03788f99485cc25192b2199d867be23dcd79ac9fabb74af745b56af0273b9"
+    },
+    {
+      "case_id": "T100/KAZ_F6/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F6/complete",
+      "completed": true,
+      "focus_id": "KAZ_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "KAZ_F6.done",
+      "effects": {
+        "mobilizeBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KAZ-3\",\"KAZ\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T100/KAZ_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 KAZ_F4 或 KAZ_F5",
+      "before_hash": "9b97144309c545b48eafe9a4ddb331d1f7b20f6fadd72168a72ea04edcd20dab",
+      "after_hash": "9b97144309c545b48eafe9a4ddb331d1f7b20f6fadd72168a72ea04edcd20dab"
+    },
+    {
+      "case_id": "T100/KAZ_T1/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_T1/complete",
+      "completed": true,
+      "tech_id": "KAZ_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "KAZ_T1"
+    },
+    {
+      "case_id": "T100/KAZ_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "7b6af598561134e53c1e4dd7e44c258760a68cc85d528040877b6d09e78c4eeb",
+      "after_hash": "7b6af598561134e53c1e4dd7e44c258760a68cc85d528040877b6d09e78c4eeb"
+    },
+    {
+      "case_id": "T100/KAZ_T2/complete",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_T2/complete",
+      "completed": true,
+      "tech_id": "KAZ_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "KAZ_T2"
+    },
+    {
+      "case_id": "T100/KAZ_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T100-national.json#KAZ_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 KAZ_T1、T03",
+      "before_hash": "e9c3f1df29f9f7288267e63b5fa7c922ef249bf1f6208bd69629a4eb551ed627",
+      "after_hash": "e9c3f1df29f9f7288267e63b5fa7c922ef249bf1f6208bd69629a4eb551ed627"
+    },
+    {
+      "case_id": "T100/ability/active",
+      "status": "observed",
+      "evidence": "T100-national.json#ability/active",
+      "active": true,
+      "stat": "attackBP",
+      "observed_bonus": 1800,
+      "context": {
+        "steps": 2,
+        "terrain": "."
+      },
+      "condition": "open_charge"
+    },
+    {
+      "case_id": "T100/ability/inactive",
+      "status": "observed",
+      "evidence": "T100-national.json#ability/inactive",
+      "active": false,
+      "stat": "attackBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "open_charge"
+    },
+    {
+      "case_id": "T100/start/1096",
+      "status": "observed",
+      "evidence": "T100-national.json#start/1096",
+      "seat": "KAZ01",
+      "station": "KAZ01",
+      "starting_unit": "SPEC_KAZ",
+      "focus": "KAZ_F1",
+      "objective_visible": true,
+      "goal": "在不挤空边防的情况下保住两份撤离合同",
+      "roster_ids": [
+        "KAZ_O1",
+        "KAZ_O2"
+      ],
+      "roles": [
+        {
+          "id": "KAZ_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "KAZ_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "KAZ_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "9c10e03d198b6bd4df3d095801dc16875ef579244c0b77fe0c1f7ee2ff7ef372"
+    },
+    {
+      "case_id": "T100/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T100-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KAZ-0\",\"KAZ\",\"1-0-National\"]",
+      "route": {
+        "city": "KAZ01",
+        "target": "DKAZ06",
+        "roads": [
+          "XR0025",
+          "XR0046",
+          "XR0921"
+        ],
+        "distance": 38
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-KAZ-0\",\"KAZ\",\"8-8-National\"]",
+        "turn": 8,
+        "quantity": 1,
+        "receiver": "DKAZ06"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "845a66d9edd88fd158c9b2f3c4966901ec283ac6be9342858b28178f908f07d5"
+    },
+    {
+      "case_id": "T100/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T100-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KAZ-1\",\"KAZ\",\"1-0-National\"]",
+      "route": {
+        "city": "KAZ01",
+        "target": "DKAZ06",
+        "roads": [
+          "XR0025",
+          "XR0046",
+          "XR0921"
+        ],
+        "distance": 38
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "caecc921991d02aecb0c5f41b275bcfd4b4b7ed2e5082d976746ae29dc5bfd9e"
+    },
+    {
+      "case_id": "NKAZ01/before",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/before",
+      "eligible": false,
+      "before_hash": "1458747e648692b7c8bdfa0753e32e4f334480c503b69e77d273ac5bbcf16f80",
+      "after_hash": "1458747e648692b7c8bdfa0753e32e4f334480c503b69e77d273ac5bbcf16f80"
+    },
+    {
+      "case_id": "NKAZ01/inside",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/inside",
+      "eligible": true,
+      "before_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "after_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb"
+    },
+    {
+      "case_id": "NKAZ01/rule_false",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/rule_false",
+      "eligible": false,
+      "before_hash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a",
+      "after_hash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a"
+    },
+    {
+      "case_id": "NKAZ01/wrong_map",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/wrong_map",
+      "eligible": false,
+      "before_hash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5",
+      "after_hash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5"
+    },
+    {
+      "case_id": "NKAZ01/wrong_phase",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/wrong_phase",
+      "eligible": false,
+      "before_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "after_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb"
+    },
+    {
+      "case_id": "NKAZ01/already_chosen",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/already_chosen",
+      "eligible": false,
+      "before_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "after_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81"
+    },
+    {
+      "case_id": "NKAZ01/after",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/after",
+      "eligible": false,
+      "before_hash": "c97e86c0d20b5616fbfbcfdaa42cf569f281efb6c587064409e0bbb8d8e48685",
+      "after_hash": "c97e86c0d20b5616fbfbcfdaa42cf569f281efb6c587064409e0bbb8d8e48685"
+    },
+    {
+      "case_id": "NKAZ01/all_false_0",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/all_false_0",
+      "eligible": false,
+      "before_hash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c",
+      "after_hash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c"
+    },
+    {
+      "case_id": "NKAZ01/A/choose",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/A/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "flag": "A",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "cash",
+          "value": -7
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "reserve",
+          "value": 3
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "value": "A",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NKAZ01/A/retry",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/A/retry",
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "after_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "replay_receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/A/reject",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/A/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "after_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/A/reload",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/A/reload",
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "after_hash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "replay_receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/A/delay",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/A/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "credit",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    },
+    {
+      "case_id": "NKAZ01/B/choose",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/B/choose",
+      "accepted": true,
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "flag": "B",
+      "immediate": [
+        {
+          "effect_index": 0,
+          "after": 0,
+          "op": "delta",
+          "key": "credit",
+          "value": 2
+        },
+        {
+          "effect_index": 1,
+          "after": 0,
+          "op": "delta",
+          "key": "loyalty",
+          "value": -2
+        },
+        {
+          "effect_index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "value": "B",
+          "after": 0
+        }
+      ],
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "observe": []
+    },
+    {
+      "case_id": "NKAZ01/B/retry",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/B/retry",
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e2283c9c03dd4562c11ab4e01c733003b9377d602e3c2ea9fe3239b9257d5557",
+      "after_hash": "e2283c9c03dd4562c11ab4e01c733003b9377d602e3c2ea9fe3239b9257d5557",
+      "replay_receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/B/reject",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/B/reject",
+      "accepted": false,
+      "reason": "STALE",
+      "before_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "after_hash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/B/reload",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/B/reload",
+      "receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "accepted": true,
+      "before_hash": "e2283c9c03dd4562c11ab4e01c733003b9377d602e3c2ea9fe3239b9257d5557",
+      "after_hash": "e2283c9c03dd4562c11ab4e01c733003b9377d602e3c2ea9fe3239b9257d5557",
+      "replay_receipt_id": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "additional_applied": 0,
+      "additional_scheduled": 0
+    },
+    {
+      "case_id": "NKAZ01/B/delay",
+      "status": "observed",
+      "evidence": "NKAZ01.json#NKAZ01/B/delay",
+      "scheduled": [
+        {
+          "effect_index": 3,
+          "op": "delta",
+          "key": "intel",
+          "after": 6,
+          "value": 2
+        }
+      ],
+      "applied_before_due": 0,
+      "applied_on_due": 1,
+      "applied_again": 0
+    }
+  ]
+}

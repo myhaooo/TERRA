@@ -1,0 +1,1677 @@
+{
+  "eventId": "NKAZ01",
+  "mode": "normal",
+  "engineBuild": "v0.1.99",
+  "evidenceRefs": [
+    "samples/KAZ-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "KAZ",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "KAZ",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "reachable": 1,
+      "activeFormations": 3
+    },
+    "placeIds": [
+      "KAZ01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "KAZ",
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "reachable": 1,
+          "activeFormations": 3
+        },
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KAZ01",
+        "value": {
+          "food": 70,
+          "timber": 13,
+          "iron": 15,
+          "steel": 7,
+          "ore": 13,
+          "energy": 12,
+          "supply": 14,
+          "gear": 7,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KAZ01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.KAZ01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/KAZ-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+    "afterProbeHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+    "noMutationEvidenceRefs": [
+      "samples/KAZ-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5",
+      "afterProbeHash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+      "afterProbeHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "ea881817a252d5d96271d48a1d830f8ebd80f23646c437d4d15c79d8fcda3ce7",
+      "afterProbeHash": "ea881817a252d5d96271d48a1d830f8ebd80f23646c437d4d15c79d8fcda3ce7",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "ea2da5f3deb484f9220de2ded80dcc640f60e9c01b59b05fcc0702c52d1c4259",
+      "afterProbeHash": "ea2da5f3deb484f9220de2ded80dcc640f60e9c01b59b05fcc0702c52d1c4259",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "24b325ba24b4477ebd88010d61bc2a76c1a0b4183137c4aac5f5117b5889f913",
+      "afterProbeHash": "24b325ba24b4477ebd88010d61bc2a76c1a0b4183137c4aac5f5117b5889f913",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a",
+      "afterProbeHash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "deab7309926eb54755a085b583eb97381957b7b8472df661ffabdc7206cc1f92",
+      "afterProbeHash": "deab7309926eb54755a085b583eb97381957b7b8472df661ffabdc7206cc1f92",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "reachable": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 70,
+            "timber": 13,
+            "iron": 15,
+            "steel": 7,
+            "ore": 13,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "24b325ba24b4477ebd88010d61bc2a76c1a0b4183137c4aac5f5117b5889f913",
+      "afterProbeHash": "24b325ba24b4477ebd88010d61bc2a76c1a0b4183137c4aac5f5117b5889f913",
+      "noMutationEvidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NKAZ01.A",
+      "samePreStateHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+      "seed": 1,
+      "selectionReceipt": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "cash",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.treasury / 100",
+          "before": 247.66,
+          "after": 240.66,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.treasury",
+              "before": 24766,
+              "after": 24066
+            },
+            {
+              "sourcePath": "civic.finance.entries.0",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "city": "KAZ01",
+                "amount": -700,
+                "reason": "NKAZ01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "reserve",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.reserve",
+          "before": 5,
+          "after": 8,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "reserve": 8
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKAZ01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+        "afterHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "资金 -7"
+        },
+        {
+          "text": "北境预备 +3"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "bed534add7d411fc5845ae3ebbf13f9f7ce74fbeab4c24f3febf745f45cd366f",
+        "reloadedHash": "bed534add7d411fc5845ae3ebbf13f9f7ce74fbeab4c24f3febf745f45cd366f",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "9b4f6fb703641f9025295617ab98132928ef92a92b1f0c5935fb48ba78da07f4",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "f2b1deec687a08798e589f598034c8c6faf5199b515e47d342b87c94ad9f3d6b",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "bed534add7d411fc5845ae3ebbf13f9f7ce74fbeab4c24f3febf745f45cd366f"
+    },
+    {
+      "choiceId": "NKAZ01.B",
+      "samePreStateHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+      "seed": 1,
+      "selectionReceipt": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "loyalty",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.loyalty",
+          "before": 5,
+          "after": 3,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.KAZ01.trust",
+              "before": 50,
+              "after": 48
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "loyalty": 3
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKAZ01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+          "evidenceRefs": [
+            "samples/KAZ-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants.intel",
+              "before": null,
+              "after": 2
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"1136785846-1573077351-1068696901-1260970310\",\"KAZ\",\"10-11-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+        "afterHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "信用 +2"
+        },
+        {
+          "text": "忠诚 -2"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/KAZ-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "ae0e2eb12ebe334a9358809812e4c99b98d134c0dbc983cac2e8497bc757fa5e",
+        "reloadedHash": "ae0e2eb12ebe334a9358809812e4c99b98d134c0dbc983cac2e8497bc757fa5e",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "3d4d3c46d0621582e3291ca39e7ff5321bf1c407d60e77d19343bc904d4e2f60",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "c4056fe949510120290366549e26d0a47488c7b2c8b60b93ce55cbb4fa261628",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "ae0e2eb12ebe334a9358809812e4c99b98d134c0dbc983cac2e8497bc757fa5e"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "KAZ",
+    "stateHash": "a810b4c21852e2ba48d604570e5da16618d605445f3387df5def39242a2f21d2",
+    "evidenceRefs": [
+      "samples/KAZ-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "a810b4c21852e2ba48d604570e5da16618d605445f3387df5def39242a2f21d2",
+      "afterHash": "422faf28062812151f0791d02afc052c578ce6af37632af025a17dae1514e68c",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "422faf28062812151f0791d02afc052c578ce6af37632af025a17dae1514e68c",
+      "afterHash": "c1a8192b204aae57619a6a1d684e966285f8a27d5ffff14ec40a48e4bea00b09",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "c1a8192b204aae57619a6a1d684e966285f8a27d5ffff14ec40a48e4bea00b09",
+      "afterHash": "f196c3cc79bef5c52f12bf145802b827615e1cca7c203d7a85553a4396a1275f",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "f196c3cc79bef5c52f12bf145802b827615e1cca7c203d7a85553a4396a1275f",
+      "afterHash": "78e455609a96dcfd82395785c11eb22e5066175cc426de7f7b15f96d2c1c4170",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "78e455609a96dcfd82395785c11eb22e5066175cc426de7f7b15f96d2c1c4170",
+      "afterHash": "f6836fb2f25806d45ec56a47e3e6eaee2f75ac3c8dde81dc75c570ded2eebac7",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "f6836fb2f25806d45ec56a47e3e6eaee2f75ac3c8dde81dc75c570ded2eebac7",
+      "afterHash": "72a93fe3a3b93a9f67b4d94042ae2723020db5fde0397a4a988165c483fae0e2",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "72a93fe3a3b93a9f67b4d94042ae2723020db5fde0397a4a988165c483fae0e2",
+      "afterHash": "3e22623ade81e3de3b691b1443c152fc98f6e87eb9c4b60d204b0c543543d945",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "3e22623ade81e3de3b691b1443c152fc98f6e87eb9c4b60d204b0c543543d945",
+      "afterHash": "5bf6a74355d550e19424c7f16b187203baa0d2b0f3e2de07bef2ce2d29b90ea8",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "5bf6a74355d550e19424c7f16b187203baa0d2b0f3e2de07bef2ce2d29b90ea8",
+      "afterHash": "5cddee0b9edff00ebb650cb803ad821315af8eb7681ab32f4927d7a49643963e",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "5cddee0b9edff00ebb650cb803ad821315af8eb7681ab32f4927d7a49643963e",
+      "afterHash": "cb9390012f06821f91e6d21bd6efc4bc9d49170f395e2f6e66211fa86c48a864",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "cb9390012f06821f91e6d21bd6efc4bc9d49170f395e2f6e66211fa86c48a864",
+      "afterHash": "06e700f58751a952381fe330c12201dd4473d931624cfe94b2125fcb399905e2",
+      "evidenceRefs": [
+        "samples/KAZ-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

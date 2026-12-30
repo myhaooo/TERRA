@@ -1144,3 +1144,15 @@ if card=='T099':
     industry_plan('REC01')
     advance(6)
     national_finish('URS',1096,'URS01','NURS07',7,'B')
+
+elif card=='T100':
+    national_open('KAZ',1096,'KAZ01')
+    assert not p.locator('#event-NKAZ01-A').count()
+    show('focus')
+    click('#focus-KAZ_F1')
+    show('national')
+    click('#study-start')
+    show('events')
+    advance(9)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('KAZ',1096,'KAZ01','NKAZ01',10,'A')

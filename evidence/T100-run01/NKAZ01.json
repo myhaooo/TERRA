@@ -1,0 +1,1560 @@
+{
+  "eventId": "NKAZ01",
+  "mode": "fixture",
+  "engineBuild": "v0.1.99",
+  "evidenceRefs": [
+    "story-scenes.mjs#NKAZ01",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "KAZ",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "KAZ",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "reachable": 1,
+      "activeFormations": 3
+    },
+    "placeIds": [
+      "KAZ01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "KAZ",
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "reachable": 1,
+          "activeFormations": 3
+        },
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KAZ01",
+        "value": {
+          "food": 83,
+          "timber": 11,
+          "iron": 11,
+          "steel": 7,
+          "ore": 11,
+          "energy": 12,
+          "supply": 14,
+          "gear": 7,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KAZ01",
+        "value": null,
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.KAZ01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "story-scenes.mjs#NKAZ01",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+    "afterProbeHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+    "noMutationEvidenceRefs": [
+      "story-scenes.mjs#NKAZ01",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5",
+      "afterProbeHash": "a8725bbf39c0293635a7cf9ec5f57ab8197c340a1fa1cadd9021a5b396b42ed5",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "afterProbeHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "1458747e648692b7c8bdfa0753e32e4f334480c503b69e77d273ac5bbcf16f80",
+      "afterProbeHash": "1458747e648692b7c8bdfa0753e32e4f334480c503b69e77d273ac5bbcf16f80",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "c97e86c0d20b5616fbfbcfdaa42cf569f281efb6c587064409e0bbb8d8e48685",
+      "afterProbeHash": "c97e86c0d20b5616fbfbcfdaa42cf569f281efb6c587064409e0bbb8d8e48685",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c",
+      "afterProbeHash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a",
+      "afterProbeHash": "76b723dac66b47875966dd7761e7d75c5cc64777db9c42376af6539c07b2f23a",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 1,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 1,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "afterProbeHash": "8de7b431777cdf437dfbdea5227fdb11bee7d0f8b16917d5b82a4656099a6e81",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "reachable": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "KAZ",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "reachable": 0,
+        "activeFormations": 3
+      },
+      "placeIds": [
+        "KAZ01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KAZ",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "reachable": 0,
+            "activeFormations": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KAZ01",
+          "value": {
+            "food": 83,
+            "timber": 11,
+            "iron": 11,
+            "steel": 7,
+            "ore": 11,
+            "energy": 12,
+            "supply": 14,
+            "gear": 7,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KAZ01",
+          "value": null,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KAZ01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c",
+      "afterProbeHash": "35afec057b82c84ee260faf7d0cc8a53c6c2384126cf73dfefa65b34da04e50c",
+      "noMutationEvidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NKAZ01.A",
+      "samePreStateHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "cash",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.treasury / 100",
+          "before": 230,
+          "after": 223,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.treasury",
+              "before": 23000,
+              "after": 22300
+            },
+            {
+              "sourcePath": "civic.finance.entries.0",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "city": "KAZ01",
+                "amount": -700,
+                "reason": "NKAZ01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "reserve",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.reserve",
+          "before": 5,
+          "after": 8,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "reserve": 8
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKAZ01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+        "afterHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "资金 -7"
+        },
+        {
+          "text": "北境预备 +3"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "3ca78738499c2ff47d53bcc9d3975650c47c7502b32f1c6d14de45464887a6d5",
+        "reloadedHash": "3ca78738499c2ff47d53bcc9d3975650c47c7502b32f1c6d14de45464887a6d5",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "f9e2a0016c96a48d4f3d6a726ee1063bc562e9ad6c374d0652a606b849cbd0f6",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "f86a407d2b0e3edb275ca29ce458c2fb74901fb2e0c6b61da90adde90eeca0dc",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "3ca78738499c2ff47d53bcc9d3975650c47c7502b32f1c6d14de45464887a6d5"
+    },
+    {
+      "choiceId": "NKAZ01.B",
+      "samePreStateHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+      "seed": 1,
+      "selectionReceipt": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "credit",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.finance.credit",
+          "before": 100,
+          "after": 102,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.finance.credit",
+              "before": 100,
+              "after": 102
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "loyalty",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.loyalty",
+          "before": 5,
+          "after": 3,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.KAZ01.trust",
+              "before": 50,
+              "after": 48
+            },
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "loyalty": 3
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKAZ01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKAZ01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+          "evidenceRefs": [
+            "story-scenes.mjs#NKAZ01",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants.intel",
+              "before": null,
+              "after": 2
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "story-scenes.mjs#NKAZ01",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"fixture-NKAZ01\",\"KAZ\",\"10-0-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+        "afterHash": "fa2abf92439be6ecd09c8823559dae430ca5afc5404a88f10b1263d429e95deb",
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "信用 +2"
+        },
+        {
+          "text": "忠诚 -2"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "story-scenes.mjs#NKAZ01",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "affe6dd0d8737ef4ec01b4e73e9437e6f3a80531e63eac5a6f9eabee796d32fd",
+        "reloadedHash": "affe6dd0d8737ef4ec01b4e73e9437e6f3a80531e63eac5a6f9eabee796d32fd",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "25b78b2dd3b0e78a69e800bd73ba9b04b265e54dd1e13ffcd3c825fff478c882",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "9ceb6d60357bc46c9b0ad1b471d3a0606d7f6efa00630557d8004d1abdf94066",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "affe6dd0d8737ef4ec01b4e73e9437e6f3a80531e63eac5a6f9eabee796d32fd"
+    }
+  ],
+  "fixtureSetupDescription": "Controlled NKAZ01 opening in story-scenes.mjs, then actual engine and replay",
+  "fixtureSetupEvidenceRefs": [
+    "story-scenes.mjs#NKAZ01",
+    "v8-evidence.mjs#context"
+  ]
+}

@@ -152,7 +152,7 @@ write(content/'eventOps.json',eventOps)
 write(content/'foreignOps.json',foreignOps)
 write(content/'towerOps.json',towerOps)
 # Only signed cards and the card being exercised enter the campaign UI.
-storyCard=99
+storyCard=100
 limits={'A':min(48,6*(storyCard-82)), 'C':max(0,min(12,6*(storyCard-90))), 'B':max(0,min(24,6*(storyCard-92))), 'D':max(0,min(12,6*(storyCard-96)))}
 eventIDs.update(f'{series}{i:02}' for series,end in limits.items() for i in range(1,end+1))
 import re
@@ -160,7 +160,7 @@ national={}
 politics=next(pack.glob('07_*'))
 for i in range(99,storyCard+1):
     task=next(pack.glob(f'10*/tasks/T{i:03}.md')).read_text(encoding='utf-8')
-    nation=re.search(r'SPEC_([A-Z]{3})',task).group(1)
+    nation=re.findall(r'SPEC_([A-Z]{3})',task)[-1]
     keys=list(dict.fromkeys(re.findall(r'N[A-Z]{3}\d{2}',task)))
     data=read(politics/f'by_country/{nation}.json')
     country=read(evdir/f'by_country/{nation}.json')

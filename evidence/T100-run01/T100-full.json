@@ -1,0 +1,1179 @@
+{
+  "card": "T100",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 40,
+  "cases": [
+    {
+      "case_id": "T100/KAZ_F1/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F1",
+        "definition": {
+          "id": "KAZ_F1",
+          "nation": "KAZ",
+          "name": "重查授衔册",
+          "description": "确认谈判席位。骑士的出征期与竞技合同相撞。赛事承办收入能换取运输，但失约影响下季。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "KAZ_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "KAZ_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F2/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F2",
+        "definition": {
+          "id": "KAZ_F2",
+          "nation": "KAZ",
+          "name": "远征轮班",
+          "description": "征战旗队取消赛季休整，商业联合会要求提前清偿奖金。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KAZ_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KAZ_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "KAZ_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "KAZ_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F2/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KAZ_F2",
+        "definition": {
+          "id": "KAZ_F2",
+          "nation": "KAZ",
+          "name": "远征轮班",
+          "description": "征战旗队取消赛季休整，商业联合会要求提前清偿奖金。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KAZ_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KAZ_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "KAZ_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F2/exclusive/KAZ_F3",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "KAZ_F2",
+        "try": "KAZ_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F3/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F3",
+        "definition": {
+          "id": "KAZ_F3",
+          "nation": "KAZ",
+          "name": "赞助上限",
+          "description": "限制一家独占赛程，空出来的运力优先发往撤离点。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KAZ_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KAZ_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "KAZ_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "KAZ_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F3/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KAZ_F3",
+        "definition": {
+          "id": "KAZ_F3",
+          "nation": "KAZ",
+          "name": "赞助上限",
+          "description": "限制一家独占赛程，空出来的运力优先发往撤离点。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "KAZ_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "KAZ_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "KAZ_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F3/exclusive/KAZ_F2",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "KAZ_F3",
+        "try": "KAZ_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F4/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F4",
+        "definition": {
+          "id": "KAZ_F4",
+          "nation": "KAZ",
+          "name": "边地护旗",
+          "description": "征战骑士旗队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，骑士领巡防团登记北境预备 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KAZ_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "KAZ_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "KAZ_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "reserve": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F4/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KAZ_F4",
+        "definition": {
+          "id": "KAZ_F4",
+          "nation": "KAZ",
+          "name": "边地护旗",
+          "description": "征战骑士旗队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，骑士领巡防团登记北境预备 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KAZ_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "KAZ_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F5/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F5",
+        "definition": {
+          "id": "KAZ_F5",
+          "nation": "KAZ",
+          "name": "巡回义赛",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，骑士领巡防团登记信用 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KAZ_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "KAZ_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "KAZ_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "credit": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F5/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KAZ_F5",
+        "definition": {
+          "id": "KAZ_F5",
+          "nation": "KAZ",
+          "name": "巡回义赛",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，骑士领巡防团登记信用 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "KAZ_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "KAZ_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F6/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "KAZ_F6",
+        "definition": {
+          "id": "KAZ_F6",
+          "nation": "KAZ",
+          "name": "骑士领公议",
+          "description": "把前一阶段的承诺兑现。在不挤空边防的情况下保住两份撤离合同。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "KAZ_F4",
+            "KAZ_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1250,
+            "stability": 4
+          },
+          "setsFlag": "KAZ_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "KAZ_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "KAZ_F6.done",
+        "effects": {
+          "mobilizeBP": 1250,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_F6/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "KAZ_F6",
+        "definition": {
+          "id": "KAZ_F6",
+          "nation": "KAZ",
+          "name": "骑士领公议",
+          "description": "把前一阶段的承诺兑现。在不挤空边防的情况下保住两份撤离合同。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "KAZ_F4",
+            "KAZ_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1250,
+            "stability": 4
+          },
+          "setsFlag": "KAZ_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_T1/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "KAZ_T1",
+          "name": "马场调簿",
+          "nation": "KAZ",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "征战骑士旗队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "KAZ_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_T1/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "KAZ_T1",
+          "name": "马场调簿",
+          "nation": "KAZ",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "征战骑士旗队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/KAZ_T2/complete",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "KAZ_T2",
+          "name": "竞技铠片",
+          "nation": "KAZ",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "KAZ_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "征战骑士旗队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "KAZ_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T100/KAZ_T2/missing_prereq",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "KAZ_T2",
+          "name": "竞技铠片",
+          "nation": "KAZ",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "KAZ_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "征战骑士旗队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T100/ability/active",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_KAZ",
+        "condition": "open_charge",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "attackBP",
+        "observed_bonus": 1800
+      }
+    },
+    {
+      "case_id": "T100/ability/inactive",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_KAZ",
+        "condition": "open_charge",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "attackBP",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T100/start/1096",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "KAZ",
+        "canonical_start": {
+          "map": 1096,
+          "id": "KAZ",
+          "name": "卡西米尔",
+          "seat": "KAZ01",
+          "cityCount": 24,
+          "population": 1625000,
+          "workers": 682500,
+          "workforce": {
+            "farm": 110411,
+            "extract": 126816,
+            "factory": 132635,
+            "build": 64171,
+            "trade": 72321,
+            "military": 50520,
+            "free": 125626
+          },
+          "treasury": 230,
+          "pp": 64,
+          "stability": 68,
+          "researchSlots": 4,
+          "buildings": {
+            "CIV": 36,
+            "MIL": 18,
+            "MILL": 15,
+            "REFINE": 16,
+            "YARD": 0,
+            "DEPOT": 16,
+            "CLINIC": 10,
+            "LAB": 3
+          },
+          "stocks": {
+            "food": 680,
+            "timber": 241,
+            "iron": 241,
+            "steel": 145,
+            "ore": 241,
+            "energy": 273,
+            "supply": 337,
+            "gear": 145,
+            "med": 64
+          },
+          "maxCivilIP": 144,
+          "maxMilitaryIP": 54,
+          "taxBase": 95.25,
+          "strengthIndex": 117.1,
+          "specialty": [
+            "food",
+            "iron"
+          ],
+          "startingUnit": "SPEC_KAZ",
+          "focus": "KAZ_F1"
+        },
+        "objective": {
+          "label": "在不挤空边防的情况下保住两份撤离合同",
+          "how": "两份不同撤民合同均已履约，前沿据点驻军不少于开局一半",
+          "allGte": {
+            "evacSigned": 2,
+            "frontRatioBP": 5000
+          }
+        },
+        "roster_candidates": [
+          "KAZ_O1",
+          "KAZ_O2"
+        ],
+        "officers": [
+          {
+            "id": "KAZ_O1",
+            "name": "雅德维加",
+            "nation": "KAZ",
+            "period": 1096,
+            "organization": "骑士领巡防团",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_KAZ",
+              "CAV"
+            ],
+            "trait": "边地护旗",
+            "skill": {
+              "name": "马场调簿",
+              "when": "open_charge",
+              "stat": "attackBP",
+              "value": 900,
+              "cooldown": 6,
+              "text": "冲锋前连续两步且终格为平原。攻击+9%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "雅德维加在骑士领巡防团负责指挥。征战旗队取消赛季休整，商业联合会要求提前清偿奖金。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "KAZ_O2",
+            "name": "米沃什",
+            "nation": "KAZ",
+            "period": 1096,
+            "organization": "骑士领巡防团",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_KAZ",
+              "TRUCK"
+            ],
+            "trait": "巡回义赛",
+            "skill": {
+              "name": "竞技铠片",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "KAZ_F1",
+            "bio": "米沃什在骑士领巡防团负责后勤。限制一家独占赛程，空出来的运力优先发往撤离点。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "KAZ01",
+        "starting_unit": "SPEC_KAZ",
+        "focus": "KAZ_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "KAZ_O1",
+          "KAZ_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T100/fulfillment/clear",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T100/fulfillment/blocked",
+      "nation": "KAZ",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/before",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/inside",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/rule_false",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/wrong_map",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/wrong_phase",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/already_chosen",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/after",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/all_false_0",
+      "event_id": "NKAZ01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NKAZ01/A/choose",
+      "event_id": "NKAZ01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKAZ01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NKAZ01/A/retry",
+      "event_id": "NKAZ01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/A/reject",
+      "event_id": "NKAZ01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/A/reload",
+      "event_id": "NKAZ01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/A/delay",
+      "event_id": "NKAZ01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/B/choose",
+      "event_id": "NKAZ01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NKAZ01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": -2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NKAZ01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NKAZ01/B/retry",
+      "event_id": "NKAZ01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/B/reject",
+      "event_id": "NKAZ01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/B/reload",
+      "event_id": "NKAZ01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NKAZ01/B/delay",
+      "event_id": "NKAZ01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NKAZ01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

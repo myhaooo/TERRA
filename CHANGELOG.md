@@ -380,3 +380,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T099 · v0.1.98
 
 通过。URS 乌萨斯 NURS01–10 双案、国策/专研/军官/snow 专长、通畅与封路履约（transportStatus 与外层 status:observed 互不覆盖）、followUp 空数组回退回归及 domain.test/operations.test 守护修复。定向 26 项、原验收 211/211、V8 审阅 11/11、全量 587/587 通过。独立证据见 evidence/T099-run01/。下一卡 T100。回退基准：M0 commit 6a8c00b9e3 / T098_v0.1.97.zip。
+
+## T100 · v0.1.99
+
+通过。`prepare.py` 推至 `storyCard=100` 并修复按最后一条 `SPEC_XXX` 解析当前卡国家键；`country-stories.mjs` 接入 `merchant` 规则（基于 `finance.mjs` 的 `reach(s, seat)` 核对本方另有在控、未封锁且 `DEPOT > 0` 的可达城市，并写入 `f.reachable`，缺省字段已做最小状态守护）；`country-fixtures.mjs` 补齐 `merchant` 的 `rule_false` 断路构造；`domain_ui.py` 与 `v8-run.mjs` 接入 `T100` 与 `NKAZ01: 'KAZ-10'`。定向 7 项、原验收 40/40、V8 审阅 2/2、全量 `npm test` 594/594 通过，独立证据见 `evidence/T100-run01/`。下一卡 T101。回退基准：commit `4eca53d`（T099 v0.1.98）。

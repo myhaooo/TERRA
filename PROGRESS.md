@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T099 · v0.1.98
+# 《泰拉：帝国时代》当前交接 · T100 · v0.1.99
 
-原工程 earth-and-crown。下一项 T100。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T101。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -495,3 +495,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T099 · v0.1.98
 
 通过。URS 乌萨斯 NURS01–10 双案、国策/专研/军官/snow 专长、通畅与封路履约（transportStatus 与外层 status:observed 互不覆盖）、followUp 空数组回退回归及 domain.test/operations.test 守护修复。定向 26 项、原验收 211/211、V8 审阅 11/11、全量 587/587 通过。独立证据见 evidence/T099-run01/。下一卡 T100。回退基准：M0 commit 6a8c00b9e3 / T098_v0.1.97.zip。
+
+## T100 · v0.1.99
+
+通过。KAZ 卡西米尔 NKAZ01（`merchant` 连通本方另一在控且未封锁仓站）双案、国策 `KAZ_F1..6`/专研 `KAZ_T1..2`/军官/开局驻地 `KAZ01`、`SPEC_KAZ`（`open_charge`）专长、通畅与封路履约及 `domain_ui.py T100` 导出 `KAZ-10.json` 通过。定向 7 项、原验收 40/40、V8 审阅 2/2（`NKAZ01` + `NKAZ01-normal`）、全量 `npm test` 594/594 通过。独立证据见 `evidence/T100-run01/`。下一卡 T101。回退基准：commit `4eca53d`（T099 v0.1.98）。

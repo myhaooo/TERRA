@@ -1,6 +1,7 @@
 import release from './content/v7/campaign.json' with {type:'json'}
 import objectives from './content/v7/objectives.json' with {type:'json'}
 import {controller} from './foreign.mjs'
+import {reach} from './finance.mjs'
 import {condition} from './production.mjs'
 import {compare} from './vendor/dot/event-window.mjs'
 
@@ -21,6 +22,13 @@ function local(s,e){
     a.logistics?.district?.sites.includes(k)&&a.logistics.district.slots>0||
     a.logistics?.priority?.sites.includes(k)&&a.logistics.priority.slots>0)
 }
+function merchant(s){
+  const a=s.civic,seat=a?.finance?.seat
+  if(!seat||!a.cities||!a.foreign||!a.network||!s.blocked)return false
+  if(!live(s,a.cities[seat]))return false
+  const seen=reach(s,seat)
+  return [...seen].some(id=>id!==seat&&live(s,a.cities[id])&&a.cities[id].buildings?.DEPOT>0)
+}
 export function countrySignals(s,table){
   const ids=release.national[s.actors[0]]
   if(!ids)return
@@ -28,6 +36,7 @@ export function countrySignals(s,table){
   const current=ids.map(k=>table.get(k)).filter(e=>e?.map===s.map&&!a.events.decisions[e.id])
   if(current.some(e=>e.trigger.rule==='work'))f.totalCIV=factories(s)
   if(current.some(e=>e.trigger.rule==='local'))f.localOpen=Number(current.some(e=>e.trigger.rule==='local'&&local(s,e)))
+  if(current.some(e=>e.trigger.rule==='merchant'))f.reachable=Number(merchant(s))
 }
 export function countryRule(s,e){
   const t=e.trigger,f=s.civic.events.fields
@@ -36,6 +45,7 @@ export function countryRule(s,e){
     case 'work':return factories(s)>0
     case 'local':return local(s,e)
     case 'service':return s.civic.forces.groups.some(g=>g.units.some(u=>u.hp))
+    case 'merchant':return merchant(s)
     default:return false
   }
 }

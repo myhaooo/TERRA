@@ -51,3 +51,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T099 · 乌萨斯（冻原戍卫）
 
 定向 26 项（`country-cards.test.mjs`）、原验收 211/211（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 11/11（`NURS01–10` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NURS07-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）、全量 `npm test` 587/587 与资料校验、`golden_smoke.py` 及 `economic_golden.py` 均通过（独立证据见 `evidence/T099-run01/`）。浏览器 UI 实测（`domain_ui.py T099`）：1029 乌萨斯（U1）与 1096 乌萨斯（URS01）依次核验国策启用与互斥（`URS_F1` / `URS_F2`）、军官任免队列、专研与 `SPEC_URS`（`snow` 条件专长）及事件国家目标；1096 局启动 `URS_F1`、专研与 `REC01` 民用排产并推进至第 7 回合导出 `URS-7.json`（含第 7 回合节点快照，供复核 `NURS07` 触发前态），随后选择 `NURS07.B`、存档并整页刷新读回继续推进一回合，确认 `已决 NURS07.B` 持久留存且 `NURS07.A` 不可重复提交。同步核验通畅与封路物流履约（`transportStatus` 与外层 `status: observed` 互不覆盖）、`NURS01`/`03`/`07`/`09` 的空 `c.followUps` 保留 `[]` 与优先级不替代前提，以及 `foreign.mjs`、`country-stories.mjs`、`production.mjs`、`events.mjs` 守护修复。
+
+### T100 · 卡西米尔（征战骑士旗队）
+
+定向 7 项（`country-cards.test.mjs`）、原验收 40/40（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 2/2（`NKAZ01` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NKAZ01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 594/594 通过（独立证据见 `evidence/T100-run01/`）。浏览器 UI 实测（`domain_ui.py T100`）：1096 卡西米尔（`KAZ01`）核验 `KAZ_F1` / `KAZ_F2` 启用与前置限制、军官任免、专研与 `SPEC_KAZ`（`open_charge` 条件专长）及国家目标显示；开局启动 `KAZ_F1` 与科研并推进至第 10 回合进入 `NKAZ01` 窗口，确认 `NKAZ01.A`（买断合约：`cash -7`、`reserve +3`、6 回合后 `credit +2`）与 `NKAZ01.B`（让替补参赛：`credit +2`、`loyalty -2`、6 回合后 `intel +2`）预览与按钮均可用，导出 `KAZ-10.json` 后执行 `NKAZ01.A`，存读档刷新并推进一回合确认 `已决 NKAZ01.A` 持久留存且不可重复提交。同步实测 `merchant` 规则在通路阻断时 `reachable = 0`、通畅与封路物流履约及 `KAZ_F1..6` / `KAZ_T1..2` 数值。

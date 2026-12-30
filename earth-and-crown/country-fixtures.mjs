@@ -6,6 +6,7 @@ import {table,eligible,scan,priority,events} from './events.mjs'
 import {execute} from './vendor/dot/commands.mjs'
 import {domainOrder} from './domains.mjs'
 import {openCampaign} from './warehouse.mjs'
+import {traffic} from './traffic.mjs'
 
 function operateIndustry(s){
   let made=0
@@ -27,6 +28,10 @@ export function nationScene(s,e,probe='inside'){
     if(t.rule==='work')for(const c of Object.values(a.cities))c.factoryUntil=s.turn+1
     if(t.rule==='service')for(const g of a.forces.groups)for(const u of g.units)u.hp=0
     if(t.rule==='local')s.blocked.push(...e.places.filter(k=>!s.blocked.includes(k)))
+    if(t.rule==='merchant'){
+      const roads=[...traffic(s.map,s.turn,s.sky,a.network).roads.values()].filter(r=>r.ends.includes(a.finance.seat)).map(r=>r.id)
+      ;(a.network.gateRules??=[]).push({from:s.turn,until:s.turn+1,roads,closed:true})
+    }
   }
   if(on&&e.choices.some(c=>c.effects.some(x=>x.key==='ip'&&x.value<0)))operateIndustry(s)
   scan(s,t.phase)
