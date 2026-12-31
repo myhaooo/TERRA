@@ -1,0 +1,496 @@
+{
+  "actor": "SIE",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "SIE_F1",
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"1-0-National\"]",
+      "received": {
+        "id": "SIE_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "SIE_F2",
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"13-13-National\"]",
+      "received": {
+        "id": "SIE_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "SIE_F4",
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"37-38-National\"]",
+      "received": {
+        "id": "SIE_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "rescue",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "SIE_F6",
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"67-69-National\"]",
+      "received": {
+        "id": "SIE_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "rescue": 4,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "SIE_F1",
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"1-0-National\"]",
+      "received": {
+        "id": "SIE_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "SIE_F3",
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"13-13-National\"]",
+      "received": {
+        "id": "SIE_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "SIE_F5",
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"37-38-National\"]",
+      "received": {
+        "id": "SIE_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "beds",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "SIE_F6",
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"67-69-National\"]",
+      "received": {
+        "id": "SIE_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "rescue": 4,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T112/SIE_F1/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F1/complete",
+      "completed": true,
+      "focus_id": "SIE_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "SIE_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T112/SIE_F2/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F2/complete",
+      "completed": true,
+      "focus_id": "SIE_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIE_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T112/SIE_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIE_F1",
+      "before_hash": "673c58a28769c158f31564055cc32a5a0ae3b3afc144341be298c9ba1662eda5",
+      "after_hash": "673c58a28769c158f31564055cc32a5a0ae3b3afc144341be298c9ba1662eda5"
+    },
+    {
+      "case_id": "T112/SIE_F2/exclusive/SIE_F3",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F2/exclusive/SIE_F3",
+      "eligible": false,
+      "reason": "互斥 SIE_F2",
+      "before_hash": "834fa1892dcc1d8f22958837078b02cde395e93132cbc3d60b9ff635343f2d81",
+      "after_hash": "834fa1892dcc1d8f22958837078b02cde395e93132cbc3d60b9ff635343f2d81"
+    },
+    {
+      "case_id": "T112/SIE_F3/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F3/complete",
+      "completed": true,
+      "focus_id": "SIE_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SIE_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T112/SIE_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIE_F1",
+      "before_hash": "7342035f355a3893799b153d4598da2174f8b000d5efb800eaa6a3dd57908482",
+      "after_hash": "7342035f355a3893799b153d4598da2174f8b000d5efb800eaa6a3dd57908482"
+    },
+    {
+      "case_id": "T112/SIE_F3/exclusive/SIE_F2",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F3/exclusive/SIE_F2",
+      "eligible": false,
+      "reason": "互斥 SIE_F3",
+      "before_hash": "1c93ffcfa730b1ee2038887dcbbe126ba21be16c498a38e780d733dfdeaa30be",
+      "after_hash": "1c93ffcfa730b1ee2038887dcbbe126ba21be16c498a38e780d733dfdeaa30be"
+    },
+    {
+      "case_id": "T112/SIE_F4/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F4/complete",
+      "completed": true,
+      "focus_id": "SIE_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIE_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "rescue": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-2\",\"SIE\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "rescue",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T112/SIE_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIE_F2",
+      "before_hash": "aa1402931fdea2df6fd1ebfdf5d176cbbbb768a9141275986b288d4ff14fd544",
+      "after_hash": "aa1402931fdea2df6fd1ebfdf5d176cbbbb768a9141275986b288d4ff14fd544"
+    },
+    {
+      "case_id": "T112/SIE_F5/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F5/complete",
+      "completed": true,
+      "focus_id": "SIE_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SIE_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "beds": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "beds",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T112/SIE_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SIE_F3",
+      "before_hash": "5c1a5635c81c35d67471154a78e22fce8d1d645a29c066ce3e385fae36279058",
+      "after_hash": "5c1a5635c81c35d67471154a78e22fce8d1d645a29c066ce3e385fae36279058"
+    },
+    {
+      "case_id": "T112/SIE_F6/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F6/complete",
+      "completed": true,
+      "focus_id": "SIE_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "SIE_F6.done",
+      "effects": {
+        "rescue": 4,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SIE-3\",\"SIE\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T112/SIE_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 SIE_F4 或 SIE_F5",
+      "before_hash": "609475f6e668054b96a98db1971bf20d0b2adaf8a239fda4e220adfdce8bdf48",
+      "after_hash": "609475f6e668054b96a98db1971bf20d0b2adaf8a239fda4e220adfdce8bdf48"
+    },
+    {
+      "case_id": "T112/SIE_T1/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_T1/complete",
+      "completed": true,
+      "tech_id": "SIE_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "SIE_T1"
+    },
+    {
+      "case_id": "T112/SIE_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "6e13f9de60a07b8cd94a446b403b5635de2345e293a1019b11c2e113a62ee8e2",
+      "after_hash": "6e13f9de60a07b8cd94a446b403b5635de2345e293a1019b11c2e113a62ee8e2"
+    },
+    {
+      "case_id": "T112/SIE_T2/complete",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_T2/complete",
+      "completed": true,
+      "tech_id": "SIE_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "SIE_T2"
+    },
+    {
+      "case_id": "T112/SIE_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T112-national.json#SIE_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 SIE_T1、T03",
+      "before_hash": "91e0a563a708fb49bac7ad48fda318503bdae1c9d8403c7b9ece12c7763b3bdb",
+      "after_hash": "91e0a563a708fb49bac7ad48fda318503bdae1c9d8403c7b9ece12c7763b3bdb"
+    },
+    {
+      "case_id": "T112/ability/active",
+      "status": "observed",
+      "evidence": "T112-national.json#ability/active",
+      "active": true,
+      "stat": "recoveryBP",
+      "observed_bonus": 4000,
+      "context": {
+        "disaster": true
+      },
+      "condition": "disaster"
+    },
+    {
+      "case_id": "T112/ability/inactive",
+      "status": "observed",
+      "evidence": "T112-national.json#ability/inactive",
+      "active": false,
+      "stat": "recoveryBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "disaster"
+    },
+    {
+      "case_id": "T112/start/1096",
+      "status": "observed",
+      "evidence": "T112-national.json#start/1096",
+      "seat": "SIE01",
+      "station": "SIE01",
+      "starting_unit": "SPEC_SIE",
+      "focus": "SIE_F1",
+      "objective_visible": true,
+      "goal": "疏散时不给未搬走的家庭重复计税",
+      "roster_ids": [
+        "SIE_O1",
+        "SIE_O2"
+      ],
+      "roles": [
+        {
+          "id": "SIE_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "SIE_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "SIE_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "f6e195b4e709ae99e338def8b96f0dbf73262d32834fdb13553a97f8db0a0f73"
+    },
+    {
+      "case_id": "T112/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T112-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIE-0\",\"SIE\",\"1-0-National\"]",
+      "route": {
+        "city": "SIE01",
+        "target": "SIE51",
+        "roads": [
+          "XR0186"
+        ],
+        "distance": 14
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-SIE-0\",\"SIE\",\"4-4-National\"]",
+        "turn": 4,
+        "quantity": 1,
+        "receiver": "SIE51"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "1a3c4663460e351d17aedaad9b6be67cbffeea3fa14aa4255d465f3f6aff52ce"
+    },
+    {
+      "case_id": "T112/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T112-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SIE-1\",\"SIE\",\"1-0-National\"]",
+      "route": {
+        "city": "SIE01",
+        "target": "SIE51",
+        "roads": [
+          "XR0186"
+        ],
+        "distance": 14
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "089027c5762a3929e7ad1967fedd4a3a431c25c7ad7c8a4586c3cecae4da16e6"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import focus from './content/v7/focus.json' with {type:'json'}
 import studies from './content/v7/supplies.json' with {type:'json'}
 import officers from './content/v7/officers.json' with {type:'json'}
 import openings from './content/v7/civic.json' with {type:'json'}
+import moves from './content/v7/moves.json' with {type:'json'}
 import {fixture} from './story-fixtures.mjs'
 import {events,table,eligible,scan,priority} from './events.mjs'
 import {execute} from './vendor/dot/commands.mjs'
@@ -12,6 +13,10 @@ import {domainOrder} from './domains.mjs'
 import {openingRecord,specialty,logisticsProbe,paths,techs} from './country-audit.mjs'
 import {types} from './forces.mjs'
 import {traffic} from './traffic.mjs'
+import {openCampaign,ordersFrom} from './warehouse.mjs'
+import {start} from './story-fixtures.mjs'
+import {bonus,towers} from './towers.mjs'
+import {options as moveOptions} from './relocation.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
   const card='T'+String(i+99).padStart(3,'0')
@@ -156,4 +161,30 @@ test('T108 NIBR01.B survey only records SEA2 survey without granting agreements 
     const he=table.get(hist)
     assert.ok(!eligible(after,he,he.trigger.phase))
   }
+})
+
+test('T112 SIE01 retains 1096 fixed-settlement property and SPEC_SIE disaster specialty toggles cleanly',()=>{
+  assert.ok(!moves.modern.includes('SIE01'))
+  assert.ok(!moveOptions(1096).includes('SIE01'))
+  const w=ordersFrom(openCampaign,true)(start('SIE',1096),'t112-fixed-sie')
+  const s=w.snapshot()
+  assert.ok(s.civic.cities.SIE01)
+  assert.equal(s.freight.moves.SIE01,undefined)
+  assert.deepEqual(w.moveQuote({city:'SIE01',station:'SIE51',percent:50}),{ok:false,reason:'NO_RIGHT'})
+  const before=w.checkpoint()
+  const moveAttempt=w.submit(w.operation('Move',{city:'SIE01',station:'SIE51',percent:50}))
+  assert.equal(moveAttempt.accepted,false)
+  assert.equal(moveAttempt.reason,'NO_RIGHT')
+  assert.equal(w.checkpoint(),before)
+
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_SIE'))
+  const u=g.units.find(x=>x.type==='SPEC_SIE')
+  assert.equal(specialty('SPEC_SIE',true).observed_bonus,4000)
+  assert.equal(specialty('SPEC_SIE',false).observed_bonus,0)
+  s.sky={...s.sky,events:[]}
+  assert.equal(bonus(s,g,u,'recoveryBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_SIE').active,0)
+  s.sky={...s.sky,events:[{id:'T112_D',kind:'火山',center:g.position.slice(),radius:1}]}
+  assert.equal(bonus(s,g,u,'recoveryBP'),4000)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_SIE').active,4000)
 })

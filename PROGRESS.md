@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T111 · v0.1.110
+# 《泰拉：帝国时代》当前交接 · T112 · v0.1.111
 
-原工程 earth-and-crown。下一项 T112。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T113。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -543,3 +543,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T111 · v0.1.110
 
 通过。MIN 米诺斯 `NMIN01–04`（1096，`merchant`/`border`/`local`；兼容 `B20`/`D04` 历史只读与不干扰检查）、国策 `MIN_F1..6`/专研 `MIN_T1..2`/军官 `MIN_O1..2`/开局驻地 `MIN01`、`SPEC_MIN`（`adjacent_ally`）专长、通畅与封路履约及 `domain_ui.py T111`（导出 `MIN-10.json`）通过。定向 13 项、原验收 98/98、V8 审阅 5/5（`NMIN01–04` + `NMIN01-normal`）、全量 `npm test` 740/740 与 `check:data` 通过。独立证据见 `evidence/T111-run01/`。下一卡 T112。回退基准：commit `9e8da2a`（T110 v0.1.109）。
+
+## T112 · v0.1.111
+
+通过（M4 里程碑 `T108–T112` 收口）。SIE 汐斯塔 `NSIE01–03`（1096，`border`/`work`；新增固定聚落回归断言确认 `SIE01` 不可迁城及 `SPEC_SIE` `disaster` 专长在有/无灾害态下 `recoveryBP` 精确切换 `4000 / 0`）、国策 `SIE_F1..6`/专研 `SIE_T1..2`/军官 `SIE_O1..2`/开局驻地 `SIE01`、通畅与封路履约及 `domain_ui.py T112`（导出 `SIE-10.json`）通过。定向 12 项、原验收 78/78、V8 审阅 4/4（`NSIE01–03` + `NSIE01-normal`）、全量 `npm test` 752/752 与 `check:data` 通过。独立证据见 `evidence/T112-run01/`，M4 可试玩包位于 `play/M04_T112/`。下一卡 T113。回退基准：commit `9a01cb6`（T111 v0.1.110）。

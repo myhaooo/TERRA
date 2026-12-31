@@ -99,3 +99,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T111 · 米诺斯（城邦盾列）
 
 定向 13 项（`country-cards.test.mjs` 含 `NMIN01–04` 双案、国策 `MIN_F1..6`/专研 `MIN_T1..2`/军官 `MIN_O1..2`/开局驻地 `MIN01`、`SPEC_MIN` `adjacent_ally` 专长有效与失效对照、通畅与封路履约）、原验收 98/98（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 5/5（`NMIN01–04` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NMIN01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）、`B20`/`D04` 历史兼容回归及全量 `npm test` 740/740 通过（独立证据见 `evidence/T111-run01/`）。浏览器 UI 实测（`domain_ui.py T111`）：1096 米诺斯（`MIN01`）核验 `MIN_F1` / `MIN_F2` 启用与前置限制、军官任免、专研与 `SPEC_MIN` 专长及国家目标显示；开局启动 `MIN_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NMIN01` 窗口，确认 `NMIN01.A`（`food -4`、`stability 5`、6 回合后 `credit 2`）与 `NMIN01.B`（`food -3`、`reserve 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `MIN-10.json` 后执行 `NMIN01.A` 并存档刷新推进一回合确认 `已决 NMIN01.A` 持久留存且不可重复提交。
+
+### T112 · 汐斯塔（火山疏散队）
+
+定向 12 项（`country-cards.test.mjs` 含 `NSIE01–03` 双案、国策 `SIE_F1..6`/专研 `SIE_T1..2`/军官 `SIE_O1..2`/开局驻地 `SIE01`、`SIE01` 1096 固定聚落不可迁城约束、`SPEC_SIE` `disaster` 专长有效与失效对照、通畅与封路履约）、原验收 78/78（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 4/4（`NSIE01–03` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NSIE01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 752/752 通过（独立证据见 `evidence/T112-run01/`）。浏览器 UI 实测（`domain_ui.py T112`）：1096 汐斯塔（`SIE01`）核验 `SIE_F1` / `SIE_F2` 启用与前置限制、军官任免、专研与 `SPEC_SIE` 专长及国家目标显示；开局启动 `SIE_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NSIE01` 窗口，确认 `NSIE01.A`（`timber -3`、`repair 4`、6 回合后 `study 2`）与 `NSIE01.B`（`cash -3`、`goodwill 3`、6 回合后 `archive 2`）预览与选项均可用，导出 `SIE-10.json` 后执行 `NSIE01.A` 并存档刷新推进一回合确认 `已决 NSIE01.A` 持久留存且不可重复提交。同步构建打包 M4 试玩目录 `play/M04_T112/`。
