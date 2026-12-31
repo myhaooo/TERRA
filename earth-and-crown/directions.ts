@@ -221,5 +221,6 @@ export function routePanel(scene:Scenario,grid:ReturnType<typeof createGrid>,cho
     }
     c.restore()
   }
-  return {open,paint,pick,clear:erase}
+  function clear(){pending=undefined;erase()}
+  return {open,paint,pick,clear}
 }

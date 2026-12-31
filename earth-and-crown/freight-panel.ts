@@ -64,6 +64,11 @@ export function freightPanel(scene:Scenario,orders:Orders,commit:()=>void){
   const address=select('address')
   address.value='mobile'
   const via=select('via-gate')
+  let activePreview:Record<string,unknown>|null=null
+  const mapPreviewBtn=button('freight-map')
+  const emitPreview=(focus:boolean)=>{
+    document.dispatchEvent(new CustomEvent('freight-preview',{detail:activePreview?{...activePreview,focus}:null}))
+  }
   via.onchange=address.onchange=preview
   function preview(){
     const mobileTarget=options(scene.map).includes(target.value)
@@ -71,14 +76,69 @@ export function freightPanel(scene:Scenario,orders:Orders,commit:()=>void){
     const selectable=mode.value==='road'&&cargo.value!=='supply'&&via.options.length>1
     el('gate-stop').hidden=!selectable
     const body={...(selectable&&via.value?{via:via.value}:{}),address:mobileTarget?address.value:'mobile',mode:mode.value,cargo:cargo.value,source:source.value,target:target.value,quantity:quantity.valueAsNumber}
-    const plan=orders.preview(body)
+    const plan=orders.preview(body) as ReturnType<Orders['preview']> & {
+      segments?:{roadId:string,from:string,to:string,length:number,capacity:number,rail:boolean,closed:boolean,path:number[][]}[],
+      path?:number[][]
+    }
     const send=button('send')
     send.disabled=!plan.ok||orders.view().locked
     const request=orders.operation('Send',body)
     send.onclick=()=>submit(request)
     const stock=orders.inventory(source.value)
-    el('trip').textContent='在库 '+(stock?.[cargo.value]??0)+' · '+(plan.ok?
-      (plan.purpose?plan.purpose+' · ':'')+(plan.days?plan.days+' 天 · ':'')+plan.distance+' 格'+(plan.railTiles?' · 其中铁路 '+plan.railTiles+' 格，含装卸':'')+' · 至少 '+plan.rounds+' 回合 · 运力 '+plan.capacity+' · 分批 '+plan.parts.join(' / '):reasons[plan.reason]??plan.reason)
+    const siteCoord=(id:string)=>{
+      const m=orders.motion(id)
+      if(m?.position)return m.position
+      const t=cityAt(scene.map,id)??orders.towns().find(x=>x.id===id)
+      return t?[t.col,t.row]:null
+    }
+    const waypointIds=[source.value,...(selectable&&via.value?[via.value]:[]),target.value]
+    const waypoints=waypointIds.map(id=>{
+      const pos=siteCoord(id)
+      return pos?{id,name:name(id),col:pos[0],row:pos[1]}:null
+    }).filter((x):x is {id:string,name:string,col:number,row:number}=>!!x)
+    if(plan.ok){
+      const segs=(plan.segments??[]).map(s=>({...s,fromName:name(s.from),toName:name(s.to)}))
+      const path=plan.path?.length?plan.path:waypoints.map(w=>[w.col,w.row])
+      const summary=name(source.value)+' → '+name(target.value)+' · '+plan.distance+' 格 · 至少 '+plan.rounds+' 回合'
+      activePreview={
+        title:summary,
+        summary,
+        mode:mode.value,
+        distance:plan.distance,
+        rounds:plan.rounds,
+        parts:plan.parts,
+        blocked:segs.some(s=>s.closed),
+        reason:'',
+        waypoints,
+        segments:segs,
+        path
+      }
+      el('trip').textContent='在库 '+(stock?.[cargo.value]??0)+' · '+
+        (plan.purpose?plan.purpose+' · ':'')+(plan.days?plan.days+' 天 · ':'')+plan.distance+' 格'+(plan.railTiles?' · 其中铁路 '+plan.railTiles+' 格，含装卸':'')+' · 至少 '+plan.rounds+' 回合 · 运力 '+plan.capacity+' · 分批 '+plan.parts.join(' / ')+(segs.length>1?' · 经 '+segs.length+' 段':'')
+    }else{
+      const reasonText=reasons[plan.reason]??plan.reason
+      activePreview=waypoints.length>=2?{
+        title:name(source.value)+' → '+name(target.value)+' · 受阻',
+        summary:name(source.value)+' → '+name(target.value)+' · '+reasonText,
+        mode:mode.value,
+        distance:0,
+        rounds:0,
+        parts:[],
+        blocked:true,
+        reason:reasonText,
+        waypoints,
+        segments:[],
+        path:waypoints.map(w=>[w.col,w.row])
+      }:null
+      el('trip').textContent='在库 '+(stock?.[cargo.value]??0)+' · '+reasonText
+    }
+    mapPreviewBtn.disabled=!activePreview
+    if(panel.open)emitPreview(false)
+  }
+  mapPreviewBtn.onclick=()=>{
+    if(!activePreview)return
+    emitPreview(true)
+    panel.close()
   }
   const mobile=select('mobile')
   const people=el('people') as HTMLInputElement
@@ -170,5 +230,11 @@ export function freightPanel(scene:Scenario,orders:Orders,commit:()=>void){
     panel.showModal()
   }
   button('freight-next').onclick=()=>{button('advance').click();note.textContent='';render()}
-  button('freight-close').onclick=()=>panel.close()
+  panel.addEventListener('cancel',()=>{
+    document.dispatchEvent(new CustomEvent('freight-preview',{detail:null}))
+  })
+  button('freight-close').onclick=()=>{
+    document.dispatchEvent(new CustomEvent('freight-preview',{detail:null}))
+    panel.close()
+  }
 }

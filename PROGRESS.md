@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T121 · v0.1.120
+# 《泰拉：帝国时代》当前交接 · T122 · v0.1.121
 
-原工程 earth-and-crown。下一项 T122。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T123。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -583,3 +583,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T121 · v0.1.120
 
 通过。接入战场与补给 AI（新建 `ai-battle.mjs` 并集成至 `ai.mjs`），优先执行前线补给/补给车队/增援（`restock` / `supply_convoy` / `reinforce`），再依据严控 `S02` 有界侦察与 `lastSeen` 缓存（3 回合过期、绝不泄漏未观测敌军）判定撤退或前线目标调度；路由与权限按 AI 主体作用域核算 `permitsFor` / `hostileFor` / `legalFor`，遇到封路/断线时执行逐段安全撤离/改道或干净停步并记录 `ROAD_CLOSED`；采用 `sample(seed, turn, 'ai-battle', nation, index)` 确定性抽取与 `st.receipts` 幂等提交，`1096` 整回合增量 `< 2 ms/turn`（冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`），且不破坏 `T046` / `T047` / `T054` / `B05.A` 原有机制。定向 `ai-battle.test.mjs` 4/4 + `ai-battle-challenger.test.mjs` 8/8（共 `12/12`）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` `854/854` + `check:data` 与 `npm run build` 均通过。独立证据见 `evidence/T121-run01/`。下一卡 T122。回退基准：commit `368ba4c`（T120 v0.1.119）。
+
+## T122 · v0.1.121
+
+通过（软件/桌面触控模拟验证通过；`Q13` iPad 真机硬件实测 `BLOCKED`）。完成地图操作、路径预览与平板/移动端触控适配（修改 `main.ts`、`paint.ts`、`directions.ts`、`freight.mjs`、`freight-panel.ts`、`index.html`、`style.css` 及 `domain_ui.py T122`）：实现键盘/鼠标/触控缩放与平移等价操作、460ms 触控长按查看格点与 `longPressFired` 点击防误触保护、连续缩放下的 `cellAt`/`closest` 精准命中检测、按优先级进行的地名标签避让与 `__terraMapDebug` 调试视图；在 `freight.mjs` 的 `quoteTrip` 增量补充 `segments`/`path` 并在 `#freight-map` 长单画布预览中绘制路径，打通 `#routes`↔`#freight` 的 `#trace` 跳转与 `planner.clear()` 交接，接入 `#colorblind` 色盲友好配色（联动 `paint.ts` `cacheKey` 刷新且遵循 `saves.ts` 不写入 `camera` 状态），完善 `#hubs`/军报跳转及 `1024x768`/`768x1024`/`390x844` 响应式布局。实测：`npm run build` 通过，`domain_ui.py T122`（`T122 OK`）、`smoke.py` + `golden_smoke.py` + `economic_golden.py` + `domain_ui.py T118` 通过，单独运行 `ai-diplomacy + ai-battle + ai-battle-challenger` `17/17` 通过且 `npm run check:data` `ok: true`；`full122.log` 并行跑 `npm test` 为 `852/854`（0 项功能失败，仅 2 项受并行 CPU 争抢触发的 T120/T121 `< 2ms/turn` 耗时告警）。`Q13` 物理 iPad 实机硬件项标记为 `BLOCKED`（见 `evidence/T122-run01/ipad_blocked.md`），桌面 Playwright `has_touch=True` 触控模拟不可替代物理 iPadOS 真机测试。独立证据见 `evidence/T122-run01/`。下一卡 T123。回退基准：commit `0bd834b`（T121 v0.1.120）。
