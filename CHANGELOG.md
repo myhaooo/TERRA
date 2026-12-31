@@ -436,3 +436,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T113 · v0.1.112
 
 通过（M5 首卡）。`prepare.py` 推至 `storyCard=113`，接入玻利瓦尔 `NBOL01–04`（`merchant`/`service` 与 `NBOL04.B` `ip: -2`）；`country-stories.mjs` 与 `country-fixtures.mjs` 修复 `seat`（`BOL01` 因 `admin: 'DOS'` 受限）时 `merchant` 连通检查回退至在控仓站锚点（`BOL57`）；`country-cards.test.mjs` 新增 `BOL01`/`BOL57` 法理-行政-实控-征税区分、`SPEC_BOL` `cut_supply` 动态校验及 `B23`/`D05`/`D06` 历史隔离回归；`domain_ui.py`（`BOL57`）与 `v8-run.mjs` 接入 `T113` 与 `NBOL01: 'BOL-10'`。定向 14 项、原验收 98/98、V8 审阅 5/5、全量 `npm test` 766/766 通过，独立证据见 `evidence/T113-run01/`。下一卡 T114。回退基准：commit `97ba399`（T112 v0.1.111）。
+
+## T114 · v0.1.113
+
+通过。`prepare.py` 推至 `storyCard=114`，接入哥伦比亚 `NCOL01–02`（`work`/`merchant`）并核对 `COL_F1..6`、`COL_T1..2`、`COL_O1..2`、`COL01`；`country-cards.test.mjs` 新增 `towns.mjs` 1096 建镇规则保持、`SPEC_COL` `new_town`（`buildBP` `2500 / 0` 按 `age < 12` 切换）及 `B12`/`D12` 共存回归；`domain_ui.py` 与 `v8-run.mjs` 接入 `T114` 与 `NCOL01: 'COL-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 776/776 通过，独立证据见 `evidence/T114-run01/`。下一卡 T115。回退基准：commit `4d71017`（T113 v0.1.112）。

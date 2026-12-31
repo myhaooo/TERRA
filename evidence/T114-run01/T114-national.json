@@ -1,0 +1,498 @@
+{
+  "actor": "COL",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "COL_F1",
+      "receipt": "[\"path-COL-2\",\"COL\",\"1-0-National\"]",
+      "received": {
+        "id": "COL_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "COL_F2",
+      "receipt": "[\"path-COL-2\",\"COL\",\"13-13-National\"]",
+      "received": {
+        "id": "COL_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "COL_F4",
+      "receipt": "[\"path-COL-2\",\"COL\",\"37-38-National\"]",
+      "received": {
+        "id": "COL_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "study",
+            "n": 4,
+            "status": "科研 COL01"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "COL_F6",
+      "receipt": "[\"path-COL-2\",\"COL\",\"67-69-National\"]",
+      "received": {
+        "id": "COL_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "researchBP": 1250,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "COL_F1",
+      "receipt": "[\"path-COL-3\",\"COL\",\"1-0-National\"]",
+      "received": {
+        "id": "COL_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "COL_F3",
+      "receipt": "[\"path-COL-3\",\"COL\",\"13-13-National\"]",
+      "received": {
+        "id": "COL_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "COL_F5",
+      "receipt": "[\"path-COL-3\",\"COL\",\"37-38-National\"]",
+      "received": {
+        "id": "COL_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "med",
+            "n": 4,
+            "status": "入库 COL02"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "COL_F6",
+      "receipt": "[\"path-COL-3\",\"COL\",\"67-69-National\"]",
+      "received": {
+        "id": "COL_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "researchBP": 1250,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T114/COL_F1/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F1/complete",
+      "completed": true,
+      "focus_id": "COL_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "COL_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-COL-3\",\"COL\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T114/COL_F2/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F2/complete",
+      "completed": true,
+      "focus_id": "COL_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "COL_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-COL-2\",\"COL\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T114/COL_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 COL_F1",
+      "before_hash": "ac312a209f4d8e99fbccbb4b7d16a4ecab0ce3eae38bae808da0b79e8cd2ef07",
+      "after_hash": "ac312a209f4d8e99fbccbb4b7d16a4ecab0ce3eae38bae808da0b79e8cd2ef07"
+    },
+    {
+      "case_id": "T114/COL_F2/exclusive/COL_F3",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F2/exclusive/COL_F3",
+      "eligible": false,
+      "reason": "互斥 COL_F2",
+      "before_hash": "7552f1399d94e628b4480bd5d7c32124fe143791bacb24695d64aa968e0550a9",
+      "after_hash": "7552f1399d94e628b4480bd5d7c32124fe143791bacb24695d64aa968e0550a9"
+    },
+    {
+      "case_id": "T114/COL_F3/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F3/complete",
+      "completed": true,
+      "focus_id": "COL_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "COL_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-COL-3\",\"COL\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T114/COL_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 COL_F1",
+      "before_hash": "cc1bd54b9bc9dcb8078c560a3e4fd273616d1782d9bc7473706f3f3a1bcc140a",
+      "after_hash": "cc1bd54b9bc9dcb8078c560a3e4fd273616d1782d9bc7473706f3f3a1bcc140a"
+    },
+    {
+      "case_id": "T114/COL_F3/exclusive/COL_F2",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F3/exclusive/COL_F2",
+      "eligible": false,
+      "reason": "互斥 COL_F3",
+      "before_hash": "e9abd0ad2c9eb0e124110bc8c0eef3a26a8d271ef6d73ac2a35af6bbf4e56b79",
+      "after_hash": "e9abd0ad2c9eb0e124110bc8c0eef3a26a8d271ef6d73ac2a35af6bbf4e56b79"
+    },
+    {
+      "case_id": "T114/COL_F4/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F4/complete",
+      "completed": true,
+      "focus_id": "COL_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "COL_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "study": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-COL-2\",\"COL\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "study",
+          "n": 4,
+          "status": "科研 COL01"
+        }
+      ]
+    },
+    {
+      "case_id": "T114/COL_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 COL_F2",
+      "before_hash": "90144cdcda5818c235d44b27e6ba7dab01ff48c33cb7b241963b4bc13f1c8084",
+      "after_hash": "90144cdcda5818c235d44b27e6ba7dab01ff48c33cb7b241963b4bc13f1c8084"
+    },
+    {
+      "case_id": "T114/COL_F5/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F5/complete",
+      "completed": true,
+      "focus_id": "COL_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "COL_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "med": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-COL-3\",\"COL\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "med",
+          "n": 4,
+          "status": "入库 COL02"
+        }
+      ]
+    },
+    {
+      "case_id": "T114/COL_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 COL_F3",
+      "before_hash": "5bcbb4400a3e13606906f40d8f66a669945b8d3924ae0145a5b4397e40f91f55",
+      "after_hash": "5bcbb4400a3e13606906f40d8f66a669945b8d3924ae0145a5b4397e40f91f55"
+    },
+    {
+      "case_id": "T114/COL_F6/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F6/complete",
+      "completed": true,
+      "focus_id": "COL_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "COL_F6.done",
+      "effects": {
+        "researchBP": 1250,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-COL-3\",\"COL\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T114/COL_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 COL_F4 或 COL_F5",
+      "before_hash": "ae6f5de729ec3a130dfd9ae43b6f9a2d182f8538e2dd7144a1199b89975663d4",
+      "after_hash": "ae6f5de729ec3a130dfd9ae43b6f9a2d182f8538e2dd7144a1199b89975663d4"
+    },
+    {
+      "case_id": "T114/COL_T1/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_T1/complete",
+      "completed": true,
+      "tech_id": "COL_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "COL_T1"
+    },
+    {
+      "case_id": "T114/COL_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "dc037965f842b45a03ea0a75be65ee5a7c61fc8eea0376c650a21baf483df43d",
+      "after_hash": "dc037965f842b45a03ea0a75be65ee5a7c61fc8eea0376c650a21baf483df43d"
+    },
+    {
+      "case_id": "T114/COL_T2/complete",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_T2/complete",
+      "completed": true,
+      "tech_id": "COL_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "COL_T2"
+    },
+    {
+      "case_id": "T114/COL_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T114-national.json#COL_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 COL_T1、T03",
+      "before_hash": "7e008c1b198c15daa22fbaa9c85bb6aa262cac142ced0aefd80c2be960a892bc",
+      "after_hash": "7e008c1b198c15daa22fbaa9c85bb6aa262cac142ced0aefd80c2be960a892bc"
+    },
+    {
+      "case_id": "T114/ability/active",
+      "status": "observed",
+      "evidence": "T114-national.json#ability/active",
+      "active": true,
+      "stat": "buildBP",
+      "observed_bonus": 2500,
+      "context": {
+        "age": 0
+      },
+      "condition": "new_town"
+    },
+    {
+      "case_id": "T114/ability/inactive",
+      "status": "observed",
+      "evidence": "T114-national.json#ability/inactive",
+      "active": false,
+      "stat": "buildBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "new_town"
+    },
+    {
+      "case_id": "T114/start/1096",
+      "status": "observed",
+      "evidence": "T114-national.json#start/1096",
+      "seat": "COL01",
+      "station": "COL01",
+      "starting_unit": "SPEC_COL",
+      "focus": "COL_F1",
+      "objective_visible": true,
+      "goal": "保持医院供能并完成跨地研究",
+      "roster_ids": [
+        "COL_O1",
+        "COL_O2"
+      ],
+      "roles": [
+        {
+          "id": "COL_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "COL_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "COL_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "6c34796cc15d8008c92c32eb93fe7ad063b8e926810ddaafe494c465e3529add"
+    },
+    {
+      "case_id": "T114/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T114-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-COL-0\",\"COL\",\"1-0-National\"]",
+      "route": {
+        "city": "COL01",
+        "target": "DCOL15",
+        "roads": [
+          "XR0574",
+          "XR1027"
+        ],
+        "distance": 36
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-COL-0\",\"COL\",\"7-7-National\"]",
+        "turn": 7,
+        "quantity": 1,
+        "receiver": "DCOL15"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "8b4ed3a0ff6c817e0a20af37fa4da96c8ef5715a46305ae79440edd67f1330f2"
+    },
+    {
+      "case_id": "T114/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T114-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-COL-1\",\"COL\",\"1-0-National\"]",
+      "route": {
+        "city": "COL01",
+        "target": "DCOL15",
+        "roads": [
+          "XR0574",
+          "XR1027"
+        ],
+        "distance": 36
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "7dadce9eae2126cfd03712f95be749a6292419bd8821fa020c0456144d2b413b"
+    }
+  ]
+}

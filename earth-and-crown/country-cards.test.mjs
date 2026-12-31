@@ -20,6 +20,10 @@ import {openCampaign,ordersFrom} from './warehouse.mjs'
 import {start} from './story-fixtures.mjs'
 import {bonus,towers} from './towers.mjs'
 import {options as moveOptions} from './relocation.mjs'
+import {townPlan} from './towns.mjs'
+import {modernSignals,gridRate} from './continental.mjs'
+import {districtSignals} from './local-events.mjs'
+import {settle} from './decisions.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
   const card='T'+String(i+99).padStart(3,'0')
@@ -231,4 +235,80 @@ test('T113 BOL01 vs BOL57 legal/admin/control/tax, SPEC_BOL cut_supply specialty
     const he=table.get(hist)
     assert.ok(!eligible(s,he,he.trigger.phase))
   }
+})
+
+test('T114 SPEC_COL new_town specialty toggles cleanly by age without altering 1096 town rules, and NCOL01/02 coexist with B12/D12',()=>{
+  const w=ordersFrom(openCampaign,true)(start('COL',1096),'t114-spec-col')
+  const s=w.snapshot()
+  const reasons=[]
+  townPlan(s,s.civic.cities.COL01,{},reasons)
+  assert.ok(reasons.includes('无可用供水点'))
+
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_COL'))
+  const u=g.units.find(x=>x.type==='SPEC_COL')
+  assert.equal(specialty('SPEC_COL',true).observed_bonus,2500)
+  assert.equal(specialty('SPEC_COL',false).observed_bonus,0)
+  assert.equal(bonus(s,g,u,'buildBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_COL').active,0)
+
+  const foundedAt=s.turn
+  s.civic.migrations.push({id:'M-T114',city:'COL01',target:g.at,count:6000,turn:foundedAt,left:0,wait:'',receipt:foundedAt,roads:[],project:'P-T114'})
+  assert.equal(bonus(s,g,u,'buildBP'),2500)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_COL').active,2500)
+  s.turn=foundedAt+11
+  assert.equal(bonus(s,g,u,'buildBP'),2500)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_COL').active,2500)
+  s.turn=foundedAt+12
+  assert.equal(bonus(s,g,u,'buildBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_COL').active,0)
+
+  const gState=openCampaign(start('COL',1096),'t114-grid-coexist')
+  gState.turn=18
+  gState.civic.cities.COL02.plan=['REC02','REC09']
+  gState.civic.cities.COL03.clinic=true
+  modernSignals(gState)
+  scan(gState,'afterOrders')
+  const decide=(state,event,choice,city='COL01')=>execute(state,{schema:6,gameId:state.gameId,map:1096,actor:'COL',kind:'National',
+    turn:state.turn,phase:state.phase,expectedRevision:state.revision,idempotencyKey:choice,
+    body:{domain:'events',action:'decide',city,event,choice}},domainOrder)
+
+  const rB12=decide(gState,'B12','B12.A','COL02')
+  assert.ok(rB12.accepted,rB12.reason)
+  let cur=rB12.state
+  assert.equal(cur.civic.gov.grants.gridLoad,52)
+  assert.equal(gridRate(cur),1200)
+  districtSignals(cur)
+  assert.equal(cur.civic.events.fields.gridLoad,100)
+
+  const rN1=decide(cur,'NCOL01','NCOL01.A','COL02')
+  assert.ok(rN1.accepted,rN1.reason)
+  cur=rN1.state
+  assert.equal(cur.civic.gov.grants.gridLoad,46)
+  assert.equal(gridRate(cur),600)
+  assert.equal(cur.civic.gov.grants.study,-2)
+  assert.equal(priority(cur.civic.events,table.get('NCOL02')),40)
+
+  districtSignals(cur)
+  scan(cur,'afterOrders')
+  assert.equal(cur.civic.events.fields.gridLoad,94)
+  assert.ok(eligible(cur,table.get('D12'),'afterOrders'))
+
+  const rD12=decide(cur,'D12','D12.B','COL02')
+  assert.ok(rD12.accepted,rD12.reason)
+  cur=rD12.state
+  assert.equal(cur.civic.gov.grants.study,-8)
+  assert.equal(cur.civic.gov.grants.gridLoad,40)
+  assert.equal(gridRate(cur),0)
+
+  const rN2=decide(cur,'NCOL02','NCOL02.A','COL01')
+  assert.ok(rN2.accepted,rN2.reason)
+  cur=rN2.state
+  const startCredit=cur.civic.finance.credit
+  const baseTurn=cur.turn
+  cur.turn=baseTurn+6
+  settle(cur,table)
+  assert.equal(cur.civic.finance.credit,startCredit+2)
+  cur.turn=baseTurn+12
+  settle(cur,table)
+  assert.equal(cur.civic.gov.grants.study,-6)
 })
