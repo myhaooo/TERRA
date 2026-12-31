@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T110 · v0.1.109
+# 《泰拉：帝国时代》当前交接 · T111 · v0.1.110
 
-原工程 earth-and-crown。下一项 T111。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T112。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -539,3 +539,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T110 · v0.1.109
 
 通过。SAR 萨尔贡 `NSAR01–02`（1096，`merchant` 连通本方仓站与 `work` 民用产线检查；`country-audit.mjs` 补齐 `desert` 等 `T110–T117` 专长正例上下文）、国策 `SAR_F1..6`/专研 `SAR_T1..2`/军官 `SAR_O1..2`/开局驻地 `SAR03`、`SPEC_SAR`（`desert`）专长、通畅与封路履约及 `domain_ui.py T110`（导出 `SAR-10.json`）通过。定向 9 项、原验收 60/60、V8 审阅 3/3（`NSAR01–02` + `NSAR01-normal`）、全量 `npm test` 727/727 通过。独立证据见 `evidence/T110-run01/`。下一卡 T111。回退基准：commit `340dfed`（T109 v0.1.108）。
+
+## T111 · v0.1.110
+
+通过。MIN 米诺斯 `NMIN01–04`（1096，`merchant`/`border`/`local`；兼容 `B20`/`D04` 历史只读与不干扰检查）、国策 `MIN_F1..6`/专研 `MIN_T1..2`/军官 `MIN_O1..2`/开局驻地 `MIN01`、`SPEC_MIN`（`adjacent_ally`）专长、通畅与封路履约及 `domain_ui.py T111`（导出 `MIN-10.json`）通过。定向 13 项、原验收 98/98、V8 审阅 5/5（`NMIN01–04` + `NMIN01-normal`）、全量 `npm test` 740/740 与 `check:data` 通过。独立证据见 `evidence/T111-run01/`。下一卡 T112。回退基准：commit `9e8da2a`（T110 v0.1.109）。

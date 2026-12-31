@@ -1,0 +1,498 @@
+{
+  "actor": "MIN",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "MIN_F1",
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"1-0-National\"]",
+      "received": {
+        "id": "MIN_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "MIN_F2",
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"13-13-National\"]",
+      "received": {
+        "id": "MIN_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "MIN_F4",
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"37-38-National\"]",
+      "received": {
+        "id": "MIN_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "reserve",
+            "n": 2,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "MIN_F6",
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"67-69-National\"]",
+      "received": {
+        "id": "MIN_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "foodYield": 3,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "MIN_F1",
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"1-0-National\"]",
+      "received": {
+        "id": "MIN_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "MIN_F3",
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"13-13-National\"]",
+      "received": {
+        "id": "MIN_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "MIN_F5",
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"37-38-National\"]",
+      "received": {
+        "id": "MIN_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "food",
+            "n": 8,
+            "status": "入库 MIN02"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "MIN_F6",
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"67-69-National\"]",
+      "received": {
+        "id": "MIN_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "foodYield": 3,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T111/MIN_F1/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F1/complete",
+      "completed": true,
+      "focus_id": "MIN_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "MIN_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T111/MIN_F2/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F2/complete",
+      "completed": true,
+      "focus_id": "MIN_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "MIN_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T111/MIN_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 MIN_F1",
+      "before_hash": "d19c2ed876bfdfbc3618a32cb918221ef398616523a49558e11cb90f36cb4ff5",
+      "after_hash": "d19c2ed876bfdfbc3618a32cb918221ef398616523a49558e11cb90f36cb4ff5"
+    },
+    {
+      "case_id": "T111/MIN_F2/exclusive/MIN_F3",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F2/exclusive/MIN_F3",
+      "eligible": false,
+      "reason": "互斥 MIN_F2",
+      "before_hash": "107203e17cf760e1464068dc02076c8b2f460ee1d787ecb58a9dc02338b02936",
+      "after_hash": "107203e17cf760e1464068dc02076c8b2f460ee1d787ecb58a9dc02338b02936"
+    },
+    {
+      "case_id": "T111/MIN_F3/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F3/complete",
+      "completed": true,
+      "focus_id": "MIN_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "MIN_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T111/MIN_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 MIN_F1",
+      "before_hash": "ecb9c6e534d4920408ed2ba7124e5ebd583616b5e438e664baf64f32fe137627",
+      "after_hash": "ecb9c6e534d4920408ed2ba7124e5ebd583616b5e438e664baf64f32fe137627"
+    },
+    {
+      "case_id": "T111/MIN_F3/exclusive/MIN_F2",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F3/exclusive/MIN_F2",
+      "eligible": false,
+      "reason": "互斥 MIN_F3",
+      "before_hash": "9095e5fcf62f0ff735085f5ee7c9a2e381314b22137e25379c9e1c2fa21cc4db",
+      "after_hash": "9095e5fcf62f0ff735085f5ee7c9a2e381314b22137e25379c9e1c2fa21cc4db"
+    },
+    {
+      "case_id": "T111/MIN_F4/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F4/complete",
+      "completed": true,
+      "focus_id": "MIN_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "MIN_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "reserve": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-2\",\"MIN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "reserve",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T111/MIN_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 MIN_F2",
+      "before_hash": "d28751d299eb64a4809162cac396fa5625460b3d197d66a940fbd2a2118b4470",
+      "after_hash": "d28751d299eb64a4809162cac396fa5625460b3d197d66a940fbd2a2118b4470"
+    },
+    {
+      "case_id": "T111/MIN_F5/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F5/complete",
+      "completed": true,
+      "focus_id": "MIN_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "MIN_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "food": 8
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "food",
+          "n": 8,
+          "status": "入库 MIN02"
+        }
+      ]
+    },
+    {
+      "case_id": "T111/MIN_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 MIN_F3",
+      "before_hash": "e92ce741d45f793523dd1f4a4754e51d9a1fc1929e46c08826f97d2d0b98e09e",
+      "after_hash": "e92ce741d45f793523dd1f4a4754e51d9a1fc1929e46c08826f97d2d0b98e09e"
+    },
+    {
+      "case_id": "T111/MIN_F6/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F6/complete",
+      "completed": true,
+      "focus_id": "MIN_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "MIN_F6.done",
+      "effects": {
+        "foodYield": 3,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-MIN-3\",\"MIN\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T111/MIN_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 MIN_F4 或 MIN_F5",
+      "before_hash": "5b709a1f47ccc1d77cb2ec76481d76c011d98de2c23211c56dc4de9676738a2c",
+      "after_hash": "5b709a1f47ccc1d77cb2ec76481d76c011d98de2c23211c56dc4de9676738a2c"
+    },
+    {
+      "case_id": "T111/MIN_T1/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_T1/complete",
+      "completed": true,
+      "tech_id": "MIN_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "MIN_T1"
+    },
+    {
+      "case_id": "T111/MIN_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "9f0f666537304c242fb9dcef606615d1380fdee75e00ffbc1a81abcc8ce82d1e",
+      "after_hash": "9f0f666537304c242fb9dcef606615d1380fdee75e00ffbc1a81abcc8ce82d1e"
+    },
+    {
+      "case_id": "T111/MIN_T2/complete",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_T2/complete",
+      "completed": true,
+      "tech_id": "MIN_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "MIN_T2"
+    },
+    {
+      "case_id": "T111/MIN_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T111-national.json#MIN_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 MIN_T1、T03",
+      "before_hash": "8a99fb89a5b27a95b48753885ec42667bf0a02c444811cace936c67cbcb7e4b5",
+      "after_hash": "8a99fb89a5b27a95b48753885ec42667bf0a02c444811cace936c67cbcb7e4b5"
+    },
+    {
+      "case_id": "T111/ability/active",
+      "status": "observed",
+      "evidence": "T111-national.json#ability/active",
+      "active": true,
+      "stat": "defenseBP",
+      "observed_bonus": 1900,
+      "context": {
+        "ally": true
+      },
+      "condition": "adjacent_ally"
+    },
+    {
+      "case_id": "T111/ability/inactive",
+      "status": "observed",
+      "evidence": "T111-national.json#ability/inactive",
+      "active": false,
+      "stat": "defenseBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "adjacent_ally"
+    },
+    {
+      "case_id": "T111/start/1096",
+      "status": "observed",
+      "evidence": "T111-national.json#start/1096",
+      "seat": "MIN01",
+      "station": "MIN01",
+      "starting_unit": "SPEC_MIN",
+      "focus": "MIN_F1",
+      "objective_visible": true,
+      "goal": "让三个城邦自愿共防，保持粮仓",
+      "roster_ids": [
+        "MIN_O1",
+        "MIN_O2"
+      ],
+      "roles": [
+        {
+          "id": "MIN_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "MIN_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "MIN_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "32cec683da8ac229701e3f4491749aa31be4737195df223bc962cdf533e830f1"
+    },
+    {
+      "case_id": "T111/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T111-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-MIN-0\",\"MIN\",\"1-0-National\"]",
+      "route": {
+        "city": "MIN01",
+        "target": "DMIN02",
+        "roads": [
+          "XR0127",
+          "XR1002"
+        ],
+        "distance": 53
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-MIN-0\",\"MIN\",\"10-10-National\"]",
+        "turn": 10,
+        "quantity": 1,
+        "receiver": "DMIN02"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "9cecfd34e0f86a2ee4d7c5b8f9087dcb325628d60c9590ca1c827ba48480396b"
+    },
+    {
+      "case_id": "T111/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T111-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-MIN-1\",\"MIN\",\"1-0-National\"]",
+      "route": {
+        "city": "MIN01",
+        "target": "DMIN02",
+        "roads": [
+          "XR0127",
+          "XR1002"
+        ],
+        "distance": 53
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "91399e3a5818ab291ce3a6966d0ec92511850a17db031b1a3046001440d364bf"
+    }
+  ]
+}

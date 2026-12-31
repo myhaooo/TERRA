@@ -1,0 +1,2319 @@
+{
+  "card": "T111",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 98,
+  "cases": [
+    {
+      "case_id": "T111/MIN_F1/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F1",
+        "definition": {
+          "id": "MIN_F1",
+          "nation": "MIN",
+          "name": "神殿议事",
+          "description": "确认谈判席位。各城对出兵和开仓分别投票。节庆可作动员节点，连续征用会阻止下一次响应。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "MIN_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "MIN_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F2/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F2",
+        "definition": {
+          "id": "MIN_F2",
+          "nation": "MIN",
+          "name": "城邦军团",
+          "description": "各地按人口比例出兵，神殿登记轮值次序。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "MIN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "MIN_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "MIN_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "MIN_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F2/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "MIN_F2",
+        "definition": {
+          "id": "MIN_F2",
+          "nation": "MIN",
+          "name": "城邦军团",
+          "description": "各地按人口比例出兵，神殿登记轮值次序。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "MIN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "MIN_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "MIN_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F2/exclusive/MIN_F3",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "MIN_F2",
+        "try": "MIN_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F3/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F3",
+        "definition": {
+          "id": "MIN_F3",
+          "nation": "MIN",
+          "name": "自治盟誓",
+          "description": "保留各城否决权，以粮仓互保换取商路。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "MIN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "MIN_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "MIN_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "MIN_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F3/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "MIN_F3",
+        "definition": {
+          "id": "MIN_F3",
+          "nation": "MIN",
+          "name": "自治盟誓",
+          "description": "保留各城否决权，以粮仓互保换取商路。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "MIN_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "MIN_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "MIN_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F3/exclusive/MIN_F2",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "MIN_F3",
+        "try": "MIN_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F4/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F4",
+        "definition": {
+          "id": "MIN_F4",
+          "nation": "MIN",
+          "name": "驻防轮替",
+          "description": "城邦盾列优先补员。动员加快 15%，维护支出提高 8%。 执行当天，城邦联席会登记北境预备 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "MIN_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "MIN_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 2
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "MIN_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "reserve": 2
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F4/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "MIN_F4",
+        "definition": {
+          "id": "MIN_F4",
+          "nation": "MIN",
+          "name": "驻防轮替",
+          "description": "城邦盾列优先补员。动员加快 15%，维护支出提高 8%。 执行当天，城邦联席会登记北境预备 +2。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "MIN_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "MIN_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "reserve": 2
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F5/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F5",
+        "definition": {
+          "id": "MIN_F5",
+          "nation": "MIN",
+          "name": "市集联保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，城邦联席会登记粮食 +8。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "MIN_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "MIN_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "food": 8
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "MIN_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "food": 8
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F5/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "MIN_F5",
+        "definition": {
+          "id": "MIN_F5",
+          "nation": "MIN",
+          "name": "市集联保",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，城邦联席会登记粮食 +8。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "MIN_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "MIN_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "food": 8
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_F6/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "MIN_F6",
+        "definition": {
+          "id": "MIN_F6",
+          "nation": "MIN",
+          "name": "复国誓书",
+          "description": "把前一阶段的承诺兑现。让三个城邦自愿共防，保持粮仓。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "MIN_F4",
+            "MIN_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "foodYield": 3,
+            "stability": 4
+          },
+          "setsFlag": "MIN_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "MIN_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "MIN_F6.done",
+        "effects": {
+          "foodYield": 3,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_F6/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "MIN_F6",
+        "definition": {
+          "id": "MIN_F6",
+          "nation": "MIN",
+          "name": "复国誓书",
+          "description": "把前一阶段的承诺兑现。让三个城邦自愿共防，保持粮仓。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "MIN_F4",
+            "MIN_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "foodYield": 3,
+            "stability": 4
+          },
+          "setsFlag": "MIN_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_T1/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "MIN_T1",
+          "name": "短阵交接",
+          "nation": "MIN",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "城邦盾列的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "MIN_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_T1/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "MIN_T1",
+          "name": "短阵交接",
+          "nation": "MIN",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "城邦盾列的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/MIN_T2/complete",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "MIN_T2",
+          "name": "节庆征调",
+          "nation": "MIN",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "MIN_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "城邦盾列满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "MIN_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T111/MIN_T2/missing_prereq",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "MIN_T2",
+          "name": "节庆征调",
+          "nation": "MIN",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "MIN_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "城邦盾列满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T111/ability/active",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_MIN",
+        "condition": "adjacent_ally",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "defenseBP",
+        "observed_bonus": 1900
+      }
+    },
+    {
+      "case_id": "T111/ability/inactive",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_MIN",
+        "condition": "adjacent_ally",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "defenseBP",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T111/start/1096",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "MIN",
+        "canonical_start": {
+          "map": 1096,
+          "id": "MIN",
+          "name": "米诺斯",
+          "seat": "MIN01",
+          "cityCount": 16,
+          "population": 1441000,
+          "workers": 605220,
+          "workforce": {
+            "farm": 100023,
+            "extract": 114264,
+            "factory": 114298,
+            "build": 56604,
+            "trade": 64431,
+            "military": 44497,
+            "free": 111103
+          },
+          "treasury": 160,
+          "pp": 63,
+          "stability": 65,
+          "researchSlots": 3,
+          "buildings": {
+            "CIV": 22,
+            "MIL": 9,
+            "MILL": 8,
+            "REFINE": 9,
+            "YARD": 0,
+            "DEPOT": 11,
+            "CLINIC": 10,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 592,
+            "timber": 157,
+            "iron": 157,
+            "steel": 91,
+            "ore": 157,
+            "energy": 179,
+            "supply": 223,
+            "gear": 91,
+            "med": 44
+          },
+          "maxCivilIP": 88,
+          "maxMilitaryIP": 27,
+          "taxBase": 78.54,
+          "strengthIndex": 83.3,
+          "specialty": [
+            "food",
+            "iron"
+          ],
+          "startingUnit": "SPEC_MIN",
+          "focus": "MIN_F1"
+        },
+        "objective": {
+          "label": "让三个城邦自愿共防，保持粮仓",
+          "how": "三个城邦自愿签署共防，储粮可供居民一个月",
+          "allGte": {
+            "consentingCities": 3,
+            "foodMonths": 1
+          }
+        },
+        "roster_candidates": [
+          "MIN_O1",
+          "MIN_O2"
+        ],
+        "officers": [
+          {
+            "id": "MIN_O1",
+            "name": "卡利斯忒",
+            "nation": "MIN",
+            "period": 1096,
+            "organization": "城邦联席会",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_MIN",
+              "GUARD"
+            ],
+            "trait": "驻防轮替",
+            "skill": {
+              "name": "短阵交接",
+              "when": "adjacent_ally",
+              "stat": "defenseBP",
+              "value": 950,
+              "cooldown": 6,
+              "text": "相邻至少一支不同的友方战斗部队。防御+9.5%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "卡利斯忒在城邦联席会负责指挥。各地按人口比例出兵，神殿登记轮值次序。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "MIN_O2",
+            "name": "尼科斯",
+            "nation": "MIN",
+            "period": 1096,
+            "organization": "城邦联席会",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_MIN",
+              "TRUCK"
+            ],
+            "trait": "市集联保",
+            "skill": {
+              "name": "节庆征调",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "MIN_F1",
+            "bio": "尼科斯在城邦联席会负责后勤。保留各城否决权，以粮仓互保换取商路。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "MIN01",
+        "starting_unit": "SPEC_MIN",
+        "focus": "MIN_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "MIN_O1",
+          "MIN_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T111/fulfillment/clear",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T111/fulfillment/blocked",
+      "nation": "MIN",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/before",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/inside",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/rule_false",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/wrong_map",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/wrong_phase",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/already_chosen",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/after",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/all_false_0",
+      "event_id": "NMIN01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN01/A/choose",
+      "event_id": "NMIN01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NMIN02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NMIN01/A/retry",
+      "event_id": "NMIN01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/A/reject",
+      "event_id": "NMIN01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/A/reload",
+      "event_id": "NMIN01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/A/delay",
+      "event_id": "NMIN01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/B/choose",
+      "event_id": "NMIN01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NMIN01/B/retry",
+      "event_id": "NMIN01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/B/reject",
+      "event_id": "NMIN01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/B/reload",
+      "event_id": "NMIN01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN01/B/delay",
+      "event_id": "NMIN01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/before",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/inside",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/rule_false",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/wrong_map",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/wrong_phase",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/already_chosen",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/after",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/all_false_0",
+      "event_id": "NMIN02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "foreignContact",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN02/priority_boosted",
+      "event_id": "NMIN02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NMIN01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NMIN02/priority_plain",
+      "event_id": "NMIN02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NMIN01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NMIN02/A/choose",
+      "event_id": "NMIN02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NMIN02/A/retry",
+      "event_id": "NMIN02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/A/reject",
+      "event_id": "NMIN02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/A/reload",
+      "event_id": "NMIN02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/A/delay",
+      "event_id": "NMIN02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/B/choose",
+      "event_id": "NMIN02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NMIN02/B/retry",
+      "event_id": "NMIN02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/B/reject",
+      "event_id": "NMIN02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/B/reload",
+      "event_id": "NMIN02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN02/B/delay",
+      "event_id": "NMIN02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/before",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/inside",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/rule_false",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/wrong_map",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/wrong_phase",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/already_chosen",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/after",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/all_false_0",
+      "event_id": "NMIN03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "foreignContact",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN03/A/choose",
+      "event_id": "NMIN03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NMIN04"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NMIN03/A/retry",
+      "event_id": "NMIN03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/A/reject",
+      "event_id": "NMIN03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/A/reload",
+      "event_id": "NMIN03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/A/delay",
+      "event_id": "NMIN03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/B/choose",
+      "event_id": "NMIN03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": -1
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NMIN03/B/retry",
+      "event_id": "NMIN03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/B/reject",
+      "event_id": "NMIN03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/B/reload",
+      "event_id": "NMIN03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN03/B/delay",
+      "event_id": "NMIN03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/before",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/inside",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/rule_false",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/wrong_map",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/wrong_phase",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/already_chosen",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/after",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/all_false_0",
+      "event_id": "NMIN04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "localOpen",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NMIN04/priority_boosted",
+      "event_id": "NMIN04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NMIN03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NMIN04/priority_plain",
+      "event_id": "NMIN04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NMIN03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NMIN04/A/choose",
+      "event_id": "NMIN04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NMIN04/A/retry",
+      "event_id": "NMIN04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/A/reject",
+      "event_id": "NMIN04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/A/reload",
+      "event_id": "NMIN04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/A/delay",
+      "event_id": "NMIN04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/B/choose",
+      "event_id": "NMIN04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NMIN04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NMIN04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NMIN04/B/retry",
+      "event_id": "NMIN04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/B/reject",
+      "event_id": "NMIN04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/B/reload",
+      "event_id": "NMIN04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NMIN04/B/delay",
+      "event_id": "NMIN04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NMIN04.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

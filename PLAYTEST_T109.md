@@ -95,3 +95,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T110 · 萨尔贡（王酋驮队）
 
 定向 9 项（`country-cards.test.mjs` 含 `NSAR01–02` 双案、国策 `SAR_F1..6`/专研 `SAR_T1..2`/军官 `SAR_O1..2`/开局驻地 `SAR03`、`SPEC_SAR` `desert` 专长有效与失效对照、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NSAR01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NSAR01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 727/727 通过（独立证据见 `evidence/T110-run01/`）。浏览器 UI 实测（`domain_ui.py T110`）：1096 萨尔贡（`SAR03`）核验 `SAR_F1` / `SAR_F2` 启用与前置限制、军官任免、专研与 `SPEC_SAR` 专长及国家目标显示；开局启动 `SAR_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NSAR01` 窗口，确认 `NSAR01.A`（`pp -4`、`water 4`、6 回合后 `credit 2`）与 `NSAR01.B`（`steel -2`、`shelter 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `SAR-10.json` 后执行 `NSAR01.A` 并存档刷新推进一回合确认 `已决 NSAR01.A` 持久留存且不可重复提交。
+
+### T111 · 米诺斯（城邦盾列）
+
+定向 13 项（`country-cards.test.mjs` 含 `NMIN01–04` 双案、国策 `MIN_F1..6`/专研 `MIN_T1..2`/军官 `MIN_O1..2`/开局驻地 `MIN01`、`SPEC_MIN` `adjacent_ally` 专长有效与失效对照、通畅与封路履约）、原验收 98/98（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 5/5（`NMIN01–04` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NMIN01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）、`B20`/`D04` 历史兼容回归及全量 `npm test` 740/740 通过（独立证据见 `evidence/T111-run01/`）。浏览器 UI 实测（`domain_ui.py T111`）：1096 米诺斯（`MIN01`）核验 `MIN_F1` / `MIN_F2` 启用与前置限制、军官任免、专研与 `SPEC_MIN` 专长及国家目标显示；开局启动 `MIN_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NMIN01` 窗口，确认 `NMIN01.A`（`food -4`、`stability 5`、6 回合后 `credit 2`）与 `NMIN01.B`（`food -3`、`reserve 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `MIN-10.json` 后执行 `NMIN01.A` 并存档刷新推进一回合确认 `已决 NMIN01.A` 持久留存且不可重复提交。

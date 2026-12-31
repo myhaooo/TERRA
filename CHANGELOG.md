@@ -424,3 +424,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T110 · v0.1.109
 
 通过。`prepare.py` 推至 `storyCard=110`；`country-audit.mjs` 的 `activeContexts` 补齐 `desert` 等 `T110–T117` 专长正例上下文；接入萨尔贡 `NSAR01–02`（`merchant`/`work`）与 `domain_ui.py T110` / `NSAR01: 'SAR-10'`。定向 9 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 727/727 通过，独立证据见 `evidence/T110-run01/`。下一卡 T111。回退基准：commit `340dfed`（T109 v0.1.108）。
+
+## T111 · v0.1.110
+
+通过。从 WIP 提交 `c086584` 续接完成 `T111`：`prepare.py` 推至 `storyCard=111`，接入米诺斯 `NMIN01–04`（`merchant`/`border`/`local` 与 `NMIN04.A` `ip: -2`/`water: +4`）并更新 `country-costs.json`，核对 `MIN_F1..6`、`MIN_T1..2`、`MIN_O1..2`、`MIN01` 与 `SPEC_MIN`（`adjacent_ally`），兼容 `B20`/`D04` 历史只读；`domain_ui.py` 与 `v8-run.mjs` 接入 `T111` 与 `NMIN01: 'MIN-10'`。定向 13 项、原验收 98/98、V8 审阅 5/5、全量 `npm test` 740/740 通过，独立证据见 `evidence/T111-run01/`。下一卡 T112。回退基准：commit `9e8da2a`（T110 v0.1.109）。
