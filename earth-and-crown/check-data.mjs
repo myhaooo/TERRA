@@ -117,6 +117,57 @@ function checkReferences(root, counts) {
     }
     counts.fieldTasks = tasks.length
   }
+  const politicsDir = '07_政治外交与国策数据库'
+  const aiFile = politicsDir + '/ai.json'
+  if (existsSync(join(root, aiFile))) {
+    const aiRows = json(root, aiFile)
+    if (!Array.isArray(aiRows) || aiRows.length !== 19) {
+      invalid(aiFile, '$', 'ai.json 须包含 19 个国家配置')
+    }
+    const focusFile = politicsDir + '/focus.json'
+    const focusRows = existsSync(join(root, focusFile)) ? json(root, focusFile) : []
+    const focusByNation = new Map()
+    for (const f of focusRows) {
+      if (!focusByNation.has(f.nation)) focusByNation.set(f.nation, new Set())
+      focusByNation.get(f.nation).add(f.id)
+    }
+    const techFile = '06_军事与科研数据库/tech.json'
+    const techRows = existsSync(join(root, techFile)) ? json(root, techFile) : []
+    const techByNation = new Map()
+    for (const t of techRows) {
+      if (!techByNation.has(t.nation)) techByNation.set(t.nation, new Set())
+      techByNation.get(t.nation).add(t.id)
+    }
+    const polityIds = new Set(json(root, countries + '/polities.json').map(p => p.id))
+    const seenNations = new Set()
+    for (const [i, row] of aiRows.entries()) {
+      const p = '$[' + i + ']'
+      const nation = row?.nation
+      if (typeof nation !== 'string' || !nation.trim() || seenNations.has(nation) || !polityIds.has(nation)) {
+        invalid(aiFile, p + '.nation', '无效或重复的国家 ' + String(nation))
+      }
+      seenNations.add(nation)
+      const w = row.weights
+      if (!w || typeof w !== 'object' || !['military', 'economy', 'diplomacy'].every(k => Number.isSafeInteger(w[k]) && w[k] >= 0) ||
+          w.military + w.economy + w.diplomacy !== 100) {
+        invalid(aiFile, p + '.weights', nation + ' 权重之和须为 100')
+      }
+      if (typeof row.riskCeiling !== 'number' || !Number.isFinite(row.riskCeiling) || row.riskCeiling < 0 || row.riskCeiling > 1) {
+        invalid(aiFile, p + '.riskCeiling', nation + ' riskCeiling 须在 [0, 1]')
+      }
+      if (typeof row.supplyReserve !== 'number' || !Number.isFinite(row.supplyReserve) || row.supplyReserve <= 0) {
+        invalid(aiFile, p + '.supplyReserve', nation + ' supplyReserve 须大于 0')
+      }
+      if (typeof row.preferredBranch !== 'string' || (focusRows.length && !focusByNation.get(nation)?.has(row.preferredBranch))) {
+        invalid(aiFile, p + '.preferredBranch', nation + ' preferredBranch 无效: ' + String(row.preferredBranch))
+      }
+      if (!Array.isArray(row.technology) || !row.technology.length ||
+          row.technology.some(t => typeof t !== 'string' || !t.startsWith(nation + '_T') || (techRows.length && !techByNation.get(nation)?.has(t)))) {
+        invalid(aiFile, p + '.technology', nation + ' technology 无效')
+      }
+    }
+    counts.ai = aiRows.length
+  }
 }
 
 function runChecks(root, report) {

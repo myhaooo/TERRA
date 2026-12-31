@@ -456,3 +456,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T118 · v0.1.117
 
 通过（M6 首卡）。`prepare.py` 导出 `content/v7/field_tasks.json`（18 类循环事务）并在 `check-data.mjs` 校验；新建 `field-tasks.mjs`（接入 `domains.mjs`），实现 `(city, taskId)` 冷却与重复触发、与 `s.civic.events` 冷却隔离、军报 `action`/`entity` 跳转、失守/封锁/失效地点安全拒绝结算与跳过旧通知；`departments.mjs`、`index.html`、`main.ts` 接入 `地方事务与军报` 页签及失效地点防护；新建 `field-tasks.test.mjs` 与 `domain_ui.py T118`。定向 5 项、浏览器 `T118` 与 `smoke.py`、全量 `npm test` 833/833 通过，独立证据见 `evidence/T118-run01/`。下一卡 T119。回退基准：commit `2412741`（T117 v0.1.116）。
+
+## T119 · v0.1.118
+
+通过。`prepare.py` 导出 `content/v7/ai.json`（19 国偏好）并在 `check-data.mjs` 校验；新建 `ai.mjs`（接入 `domains.mjs`），实现基于 `observe → quote → submit` 的政治/建设/科研/国策 AI（同规则校验、幂等回执、无透支无双扣、`sample` 确定性与 `+1.577 ms/turn` 轻量开销）；新建 `ai-politics.test.mjs` 覆盖 19 套国别偏好与饥荒/赤字/和平繁荣三快照。定向 4 项、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 837/837 通过，独立证据见 `evidence/T119-run01/`。下一卡 T120。回退基准：commit `89e0ef7`（T118 v0.1.117）。

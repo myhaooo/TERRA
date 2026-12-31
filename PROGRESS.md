@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T118 · v0.1.117
+# 《泰拉：帝国时代》当前交接 · T119 · v0.1.118
 
-原工程 earth-and-crown。下一项 T119。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T120。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -571,3 +571,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T118 · v0.1.117
 
 通过（M6 首卡）。接入 18 类循环地方事务与军报系统（`prepare.py` 导出 `content/v7/field_tasks.json` 并在 `check-data.mjs` 校验；新建 `field-tasks.mjs` 并挂接 `domains.mjs`、`departments.mjs`、`index.html`、`main.ts`），实现按 `(city, taskId)` 联合去重与独立冷却（与一次性 `events` 完全隔离）、军报含 `action`/`entity` 跳转字段、易手/封锁/失效地点安全拒绝结算并允许跳过旧通知、跨月存读档一致性。定向 `field-tasks.test.mjs` 5/5、浏览器 `domain_ui.py T118`、`smoke.py`、全量 `npm test` 833/833 与 `check:data` 通过。独立证据见 `evidence/T118-run01/`。下一卡 T119。回退基准：commit `2412741`（T117 v0.1.116）。
+
+## T119 · v0.1.118
+
+通过。接入发展与政治 AI（`prepare.py` 导出 `content/v7/ai.json` 并在 `check-data.mjs` 校验 19 国权重与阈值；新建 `ai.mjs` 并接入 `domains.mjs`），以轻量分国隔离态运行 `observe → quote → submit`（同规则/成本/前置/议会支持门限校验，严格幂等不重扣不透支，使用 `sample(seed, turn, 'ai-politics', nation, index)` 保持确定性；1096 17 个 AI 国家整回合增量仅 `+1.577 ms/turn`）。定向 `ai-politics.test.mjs` 4/4（19 国偏好明细与回执、饥荒/赤字/和平繁荣三组快照、非法/越权拒绝、同种子与单玩家隔离）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 837/837 与 `check:data` 通过。独立证据见 `evidence/T119-run01/`。下一卡 T120。回退基准：commit `89e0ef7`（T118 v0.1.117）。
