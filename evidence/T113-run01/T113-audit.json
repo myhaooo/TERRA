@@ -1,0 +1,538 @@
+[
+  {
+    "id": "NBOL01",
+    "card": "T113",
+    "title": "多索雷斯的筹码",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL01",
+        "name": "多索雷斯",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NBOL01.A",
+        "text": "设流动兑换所",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NBOL02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NBOL01.B",
+        "text": "以仓单对冲",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NBOL02"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL02",
+    "card": "T113",
+    "title": "拉乌尼达的担保人",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL02",
+        "name": "拉乌尼达",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": true
+      }
+    ],
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NBOL01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NBOL02.A",
+        "text": "承认旧债",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NBOL02.B",
+        "text": "重新议定",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL03",
+    "card": "T113",
+    "title": "树冠下的税亭",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL05",
+        "name": "伊基托斯",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        26,
+        86
+      ],
+      "rule": "merchant",
+      "condition": "同本方至少一处仓站连通",
+      "check": {
+        "field": "reachable",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "同本方至少一处仓站连通",
+    "system": "市场/供应",
+    "normalProbePlan": "先保持至少一个本国仓站可连，检查实际路径许可与库存/运输账；不凭国家资金猜连通。",
+    "domainReadsRequired": "reachable warehouse network and country authorization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NBOL03.A",
+        "text": "认可地方轮值",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": -3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NBOL04"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NBOL03.B",
+        "text": "派联合查账队",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NBOL04"
+    ],
+    "afterText": "6 回合后，甲案中商会开出履约证明，乙案中调度处获得车队清册。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NBOL04",
+    "card": "T113",
+    "title": "寄来的制服",
+    "scenario": 1096,
+    "nation": "BOL",
+    "actorLabel": "玻利瓦尔",
+    "placeRefs": [
+      {
+        "id": "BOL08",
+        "name": "瓜亚基尔",
+        "region": "BOL",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        34,
+        94
+      ],
+      "rule": "service",
+      "condition": "有在役部队",
+      "check": {
+        "field": "activeFormations",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NBOL03",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "有在役部队",
+    "system": "组织/在役状态",
+    "normalProbePlan": "用开局正常编制及后续合法组织状态，核至少一支实际在役编队；停役与注销作反例。",
+    "domainReadsRequired": "activeFormations from real organizational registry",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "BOL01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NBOL04.A",
+        "text": "拆徽换装",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NBOL04.B",
+        "text": "退还并另购",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中补给官完成清点，乙案中哨站更新轮值表。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

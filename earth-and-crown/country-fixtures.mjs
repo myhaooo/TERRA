@@ -30,7 +30,9 @@ export function nationScene(s,e,probe='inside'){
     if(t.rule==='service')for(const g of a.forces.groups)for(const u of g.units)u.hp=0
     if(t.rule==='local')s.blocked.push(...e.places.filter(k=>!s.blocked.includes(k)))
     if(t.rule==='merchant'){
-      const roads=[...traffic(s.map,s.turn,s.sky,a.network).roads.values()].filter(r=>r.ends.includes(a.finance.seat)).map(r=>r.id)
+      const anchor=a.cities[a.finance.seat]&&!s.blocked.includes(a.finance.seat)?a.finance.seat:
+        Object.keys(a.cities).find(id=>!s.blocked.includes(id)&&a.cities[id].buildings?.DEPOT>0)
+      const roads=[...traffic(s.map,s.turn,s.sky,a.network).roads.values()].filter(r=>r.ends.includes(anchor)).map(r=>r.id)
       ;(a.network.gateRules??=[]).push({from:s.turn,until:s.turn+1,roads,closed:true})
     }
     if(t.rule==='border')for(const o of otherCountries(s))update(s,o.id,{war:true,embargo:true})

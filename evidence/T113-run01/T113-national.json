@@ -1,0 +1,496 @@
+{
+  "actor": "BOL",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "BOL_F1",
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"1-0-National\"]",
+      "received": {
+        "id": "BOL_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "BOL_F2",
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"13-13-National\"]",
+      "received": {
+        "id": "BOL_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "BOL_F4",
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"37-38-National\"]",
+      "received": {
+        "id": "BOL_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "credit",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "BOL_F6",
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"67-69-National\"]",
+      "received": {
+        "id": "BOL_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "taxLeakBP": -1500,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "BOL_F1",
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"1-0-National\"]",
+      "received": {
+        "id": "BOL_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "BOL_F3",
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"13-13-National\"]",
+      "received": {
+        "id": "BOL_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "BOL_F5",
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"37-38-National\"]",
+      "received": {
+        "id": "BOL_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "justice",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "BOL_F6",
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"67-69-National\"]",
+      "received": {
+        "id": "BOL_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "taxLeakBP": -1500,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T113/BOL_F1/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F1/complete",
+      "completed": true,
+      "focus_id": "BOL_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "BOL_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T113/BOL_F2/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F2/complete",
+      "completed": true,
+      "focus_id": "BOL_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "BOL_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T113/BOL_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 BOL_F1",
+      "before_hash": "c27dd138b4091c83dc3cf4a24c398e8344195c80d411f019327d5a42e3b7db3f",
+      "after_hash": "c27dd138b4091c83dc3cf4a24c398e8344195c80d411f019327d5a42e3b7db3f"
+    },
+    {
+      "case_id": "T113/BOL_F2/exclusive/BOL_F3",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F2/exclusive/BOL_F3",
+      "eligible": false,
+      "reason": "互斥 BOL_F2",
+      "before_hash": "3024f771427469f0a3a3aada639804c00d8318a5de3244eca9da01e24ee5eebf",
+      "after_hash": "3024f771427469f0a3a3aada639804c00d8318a5de3244eca9da01e24ee5eebf"
+    },
+    {
+      "case_id": "T113/BOL_F3/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F3/complete",
+      "completed": true,
+      "focus_id": "BOL_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "BOL_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T113/BOL_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 BOL_F1",
+      "before_hash": "16379f96db1eb146b2adec952f1c606236feea82694211804883cd3fd5481ae0",
+      "after_hash": "16379f96db1eb146b2adec952f1c606236feea82694211804883cd3fd5481ae0"
+    },
+    {
+      "case_id": "T113/BOL_F3/exclusive/BOL_F2",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F3/exclusive/BOL_F2",
+      "eligible": false,
+      "reason": "互斥 BOL_F3",
+      "before_hash": "c9248e911343137cfa1ed978993f8243dde98aa76ab6c15d80359db765618ac7",
+      "after_hash": "c9248e911343137cfa1ed978993f8243dde98aa76ab6c15d80359db765618ac7"
+    },
+    {
+      "case_id": "T113/BOL_F4/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F4/complete",
+      "completed": true,
+      "focus_id": "BOL_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "BOL_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "credit": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-2\",\"BOL\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "credit",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T113/BOL_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 BOL_F2",
+      "before_hash": "914ce76987f920cae99c20e29b79dfe099b8597ed93d7f15dadaf4d9b6e11c79",
+      "after_hash": "914ce76987f920cae99c20e29b79dfe099b8597ed93d7f15dadaf4d9b6e11c79"
+    },
+    {
+      "case_id": "T113/BOL_F5/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F5/complete",
+      "completed": true,
+      "focus_id": "BOL_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "BOL_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "justice": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "justice",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T113/BOL_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 BOL_F3",
+      "before_hash": "506779fd75e2cf88f1750800980784d002957311b03b9a8a535026e45fc030df",
+      "after_hash": "506779fd75e2cf88f1750800980784d002957311b03b9a8a535026e45fc030df"
+    },
+    {
+      "case_id": "T113/BOL_F6/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F6/complete",
+      "completed": true,
+      "focus_id": "BOL_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "BOL_F6.done",
+      "effects": {
+        "taxLeakBP": -1500,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-BOL-3\",\"BOL\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T113/BOL_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 BOL_F4 或 BOL_F5",
+      "before_hash": "750ea397d43ec1b51c3c13352ab9403a55b82b50a839be8a3c4ea0463de78b7a",
+      "after_hash": "750ea397d43ec1b51c3c13352ab9403a55b82b50a839be8a3c4ea0463de78b7a"
+    },
+    {
+      "case_id": "T113/BOL_T1/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_T1/complete",
+      "completed": true,
+      "tech_id": "BOL_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "BOL_T1"
+    },
+    {
+      "case_id": "T113/BOL_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "ebd1f23a7552a0ef6a8442a40d183bc2ff690d18efd1b526666d726095a9b45d",
+      "after_hash": "ebd1f23a7552a0ef6a8442a40d183bc2ff690d18efd1b526666d726095a9b45d"
+    },
+    {
+      "case_id": "T113/BOL_T2/complete",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_T2/complete",
+      "completed": true,
+      "tech_id": "BOL_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "BOL_T2"
+    },
+    {
+      "case_id": "T113/BOL_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T113-national.json#BOL_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 BOL_T1、T03",
+      "before_hash": "74dd46d1d16e37813d1784eddfdac0543d6acfd11e348188467f86f8a5661ccf",
+      "after_hash": "74dd46d1d16e37813d1784eddfdac0543d6acfd11e348188467f86f8a5661ccf"
+    },
+    {
+      "case_id": "T113/ability/active",
+      "status": "observed",
+      "evidence": "T113-national.json#ability/active",
+      "active": true,
+      "stat": "morale",
+      "observed_bonus": 12,
+      "context": {
+        "hungry": 1
+      },
+      "condition": "cut_supply"
+    },
+    {
+      "case_id": "T113/ability/inactive",
+      "status": "observed",
+      "evidence": "T113-national.json#ability/inactive",
+      "active": false,
+      "stat": "morale",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "cut_supply"
+    },
+    {
+      "case_id": "T113/start/1096",
+      "status": "observed",
+      "evidence": "T113-national.json#start/1096",
+      "seat": "BOL01",
+      "station": "BOL01",
+      "starting_unit": "SPEC_BOL",
+      "focus": "BOL_F1",
+      "objective_visible": true,
+      "goal": "消除两处重复征税并保障地方财政",
+      "roster_ids": [
+        "BOL_O1",
+        "BOL_O2"
+      ],
+      "roles": [
+        {
+          "id": "BOL_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "BOL_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "BOL_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "acd664bc7a1310124667d8cb1ffb6d45bbd6e89fd14279d14aae223611243bcf"
+    },
+    {
+      "case_id": "T113/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T113-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-BOL-0\",\"BOL\",\"1-0-National\"]",
+      "route": {
+        "city": "BOL51",
+        "target": "DBOL03",
+        "roads": [
+          "XR1179"
+        ],
+        "distance": 31
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-BOL-0\",\"BOL\",\"7-7-National\"]",
+        "turn": 7,
+        "quantity": 1,
+        "receiver": "DBOL03"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "55e06f591f80b71fe7802ee104d3c61f404b38fb45ed670a3507a4f429537259"
+    },
+    {
+      "case_id": "T113/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T113-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-BOL-1\",\"BOL\",\"1-0-National\"]",
+      "route": {
+        "city": "BOL51",
+        "target": "DBOL03",
+        "roads": [
+          "XR1179"
+        ],
+        "distance": 31
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "824568513b2829a9323bf4e1e5252d2c6bba26a9d114d0954df005b7b1d8a4c0"
+    }
+  ]
+}

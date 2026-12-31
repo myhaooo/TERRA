@@ -6,6 +6,9 @@ import studies from './content/v7/supplies.json' with {type:'json'}
 import officers from './content/v7/officers.json' with {type:'json'}
 import openings from './content/v7/civic.json' with {type:'json'}
 import moves from './content/v7/moves.json' with {type:'json'}
+import atlas from './atlas.json' with {type:'json'}
+import {localRights} from './transit.mjs'
+import {controller} from './foreign.mjs'
 import {fixture} from './story-fixtures.mjs'
 import {events,table,eligible,scan,priority} from './events.mjs'
 import {execute} from './vendor/dot/commands.mjs'
@@ -187,4 +190,45 @@ test('T112 SIE01 retains 1096 fixed-settlement property and SPEC_SIE disaster sp
   s.sky={...s.sky,events:[{id:'T112_D',kind:'火山',center:g.position.slice(),radius:1}]}
   assert.equal(bonus(s,g,u,'recoveryBP'),4000)
   assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_SIE').active,4000)
+})
+
+test('T113 BOL01 vs BOL57 legal/admin/control/tax, SPEC_BOL cut_supply specialty, and B23/D05/D06 non-eligible at 1096 start',()=>{
+  const b01=atlas[1096].cities.find(c=>c.id==='BOL01')
+  const b57=atlas[1096].cities.find(c=>c.id==='BOL57')
+  assert.equal(b01.legal,'BOL')
+  assert.equal(b01.rights.admin,'DOS')
+  assert.equal(localRights(b01).tax,'BOL')
+  assert.equal(b57.legal,'BOL')
+  assert.equal(b57.rights.admin,'BOL')
+  assert.equal(localRights(b57).tax,'BOL')
+
+  const w=ordersFrom(openCampaign,true)(start('BOL',1096),'t113-bol-rights')
+  const s=w.snapshot()
+  assert.equal(w.view().account,'BOL57')
+  assert.ok(s.blocked.includes('BOL01'))
+  assert.ok(!s.blocked.includes('BOL57'))
+  assert.equal(controller(s,'BOL01'),'DOS')
+  assert.equal(controller(s,'BOL57'),'BOL')
+  const baseReq={schema:6,gameId:s.gameId,map:1096,actor:'BOL',kind:'Reserve',turn:s.turn,phase:s.phase,expectedRevision:s.revision}
+  const q01=w.quote({...baseReq,idempotencyKey:'q-bol01',body:{account:'BOL01',quantity:1}})
+  assert.equal(q01.accepted,false)
+  assert.equal(q01.reason,'NO_RIGHT')
+  const q57=w.quote({...baseReq,idempotencyKey:'q-bol57',body:{account:'BOL57',quantity:1}})
+  assert.equal(q57.accepted,true)
+
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_BOL'))
+  const u=g.units.find(x=>x.type==='SPEC_BOL')
+  assert.equal(specialty('SPEC_BOL',true).observed_bonus,12)
+  assert.equal(specialty('SPEC_BOL',false).observed_bonus,0)
+  u.hungry=0
+  assert.equal(bonus(s,g,u,'morale'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_BOL').active,0)
+  u.hungry=1
+  assert.equal(bonus(s,g,u,'morale'),12)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_BOL').active,12)
+
+  for(const hist of ['B23','D05','D06']){
+    const he=table.get(hist)
+    assert.ok(!eligible(s,he,he.trigger.phase))
+  }
 })

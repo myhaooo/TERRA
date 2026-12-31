@@ -1,0 +1,2319 @@
+{
+  "card": "T113",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 98,
+  "cases": [
+    {
+      "case_id": "T113/BOL_F1/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F1",
+        "definition": {
+          "id": "BOL_F1",
+          "nation": "BOL",
+          "name": "清点三份税单",
+          "description": "确认谈判席位。多方税单争夺同一批货，海关归属跟驻防分开。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "BOL_F1.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "BOL_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F2/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F2",
+        "definition": {
+          "id": "BOL_F2",
+          "nation": "BOL",
+          "name": "外部担保",
+          "description": "以进口配额向担保国换取信用，货单改由第三方经手。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "BOL_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "BOL_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "BOL_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "BOL_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F2/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "BOL_F2",
+        "definition": {
+          "id": "BOL_F2",
+          "nation": "BOL",
+          "name": "外部担保",
+          "description": "以进口配额向担保国换取信用，货单改由第三方经手。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "BOL_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "BOL_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "BOL_F2.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F2/exclusive/BOL_F3",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "BOL_F2",
+        "try": "BOL_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F3/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F3",
+        "definition": {
+          "id": "BOL_F3",
+          "nation": "BOL",
+          "name": "自治同盟",
+          "description": "三个派别分别登记旧税，地方柜台只承认一次付款。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "BOL_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "BOL_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "BOL_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "BOL_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F3/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "BOL_F3",
+        "definition": {
+          "id": "BOL_F3",
+          "nation": "BOL",
+          "name": "自治同盟",
+          "description": "三个派别分别登记旧税，地方柜台只承认一次付款。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "BOL_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "BOL_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "BOL_F3.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F3/exclusive/BOL_F2",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "BOL_F3",
+        "try": "BOL_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F4/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F4",
+        "definition": {
+          "id": "BOL_F4",
+          "nation": "BOL",
+          "name": "进口配额",
+          "description": "自治民兵优先补员。动员加快 15%，维护支出提高 8%。 执行当天，地方清算局登记信用 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "BOL_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "BOL_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "BOL_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "credit": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F4/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "BOL_F4",
+        "definition": {
+          "id": "BOL_F4",
+          "nation": "BOL",
+          "name": "进口配额",
+          "description": "自治民兵优先补员。动员加快 15%，维护支出提高 8%。 执行当天，地方清算局登记信用 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "BOL_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "BOL_F4.done",
+          "minYear": 1096,
+          "onComplete": {
+            "credit": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F5/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F5",
+        "definition": {
+          "id": "BOL_F5",
+          "nation": "BOL",
+          "name": "地方清算",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，地方清算局登记司法信任 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "BOL_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "BOL_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "justice": 3
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "BOL_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "justice": 3
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F5/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "BOL_F5",
+        "definition": {
+          "id": "BOL_F5",
+          "nation": "BOL",
+          "name": "地方清算",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，地方清算局登记司法信任 +3。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "BOL_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "BOL_F5.done",
+          "minYear": 1096,
+          "onComplete": {
+            "justice": 3
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_F6/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "BOL_F6",
+        "definition": {
+          "id": "BOL_F6",
+          "nation": "BOL",
+          "name": "多索雷斯协定",
+          "description": "把前一阶段的承诺兑现。消除两处重复征税并保障地方财政。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "BOL_F4",
+            "BOL_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "taxLeakBP": -1500,
+            "stability": 4
+          },
+          "setsFlag": "BOL_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "BOL_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "BOL_F6.done",
+        "effects": {
+          "taxLeakBP": -1500,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_F6/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "BOL_F6",
+        "definition": {
+          "id": "BOL_F6",
+          "nation": "BOL",
+          "name": "多索雷斯协定",
+          "description": "把前一阶段的承诺兑现。消除两处重复征税并保障地方财政。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "BOL_F4",
+            "BOL_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "taxLeakBP": -1500,
+            "stability": 4
+          },
+          "setsFlag": "BOL_F6.done",
+          "minYear": 1096,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_T1/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "BOL_T1",
+          "name": "地方辨票",
+          "nation": "BOL",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "自治民兵的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "BOL_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_T1/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "BOL_T1",
+          "name": "地方辨票",
+          "nation": "BOL",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1096,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "自治民兵的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/BOL_T2/complete",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "BOL_T2",
+          "name": "林地储粮",
+          "nation": "BOL",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "BOL_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "自治民兵满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "BOL_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T113/BOL_T2/missing_prereq",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "BOL_T2",
+          "name": "林地储粮",
+          "nation": "BOL",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1096,
+          "requires": [
+            "BOL_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "自治民兵满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T113/ability/active",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_BOL",
+        "condition": "cut_supply",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "morale",
+        "observed_bonus": 12
+      }
+    },
+    {
+      "case_id": "T113/ability/inactive",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_BOL",
+        "condition": "cut_supply",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "morale",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T113/start/1096",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1096,
+        "nation": "BOL",
+        "canonical_start": {
+          "map": 1096,
+          "id": "BOL",
+          "name": "玻利瓦尔",
+          "seat": "BOL01",
+          "cityCount": 16,
+          "population": 1700000,
+          "workers": 714000,
+          "workforce": {
+            "farm": 135655,
+            "extract": 149936,
+            "factory": 107100,
+            "build": 64255,
+            "trade": 78536,
+            "military": 49974,
+            "free": 128544
+          },
+          "treasury": 126,
+          "pp": 52,
+          "stability": 34,
+          "researchSlots": 3,
+          "buildings": {
+            "CIV": 15,
+            "MIL": 4,
+            "MILL": 4,
+            "REFINE": 8,
+            "YARD": 0,
+            "DEPOT": 11,
+            "CLINIC": 9,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 700,
+            "timber": 145,
+            "iron": 145,
+            "steel": 79,
+            "ore": 145,
+            "energy": 167,
+            "supply": 211,
+            "gear": 79,
+            "med": 44
+          },
+          "maxCivilIP": 60,
+          "maxMilitaryIP": 12,
+          "taxBase": 86.15,
+          "strengthIndex": 66.3,
+          "specialty": [
+            "timber",
+            "food"
+          ],
+          "startingUnit": "SPEC_BOL",
+          "focus": "BOL_F1"
+        },
+        "objective": {
+          "label": "消除两处重复征税并保障地方财政",
+          "how": "两处不同地点的重税争端永久解决，最近三月地方合计无亏损",
+          "allGte": {
+            "taxSettled": 2,
+            "localSolventMonths": 3
+          }
+        },
+        "roster_candidates": [
+          "BOL_O1",
+          "BOL_O2"
+        ],
+        "officers": [
+          {
+            "id": "BOL_O1",
+            "name": "艾琳娜",
+            "nation": "BOL",
+            "period": 1096,
+            "organization": "地方清算局",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_BOL",
+              "INF"
+            ],
+            "trait": "进口配额",
+            "skill": {
+              "name": "地方辨票",
+              "when": "cut_supply",
+              "stat": "morale",
+              "value": 6,
+              "cooldown": 6,
+              "text": "补给已中断一个完整回合。士气+6，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "艾琳娜在地方清算局负责指挥。以进口配额向担保国换取信用，货单改由第三方经手。",
+            "availableUntil": 1126
+          },
+          {
+            "id": "BOL_O2",
+            "name": "迭戈",
+            "nation": "BOL",
+            "period": 1096,
+            "organization": "地方清算局",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_BOL",
+              "TRUCK"
+            ],
+            "trait": "地方清算",
+            "skill": {
+              "name": "林地储粮",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "BOL_F1",
+            "bio": "迭戈在地方清算局负责后勤。三个派别分别登记旧税，地方柜台只承认一次付款。",
+            "availableUntil": 1126
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "BOL01",
+        "starting_unit": "SPEC_BOL",
+        "focus": "BOL_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "BOL_O1",
+          "BOL_O2"
+        ]
+      }
+    },
+    {
+      "case_id": "T113/fulfillment/clear",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T113/fulfillment/blocked",
+      "nation": "BOL",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/before",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/inside",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/rule_false",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/wrong_map",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/wrong_phase",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/already_chosen",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/after",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/all_false_0",
+      "event_id": "NBOL01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL01/A/choose",
+      "event_id": "NBOL01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NBOL02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NBOL01/A/retry",
+      "event_id": "NBOL01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/A/reject",
+      "event_id": "NBOL01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/A/reload",
+      "event_id": "NBOL01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/A/delay",
+      "event_id": "NBOL01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/B/choose",
+      "event_id": "NBOL01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NBOL01/B/retry",
+      "event_id": "NBOL01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/B/reject",
+      "event_id": "NBOL01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/B/reload",
+      "event_id": "NBOL01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL01/B/delay",
+      "event_id": "NBOL01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/before",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/inside",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/rule_false",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/wrong_map",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/wrong_phase",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/already_chosen",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/after",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/all_false_0",
+      "event_id": "NBOL02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL02/priority_boosted",
+      "event_id": "NBOL02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NBOL01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NBOL02/priority_plain",
+      "event_id": "NBOL02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NBOL01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NBOL02/A/choose",
+      "event_id": "NBOL02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NBOL02/A/retry",
+      "event_id": "NBOL02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/A/reject",
+      "event_id": "NBOL02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/A/reload",
+      "event_id": "NBOL02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/A/delay",
+      "event_id": "NBOL02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/B/choose",
+      "event_id": "NBOL02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NBOL02/B/retry",
+      "event_id": "NBOL02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/B/reject",
+      "event_id": "NBOL02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/B/reload",
+      "event_id": "NBOL02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL02/B/delay",
+      "event_id": "NBOL02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/before",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/inside",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/rule_false",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/wrong_map",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/wrong_phase",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/already_chosen",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/after",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/all_false_0",
+      "event_id": "NBOL03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL03/A/choose",
+      "event_id": "NBOL03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": -3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NBOL04"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NBOL03/A/retry",
+      "event_id": "NBOL03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/A/reject",
+      "event_id": "NBOL03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/A/reload",
+      "event_id": "NBOL03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/A/delay",
+      "event_id": "NBOL03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/B/choose",
+      "event_id": "NBOL03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NBOL03/B/retry",
+      "event_id": "NBOL03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/B/reject",
+      "event_id": "NBOL03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/B/reload",
+      "event_id": "NBOL03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL03/B/delay",
+      "event_id": "NBOL03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/before",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/inside",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/rule_false",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/wrong_map",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/wrong_phase",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/already_chosen",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/after",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/all_false_0",
+      "event_id": "NBOL04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NBOL04/priority_boosted",
+      "event_id": "NBOL04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NBOL03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NBOL04/priority_plain",
+      "event_id": "NBOL04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NBOL03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NBOL04/A/choose",
+      "event_id": "NBOL04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NBOL04/A/retry",
+      "event_id": "NBOL04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/A/reject",
+      "event_id": "NBOL04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/A/reload",
+      "event_id": "NBOL04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/A/delay",
+      "event_id": "NBOL04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/B/choose",
+      "event_id": "NBOL04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NBOL04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NBOL04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NBOL04/B/retry",
+      "event_id": "NBOL04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/B/reject",
+      "event_id": "NBOL04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/B/reload",
+      "event_id": "NBOL04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NBOL04/B/delay",
+      "event_id": "NBOL04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NBOL04.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

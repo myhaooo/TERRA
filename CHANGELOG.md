@@ -432,3 +432,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T112 · v0.1.111
 
 通过（M4 里程碑 `T108–T112`）。`prepare.py` 推至 `storyCard=112`，接入汐斯塔 `NSIE01–03`（`border`/`work` 与 `NSIE03.B` `ip: -3`）；`country-cards.test.mjs` 新增 `SIE01` 1096 固定聚落约束（不可迁城）与 `SPEC_SIE` `disaster` 专长动态开关回归；`domain_ui.py` 与 `v8-run.mjs` 接入 `T112` 与 `NSIE01: 'SIE-10'`。定向 12 项、原验收 78/78、V8 审阅 4/4、全量 `npm test` 752/752 通过，独立证据见 `evidence/T112-run01/`；另构建打包 `play/M04_T112/`。下一卡 T113。回退基准：commit `9a01cb6`（T111 v0.1.110）。
+
+## T113 · v0.1.112
+
+通过（M5 首卡）。`prepare.py` 推至 `storyCard=113`，接入玻利瓦尔 `NBOL01–04`（`merchant`/`service` 与 `NBOL04.B` `ip: -2`）；`country-stories.mjs` 与 `country-fixtures.mjs` 修复 `seat`（`BOL01` 因 `admin: 'DOS'` 受限）时 `merchant` 连通检查回退至在控仓站锚点（`BOL57`）；`country-cards.test.mjs` 新增 `BOL01`/`BOL57` 法理-行政-实控-征税区分、`SPEC_BOL` `cut_supply` 动态校验及 `B23`/`D05`/`D06` 历史隔离回归；`domain_ui.py`（`BOL57`）与 `v8-run.mjs` 接入 `T113` 与 `NBOL01: 'BOL-10'`。定向 14 项、原验收 98/98、V8 审阅 5/5、全量 `npm test` 766/766 通过，独立证据见 `evidence/T113-run01/`。下一卡 T114。回退基准：commit `97ba399`（T112 v0.1.111）。

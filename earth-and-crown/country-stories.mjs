@@ -26,9 +26,10 @@ function local(s,e){
 function merchant(s){
   const a=s.civic,seat=a?.finance?.seat
   if(!seat||!a.cities||!a.foreign||!a.network||!s.blocked)return false
-  if(!live(s,a.cities[seat]))return false
-  const seen=reach(s,seat)
-  return [...seen].some(id=>id!==seat&&live(s,a.cities[id])&&a.cities[id].buildings?.DEPOT>0)
+  const anchor=live(s,a.cities[seat])?seat:Object.keys(a.cities).find(id=>live(s,a.cities[id])&&a.cities[id].buildings?.DEPOT>0)
+  if(!anchor)return false
+  const seen=reach(s,anchor)
+  return [...seen].some(id=>id!==anchor&&live(s,a.cities[id])&&a.cities[id].buildings?.DEPOT>0)
 }
 function contacts(s){
   if(!s.civic?.foreign)return 0
