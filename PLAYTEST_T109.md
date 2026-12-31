@@ -123,3 +123,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T117 · 高卢（老近卫纵队）
 
 定向 32 项（`country-cards.test.mjs` 含 `NGAU01–12` 双案、国策 `GAU_F1..6`/专研 `GAU_T1..2`/军官 `GAU_O1..2`/开局驻地 `G1`、`GAU` 仅限 `1029` 开局校验、`SPEC_GAU` `after_capture` 有效与失效对照、跨 162 回合与 `A01–A48`/`C01–C12` 标记不干扰及通畅/封路履约）、原验收 250/250（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 13/13（`NGAU01–12` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NGAU01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）、`stories.test.mjs + event-cards.test.mjs` 249/249 及全量 `npm test` 828/828 通过（独立证据见 `evidence/T117-run01/`）。浏览器 UI 实测（`domain_ui.py T117`）：1029 高卢（`G1`）核验 `GAU_F1` / `GAU_F2` 启用与前置限制、军官任免、专研与 `SPEC_GAU` 专长及国家目标显示；开局启动 `GAU_F1`、专研与 `REC01` 并推进至第 12 回合进入 `NGAU01` 窗口，确认 `NGAU01.A`（`cash -5`、`credit 3`、6 回合后 `archive 2`）与 `NGAU01.B`（`pp -3`、`repair 4`、6 回合后 `study 2`）预览与选项均可用，导出 `GAU-12.json` 后执行 `NGAU01.A` 并存档刷新推进一回合确认 `已决 NGAU01.A` 持久留存且不可重复提交。同步构建打包 M5 试玩目录 `play/M05_T117/`。
+
+### T118 · 地方事务与军报
+
+定向 `field-tasks.test.mjs` 5/5（18 类循环事务按真实状态触发与单次有界奖励、`(city, taskId)` 冷却防刷与冷却期满可重复、与一次性 `events` 冷却严格隔离、地点易手/封锁/失效拒绝结算且安全跳过旧通知、跨月存读档完全一致、多回合延迟签收）及全量 `npm test` 833/833 与 `check:data` 通过（独立证据见 `evidence/T118-run01/`）。浏览器 UI 实测（`domain_ui.py T118` 与 `smoke.py`）：进入「地方事务与军报」页签核验军报跳转（`#notice-jump-*` 定位地图并切换对应部门页签）、处理循环事务、跨月存读档整页刷新复核、旧通知跳过与失效地点 `story-place` 无异常保护均通过。

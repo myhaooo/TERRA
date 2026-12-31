@@ -121,6 +121,7 @@ write(content/'forces.json',{'units':units,'weapons':read(army/'weapons.json'),
 write(content/'towerLinks.json',{'links':read(next(pack.glob('02_*/1029/routes.json')))['towers'],'conditions':read(army/'ability_conditions.json')})
 write(content/'officers.json',{'rows':read(army/'officers.json'),'lines':read(next(pack.glob('08_*/officer_lines.json')))})
 evdir=next(pack.glob('08_*'))
+write(content/'field_tasks.json',read(evdir/'field_tasks.json'))
 towerKeys=['shield','breakTower','pulse','towerOff','repairTower','link','winterLinkLoss','civilWarn','militaryLink']
 spec=next(pack.glob('09_*'))
 index=read(spec/'operation_index.json')

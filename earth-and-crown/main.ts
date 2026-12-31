@@ -127,8 +127,8 @@ const moving=new Map<string,Motion>()
 let upgrades:ReturnType<Orders['network']>['edges'][string][]=[]
 let roadVersion=-1
 let runtimeSites:ReturnType<typeof createPlaceIndex>|undefined
-function currentSite(id:string){
-  return cityAt(current.map,id)??atlas.cities.find(t=>t.id===id)!
+function currentSite(id:string):Readonly<Town>|undefined{
+  return cityAt(current.map,id)??atlas.cities.find(t=>t.id===id)
 }
 function refreshNetwork(){
   const network=supplies?.orders.network()
@@ -302,7 +302,7 @@ document.addEventListener('economy-updated',()=>{
 })
 document.addEventListener('story-place',event=>{
   const id=(event as CustomEvent).detail
-  if(typeof id!=='string')return
+  if(typeof id!=='string'||!id)return
   const site=currentSite(id)
   if(!site)return
   for(const panel of ['books','stock-panel'])(el(panel) as HTMLDialogElement).close()
@@ -564,6 +564,7 @@ function search(){
   const matches=(runtimeSites??locations[current.map]).search(q).sort((a:Town,b:Town)=>rank(a)-rank(b))
   for(const match of matches.slice(0,18)){
     const t=currentSite(match.id)
+    if(!t)continue
     const b=document.createElement('button')
     b.textContent=(supplies?.orders.cityName(t.id)??t.name)+'　·　'+t.type
     b.onclick=()=>{show(t,true);hits.hidden=true;query.value='';query.blur();planner?.pick(t)}
@@ -608,7 +609,8 @@ async function readFile(read:()=>Promise<Awaited<ReturnType<typeof decode>>&{not
       cy=camera.cy
       zoom=camera.zoom
     }
-    show(currentSite(camera.id))
+    const targetSite=currentSite(camera.id)
+    if(targetSite)show(targetSite)
     if(notes?.length)notice.textContent=notes.join('、')+'。已退到同战役第 '+clock!.turn+' 回合。'
     else files.close()
     refreshFiles()

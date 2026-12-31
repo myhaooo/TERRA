@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs'
+import {existsSync, readFileSync} from 'node:fs'
 import {resolve, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
@@ -98,6 +98,25 @@ function checkReferences(root, counts) {
   }
   counts.events = records.length
   counts.polities = json(root, countries + '/polities.json').length
+  const fieldTasksFile = events + '/field_tasks.json'
+  if (existsSync(join(root, fieldTasksFile))) {
+    const tasks = json(root, fieldTasksFile)
+    if (!Array.isArray(tasks) || tasks.length !== 18) {
+      invalid(fieldTasksFile, '$', 'field_tasks.json 须包含 18 类地方事务')
+    }
+    const seenTasks = new Set()
+    for (const [i, t] of tasks.entries()) {
+      const p = '$[' + i + ']'
+      if (typeof t?.id !== 'string' || !t.id.trim() || seenTasks.has(t.id)) {
+        invalid(fieldTasksFile, p + '.id', '重复或无效的地方事务 id')
+      }
+      seenTasks.add(t.id)
+      if (!Number.isSafeInteger(t.cooldown) || t.cooldown < 1) {
+        invalid(fieldTasksFile, p + '.cooldown', '冷却回合无效')
+      }
+    }
+    counts.fieldTasks = tasks.length
+  }
 }
 
 function runChecks(root, report) {

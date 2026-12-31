@@ -452,3 +452,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T117 · v0.1.116
 
 通过（M5 里程碑 `T113–T117` 收官）。`prepare.py` 推至 `storyCard=117`，接入高卢 `NGAU01–12`（`1029` 剧本 12 事件 24 选项，含 `NGAU04.B` `ip:+4`、`NGAU08.A`/`NGAU11.B` `tax:-2`、`NGAU09.A` `mandate:-2`）并核对 `GAU_F1..6`、`GAU_T1..2`、`GAU_O1..2`、`G1`；`country-cards.test.mjs` 新增 `GAU` 仅限 `1029` 开局校验、`SPEC_GAU` `after_capture` 动态对比及跨 162 回合与 `A01–A48`/`C01–C12` 互不干扰回归；`domain_ui.py`（`G1` 第 12 回合）与 `v8-run.mjs` 接入 `T117` 与 `NGAU01: 'GAU-12'`。定向 32 项、原验收 250/250、V8 审阅 13/13、全量 `npm test` 828/828 通过，独立证据见 `evidence/T117-run01/`；另构建打包 `play/M05_T117/`。下一卡 T118。回退基准：commit `d8417a9`（T116 v0.1.115）。
+
+## T118 · v0.1.117
+
+通过（M6 首卡）。`prepare.py` 导出 `content/v7/field_tasks.json`（18 类循环事务）并在 `check-data.mjs` 校验；新建 `field-tasks.mjs`（接入 `domains.mjs`），实现 `(city, taskId)` 冷却与重复触发、与 `s.civic.events` 冷却隔离、军报 `action`/`entity` 跳转、失守/封锁/失效地点安全拒绝结算与跳过旧通知；`departments.mjs`、`index.html`、`main.ts` 接入 `地方事务与军报` 页签及失效地点防护；新建 `field-tasks.test.mjs` 与 `domain_ui.py T118`。定向 5 项、浏览器 `T118` 与 `smoke.py`、全量 `npm test` 833/833 通过，独立证据见 `evidence/T118-run01/`。下一卡 T119。回退基准：commit `2412741`（T117 v0.1.116）。

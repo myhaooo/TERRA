@@ -37,7 +37,7 @@ function procurement(ui){
     }
   }
 }
-export const departments={review,historic,events,officers,towers,aviation,logistics,combat,maneuver,forces,war,bargain,foreign,focus,policy,council,purchase:procurement}
+export const departments={review,historic,events,officers,towers,aviation,logistics,combat,maneuver,forces,war,bargain,foreign,focus,policy,council,purchase:procurement,fieldTasks}
 function council({view,line,node}){
   const g=view()
   line(g.factions+' · 政治点 '+g.pp+' / 200 · 信誉 '+g.goodwill)
@@ -450,4 +450,50 @@ function review(ui){
     document.getElementById('files').click()
     document.getElementById('save-copy').click()
   })
+}
+function fieldTasks(ui){
+  const {view,button,line,node,action}=controls(ui,'fieldTasks')
+  const {active,reports,history,turn}=view()
+  line('地方事务与军报 · 第 '+turn+' 回合 · 待办 '+active.length+' · 军报 '+reports.length)
+  if(!active.length)line('当前没有待办地方事务。')
+  for(const t of active){
+    line(t.title+' · '+t.city+(t.stale?'（地点已失效或易手）':''))
+    node('small',t.condition+' · '+t.choice+' · '+t.consequence+' · 冷却 '+t.cooldown+' 回合')
+    if(t.stale)node('small','地点已失效或易手，无法执行奖惩，请跳过。')
+    for(const c of t.choices){
+      const btnId=c.choice==='A'?'fieldtask-a-'+t.id:'fieldtask-b-'+t.id
+      button(btnId,c.label,'resolve',{id:t.id,choice:c.choice},t.stale||!!c.reason)
+      if(c.reason&&!t.stale)node('small',c.reason)
+    }
+    button('fieldtask-skip-'+t.id,'跳过','skip',{id:t.id})
+  }
+  line('军报与消息通知')
+  if(!reports.length)line('暂无未读军报。')
+  for(const n of reports.slice().reverse()){
+    line('第 '+n.turn+' 回合 · '+n.title+(n.stale?'（已失效）':''))
+    node('small',n.text+' · 目标 '+n.entity+' · 面板 '+n.action)
+    action('notice-jump-'+n.id,'前往查看',()=>{
+      const modeEl=document.getElementById('econ-mode')
+      const cityEl=document.getElementById('book-city')
+      const booksEl=document.getElementById('books')
+      const hasMode=!!(n.action&&n.action!=='fieldTasks'&&modeEl&&Array.from(modeEl.options).some(o=>o.value===n.action))
+      document.dispatchEvent(new CustomEvent('story-place',{detail:n.entity}))
+      if(hasMode){
+        if(cityEl&&Array.from(cityEl.options).some(o=>o.value===n.entity)){
+          cityEl.value=n.entity
+          cityEl.dispatchEvent(new Event('change'))
+        }
+        modeEl.value=n.action
+        modeEl.dispatchEvent(new Event('change'))
+        if(booksEl&&!booksEl.open)booksEl.showModal()
+      }
+    })
+    button('notice-skip-'+n.id,'跳过通知','skip',{id:n.id})
+  }
+  if(history.length){
+    line('最近已办')
+    for(const h of history.slice(-6).reverse()){
+      node('small','第 '+h.turn+' 回合 · '+h.title+'（'+h.city+' · '+h.choice+'）· '+h.summary)
+    }
+  }
 }

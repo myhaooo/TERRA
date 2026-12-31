@@ -1359,3 +1359,40 @@ elif card=='T117':
     advance(11)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('GAU',1029,'G1','NGAU01',12,'A')
+elif card=='T118':
+    from playtest import save,reload_latest
+    p.set_default_timeout(20000)
+    launch('fieldTasks','GAU',1029,'G1')
+    check('地方事务与军报')
+    advance(12)
+    check('商路失联')
+    assert p.locator('#fieldtask-a-G1-recon').count()==1
+    assert p.locator('#fieldtask-b-G1-recon').count()==1
+    assert p.locator('#fieldtask-skip-G1-recon').count()==1
+    click('#notice-jump-R-G1-recon-13')
+    assert p.input_value('#econ-mode')=='maneuver'
+    assert get('#city')=='林贡斯'
+    show('fieldTasks')
+    click('#fieldtask-b-G1-recon')
+    check('商路回执')
+    check('最近已办')
+    assert p.locator('#fieldtask-b-G1-recon').count()==0
+    advance(6)
+    close_economy()
+    save()
+    p.reload()
+    reload_latest()
+    click('#economy-open')
+    p.select_option('#book-city','G1')
+    show('fieldTasks')
+    check('第 19 回合')
+    check('商路回执')
+    check('商路失联（G1 · B）')
+    click('#notice-skip-recon-G1-13')
+    assert p.locator('#notice-skip-recon-G1-13').count()==0
+    advance(7)
+    check('商路失联')
+    click('#fieldtask-skip-G1-recon')
+    assert p.locator('#fieldtask-skip-G1-recon').count()==0
+    p.evaluate("document.dispatchEvent(new CustomEvent('story-place',{detail:'MISSING_ENTITY_404'}))")
+    ok(card)

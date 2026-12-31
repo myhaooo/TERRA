@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T117 · v0.1.116
+# 《泰拉：帝国时代》当前交接 · T118 · v0.1.117
 
-原工程 earth-and-crown。下一项 T118。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T119。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -567,3 +567,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T117 · v0.1.116
 
 通过（M5 里程碑 `T113–T117` 收口，19 国 76 国别事件 152 选项全部接入完成）。GAU 高卢 `NGAU01–12`（1029，`merchant`/`service`/`work`，窗口覆盖第 12 至 281 回合；核验 `NGAU04.B` `ip:+4`、`NGAU08.A`/`NGAU11.B` `tax:-2`、`NGAU09.A` `mandate:-2`，确认高卢仅限 `1029` 开局、`SPEC_GAU` `after_capture` 有效/失效对照及与 `A01–A48`/`C01–C12` 标记互不干扰）、国策 `GAU_F1..6`/专研 `GAU_T1..2`/军官 `GAU_O1..2`/开局驻地 `G1`、通畅与封路履约及 `domain_ui.py T117`（导出 `GAU-12.json`）通过。定向 32 项、原验收 250/250、V8 审阅 13/13（`NGAU01–12` + `NGAU01-normal`）、`stories.test.mjs + event-cards.test.mjs` 249/249、全量 `npm test` 828/828 与 `check:data` 通过。独立证据见 `evidence/T117-run01/`，M5 可试玩包位于 `play/M05_T117/`。下一卡 T118。回退基准：commit `d8417a9`（T116 v0.1.115）。
+
+## T118 · v0.1.117
+
+通过（M6 首卡）。接入 18 类循环地方事务与军报系统（`prepare.py` 导出 `content/v7/field_tasks.json` 并在 `check-data.mjs` 校验；新建 `field-tasks.mjs` 并挂接 `domains.mjs`、`departments.mjs`、`index.html`、`main.ts`），实现按 `(city, taskId)` 联合去重与独立冷却（与一次性 `events` 完全隔离）、军报含 `action`/`entity` 跳转字段、易手/封锁/失效地点安全拒绝结算并允许跳过旧通知、跨月存读档一致性。定向 `field-tasks.test.mjs` 5/5、浏览器 `domain_ui.py T118`、`smoke.py`、全量 `npm test` 833/833 与 `check:data` 通过。独立证据见 `evidence/T118-run01/`。下一卡 T119。回退基准：commit `2412741`（T117 v0.1.116）。

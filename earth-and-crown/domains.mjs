@@ -20,7 +20,8 @@ import {aviation} from './aviation.mjs'
 import {towers} from './towers.mjs'
 import {officers} from './officers.mjs'
 import {events} from './events.mjs'
-const domains={events,officers,towers,aviation,logistics,combat,maneuver,forces,war,bargain,foreign,focus,policy,council,purchase,historic,crisis,review}
+import {fieldTasks} from './field-tasks.mjs'
+const domains={events,officers,towers,aviation,logistics,combat,maneuver,forces,war,bargain,foreign,focus,policy,council,purchase,historic,crisis,review,fieldTasks}
 
 export function initializeDomains(s){
   for(const domain of Object.values(domains))domain.open?.(s)
