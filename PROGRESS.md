@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T114 · v0.1.113
+# 《泰拉：帝国时代》当前交接 · T115 · v0.1.114
 
-原工程 earth-and-crown。下一项 T115。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T116。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -555,3 +555,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T114 · v0.1.113
 
 通过。COL 哥伦比亚 `NCOL01–02`（1096，`work`/`merchant`；保留 `towns.mjs` 1096 不建新镇规则，核验 `SPEC_COL` `new_town` 在 `age < 12` 与 `>= 12` 的 `buildBP` 切换及与 `B12`/`D12` 电网负荷/科研延迟共存不干扰）、国策 `COL_F1..6`/专研 `COL_T1..2`/军官 `COL_O1..2`/开局驻地 `COL01`、通畅与封路履约及 `domain_ui.py T114`（导出 `COL-10.json`）通过。定向 10 项、原验收 60/60、V8 审阅 3/3（`NCOL01–02` + `NCOL01-normal`）、全量 `npm test` 776/776 与 `check:data` 通过。独立证据见 `evidence/T114-run01/`。下一卡 T115。回退基准：commit `4d71017`（T113 v0.1.112）。
+
+## T115 · v0.1.114
+
+通过。KJE 谢拉格 `NKJE01–02`（1096，`service`/`merchant`；核验 `SPEC_KJE` `mountain` 专长在山地 `'m'` 与平地 `'.'`/`'h'` 切换 `ap +2 / 0`，确认 `NKJE01–02` 与 `B10`/`D07` 雪险/关口关闭/缺药三条件反例共存不干扰）、国策 `KJE_F1..6`/专研 `KJE_T1..2`/军官 `KJE_O1..2`/开局驻地 `KJE01`、通畅与封路履约及 `domain_ui.py T115`（导出 `KJE-10.json`）通过。定向 10 项、原验收 60/60、V8 审阅 3/3（`NKJE01–02` + `NKJE01-normal`）、全量 `npm test` 786/786 与 `check:data` 通过。独立证据见 `evidence/T115-run01/`。下一卡 T116。回退基准：commit `6598709`（T114 v0.1.113）。

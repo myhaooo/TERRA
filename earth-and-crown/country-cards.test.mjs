@@ -22,7 +22,8 @@ import {bonus,towers} from './towers.mjs'
 import {options as moveOptions} from './relocation.mjs'
 import {townPlan} from './towns.mjs'
 import {modernSignals,gridRate} from './continental.mjs'
-import {districtSignals} from './local-events.mjs'
+import {districtSignals,passState} from './local-events.mjs'
+import {world} from './freight.mjs'
 import {settle} from './decisions.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
@@ -311,4 +312,64 @@ test('T114 SPEC_COL new_town specialty toggles cleanly by age without altering 1
   cur.turn=baseTurn+12
   settle(cur,table)
   assert.equal(cur.civic.gov.grants.study,-6)
+})
+
+test('T115 SPEC_KJE mountain specialty toggles cleanly on m vs . terrain, and NKJE01-02 do not interfere with B10 or D07 three-condition probes',()=>{
+  const w=ordersFrom(openCampaign,true)(start('KJE',1096),'t115-spec-kje')
+  const s=w.snapshot()
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_KJE'))
+  const u=g.units.find(x=>x.type==='SPEC_KJE')
+  const {grid}=world(1096,s.civic.network)
+  let mPos=null,dotPos=null
+  for(let col=0;col<400&&(!mPos||!dotPos);col++)for(let row=0;row<300&&(!mPos||!dotPos);row++){
+    const c=grid.get(col,row)
+    if(c?.terrain==='m'&&!mPos)mPos=[col,row]
+    if(c?.terrain==='.'&&!dotPos)dotPos=[col,row]
+  }
+  assert.ok(mPos&&dotPos)
+  assert.equal(specialty('SPEC_KJE',true).observed_bonus,2)
+  assert.equal(specialty('SPEC_KJE',false).observed_bonus,0)
+  assert.equal(grid.get(...g.position).terrain,'h')
+  assert.equal(bonus(s,g,u,'ap'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_KJE').active,0)
+
+  g.position=mPos
+  assert.equal(bonus(s,g,u,'ap'),2)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_KJE').active,2)
+
+  g.position=dotPos
+  assert.equal(bonus(s,g,u,'ap'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_KJE').active,0)
+
+  const c=ordersFrom(openCampaign,true)(start('KJE',1096),'t115-b10-d07')
+  while(c.view().turn<10)c.advance(c.view().turn+1)
+  assert.ok(!eligible(c.snapshot(),table.get('B10'),'afterOrders'))
+  assert.ok(eligible(c.snapshot(),table.get('NKJE01'),'afterOrders'))
+  const rN1=c.submit(c.operation('National',{city:'KJE01',domain:'events',action:'decide',event:'NKJE01',choice:'NKJE01.A'}))
+  assert.ok(rN1.accepted,rN1.reason)
+
+  while(c.view().turn<12)c.advance(c.view().turn+1)
+  assert.ok(!c.economy('KJE01','events').rows.some(r=>r.id==='B10'))
+  c.advance(13)
+  assert.ok(c.economy('KJE01','events').rows.some(r=>r.id==='B10'))
+  assert.ok(eligible(c.snapshot(),table.get('D07'),'afterOrders'))
+
+  while(c.view().turn<18)c.advance(c.view().turn+1)
+  assert.ok(eligible(c.snapshot(),table.get('NKJE02'),'afterOrders'))
+  const rN2=c.submit(c.operation('National',{city:'KJE01',domain:'events',action:'decide',event:'NKJE02',choice:'NKJE02.A'}))
+  assert.ok(rN2.accepted,rN2.reason)
+
+  const snap=c.snapshot(),d07=table.get('D07'),p=passState(snap)
+  assert.ok(p.snow>0&&p.closed&&p.low)
+  assert.ok(eligible(snap,d07,'afterOrders'))
+  for(const change of [
+    probe=>{probe.sky.snow=0;districtSignals(probe)},
+    probe=>{probe.sky.snow=5;probe.civic.network.gateRules=[];districtSignals(probe)},
+    probe=>{probe.ledger.balances.KJE01.med=6;districtSignals(probe)},
+    probe=>{probe.civic.events.fields.snowRisk=0;scan(probe,'afterOrders')}
+  ]){
+    const probe=structuredClone(snap)
+    change(probe)
+    assert.ok(!eligible(probe,d07,'afterOrders'))
+  }
 })

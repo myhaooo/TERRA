@@ -1,0 +1,1712 @@
+{
+  "eventId": "NKJE01",
+  "mode": "normal",
+  "engineBuild": "v0.1.114",
+  "evidenceRefs": [
+    "samples/KJE-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "KJE",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "KJE",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "snowRisk": 1,
+      "reachable": 1,
+      "activeFormations": 1
+    },
+    "placeIds": [
+      "KJE01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "KJE",
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "snowRisk": 1,
+          "reachable": 1,
+          "activeFormations": 1
+        },
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.KJE01",
+        "value": {
+          "food": 28,
+          "timber": 15,
+          "iron": 15,
+          "steel": 9,
+          "ore": 15,
+          "energy": 14,
+          "supply": 19,
+          "gear": 9,
+          "med": 3
+        },
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.KJE01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.cities.KJE01.shortage",
+        "value": 0,
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/KJE-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+    "afterProbeHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+    "noMutationEvidenceRefs": [
+      "samples/KJE-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "3f5a4cb811725c98bbf9f303ea75e0ac580221b21d13135793135e2242de9ff8",
+      "afterProbeHash": "3f5a4cb811725c98bbf9f303ea75e0ac580221b21d13135793135e2242de9ff8",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 14,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+      "afterProbeHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 14,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "47cd2f2217f51e2f1eda579420b98fb9e8fdf3bcbf28834e13785df8063918f8",
+      "afterProbeHash": "47cd2f2217f51e2f1eda579420b98fb9e8fdf3bcbf28834e13785df8063918f8",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 14,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "2f82d1524d2f12a9f143f57f07e215b51b8e6b4e99dbc3d4c00b14ef567f06b3",
+      "afterProbeHash": "2f82d1524d2f12a9f143f57f07e215b51b8e6b4e99dbc3d4c00b14ef567f06b3",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 14,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b14047e4c3b058e9c142d743fef1bb5e92eae58f9bae128f413077fce037c845",
+      "afterProbeHash": "b14047e4c3b058e9c142d743fef1bb5e92eae58f9bae128f413077fce037c845",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 0,
+        "reachable": 1,
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 0,
+            "reachable": 1,
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 34,
+            "timber": 14,
+            "iron": 14,
+            "steel": 9,
+            "ore": 14,
+            "energy": 16,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "6a16a1b564f3ce0bc2b8da600ee518da245e8dd2899b5b020bc0b1e80db371e9",
+      "afterProbeHash": "6a16a1b564f3ce0bc2b8da600ee518da245e8dd2899b5b020bc0b1e80db371e9",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 12,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "d48bede40ddc3dcf5809526d39a5e2516629b614e1fc7eacaf035c630b7b9aae",
+      "afterProbeHash": "d48bede40ddc3dcf5809526d39a5e2516629b614e1fc7eacaf035c630b7b9aae",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "activeFormations": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "KJE",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "snowRisk": 1,
+        "reachable": 1,
+        "activeFormations": 0
+      },
+      "placeIds": [
+        "KJE01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "KJE",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "snowRisk": 1,
+            "reachable": 1,
+            "activeFormations": 0
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.KJE01",
+          "value": {
+            "food": 28,
+            "timber": 15,
+            "iron": 15,
+            "steel": 9,
+            "ore": 15,
+            "energy": 14,
+            "supply": 19,
+            "gear": 9,
+            "med": 3
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.KJE01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.cities.KJE01.shortage",
+          "value": 0,
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "b14047e4c3b058e9c142d743fef1bb5e92eae58f9bae128f413077fce037c845",
+      "afterProbeHash": "b14047e4c3b058e9c142d743fef1bb5e92eae58f9bae128f413077fce037c845",
+      "noMutationEvidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NKJE01.A",
+      "samePreStateHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+      "seed": 1,
+      "selectionReceipt": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "energy",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.KJE01.energy",
+          "before": 14,
+          "after": 12,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.KJE01.energy",
+              "before": 14,
+              "after": 12
+            },
+            {
+              "sourcePath": "civic.cities.KJE01.flows.6",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "energy",
+                "n": -2,
+                "reason": "NKJE01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "goodwill",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.goodwill",
+          "before": 0,
+          "after": 4,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.goodwill",
+              "before": 0,
+              "after": 4
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKJE01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKJE01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "reserve",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.reserve",
+          "before": 5,
+          "after": 6,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "reserve": 6
+              }
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+        "afterHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "能源 -2"
+        },
+        {
+          "text": "信誉 +4"
+        }
+      ],
+      "watch": [
+        "NKJE02"
+      ],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "d4f2031389be2cd884e3d19a685f63f2fff336e228342c7cd1b79ebc2f135838",
+        "reloadedHash": "d4f2031389be2cd884e3d19a685f63f2fff336e228342c7cd1b79ebc2f135838",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "cf8058e1ba9704e45c299e69261a12f27d5771367e07a1b82185338203a4240b",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "cea9b9b8ede60360f84515c9ea1823cfbb1a2f6be14b87bccd142352cffb4791",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "d4f2031389be2cd884e3d19a685f63f2fff336e228342c7cd1b79ebc2f135838"
+    },
+    {
+      "choiceId": "NKJE01.B",
+      "samePreStateHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+      "seed": 1,
+      "selectionReceipt": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "pp",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.pp",
+          "before": 58,
+          "after": 54,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.pp",
+              "before": 58,
+              "after": 54
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "mandate",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "average(civic.gov.support)",
+          "before": 50,
+          "after": 54,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.support.0",
+              "before": 50,
+              "after": 54
+            },
+            {
+              "sourcePath": "civic.gov.support.1",
+              "before": 50,
+              "after": 54
+            },
+            {
+              "sourcePath": "civic.gov.support.2",
+              "before": 50,
+              "after": 54
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NKJE01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NKJE01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/KJE-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 2,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "intel": 2
+              }
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"611751270-1289742470-200138228-2216618595\",\"KJE\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+        "afterHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "政治点 -4"
+        },
+        {
+          "text": "议会支持 +4"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/KJE-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "9bab895fdeac7e29a9fd64dcf91aa45e8bf9fde3cbd929ce4bd39a8af16ab3cd",
+        "reloadedHash": "9bab895fdeac7e29a9fd64dcf91aa45e8bf9fde3cbd929ce4bd39a8af16ab3cd",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "25a2d5a925cb97ab4c8763c14c5a2fcf4d08cb04509b755a6e395acc1934f3bc",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "8e7141d0899b75ec3b8da213f5ccfeed7aabc76734de813e2d2c811630c84238",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "9bab895fdeac7e29a9fd64dcf91aa45e8bf9fde3cbd929ce4bd39a8af16ab3cd"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "KJE",
+    "stateHash": "02d1b7890ab9069c676383aad18d27e368c7a1e8c51dfa29ac666c14ac66f1cd",
+    "evidenceRefs": [
+      "samples/KJE-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "02d1b7890ab9069c676383aad18d27e368c7a1e8c51dfa29ac666c14ac66f1cd",
+      "afterHash": "5c022398b1d5d3e559efaf8aeadfa39d19d389e496f1275a6ee1051ccc3a61ad",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "5c022398b1d5d3e559efaf8aeadfa39d19d389e496f1275a6ee1051ccc3a61ad",
+      "afterHash": "97e2cd44111599f831bd528dbf8aa83bd5001cab41bf44bdd738a5e96f9dd444",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "97e2cd44111599f831bd528dbf8aa83bd5001cab41bf44bdd738a5e96f9dd444",
+      "afterHash": "eb851d820f317a3ad90400119f97e9f6516134e9b3604d96cd7976a8f38e054c",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "eb851d820f317a3ad90400119f97e9f6516134e9b3604d96cd7976a8f38e054c",
+      "afterHash": "ddf3c7c77697766a0e32e70ac3b4b5fd18c32de24bea747e29b2b92ae8519d23",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "ddf3c7c77697766a0e32e70ac3b4b5fd18c32de24bea747e29b2b92ae8519d23",
+      "afterHash": "e267762db83479dec642f927f5e251c0fd3826ea3181301d5938e79d6f383039",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "e267762db83479dec642f927f5e251c0fd3826ea3181301d5938e79d6f383039",
+      "afterHash": "a39d0dd0f6099dcb4d16f4bb7918ae56eaeafcf46b12e64a1e5d8537dca0a271",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "a39d0dd0f6099dcb4d16f4bb7918ae56eaeafcf46b12e64a1e5d8537dca0a271",
+      "afterHash": "9537cfe7c325fbb09d5cc1a05737cbd3c515a84c54b940f71eea400472b86b91",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "9537cfe7c325fbb09d5cc1a05737cbd3c515a84c54b940f71eea400472b86b91",
+      "afterHash": "956ddd1d06ecc598f560e8fe23f577eed80952af586dd573d579be4764afd0cc",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "956ddd1d06ecc598f560e8fe23f577eed80952af586dd573d579be4764afd0cc",
+      "afterHash": "5cacf5923bc748519c7a885048736f06fe97719cf5fdb619c77a9688a7e3cf96",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "5cacf5923bc748519c7a885048736f06fe97719cf5fdb619c77a9688a7e3cf96",
+      "afterHash": "8ddef052d45dbfe749eb3be78d3da84127b76b3151a5a29bf32169ed170ed2ca",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "8ddef052d45dbfe749eb3be78d3da84127b76b3151a5a29bf32169ed170ed2ca",
+      "afterHash": "03b762897e8da7a2cb91b075ed0d1444cd62ba3a237e57fb7c93ef10285cb286",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "03b762897e8da7a2cb91b075ed0d1444cd62ba3a237e57fb7c93ef10285cb286",
+      "afterHash": "1ddfda0b0267d0809a3355f4c8b52fc0d21409e5051329ce832cb019064da5b1",
+      "evidenceRefs": [
+        "samples/KJE-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

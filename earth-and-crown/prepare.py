@@ -152,7 +152,7 @@ write(content/'eventOps.json',eventOps)
 write(content/'foreignOps.json',foreignOps)
 write(content/'towerOps.json',towerOps)
 # Only signed cards and the card being exercised enter the campaign UI.
-storyCard=114
+storyCard=115
 limits={'A':min(48,6*(storyCard-82)), 'C':max(0,min(12,6*(storyCard-90))), 'B':max(0,min(24,6*(storyCard-92))), 'D':max(0,min(12,6*(storyCard-96)))}
 eventIDs.update(f'{series}{i:02}' for series,end in limits.items() for i in range(1,end+1))
 import re

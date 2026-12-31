@@ -440,3 +440,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T114 · v0.1.113
 
 通过。`prepare.py` 推至 `storyCard=114`，接入哥伦比亚 `NCOL01–02`（`work`/`merchant`）并核对 `COL_F1..6`、`COL_T1..2`、`COL_O1..2`、`COL01`；`country-cards.test.mjs` 新增 `towns.mjs` 1096 建镇规则保持、`SPEC_COL` `new_town`（`buildBP` `2500 / 0` 按 `age < 12` 切换）及 `B12`/`D12` 共存回归；`domain_ui.py` 与 `v8-run.mjs` 接入 `T114` 与 `NCOL01: 'COL-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 776/776 通过，独立证据见 `evidence/T114-run01/`。下一卡 T115。回退基准：commit `4d71017`（T113 v0.1.112）。
+
+## T115 · v0.1.114
+
+通过。`prepare.py` 推至 `storyCard=115`，接入谢拉格 `NKJE01–02`（`service`/`merchant`）并核对 `KJE_F1..6`、`KJE_T1..2`、`KJE_O1..2`、`KJE01`；`country-cards.test.mjs` 新增 `SPEC_KJE` `mountain`（`ap +2 / 0`）地形动态校验及 `B10`/`D07` 三条件反例不干扰回归；`domain_ui.py` 与 `v8-run.mjs` 接入 `T115` 与 `NKJE01: 'KJE-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 786/786 通过，独立证据见 `evidence/T115-run01/`。下一卡 T116。回退基准：commit `6598709`（T114 v0.1.113）。

@@ -1,0 +1,496 @@
+{
+  "actor": "KJE",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "KJE_F1",
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"1-0-National\"]",
+      "received": {
+        "id": "KJE_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "KJE_F2",
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"13-13-National\"]",
+      "received": {
+        "id": "KJE_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "KJE_F4",
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"37-38-National\"]",
+      "received": {
+        "id": "KJE_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "steel",
+            "n": 5,
+            "status": "入库 KJE01"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "KJE_F6",
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"67-69-National\"]",
+      "received": {
+        "id": "KJE_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "railCapacity": 3,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "KJE_F1",
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"1-0-National\"]",
+      "received": {
+        "id": "KJE_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "KJE_F3",
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"13-13-National\"]",
+      "received": {
+        "id": "KJE_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "KJE_F5",
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"37-38-National\"]",
+      "received": {
+        "id": "KJE_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "goodwill",
+            "n": 3,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "KJE_F6",
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"67-69-National\"]",
+      "received": {
+        "id": "KJE_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "railCapacity": 3,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T115/KJE_F1/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F1/complete",
+      "completed": true,
+      "focus_id": "KJE_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "KJE_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T115/KJE_F2/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F2/complete",
+      "completed": true,
+      "focus_id": "KJE_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KJE_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T115/KJE_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KJE_F1",
+      "before_hash": "748f5e90d081af50696e6d0cfb3ff4eef7df9e190138105a3eac49fef7c03656",
+      "after_hash": "748f5e90d081af50696e6d0cfb3ff4eef7df9e190138105a3eac49fef7c03656"
+    },
+    {
+      "case_id": "T115/KJE_F2/exclusive/KJE_F3",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F2/exclusive/KJE_F3",
+      "eligible": false,
+      "reason": "互斥 KJE_F2",
+      "before_hash": "b15537dcb200c64fb4f0405c48e957aea461c5937f7ebb159739092ba2761352",
+      "after_hash": "b15537dcb200c64fb4f0405c48e957aea461c5937f7ebb159739092ba2761352"
+    },
+    {
+      "case_id": "T115/KJE_F3/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F3/complete",
+      "completed": true,
+      "focus_id": "KJE_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "KJE_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T115/KJE_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KJE_F1",
+      "before_hash": "dcfe7600b2c1ee4f98ee2e76a3614726713789d06b4b5f18e38d500f3759d4f0",
+      "after_hash": "dcfe7600b2c1ee4f98ee2e76a3614726713789d06b4b5f18e38d500f3759d4f0"
+    },
+    {
+      "case_id": "T115/KJE_F3/exclusive/KJE_F2",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F3/exclusive/KJE_F2",
+      "eligible": false,
+      "reason": "互斥 KJE_F3",
+      "before_hash": "ccb70869865b7fd0752b75baf7949c9dd6436a926bf63ad7607e99a60f8f5310",
+      "after_hash": "ccb70869865b7fd0752b75baf7949c9dd6436a926bf63ad7607e99a60f8f5310"
+    },
+    {
+      "case_id": "T115/KJE_F4/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F4/complete",
+      "completed": true,
+      "focus_id": "KJE_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KJE_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "steel": 5
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-2\",\"KJE\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "steel",
+          "n": 5,
+          "status": "入库 KJE01"
+        }
+      ]
+    },
+    {
+      "case_id": "T115/KJE_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KJE_F2",
+      "before_hash": "58f8d284dd8a35933f397d1a4fa713aaebd431f54a7d61c3b41b3363eb878a9a",
+      "after_hash": "58f8d284dd8a35933f397d1a4fa713aaebd431f54a7d61c3b41b3363eb878a9a"
+    },
+    {
+      "case_id": "T115/KJE_F5/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F5/complete",
+      "completed": true,
+      "focus_id": "KJE_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "KJE_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "goodwill": 3
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "goodwill",
+          "n": 3,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T115/KJE_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 KJE_F3",
+      "before_hash": "2f0eca1c3d2b1aa5ba88c3051c5d0cf9e766360c87f5155ac486cee59e39dadc",
+      "after_hash": "2f0eca1c3d2b1aa5ba88c3051c5d0cf9e766360c87f5155ac486cee59e39dadc"
+    },
+    {
+      "case_id": "T115/KJE_F6/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F6/complete",
+      "completed": true,
+      "focus_id": "KJE_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "KJE_F6.done",
+      "effects": {
+        "railCapacity": 3,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-KJE-3\",\"KJE\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T115/KJE_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 KJE_F4 或 KJE_F5",
+      "before_hash": "9bac16dcf2ef3ae11b535f8d7ad1eca3113ed655bd42776c340a57012a9d1336",
+      "after_hash": "9bac16dcf2ef3ae11b535f8d7ad1eca3113ed655bd42776c340a57012a9d1336"
+    },
+    {
+      "case_id": "T115/KJE_T1/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_T1/complete",
+      "completed": true,
+      "tech_id": "KJE_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "KJE_T1"
+    },
+    {
+      "case_id": "T115/KJE_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "3ceff848618361116a8155bd3e786eca0c63a6b032ff604ff5946b5dd5016c5e",
+      "after_hash": "3ceff848618361116a8155bd3e786eca0c63a6b032ff604ff5946b5dd5016c5e"
+    },
+    {
+      "case_id": "T115/KJE_T2/complete",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_T2/complete",
+      "completed": true,
+      "tech_id": "KJE_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "KJE_T2"
+    },
+    {
+      "case_id": "T115/KJE_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T115-national.json#KJE_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 KJE_T1、T03",
+      "before_hash": "8e85c63eab64eb01d2c2dc882a885526b75d6c80e4047efb98a3515104f057b3",
+      "after_hash": "8e85c63eab64eb01d2c2dc882a885526b75d6c80e4047efb98a3515104f057b3"
+    },
+    {
+      "case_id": "T115/ability/active",
+      "status": "observed",
+      "evidence": "T115-national.json#ability/active",
+      "active": true,
+      "stat": "ap",
+      "observed_bonus": 2,
+      "context": {
+        "terrain": "m"
+      },
+      "condition": "mountain"
+    },
+    {
+      "case_id": "T115/ability/inactive",
+      "status": "observed",
+      "evidence": "T115-national.json#ability/inactive",
+      "active": false,
+      "stat": "ap",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "mountain"
+    },
+    {
+      "case_id": "T115/start/1096",
+      "status": "observed",
+      "evidence": "T115-national.json#start/1096",
+      "seat": "KJE01",
+      "station": "KJE01",
+      "starting_unit": "SPEC_KJE",
+      "focus": "KJE_F1",
+      "objective_visible": true,
+      "goal": "三方均保有份额时完成通道试运",
+      "roster_ids": [
+        "KJE_O1",
+        "KJE_O2"
+      ],
+      "roles": [
+        {
+          "id": "KJE_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "KJE_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "KJE_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "855475e76a61aa0fd416db3ab42a6dd269ce5065d9d43a7a9bade84384b91c95"
+    },
+    {
+      "case_id": "T115/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T115-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KJE-0\",\"KJE\",\"1-0-National\"]",
+      "route": {
+        "city": "KJE01",
+        "target": "DKJE02",
+        "roads": [
+          "XR1029"
+        ],
+        "distance": 32
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-KJE-0\",\"KJE\",\"7-7-National\"]",
+        "turn": 7,
+        "quantity": 1,
+        "receiver": "DKJE02"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "2d950606fb3bb2ba226fefcc77b988fda888feec82eec9ed994a9ff79a6a5917"
+    },
+    {
+      "case_id": "T115/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T115-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-KJE-1\",\"KJE\",\"1-0-National\"]",
+      "route": {
+        "city": "KJE01",
+        "target": "DKJE02",
+        "roads": [
+          "XR1029"
+        ],
+        "distance": 32
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "ba5b1b2cf562e1bd93861f7a6ed11b829c01ee86967d181c063ba558eb58f0e8"
+    }
+  ]
+}

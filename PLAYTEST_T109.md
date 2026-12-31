@@ -111,3 +111,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T114 · 哥伦比亚（拓荒机动队）
 
 定向 10 项（`country-cards.test.mjs` 含 `NCOL01–02` 双案、国策 `COL_F1..6`/专研 `COL_T1..2`/军官 `COL_O1..2`/开局驻地 `COL01`、`SPEC_COL` `new_town` 按 `age < 12` 切换 `buildBP` `2500 / 0`、1096 建镇规则保持及 `B12`/`D12` 电网科研共存回归、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NCOL01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NCOL01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 776/776 通过（独立证据见 `evidence/T114-run01/`）。浏览器 UI 实测（`domain_ui.py T114`）：1096 哥伦比亚（`COL01`）核验 `COL_F1` / `COL_F2` 启用与前置限制、军官任免、专研与 `SPEC_COL` 专长及国家目标显示；开局启动 `COL_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NCOL01` 窗口，确认 `NCOL01.A`（`study -2`、`gridLoad -6`、12 回合后 `study 2`）与 `NCOL01.B`（`cash -6`、`repair 4`、12 回合后 `credit 2`）预览与选项均可用，导出 `COL-10.json` 后执行 `NCOL01.A` 并存档刷新推进一回合确认 `已决 NCOL01.A` 持久留存且不可重复提交。
+
+### T115 · 谢拉格（雪线接力队）
+
+定向 10 项（`country-cards.test.mjs` 含 `NKJE01–02` 双案、国策 `KJE_F1..6`/专研 `KJE_T1..2`/军官 `KJE_O1..2`/开局驻地 `KJE01`、`SPEC_KJE` `mountain` 专长山地/平地对照及 `B10`/`D07` 三条件反例不干扰回归、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NKJE01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NKJE01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 786/786 通过（独立证据见 `evidence/T115-run01/`）。浏览器 UI 实测（`domain_ui.py T115`）：1096 谢拉格（`KJE01`）核验 `KJE_F1` / `KJE_F2` 启用与前置限制、军官任免、专研与 `SPEC_KJE` 专长及国家目标显示；开局启动 `KJE_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NKJE01` 窗口，确认 `NKJE01.A`（`med -2`、`repair 4`、6 回合后 `goodwill 2`）与 `NKJE01.B`（`pp -3`、`credit 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `KJE-10.json` 后执行 `NKJE01.A` 并存档刷新推进一回合确认 `已决 NKJE01.A` 持久留存且不可重复提交。
