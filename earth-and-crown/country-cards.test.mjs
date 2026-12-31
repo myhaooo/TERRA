@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createServer} from 'vite'
 import release from './content/v7/campaign.json' with {type:'json'}
 import focus from './content/v7/focus.json' with {type:'json'}
 import studies from './content/v7/supplies.json' with {type:'json'}
@@ -18,7 +19,8 @@ import {types} from './forces.mjs'
 import {traffic} from './traffic.mjs'
 import {openCampaign,ordersFrom} from './warehouse.mjs'
 import {start} from './story-fixtures.mjs'
-import {bonus,towers} from './towers.mjs'
+import {ability,bonus,towers} from './towers.mjs'
+import {occupyTower} from './tower-grid.mjs'
 import {options as moveOptions} from './relocation.mjs'
 import {townPlan} from './towns.mjs'
 import {modernSignals,gridRate} from './continental.mjs'
@@ -27,7 +29,7 @@ import {world} from './freight.mjs'
 import {settle} from './decisions.mjs'
 import {reach} from './finance.mjs'
 import {metrics} from './review.mjs'
-import {maneuver,opponents} from './maneuver.mjs'
+import {maneuver,opponents,point} from './maneuver.mjs'
 import {update} from './relations.mjs'
 import {hexDistance} from './vendor/dot/map.mjs'
 
@@ -469,4 +471,125 @@ test('T116 SAM01 non-city seat & SAM51 depot handling, SPEC_SAM stale_intel boun
   assert.deepEqual(c.snapshot().civic.logistics.watchPost,beforeN2)
   assert.ok(eligible(c.snapshot(),table.get('B16'),'afterOrders'))
   assert.ok(eligible(c.snapshot(),table.get('D08'),'afterOrders'))
+})
+
+test('T117 GAU is 1029-only across loadScenario, openCampaign/ordersFrom and events',async t=>{
+  assert.equal(openings.starts.some(x=>x.id==='GAU'&&x.map===1096),false)
+  assert.equal(openings.starts.some(x=>x.id==='GAU'&&x.map===1029),true)
+
+  const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true},configFile:false})
+  t.after(()=>server.close())
+  const {loadScenario}=await server.ssrLoadModule('/scenario.ts')
+  await assert.rejects(loadScenario(1096,[1096,11,1],'GAU',1),/年代/)
+  const ok1029=await loadScenario(1029,[1029,8,1],'GAU',1)
+  assert.equal(ok1029.map,1029)
+  assert.equal(ok1029.actor,'GAU')
+
+  assert.throws(()=>ordersFrom(openCampaign,true)(start('GAU',1096),'t117-gau-1096'),/depots\.json/)
+
+  const s1096=openCampaign(start('VIC',1096),'t117-1096-events')
+  s1096.actors=['GAU']
+  for(const id of release.national.GAU){
+    const e=table.get(id)
+    const probe=structuredClone(s1096)
+    probe.turn=e.trigger.window[0]
+    scan(probe,e.trigger.phase)
+    assert.equal(eligible(probe,e,e.trigger.phase),false,id+' must not trigger on 1096')
+    assert.equal(probe.civic.events.queue.includes(id),false)
+    assert.equal(events.view(probe,'V1').rows.some(r=>r.id===id),false)
+  }
+})
+
+test('T117 SPEC_GAU after_capture specialty toggles cleanly by participated and sinceCapture === 1',()=>{
+  assert.equal(specialty('SPEC_GAU',true).observed_bonus,2400)
+  assert.equal(specialty('SPEC_GAU',false).observed_bonus,0)
+  assert.equal(ability('SPEC_GAU',{participated:true,sinceCapture:1}),2400)
+  assert.equal(ability('SPEC_GAU',{participated:true,sinceCapture:0}),0)
+  assert.equal(ability('SPEC_GAU',{participated:false,sinceCapture:1}),0)
+
+  const w=ordersFrom(openCampaign,true)(start('GAU',1029),'t117-spec-gau')
+  const s=w.snapshot()
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_GAU'))
+  const u=g.units.find(x=>x.type==='SPEC_GAU')
+  assert.equal(u.captureTurn,undefined)
+  assert.equal(bonus(s,g,u,'defenseBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_GAU').active,0)
+
+  g.at='T2'
+  g.position=point(s,'T2')
+  g.order={stance:'attack'}
+  occupyTower(s,g)
+  assert.equal(u.captureTurn,s.turn)
+  assert.equal(bonus(s,g,u,'defenseBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_GAU').active,0)
+
+  s.turn+=1
+  assert.equal(bonus(s,g,u,'defenseBP'),2400)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_GAU').active,2400)
+
+  s.turn+=1
+  assert.equal(bonus(s,g,u,'defenseBP'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_GAU').active,0)
+})
+
+test('T117 NGAU01-12 special deltas (ip:+4, tax:-2, mandate:-2) and post-162 windows do not interfere with A01-A48 or C01-C12',()=>{
+  const decide=(state,event,choice,city='G2')=>execute(state,{schema:6,gameId:state.gameId,map:1029,actor:'GAU',kind:'National',
+    turn:state.turn,phase:state.phase,expectedRevision:state.revision,idempotencyKey:choice,
+    body:{domain:'events',action:'decide',city,event,choice}},domainOrder)
+
+  let cur=openCampaign(start('GAU',1029),'t117-no-interfere')
+  const startCredit=cur.civic.gov.industryCredit??0
+  const startSupport=cur.civic.gov.support.slice()
+
+  for(const [event,choice,city] of [
+    ['NGAU04','NGAU04.B','G1'],
+    ['NGAU08','NGAU08.A','G2'],
+    ['NGAU09','NGAU09.A','G1'],
+    ['NGAU11','NGAU11.B','G17'],
+    ['NGAU12','NGAU12.A','G34']
+  ]){
+    const e=table.get(event),c=e.choices.find(x=>x.id===choice)
+    const {s,city:picked}=fixture(e,c,'inside',cur)
+    cur=s
+    assert.ok(eligible(cur,e,e.trigger.phase),event+' should be eligible at turn '+cur.turn)
+    const r=decide(cur,event,choice,picked||city)
+    assert.ok(r.accepted,choice+' '+r.reason)
+    cur=r.state
+  }
+
+  assert.equal(cur.civic.gov.industryCredit,startCredit+4e6)
+  assert.equal(cur.civic.gov.grants.unrest,3)
+  assert.equal(cur.civic.gov.grants.tax,-4)
+  assert.equal(cur.civic.gov.grants.rescue,4)
+  assert.equal(cur.civic.gov.grants.shelter,3)
+  assert.deepEqual(cur.civic.gov.support,startSupport.map(n=>n-2))
+  assert.equal(cur.civic.events.flags['choice.NGAU04'],'B')
+  assert.equal(cur.civic.events.flags['choice.NGAU08'],'A')
+  assert.equal(cur.civic.events.flags['choice.NGAU09'],'A')
+  assert.equal(cur.civic.events.flags['choice.NGAU11'],'B')
+  assert.equal(cur.civic.events.flags['choice.NGAU12'],'A')
+
+  for(const key of Object.keys(cur.civic.events.decisions))assert.ok(key.startsWith('NGAU'))
+  for(const flag of Object.keys(cur.civic.events.flags))assert.ok(flag.startsWith('choice.NGAU'))
+
+  // Verify C01 and C12 remain clean and unaffected by NGAU* deltas/flags, including post-162 turns
+  const c01=table.get('C01')
+  const probeC01=fixture(c01,c01.choices[0],'inside',openCampaign(start('GAU',1029),'t117-c01')).s
+  probeC01.civic.events.decisions={...cur.civic.events.decisions}
+  probeC01.civic.events.flags={...cur.civic.events.flags}
+  probeC01.civic.gov.grants={...cur.civic.gov.grants}
+  assert.ok(eligible(probeC01,c01,c01.trigger.phase))
+  const rC01=decide(probeC01,'C01','C01.A','G1')
+  assert.ok(rC01.accepted,rC01.reason)
+  assert.equal(rC01.state.civic.events.flags['choice.C01'],'A')
+  assert.equal(rC01.state.civic.events.flags['choice.NGAU11'],'B')
+
+  const c12=table.get('C12')
+  cur.turn=301
+  scan(cur,'afterOrders')
+  assert.ok(eligible(cur,c12,'afterOrders'))
+  const rC12=decide(cur,'C12','C12.A','G1')
+  assert.ok(rC12.accepted,rC12.reason)
+  assert.equal(rC12.state.civic.events.flags['choice.C12'],'A')
+  assert.equal(rC12.state.civic.events.decisions.NGAU12.choice,'NGAU12.A')
 })

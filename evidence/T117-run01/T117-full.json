@@ -1,0 +1,5444 @@
+{
+  "card": "T117",
+  "tier": "full",
+  "manifest_sha256": "79c82454c21480f374092a79b5f14225ba827a90eca62fe470faa93c3093a3d8",
+  "count": 250,
+  "cases": [
+    {
+      "case_id": "T117/GAU_F1/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F1",
+        "definition": {
+          "id": "GAU_F1",
+          "nation": "GAU",
+          "name": "林贡斯动员",
+          "description": "确认谈判席位。林贡斯指挥远征。提前征税能够打好第一冬，却会改变停战后的复工成本。",
+          "turns": 12,
+          "pp": 8,
+          "allOf": [],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "pp": 8,
+            "stability": 2
+          },
+          "setsFlag": "GAU_F1.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F1",
+        "turns": 12,
+        "pp_cost": 8,
+        "flag": "GAU_F1.done",
+        "effects": {
+          "pp": 8,
+          "stability": 2
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F2/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F2",
+        "definition": {
+          "id": "GAU_F2",
+          "nation": "GAU",
+          "name": "三年预征",
+          "description": "提前兑现三年军票，首都工坊以战时票据支付工钱。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "GAU_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "GAU_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "GAU_F2.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F2",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "GAU_F2.done",
+        "effects": {
+          "milIPBP": 1200,
+          "stability": -5
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F2/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "GAU_F2",
+        "definition": {
+          "id": "GAU_F2",
+          "nation": "GAU",
+          "name": "三年预征",
+          "description": "提前兑现三年军票，首都工坊以战时票据支付工钱。军用加工提高 12%，稳定下降 5。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "GAU_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "GAU_F3"
+          ],
+          "effects": {
+            "milIPBP": 1200,
+            "stability": -5
+          },
+          "setsFlag": "GAU_F2.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F2/exclusive/GAU_F3",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "GAU_F2",
+        "try": "GAU_F3"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F3/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F3",
+        "definition": {
+          "id": "GAU_F3",
+          "nation": "GAU",
+          "name": "城市担保",
+          "description": "以城市名义担保借款，把可移动的机床拆成标准模块。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "GAU_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "GAU_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "GAU_F3.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F3",
+        "turns": 24,
+        "pp_cost": 16,
+        "flag": "GAU_F3.done",
+        "effects": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F3/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "GAU_F3",
+        "definition": {
+          "id": "GAU_F3",
+          "nation": "GAU",
+          "name": "城市担保",
+          "description": "以城市名义担保借款，把可移动的机床拆成标准模块。民用加工提高 9%，每月少得 1 政治点。",
+          "turns": 24,
+          "pp": 16,
+          "allOf": [
+            "GAU_F1"
+          ],
+          "anyOf": [],
+          "exclusive": [
+            "GAU_F2"
+          ],
+          "effects": {
+            "civilIPBP": 900,
+            "monthlyPP": -1
+          },
+          "setsFlag": "GAU_F3.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F3/exclusive/GAU_F2",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "focus_exclusive",
+        "completed": "GAU_F3",
+        "try": "GAU_F2"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F4/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F4",
+        "definition": {
+          "id": "GAU_F4",
+          "nation": "GAU",
+          "name": "东线总攻",
+          "description": "老近卫纵队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，林贡斯军需署登记军需 +8。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "GAU_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "GAU_F4.done",
+          "minYear": 1029,
+          "onComplete": {
+            "supply": 8
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F4",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "GAU_F4.done",
+        "effects": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        },
+        "on_complete": {
+          "supply": 8
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F4/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "GAU_F4",
+        "definition": {
+          "id": "GAU_F4",
+          "nation": "GAU",
+          "name": "东线总攻",
+          "description": "老近卫纵队优先补员。动员加快 15%，维护支出提高 8%。 执行当天，林贡斯军需署登记军需 +8。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "GAU_F2"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "mobilizeBP": 1500,
+            "upkeepBP": 800
+          },
+          "setsFlag": "GAU_F4.done",
+          "minYear": 1029,
+          "onComplete": {
+            "supply": 8
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F5/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F5",
+        "definition": {
+          "id": "GAU_F5",
+          "nation": "GAU",
+          "name": "保全工坊",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，林贡斯军需署登记信用 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "GAU_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "GAU_F5.done",
+          "minYear": 1029,
+          "onComplete": {
+            "credit": 4
+          }
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F5",
+        "turns": 30,
+        "pp_cost": 20,
+        "flag": "GAU_F5.done",
+        "effects": {
+          "infectionStress": -8,
+          "goodwill": 4
+        },
+        "on_complete": {
+          "credit": 4
+        },
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F5/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "GAU_F5",
+        "definition": {
+          "id": "GAU_F5",
+          "nation": "GAU",
+          "name": "保全工坊",
+          "description": "地方机构获得协商席。感染压力降低 8，信誉提高 4。 执行当天，林贡斯军需署登记信用 +4。",
+          "turns": 30,
+          "pp": 20,
+          "allOf": [
+            "GAU_F3"
+          ],
+          "anyOf": [],
+          "exclusive": [],
+          "effects": {
+            "infectionStress": -8,
+            "goodwill": 4
+          },
+          "setsFlag": "GAU_F5.done",
+          "minYear": 1029,
+          "onComplete": {
+            "credit": 4
+          }
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_F6/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_focus",
+        "focus_id": "GAU_F6",
+        "definition": {
+          "id": "GAU_F6",
+          "nation": "GAU",
+          "name": "帝国存续案",
+          "description": "把前一阶段的承诺兑现。保全林贡斯或在流亡时保全设备与合法性。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "GAU_F4",
+            "GAU_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "debtRateBP": -50,
+            "stability": 4
+          },
+          "setsFlag": "GAU_F6.done",
+          "minYear": 1029,
+          "onComplete": {}
+        },
+        "note": "用本国真实开局，满足前置，支付一次并推进规定回合"
+      },
+      "expected": {
+        "completed": true,
+        "focus_id": "GAU_F6",
+        "turns": 36,
+        "pp_cost": 28,
+        "flag": "GAU_F6.done",
+        "effects": {
+          "debtRateBP": -50,
+          "stability": 4
+        },
+        "on_complete": {},
+        "charge_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_F6/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "focus_missing_prereq",
+        "focus_id": "GAU_F6",
+        "definition": {
+          "id": "GAU_F6",
+          "nation": "GAU",
+          "name": "帝国存续案",
+          "description": "把前一阶段的承诺兑现。保全林贡斯或在流亡时保全设备与合法性。",
+          "turns": 36,
+          "pp": 28,
+          "allOf": [],
+          "anyOf": [
+            "GAU_F4",
+            "GAU_F5"
+          ],
+          "exclusive": [],
+          "effects": {
+            "debtRateBP": -50,
+            "stability": 4
+          },
+          "setsFlag": "GAU_F6.done",
+          "minYear": 1029,
+          "onComplete": {}
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_T1/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "GAU_T1",
+          "name": "行军总表",
+          "nation": "GAU",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1029,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "老近卫纵队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "GAU_T1",
+        "turns": 24,
+        "applied_effect": {
+          "specialTrainBP": -1200
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_T1/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "GAU_T1",
+          "name": "行军总表",
+          "nation": "GAU",
+          "branch": "专研",
+          "turns": 24,
+          "minYear": 1029,
+          "requires": [
+            "T01"
+          ],
+          "effect": {
+            "specialTrainBP": -1200
+          },
+          "description": "老近卫纵队的训练周期缩短 12%。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/GAU_T2/complete",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "complete_tech",
+        "tech": {
+          "id": "GAU_T2",
+          "name": "炮车联运",
+          "nation": "GAU",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1029,
+          "requires": [
+            "GAU_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "老近卫纵队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "completed": true,
+        "tech_id": "GAU_T2",
+        "turns": 36,
+        "applied_effect": {
+          "specialSkillBP": 2500
+        },
+        "completion_count": 1
+      }
+    },
+    {
+      "case_id": "T117/GAU_T2/missing_prereq",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "tech_missing_prereq",
+        "tech": {
+          "id": "GAU_T2",
+          "name": "炮车联运",
+          "nation": "GAU",
+          "branch": "专研",
+          "turns": 36,
+          "minYear": 1029,
+          "requires": [
+            "GAU_T1",
+            "T03"
+          ],
+          "effect": {
+            "specialSkillBP": 2500
+          },
+          "description": "老近卫纵队满足专长条件时，专长数值提高四分之一。"
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "T117/ability/active",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_GAU",
+        "condition": "after_capture",
+        "condition_present": true,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": true,
+        "stat": "defenseBP",
+        "observed_bonus": 2400
+      }
+    },
+    {
+      "case_id": "T117/ability/inactive",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "conditioned_specialty",
+        "unit_id": "SPEC_GAU",
+        "condition": "after_capture",
+        "condition_present": false,
+        "note": "隔离此虚构游戏专长；排除其他修正"
+      },
+      "expected": {
+        "active": false,
+        "stat": "defenseBP",
+        "observed_bonus": 0
+      }
+    },
+    {
+      "case_id": "T117/start/1029",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "smoke",
+      "setup": {
+        "probe": "country_start",
+        "map": 1029,
+        "nation": "GAU",
+        "canonical_start": {
+          "map": 1029,
+          "id": "GAU",
+          "name": "高卢",
+          "seat": "G1",
+          "cityCount": 90,
+          "population": 5789000,
+          "workers": 2431380,
+          "workforce": {
+            "farm": 429038,
+            "extract": 482371,
+            "factory": 416402,
+            "build": 223500,
+            "trade": 262732,
+            "military": 174867,
+            "free": 442470
+          },
+          "treasury": 410,
+          "pp": 50,
+          "stability": 68,
+          "researchSlots": 4,
+          "buildings": {
+            "CIV": 105,
+            "MIL": 39,
+            "MILL": 38,
+            "REFINE": 49,
+            "YARD": 3,
+            "DEPOT": 60,
+            "CLINIC": 40,
+            "LAB": 1
+          },
+          "stocks": {
+            "food": 2448,
+            "timber": 839,
+            "iron": 839,
+            "steel": 479,
+            "ore": 839,
+            "energy": 959,
+            "supply": 1199,
+            "gear": 479,
+            "med": 240
+          },
+          "maxCivilIP": 420,
+          "maxMilitaryIP": 117,
+          "taxBase": 311.31,
+          "strengthIndex": 287.8,
+          "specialty": [
+            "iron",
+            "food"
+          ],
+          "startingUnit": "SPEC_GAU",
+          "focus": "GAU_F1"
+        },
+        "objective": {
+          "activeAny": [
+            5
+          ],
+          "metrics": [
+            {
+              "index": 1,
+              "label": "首府行政仍自主",
+              "key": "selfRule",
+              "gte": 1
+            },
+            {
+              "index": 2,
+              "label": "控制三座在产工厂",
+              "key": "factories",
+              "gte": 3
+            },
+            {
+              "index": 3,
+              "label": "曾在同一回合控制三座在线塔",
+              "key": "peakTowers",
+              "gte": 3
+            },
+            {
+              "index": 4,
+              "label": "两翼各有一批军需抵达",
+              "key": "wings",
+              "gte": 2
+            },
+            {
+              "index": 5,
+              "label": "有担保和约或两批设备出境",
+              "key": "peaceOrEvac",
+              "gte": 1
+            }
+          ]
+        },
+        "roster_candidates": [
+          "GAU_O1",
+          "GAU_O2",
+          "GAU_O3",
+          "GAU_O4",
+          "GAU_O5",
+          "GAU_O6"
+        ],
+        "officers": [
+          {
+            "id": "GAU_O1",
+            "name": "勒内",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "指挥",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "SPEC_GAU",
+              "INF"
+            ],
+            "trait": "东线总攻",
+            "skill": {
+              "name": "行军总表",
+              "when": "after_capture",
+              "stat": "defenseBP",
+              "value": 1200,
+              "cooldown": 6,
+              "text": "完成占领后的下一回合，限本次参战单位。防御+12%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "勒内在林贡斯军需署负责指挥。提前兑现三年军票，首都工坊以战时票据支付工钱。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "GAU_O2",
+            "name": "玛蒂尔德",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "后勤",
+            "command": 6,
+            "planning": 7,
+            "logistics": 8,
+            "specialties": [
+              "SPEC_GAU",
+              "TRUCK"
+            ],
+            "trait": "保全工坊",
+            "skill": {
+              "name": "炮车联运",
+              "when": "signed_delivery",
+              "stat": "fatigue",
+              "value": -1,
+              "cooldown": 4,
+              "text": "本编队担任运输或护送的运单首次签收。疲劳-1，冷却 4 回合。"
+            },
+            "unlock": "GAU_F1",
+            "bio": "玛蒂尔德在林贡斯军需署负责后勤。以城市名义担保借款，把可移动的机床拆成标准模块。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "GAU_O3",
+            "name": "安托万",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "工务",
+            "command": 5,
+            "planning": 5,
+            "logistics": 8,
+            "specialties": [
+              "ENG"
+            ],
+            "trait": "谨慎",
+            "skill": {
+              "name": "夜间检修",
+              "when": "repair",
+              "stat": "repairBP",
+              "value": 1200,
+              "cooldown": 6,
+              "text": "本编队在合法工地完成一个维修工步。维修进度+12%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "安托万在林贡斯军需署负责工务。工务日志保留了上次断线前的全部备件号。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "GAU_O4",
+            "name": "莫妮克",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "侦察",
+            "command": 6,
+            "planning": 6,
+            "logistics": 7,
+            "specialties": [
+              "BOW"
+            ],
+            "trait": "前瞻",
+            "skill": {
+              "name": "先遣报告",
+              "when": "recon",
+              "stat": "sight",
+              "value": 1,
+              "cooldown": 6,
+              "text": "侦察结算前，行动目标为此前未见或已失联的地点。视野+1，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "莫妮克在林贡斯军需署负责侦察。每次派出前哨前，都会约定第二条信使返回路线。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "GAU_O5",
+            "name": "夏尔",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "补给",
+            "command": 7,
+            "planning": 5,
+            "logistics": 6,
+            "specialties": [
+              "TRUCK"
+            ],
+            "trait": "守信",
+            "skill": {
+              "name": "合并运单",
+              "when": "dispatch",
+              "stat": "capacity",
+              "value": 2,
+              "cooldown": 6,
+              "text": "准备发车，尚未预订本段运力。载量+2，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "夏尔在林贡斯军需署负责补给。擅长给同路的商旅和军队安排不同的签收点。",
+            "availableUntil": 1060
+          },
+          {
+            "id": "GAU_O6",
+            "name": "吕克",
+            "nation": "GAU",
+            "period": 1029,
+            "organization": "林贡斯军需署",
+            "role": "医务",
+            "command": 8,
+            "planning": 6,
+            "logistics": 5,
+            "specialties": [
+              "MED"
+            ],
+            "trait": "沉稳",
+            "skill": {
+              "name": "分级救护",
+              "when": "triage",
+              "stat": "recoveryBP",
+              "value": 1200,
+              "cooldown": 6,
+              "text": "首批伤员抵达可用诊所，已预留床位和药品。康复速度+12%，冷却 6 回合。"
+            },
+            "unlock": "开局在册",
+            "bio": "吕克在林贡斯军需署负责医务。坚持先清点沿途可用的病床，再下达转运命令。",
+            "availableUntil": 1060
+          }
+        ],
+        "note": "名册候选不等于全部可任用；按真实可用年代和解锁筛选"
+      },
+      "expected": {
+        "seat": "G1",
+        "starting_unit": "SPEC_GAU",
+        "focus": "GAU_F1",
+        "objective_visible": true,
+        "roster_ids": [
+          "GAU_O1",
+          "GAU_O2",
+          "GAU_O3",
+          "GAU_O4",
+          "GAU_O5",
+          "GAU_O6"
+        ]
+      }
+    },
+    {
+      "case_id": "T117/fulfillment/clear",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": false,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": true,
+        "delivery_count": 1,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "T117/fulfillment/blocked",
+      "nation": "GAU",
+      "kind": "national",
+      "tier": "full",
+      "setup": {
+        "probe": "real_contract_fulfillment",
+        "blocked": true,
+        "note": "复用已验收合同接口；在实际游戏构造独立测试，不能生成假凭证"
+      },
+      "expected": {
+        "fulfilled": false,
+        "delivery_count": 0,
+        "duplicate_debit_count": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/before",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/inside",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/rule_false",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/wrong_map",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/wrong_phase",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/already_chosen",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/after",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/all_false_0",
+      "event_id": "NGAU01",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU01/A/choose",
+      "event_id": "NGAU01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU01.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": 18
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -6
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU01",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NGAU02"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU01/A/retry",
+      "event_id": "NGAU01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/A/reject",
+      "event_id": "NGAU01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/A/reload",
+      "event_id": "NGAU01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/A/delay",
+      "event_id": "NGAU01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/B/choose",
+      "event_id": "NGAU01",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU01.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU01",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU01/B/retry",
+      "event_id": "NGAU01",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/B/reject",
+      "event_id": "NGAU01",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/B/reload",
+      "event_id": "NGAU01",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU01/B/delay",
+      "event_id": "NGAU01",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU01.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/before",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/inside",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/rule_false",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/wrong_map",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/wrong_phase",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/already_chosen",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/after",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/all_false_0",
+      "event_id": "NGAU02",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU02/priority_boosted",
+      "event_id": "NGAU02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU02/priority_plain",
+      "event_id": "NGAU02",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU01",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU02/A/choose",
+      "event_id": "NGAU02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU02.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "gear",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU02",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU02/A/retry",
+      "event_id": "NGAU02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/A/reject",
+      "event_id": "NGAU02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/A/reload",
+      "event_id": "NGAU02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/A/delay",
+      "event_id": "NGAU02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/B/choose",
+      "event_id": "NGAU02",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU02.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "heat",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU02",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU02/B/retry",
+      "event_id": "NGAU02",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/B/reject",
+      "event_id": "NGAU02",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/B/reload",
+      "event_id": "NGAU02",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU02/B/delay",
+      "event_id": "NGAU02",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU02.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/before",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/inside",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/rule_false",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/wrong_map",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/wrong_phase",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/already_chosen",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/after",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/all_false_0",
+      "event_id": "NGAU03",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU03/A/choose",
+      "event_id": "NGAU03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU03.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -5
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "goodwill",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU03",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NGAU04"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU03/A/retry",
+      "event_id": "NGAU03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/A/reject",
+      "event_id": "NGAU03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/A/reload",
+      "event_id": "NGAU03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/A/delay",
+      "event_id": "NGAU03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/B/choose",
+      "event_id": "NGAU03",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU03.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "credit",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU03",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU03/B/retry",
+      "event_id": "NGAU03",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/B/reject",
+      "event_id": "NGAU03",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/B/reload",
+      "event_id": "NGAU03",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU03/B/delay",
+      "event_id": "NGAU03",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU03.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/before",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/inside",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/rule_false",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/wrong_map",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/wrong_phase",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/already_chosen",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/after",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/all_false_0",
+      "event_id": "NGAU04",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU04/priority_boosted",
+      "event_id": "NGAU04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU04/priority_plain",
+      "event_id": "NGAU04",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU03",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU04/A/choose",
+      "event_id": "NGAU04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU04.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU04",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU04/A/retry",
+      "event_id": "NGAU04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/A/reject",
+      "event_id": "NGAU04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/A/reload",
+      "event_id": "NGAU04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/A/delay",
+      "event_id": "NGAU04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/B/choose",
+      "event_id": "NGAU04",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU04.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": 4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "unrest",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU04",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU04/B/retry",
+      "event_id": "NGAU04",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/B/reject",
+      "event_id": "NGAU04",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/B/reload",
+      "event_id": "NGAU04",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU04/B/delay",
+      "event_id": "NGAU04",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU04.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/before",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/inside",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/rule_false",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/wrong_map",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/wrong_phase",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/already_chosen",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/after",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/all_false_0",
+      "event_id": "NGAU05",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU05/A/choose",
+      "event_id": "NGAU05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU05.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": -2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU05",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [
+          "NGAU06"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU05/A/retry",
+      "event_id": "NGAU05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/A/reject",
+      "event_id": "NGAU05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/A/reload",
+      "event_id": "NGAU05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/A/delay",
+      "event_id": "NGAU05",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/B/choose",
+      "event_id": "NGAU05",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU05.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": -4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU05",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU05/B/retry",
+      "event_id": "NGAU05",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/B/reject",
+      "event_id": "NGAU05",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/B/reload",
+      "event_id": "NGAU05",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU05/B/delay",
+      "event_id": "NGAU05",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU05.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/before",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/inside",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/rule_false",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/wrong_map",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/wrong_phase",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/already_chosen",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/after",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/all_false_0",
+      "event_id": "NGAU06",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU06/priority_boosted",
+      "event_id": "NGAU06",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU05",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU06/priority_plain",
+      "event_id": "NGAU06",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU05",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU06/A/choose",
+      "event_id": "NGAU06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU06.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "water",
+            "value": 3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU06",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU06/A/retry",
+      "event_id": "NGAU06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/A/reject",
+      "event_id": "NGAU06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/A/reload",
+      "event_id": "NGAU06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/A/delay",
+      "event_id": "NGAU06",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/B/choose",
+      "event_id": "NGAU06",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU06.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "steel",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "repair",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU06",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU06/B/retry",
+      "event_id": "NGAU06",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/B/reject",
+      "event_id": "NGAU06",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/B/reload",
+      "event_id": "NGAU06",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU06/B/delay",
+      "event_id": "NGAU06",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU06.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/before",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/inside",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/rule_false",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/wrong_map",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/wrong_phase",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/already_chosen",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/after",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/all_false_0",
+      "event_id": "NGAU07",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU07/A/choose",
+      "event_id": "NGAU07",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU07.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "archive",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU07",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NGAU08"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU07/A/retry",
+      "event_id": "NGAU07",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/A/reject",
+      "event_id": "NGAU07",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/A/reload",
+      "event_id": "NGAU07",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/A/delay",
+      "event_id": "NGAU07",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/B/choose",
+      "event_id": "NGAU07",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU07.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "ip",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "justice",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU07",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU07/B/retry",
+      "event_id": "NGAU07",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/B/reject",
+      "event_id": "NGAU07",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/B/reload",
+      "event_id": "NGAU07",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU07/B/delay",
+      "event_id": "NGAU07",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU07.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/before",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/inside",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/rule_false",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/wrong_map",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/wrong_phase",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/already_chosen",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/after",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/all_false_0",
+      "event_id": "NGAU08",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "reachable",
+          "op": "eq",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU08/priority_boosted",
+      "event_id": "NGAU08",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU07",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU08/priority_plain",
+      "event_id": "NGAU08",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU07",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU08/A/choose",
+      "event_id": "NGAU08",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU08.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU08",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU08/A/retry",
+      "event_id": "NGAU08",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/A/reject",
+      "event_id": "NGAU08",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/A/reload",
+      "event_id": "NGAU08",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/A/delay",
+      "event_id": "NGAU08",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "credit",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/B/choose",
+      "event_id": "NGAU08",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU08.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -6
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "med",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU08",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU08/B/retry",
+      "event_id": "NGAU08",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/B/reject",
+      "event_id": "NGAU08",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/B/reload",
+      "event_id": "NGAU08",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU08/B/delay",
+      "event_id": "NGAU08",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU08.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/before",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/inside",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/rule_false",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/wrong_map",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/wrong_phase",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/already_chosen",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/after",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/all_false_0",
+      "event_id": "NGAU09",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU09/A/choose",
+      "event_id": "NGAU09",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU09.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "mandate",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU09",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [
+          "NGAU10"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU09/A/retry",
+      "event_id": "NGAU09",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/A/reject",
+      "event_id": "NGAU09",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/A/reload",
+      "event_id": "NGAU09",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/A/delay",
+      "event_id": "NGAU09",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/B/choose",
+      "event_id": "NGAU09",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU09.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU09",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU09/B/retry",
+      "event_id": "NGAU09",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/B/reject",
+      "event_id": "NGAU09",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/B/reload",
+      "event_id": "NGAU09",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU09/B/delay",
+      "event_id": "NGAU09",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU09.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/before",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/inside",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/rule_false",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/wrong_map",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/wrong_phase",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/already_chosen",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/after",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/all_false_0",
+      "event_id": "NGAU10",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "activeFormations",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU10/priority_boosted",
+      "event_id": "NGAU10",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU09",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU10/priority_plain",
+      "event_id": "NGAU10",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU09",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU10/A/choose",
+      "event_id": "NGAU10",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU10.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "reserve",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU10",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU10/A/retry",
+      "event_id": "NGAU10",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/A/reject",
+      "event_id": "NGAU10",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/A/reload",
+      "event_id": "NGAU10",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/A/delay",
+      "event_id": "NGAU10",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "reserve",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/B/choose",
+      "event_id": "NGAU10",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU10.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": 4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "tradeTime",
+            "value": 1
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU10",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU10/B/retry",
+      "event_id": "NGAU10",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/B/reject",
+      "event_id": "NGAU10",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/B/reload",
+      "event_id": "NGAU10",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU10/B/delay",
+      "event_id": "NGAU10",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU10.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "intel",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/before",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/inside",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/rule_false",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/wrong_map",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/wrong_phase",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/already_chosen",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/after",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/all_false_0",
+      "event_id": "NGAU11",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU11/A/choose",
+      "event_id": "NGAU11",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU11.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -7
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "loyalty",
+            "value": 5
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU11",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [
+          "NGAU12"
+        ],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU11/A/retry",
+      "event_id": "NGAU11",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/A/reject",
+      "event_id": "NGAU11",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/A/reload",
+      "event_id": "NGAU11",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/A/delay",
+      "event_id": "NGAU11",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/B/choose",
+      "event_id": "NGAU11",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU11.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "tax",
+            "value": -2
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "stability",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU11",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU11/B/retry",
+      "event_id": "NGAU11",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/B/reject",
+      "event_id": "NGAU11",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/B/reload",
+      "event_id": "NGAU11",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU11/B/delay",
+      "event_id": "NGAU11",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU11.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/before",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "before"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/inside",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "inside"
+      },
+      "expected": {
+        "eligible": true,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/rule_false",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "rule_false"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/wrong_map",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_map"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/wrong_phase",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "wrong_phase"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/already_chosen",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "already_chosen"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/after",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "smoke",
+      "setup": {
+        "probe": "after"
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/all_false_0",
+      "event_id": "NGAU12",
+      "kind": "eligibility",
+      "tier": "full",
+      "setup": {
+        "probe": "one_constraint_false",
+        "constraint_index": 0,
+        "constraint": {
+          "field": "totalCIV",
+          "op": "gte",
+          "value": 1
+        }
+      },
+      "expected": {
+        "eligible": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case_id": "NGAU12/priority_boosted",
+      "event_id": "NGAU12",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU11",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": true,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 40
+      }
+    },
+    {
+      "case_id": "NGAU12/priority_plain",
+      "event_id": "NGAU12",
+      "kind": "priority",
+      "tier": "full",
+      "setup": {
+        "probe": "priority_boost",
+        "condition": {
+          "flag": "choice.NGAU11",
+          "is": "A",
+          "priorityPlus": 15
+        },
+        "condition_present": false,
+        "note": "其他前置均满足，实际读取候选队列优先级；加权不应强制触发"
+      },
+      "expected": {
+        "eligible": true,
+        "priority": 25
+      }
+    },
+    {
+      "case_id": "NGAU12/A/choose",
+      "event_id": "NGAU12",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU12.A",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "pp",
+            "value": -4
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "shelter",
+            "value": 3
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU12",
+            "value": "A",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "A"
+      }
+    },
+    {
+      "case_id": "NGAU12/A/retry",
+      "event_id": "NGAU12",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.A",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/A/reject",
+      "event_id": "NGAU12",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.A",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/A/reload",
+      "event_id": "NGAU12",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.A",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/A/delay",
+      "event_id": "NGAU12",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.A",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "study",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/B/choose",
+      "event_id": "NGAU12",
+      "kind": "choice",
+      "tier": "smoke",
+      "setup": {
+        "choice_id": "NGAU12.B",
+        "probe": "valid_fresh_snapshot"
+      },
+      "expected": {
+        "accepted": true,
+        "immediate": [
+          {
+            "effect_index": 0,
+            "after": 0,
+            "op": "delta",
+            "key": "cash",
+            "value": -3
+          },
+          {
+            "effect_index": 1,
+            "after": 0,
+            "op": "delta",
+            "key": "autonomy",
+            "value": 2
+          },
+          {
+            "effect_index": 2,
+            "op": "flag",
+            "key": "choice.NGAU12",
+            "value": "B",
+            "after": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "observe": [],
+        "flag": "B"
+      }
+    },
+    {
+      "case_id": "NGAU12/B/retry",
+      "event_id": "NGAU12",
+      "kind": "retry",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.B",
+        "probe": "same_idempotency_key_after_accept"
+      },
+      "expected": {
+        "same_receipt": true,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/B/reject",
+      "event_id": "NGAU12",
+      "kind": "reject",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.B",
+        "probe": "invalid_revision_or_authorization",
+        "note": "用真实工程手段制造拒绝；已通过的另一个选项不用于此测试"
+      },
+      "expected": {
+        "accepted": false,
+        "state_unchanged": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/B/reload",
+      "event_id": "NGAU12",
+      "kind": "reload",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.B",
+        "probe": "save_then_reload_after_choice"
+      },
+      "expected": {
+        "state_equal": true,
+        "same_receipt": true,
+        "additional_applied": 0,
+        "additional_scheduled": 0
+      }
+    },
+    {
+      "case_id": "NGAU12/B/delay",
+      "event_id": "NGAU12",
+      "kind": "delay",
+      "tier": "full",
+      "setup": {
+        "choice_id": "NGAU12.B",
+        "probe": "advance_due_or_receipt",
+        "note": "在到期前或实际签收前不得执行；分别验证存读档后恰好一次"
+      },
+      "expected": {
+        "scheduled": [
+          {
+            "effect_index": 3,
+            "op": "delta",
+            "key": "repair",
+            "after": 12,
+            "value": 2
+          }
+        ],
+        "applied_before_due": 0,
+        "applied_on_due": 1,
+        "applied_again": 0
+      }
+    }
+  ]
+}

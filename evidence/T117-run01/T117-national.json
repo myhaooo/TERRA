@@ -1,0 +1,537 @@
+{
+  "actor": "GAU",
+  "map": 1029,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "GAU_F1",
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"1-0-National\"]",
+      "received": {
+        "id": "GAU_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "GAU_F2",
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"13-13-National\"]",
+      "received": {
+        "id": "GAU_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "GAU_F4",
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"37-38-National\"]",
+      "received": {
+        "id": "GAU_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "supply",
+            "n": 8,
+            "status": "入库 G2"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "GAU_F6",
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"67-69-National\"]",
+      "received": {
+        "id": "GAU_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "debtRateBP": -50,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "GAU_F1",
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"1-0-National\"]",
+      "received": {
+        "id": "GAU_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "GAU_F3",
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"13-13-National\"]",
+      "received": {
+        "id": "GAU_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "GAU_F5",
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"37-38-National\"]",
+      "received": {
+        "id": "GAU_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "credit",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "GAU_F6",
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"67-69-National\"]",
+      "received": {
+        "id": "GAU_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "debtRateBP": -50,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T117/GAU_F1/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F1/complete",
+      "completed": true,
+      "focus_id": "GAU_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "GAU_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T117/GAU_F2/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F2/complete",
+      "completed": true,
+      "focus_id": "GAU_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "GAU_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T117/GAU_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 GAU_F1",
+      "before_hash": "378ca0b6ce7809aa06a8d790a52d71f8c4ef5cb3c771e0777924168a55f8a8bd",
+      "after_hash": "378ca0b6ce7809aa06a8d790a52d71f8c4ef5cb3c771e0777924168a55f8a8bd"
+    },
+    {
+      "case_id": "T117/GAU_F2/exclusive/GAU_F3",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F2/exclusive/GAU_F3",
+      "eligible": false,
+      "reason": "互斥 GAU_F2",
+      "before_hash": "98debced7aa2d10cd5d8bc5ebbc1aec3dff696b2f9e06c5b2a712344afea27e7",
+      "after_hash": "98debced7aa2d10cd5d8bc5ebbc1aec3dff696b2f9e06c5b2a712344afea27e7"
+    },
+    {
+      "case_id": "T117/GAU_F3/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F3/complete",
+      "completed": true,
+      "focus_id": "GAU_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "GAU_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T117/GAU_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 GAU_F1",
+      "before_hash": "22fff73eb7dbe996d0697dea82d51fd441c06e063efa74e5a8903d459aecba88",
+      "after_hash": "22fff73eb7dbe996d0697dea82d51fd441c06e063efa74e5a8903d459aecba88"
+    },
+    {
+      "case_id": "T117/GAU_F3/exclusive/GAU_F2",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F3/exclusive/GAU_F2",
+      "eligible": false,
+      "reason": "互斥 GAU_F3",
+      "before_hash": "61336d14f15053cd8f213512ee924f71c2a028ade1000cbaa7fb44d461de7d61",
+      "after_hash": "61336d14f15053cd8f213512ee924f71c2a028ade1000cbaa7fb44d461de7d61"
+    },
+    {
+      "case_id": "T117/GAU_F4/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F4/complete",
+      "completed": true,
+      "focus_id": "GAU_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "GAU_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "supply": 8
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-2\",\"GAU\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "supply",
+          "n": 8,
+          "status": "入库 G2"
+        }
+      ]
+    },
+    {
+      "case_id": "T117/GAU_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 GAU_F2",
+      "before_hash": "15b105225e273f650f85f03a35e9feebe182cc0bffae78a6e6a75297065321c6",
+      "after_hash": "15b105225e273f650f85f03a35e9feebe182cc0bffae78a6e6a75297065321c6"
+    },
+    {
+      "case_id": "T117/GAU_F5/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F5/complete",
+      "completed": true,
+      "focus_id": "GAU_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "GAU_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "credit": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "credit",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T117/GAU_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 GAU_F3",
+      "before_hash": "3292f82f003ffc9042f5c6933679bb6392a1be7e5c6039dcbb926b3beb740964",
+      "after_hash": "3292f82f003ffc9042f5c6933679bb6392a1be7e5c6039dcbb926b3beb740964"
+    },
+    {
+      "case_id": "T117/GAU_F6/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F6/complete",
+      "completed": true,
+      "focus_id": "GAU_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "GAU_F6.done",
+      "effects": {
+        "debtRateBP": -50,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-GAU-3\",\"GAU\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T117/GAU_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 GAU_F4 或 GAU_F5",
+      "before_hash": "82db47ecc2c60eea462fe150e20c42eaffa295ee468468884a0475c0beab5327",
+      "after_hash": "82db47ecc2c60eea462fe150e20c42eaffa295ee468468884a0475c0beab5327"
+    },
+    {
+      "case_id": "T117/GAU_T1/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_T1/complete",
+      "completed": true,
+      "tech_id": "GAU_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "GAU_T1"
+    },
+    {
+      "case_id": "T117/GAU_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "ef9e5eabe666117adaef46c6ee99a941f022d37b173aa1d0e52479a12adc4d8a",
+      "after_hash": "ef9e5eabe666117adaef46c6ee99a941f022d37b173aa1d0e52479a12adc4d8a"
+    },
+    {
+      "case_id": "T117/GAU_T2/complete",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_T2/complete",
+      "completed": true,
+      "tech_id": "GAU_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "GAU_T2"
+    },
+    {
+      "case_id": "T117/GAU_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T117-national.json#GAU_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 GAU_T1、T03",
+      "before_hash": "a1e392a84a7703484617d035e1331789dc6a0703a3daefde9e2aaab276f6c95b",
+      "after_hash": "a1e392a84a7703484617d035e1331789dc6a0703a3daefde9e2aaab276f6c95b"
+    },
+    {
+      "case_id": "T117/ability/active",
+      "status": "observed",
+      "evidence": "T117-national.json#ability/active",
+      "active": true,
+      "stat": "defenseBP",
+      "observed_bonus": 2400,
+      "context": {
+        "participated": true,
+        "sinceCapture": 1
+      },
+      "condition": "after_capture"
+    },
+    {
+      "case_id": "T117/ability/inactive",
+      "status": "observed",
+      "evidence": "T117-national.json#ability/inactive",
+      "active": false,
+      "stat": "defenseBP",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "after_capture"
+    },
+    {
+      "case_id": "T117/start/1029",
+      "status": "observed",
+      "evidence": "T117-national.json#start/1029",
+      "seat": "G1",
+      "station": "G4",
+      "starting_unit": "SPEC_GAU",
+      "focus": "GAU_F1",
+      "objective_visible": true,
+      "goal": "有担保和约或两批设备出境",
+      "roster_ids": [
+        "GAU_O1",
+        "GAU_O2",
+        "GAU_O3",
+        "GAU_O4",
+        "GAU_O5",
+        "GAU_O6"
+      ],
+      "roles": [
+        {
+          "id": "GAU_O1",
+          "period": 1029,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "GAU_O2",
+          "period": 1029,
+          "role": "后勤",
+          "unlock": "GAU_F1",
+          "available": false
+        },
+        {
+          "id": "GAU_O3",
+          "period": 1029,
+          "role": "工务",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "GAU_O4",
+          "period": 1029,
+          "role": "侦察",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "GAU_O5",
+          "period": 1029,
+          "role": "补给",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "GAU_O6",
+          "period": 1029,
+          "role": "医务",
+          "unlock": "开局在册",
+          "available": true
+        }
+      ],
+      "stateHash": "2351e5a0749c46babcc65f6429de94fd61a2ecc89b6f7f03643e277052f92dc7"
+    },
+    {
+      "case_id": "T117/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T117-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-GAU-0\",\"GAU\",\"1-0-National\"]",
+      "route": {
+        "city": "G1",
+        "target": "DGAU12",
+        "roads": [
+          "FR0401",
+          "FR0637",
+          "FR0457",
+          "FR0681",
+          "FR0751"
+        ],
+        "distance": 57
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-GAU-0\",\"GAU\",\"11-11-National\"]",
+        "turn": 11,
+        "quantity": 1,
+        "receiver": "DGAU12"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "4b435640dd8b0e67fc64b039a8bdf6f685a46b53e5ff83f513bc0c478924ae37"
+    },
+    {
+      "case_id": "T117/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T117-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-GAU-1\",\"GAU\",\"1-0-National\"]",
+      "route": {
+        "city": "G1",
+        "target": "DGAU12",
+        "roads": [
+          "FR0401",
+          "FR0637",
+          "FR0457",
+          "FR0681",
+          "FR0751"
+        ],
+        "distance": 57
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "7a742c0c34af9a09e172dec6fedce2928b4b8ac93ffcf0402b796df7113205b2"
+    }
+  ]
+}

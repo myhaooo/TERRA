@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T116 · v0.1.115
+# 《泰拉：帝国时代》当前交接 · T117 · v0.1.116
 
-原工程 earth-and-crown。下一项 T117。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T118。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -563,3 +563,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T116 · v0.1.115
 
 通过。SAM 萨米 `NSAM01–02`（1096，`local`/`border`；验证 `seat` `SAM01`（`isCity: false`）在 `finance.reach`、`review.metrics`、`NSAM01` `local()` 与 `SAM51` 开局仓站锚点下兼容，`SPEC_SAM` `stale_intel` 仅按 `stale >= 6` 有界侦察而不揭全图，且 `NSAM01–02` 不干扰 `B16`/`D08` `watchPost` 复核）、国策 `SAM_F1..6`/专研 `SAM_T1..2`/军官 `SAM_O1..2`、通畅与封路履约及 `domain_ui.py T116`（`SAM51` 导出 `SAM-10.json`）通过。定向 10 项、原验收 60/60、V8 审阅 3/3（`NSAM01–02` + `NSAM01-normal`）、全量 `npm test` 796/796 与 `check:data` 通过。独立证据见 `evidence/T116-run01/`。下一卡 T117。回退基准：commit `943fa23`（T115 v0.1.114）。
+
+## T117 · v0.1.116
+
+通过（M5 里程碑 `T113–T117` 收口，19 国 76 国别事件 152 选项全部接入完成）。GAU 高卢 `NGAU01–12`（1029，`merchant`/`service`/`work`，窗口覆盖第 12 至 281 回合；核验 `NGAU04.B` `ip:+4`、`NGAU08.A`/`NGAU11.B` `tax:-2`、`NGAU09.A` `mandate:-2`，确认高卢仅限 `1029` 开局、`SPEC_GAU` `after_capture` 有效/失效对照及与 `A01–A48`/`C01–C12` 标记互不干扰）、国策 `GAU_F1..6`/专研 `GAU_T1..2`/军官 `GAU_O1..2`/开局驻地 `G1`、通畅与封路履约及 `domain_ui.py T117`（导出 `GAU-12.json`）通过。定向 32 项、原验收 250/250、V8 审阅 13/13（`NGAU01–12` + `NGAU01-normal`）、`stories.test.mjs + event-cards.test.mjs` 249/249、全量 `npm test` 828/828 与 `check:data` 通过。独立证据见 `evidence/T117-run01/`，M5 可试玩包位于 `play/M05_T117/`。下一卡 T118。回退基准：commit `d8417a9`（T116 v0.1.115）。

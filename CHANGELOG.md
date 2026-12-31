@@ -448,3 +448,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T116 · v0.1.115
 
 通过。`prepare.py` 推至 `storyCard=116`，接入萨米 `NSAM01–02`（`local`/`border`）并核对 `SAM_F1..6`、`SAM_T1..2`、`SAM_O1..2`、`SAM01`/`SAM51`；`country-cards.test.mjs` 新增 `SAM01` 非城市 `seat` 在 `reach`/`review`/`local()` 中的兼容、`SPEC_SAM` `stale_intel` 有界侦察（不揭全图）及 `B16`/`D08` 不干扰回归；`domain_ui.py`（`SAM51`）与 `v8-run.mjs` 接入 `T116` 与 `NSAM01: 'SAM-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 796/796 通过，独立证据见 `evidence/T116-run01/`。下一卡 T117。回退基准：commit `943fa23`（T115 v0.1.114）。
+
+## T117 · v0.1.116
+
+通过（M5 里程碑 `T113–T117` 收官）。`prepare.py` 推至 `storyCard=117`，接入高卢 `NGAU01–12`（`1029` 剧本 12 事件 24 选项，含 `NGAU04.B` `ip:+4`、`NGAU08.A`/`NGAU11.B` `tax:-2`、`NGAU09.A` `mandate:-2`）并核对 `GAU_F1..6`、`GAU_T1..2`、`GAU_O1..2`、`G1`；`country-cards.test.mjs` 新增 `GAU` 仅限 `1029` 开局校验、`SPEC_GAU` `after_capture` 动态对比及跨 162 回合与 `A01–A48`/`C01–C12` 互不干扰回归；`domain_ui.py`（`G1` 第 12 回合）与 `v8-run.mjs` 接入 `T117` 与 `NGAU01: 'GAU-12'`。定向 32 项、原验收 250/250、V8 审阅 13/13、全量 `npm test` 828/828 通过，独立证据见 `evidence/T117-run01/`；另构建打包 `play/M05_T117/`。下一卡 T118。回退基准：commit `d8417a9`（T116 v0.1.115）。

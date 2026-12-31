@@ -1348,3 +1348,14 @@ elif card=='T116':
     advance(9)
     assert get('#econ-body').count('预计 · ')>=2
     national_finish('SAM',1096,'SAM51','NSAM01',10,'A')
+elif card=='T117':
+    national_open('GAU',1029,'G1')
+    assert not p.locator('#event-NGAU01-A').count()
+    show('focus')
+    click('#focus-GAU_F1')
+    show('national')
+    click('#study-start')
+    industry_plan('REC01')
+    advance(11)
+    assert get('#econ-body').count('预计 · ')>=2
+    national_finish('GAU',1029,'G1','NGAU01',12,'A')
