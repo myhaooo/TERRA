@@ -1,0 +1,1520 @@
+﻿
+> earth-and-crown@0.1.119 test
+> node --test && npm run check:data
+
+✔ T121 Challenger S02 multi-seed (1029, 1038, 1096) multi-turn counterfactual invariance on both maps (762.3438ms)
+✔ T121 Challenger: zero supply/stock, all cities blocked, empty armies[], and broken watchtower never crash or overdraft (28.9802ms)
+✔ T121 Challenger BUG-1: 1096 36-turn ai.turn(s) under active wartime conditions must stay < 2 ms/turn (85.2983ms)
+✔ T121 Challenger BUG-2: lastSeen contact from turn 1 must remain active at turn 3 (turn - contact.turn === 2 < 3) across ai.turn(s) (10.1206ms)
+✔ T121 Challenger BUG-3: closed road mid-march must reroute contiguously or stop cleanly with ROAD_CLOSED without convoy teleport (21.0072ms)
+✔ T121 Challenger BUG-4: submitBattle fingerprint distinguishes position/city/stance for same idempotencyKey (6.1649ms)
+✔ T121 Challenger BUG-5: deterministic tie-breaking under st.cities and rawCandidates permutation (64.391ms)
+✔ T121 Challenger BUG-6: unpowered watchtower grants no vision, and reinforceNeeds considers strongest nearby enemy (14.0032ms)
+✔ T121 frontline supply/reinforcement takes priority over offensive targeting, and critical units retreat to nearest safe depot (295.2745ms)
+✔ T121 lastSeen expiry, supply radius, traffic prediction, and road closure reroute vs clean stop (60.5073ms)
+✔ T121 S02 Counterfactual Fog-of-War: unobserved enemy changes leave AI battle output, state, and logs bit-for-bit identical (36.9779ms)
+✔ T121 determinism, idempotency, garrison-hold, fixture respect, save/reload parity, and 1096 < 2ms budget (2675.4036ms)
+✔ T120 same-seed replay determinism, save/reload parity, and < 2ms per-turn budget (2846.0611ms)
+✔ T120 expired diplomatic authorization (until <= turn) is rejected cleanly with zero resource mutation (82.5364ms)
+✔ T120 mutually exclusive commitments and treaties are rejected; only authorized treaties execute (5.1736ms)
+✔ T120 unaffordable options filtered out; zero legal options returns NO_LEGAL_OPTION with zero debits (27.9988ms)
+✔ T120 event aiWeight + exp(clamp(-2,2,gain/40)), treaty lifecycle, acceptance thresholds, and breach (7.3125ms)
+✔ T119 all 19 nation profiles produce structured decision logs, never overdraft, and idempotent retry charges once (372.8543ms)
+✔ T119 three snapshots (famine, deficit, prosperity) make distinct rational choices matching design spec (13.9916ms)
+✔ T119 illegal, unaffordable, exclusive, and low-support (<30) candidates are rejected with zero state mutation (8.9714ms)
+✔ T119 same-seed determinism, save/reload parity, player-only apply guard, and accounts isolation (1885.7749ms)
+✔ T086 A19 power disruption, recovery and no access to a foreign relay (1488.1954ms)
+✔ T086 A20 district settles exactly two real arrivals, never in flight or twice (4310.8185ms)
+✔ T086 A20 trucks stop without food, drive on actual open routes (12.0488ms)
+✔ T086 A21 a non-medical requisition affects exactly the next ballot, not a preview (13.9227ms)
+✔ T086 A22 snow removal affects the chosen pass only and refunds unused credit once (59.03ms)
+✔ T086 A23 occupation freezes work and loss of the repair target converts one tow (37.4704ms)
+✔ T087 A25 playable declaration, neutral skip, save, reload and one spring loss (3865.96ms)
+✔ T087 A25 seasonal cost consumes output once, expires and leaves transport option unaffected (31.1541ms)
+✔ T087 A26 real housing receipt, farm yield, cavalry feed from stock, insufficient industry (35.1368ms)
+✔ T087 A26 redirects only local families and retries once on restored control (14.5316ms)
+✔ T087 A27 queue needs two real consecutive local waits, not a repeated scan or remote road (8.3353ms)
+✔ T087 A27 actual civilian freight gets capacity first, no priority spent on a closed gate (14.3476ms)
+✔ T087 A27 relief changes travel only when open, cross-district transfer retains wait and population (19.7169ms)
+✔ T087 A28 and A30 use working depots, reset after reopening, overlapping A08 measured once (26.3152ms)
+✔ T087 A28 local militia and six-turn food check, exile waits and debits 100 residents only once (41.586ms)
+✔ T087 A29 threat is local to Narva at six hexes or a relevant rockfall warning (4.45ms)
+✔ T087 A29 four-turn closure holds a real convoy, then restores ten and restarts it (178.2679ms)
+✔ T087 A29 light limit, partial industry cannot be taken, retry and settle exactly once (46.4747ms)
+✔ T087 A30 judicial trust, enforced delay, net signed grain only and no other cargo blocked (22.5845ms)
+✔ T087 A30 local precedent, stability, real return shipments and no duplicate voucher (32.5341ms)
+✔ T022 warning, overlap, evacuation and repeated load (785.3308ms)
+✔ T022 calendar, seasonal road closures and heating ledger (2113.669ms)
+✔ T024 22 real orders, 869 accounts, independent V7 opening checks and gated views (405.2322ms)
+✔ T024 held/free, withdrawal, shipment, immutable archive and trace (53.2582ms)
+✔ T025 opening payroll and workforce of all 869 cities (19.1606ms)
+✔ T025 E03 zero spare labor, protected active, free fallback, demobilization (8.1198ms)
+✔ T025 ordinary and emergency cumulative ceiling, training cap and replay (249.2652ms)
+✔ same local id can be used on different maps and by independent campaigns (2.4753ms)
+✔ damaged copies report the first broken reference, then recover (791.2086ms)
+✔ T099 NURS01.A rights, rollback, one receipt and correct successors (213.8561ms)
+✔ T099 NURS01.B rights, rollback, one receipt and correct successors (37.7607ms)
+✔ T099 NURS02.A rights, rollback, one receipt and correct successors (62.6718ms)
+✔ T099 NURS02.B rights, rollback, one receipt and correct successors (50.1187ms)
+✔ T099 NURS03.A rights, rollback, one receipt and correct successors (170.8289ms)
+✔ T099 NURS03.B rights, rollback, one receipt and correct successors (121.6605ms)
+✔ T099 NURS04.A rights, rollback, one receipt and correct successors (133.1219ms)
+✔ T099 NURS04.B rights, rollback, one receipt and correct successors (115.3675ms)
+✔ T099 NURS05.A rights, rollback, one receipt and correct successors (23.3167ms)
+✔ T099 NURS05.B rights, rollback, one receipt and correct successors (66.283ms)
+✔ T099 NURS06.A rights, rollback, one receipt and correct successors (100.321ms)
+✔ T099 NURS06.B rights, rollback, one receipt and correct successors (47.1272ms)
+✔ T099 NURS07.A rights, rollback, one receipt and correct successors (36.493ms)
+✔ T099 NURS07.B rights, rollback, one receipt and correct successors (38.7778ms)
+✔ T099 NURS08.A rights, rollback, one receipt and correct successors (57.5966ms)
+✔ T099 NURS08.B rights, rollback, one receipt and correct successors (56.1796ms)
+✔ T099 NURS09.A rights, rollback, one receipt and correct successors (59.2153ms)
+✔ T099 NURS09.B rights, rollback, one receipt and correct successors (59.8ms)
+✔ T099 NURS10.A rights, rollback, one receipt and correct successors (67.2026ms)
+✔ T099 NURS10.B rights, rollback, one receipt and correct successors (78.0324ms)
+✔ T099 roster, seat, objective and actual starting unit (76.8246ms)
+✔ T099 specialty isolated active and inactive (0.1989ms)
+✔ T099 (1096) focus choices and real permanent modifiers survive reload (9908.8835ms)
+✔ T099 (1096) national research completes exactly once and applies to special units (1154.7256ms)
+✔ T099 (1096) fulfilled transport against closed road and retry (564.7342ms)
+✔ T099 (1029) focus choices and real permanent modifiers survive reload (7777.9371ms)
+✔ T099 (1029) national research completes exactly once and applies to special units (1314.0511ms)
+✔ T099 (1029) fulfilled transport against closed road and retry (334.588ms)
+✔ T100 NKAZ01.A rights, rollback, one receipt and correct successors (34.2255ms)
+✔ T100 NKAZ01.B rights, rollback, one receipt and correct successors (20.4048ms)
+✔ T100 roster, seat, objective and actual starting unit (8.8067ms)
+✔ T100 specialty isolated active and inactive (0.1476ms)
+✔ T100 (1096) focus choices and real permanent modifiers survive reload (5972.735ms)
+✔ T100 (1096) national research completes exactly once and applies to special units (1072.1625ms)
+✔ T100 (1096) fulfilled transport against closed road and retry (270.4354ms)
+✔ T101 NVIC01.A rights, rollback, one receipt and correct successors (38.6142ms)
+✔ T101 NVIC01.B rights, rollback, one receipt and correct successors (33.1896ms)
+✔ T101 NVIC02.A rights, rollback, one receipt and correct successors (42.6035ms)
+✔ T101 NVIC02.B rights, rollback, one receipt and correct successors (44.2325ms)
+✔ T101 NVIC03.A rights, rollback, one receipt and correct successors (68.6298ms)
+✔ T101 NVIC03.B rights, rollback, one receipt and correct successors (68.9583ms)
+✔ T101 NVIC04.A rights, rollback, one receipt and correct successors (66.3099ms)
+✔ T101 NVIC04.B rights, rollback, one receipt and correct successors (71.5529ms)
+✔ T101 NVIC05.A rights, rollback, one receipt and correct successors (36.3615ms)
+✔ T101 NVIC05.B rights, rollback, one receipt and correct successors (30.5165ms)
+✔ T101 NVIC06.A rights, rollback, one receipt and correct successors (41.7005ms)
+✔ T101 NVIC06.B rights, rollback, one receipt and correct successors (41.8016ms)
+✔ T101 NVIC07.A rights, rollback, one receipt and correct successors (47.4334ms)
+✔ T101 NVIC07.B rights, rollback, one receipt and correct successors (49.4105ms)
+✔ T101 NVIC08.A rights, rollback, one receipt and correct successors (110.9833ms)
+✔ T101 NVIC08.B rights, rollback, one receipt and correct successors (113.4639ms)
+✔ T101 roster, seat, objective and actual starting unit (15.7696ms)
+✔ T101 specialty isolated active and inactive (0.125ms)
+✔ T101 (1096) focus choices and real permanent modifiers survive reload (140036.834ms)
+✔ T101 (1096) national research completes exactly once and applies to special units (20905.1992ms)
+✔ T101 (1096) fulfilled transport against closed road and retry (5236.7833ms)
+✔ T101 (1029) focus choices and real permanent modifiers survive reload (11496.6565ms)
+✔ T101 (1029) national research completes exactly once and applies to special units (1964.7683ms)
+✔ T101 (1029) fulfilled transport against closed road and retry (713.836ms)
+✔ T102 NLEI01.A rights, rollback, one receipt and correct successors (35.2481ms)
+✔ T102 NLEI01.B rights, rollback, one receipt and correct successors (29.4278ms)
+✔ T102 NLEI02.A rights, rollback, one receipt and correct successors (33.2513ms)
+✔ T102 NLEI02.B rights, rollback, one receipt and correct successors (40.4632ms)
+✔ T102 NLEI03.A rights, rollback, one receipt and correct successors (48.0174ms)
+✔ T102 NLEI03.B rights, rollback, one receipt and correct successors (44.3219ms)
+✔ T102 NLEI04.A rights, rollback, one receipt and correct successors (58.7528ms)
+✔ T102 NLEI04.B rights, rollback, one receipt and correct successors (53.9749ms)
+✔ T102 NLEI05.A rights, rollback, one receipt and correct successors (54.0189ms)
+✔ T102 NLEI05.B rights, rollback, one receipt and correct successors (49.2031ms)
+✔ T102 NLEI06.A rights, rollback, one receipt and correct successors (50.445ms)
+✔ T102 NLEI06.B rights, rollback, one receipt and correct successors (49.1756ms)
+✔ T102 NLEI07.A rights, rollback, one receipt and correct successors (52.9239ms)
+✔ T102 NLEI07.B rights, rollback, one receipt and correct successors (53.7119ms)
+✔ T102 NLEI08.A rights, rollback, one receipt and correct successors (48.4464ms)
+✔ T102 NLEI08.B rights, rollback, one receipt and correct successors (52.4875ms)
+✔ T102 NLEI09.A rights, rollback, one receipt and correct successors (44.4813ms)
+✔ T102 NLEI09.B rights, rollback, one receipt and correct successors (39.3144ms)
+✔ T102 NLEI10.A rights, rollback, one receipt and correct successors (42.5293ms)
+✔ T102 NLEI10.B rights, rollback, one receipt and correct successors (46.5517ms)
+✔ T102 roster, seat, objective and actual starting unit (18.515ms)
+✔ T102 specialty isolated active and inactive (0.1829ms)
+✔ T102 (1096) focus choices and real permanent modifiers survive reload (9492.1617ms)
+✔ T102 (1096) national research completes exactly once and applies to special units (1533.1223ms)
+✔ T102 (1096) fulfilled transport against closed road and retry (324.9835ms)
+✔ T102 (1029) focus choices and real permanent modifiers survive reload (12129.6246ms)
+✔ T102 (1029) national research completes exactly once and applies to special units (1919.6151ms)
+✔ T102 (1029) fulfilled transport against closed road and retry (495.1083ms)
+✔ T103 NYEN01.A rights, rollback, one receipt and correct successors (48.2692ms)
+✔ T103 NYEN01.B rights, rollback, one receipt and correct successors (34.7004ms)
+✔ T103 NYEN02.A rights, rollback, one receipt and correct successors (50.0686ms)
+✔ T103 NYEN02.B rights, rollback, one receipt and correct successors (51.7758ms)
+✔ T103 NYEN03.A rights, rollback, one receipt and correct successors (66.914ms)
+✔ T103 NYEN03.B rights, rollback, one receipt and correct successors (45.2887ms)
+✔ T103 roster, seat, objective and actual starting unit (6.7753ms)
+✔ T103 specialty isolated active and inactive (0.1802ms)
+✔ T103 (1096) focus choices and real permanent modifiers survive reload (12387.8179ms)
+✔ T103 (1096) national research completes exactly once and applies to special units (1937.1853ms)
+✔ T103 (1096) fulfilled transport against closed road and retry (567.2961ms)
+✔ T104 NHIG01.A rights, rollback, one receipt and correct successors (30.5651ms)
+✔ T104 NHIG01.B rights, rollback, one receipt and correct successors (29.7154ms)
+✔ T104 roster, seat, objective and actual starting unit (7.5505ms)
+✔ T104 specialty isolated active and inactive (0.2038ms)
+✔ T104 (1096) focus choices and real permanent modifiers survive reload (7358.7005ms)
+✔ T104 (1096) national research completes exactly once and applies to special units (1189.0805ms)
+✔ T104 (1096) fulfilled transport against closed road and retry (289.8607ms)
+✔ T105 NKZD01.A rights, rollback, one receipt and correct successors (29.25ms)
+✔ T105 NKZD01.B rights, rollback, one receipt and correct successors (29.9983ms)
+✔ T105 NKZD02.A rights, rollback, one receipt and correct successors (32.2081ms)
+✔ T105 NKZD02.B rights, rollback, one receipt and correct successors (35.4658ms)
+✔ T105 roster, seat, objective and actual starting unit (6.6906ms)
+✔ T105 specialty isolated active and inactive (0.1329ms)
+✔ T105 (1096) focus choices and real permanent modifiers survive reload (11012.2546ms)
+✔ T105 (1096) national research completes exactly once and applies to special units (1788.746ms)
+✔ T105 (1096) fulfilled transport against closed road and retry (333.0321ms)
+✔ T106 NSIR01.A rights, rollback, one receipt and correct successors (33.8277ms)
+✔ T106 NSIR01.B rights, rollback, one receipt and correct successors (29.9094ms)
+✔ T106 NSIR02.A rights, rollback, one receipt and correct successors (37.3114ms)
+✔ T106 NSIR02.B rights, rollback, one receipt and correct successors (37.3145ms)
+✔ T106 roster, seat, objective and actual starting unit (7.4362ms)
+✔ T106 specialty isolated active and inactive (0.1698ms)
+✔ T106 (1096) focus choices and real permanent modifiers survive reload (7971.8476ms)
+✔ T106 (1096) national research completes exactly once and applies to special units (1388.3854ms)
+✔ T106 (1096) fulfilled transport against closed road and retry (378.8016ms)
+✔ T107 NLAT01.A rights, rollback, one receipt and correct successors (18.0549ms)
+✔ T107 NLAT01.B rights, rollback, one receipt and correct successors (16.2665ms)
+✔ T107 NLAT02.A rights, rollback, one receipt and correct successors (33.251ms)
+✔ T107 NLAT02.B rights, rollback, one receipt and correct successors (37.8211ms)
+✔ T107 roster, seat, objective and actual starting unit (8.8409ms)
+✔ T107 specialty isolated active and inactive (0.2174ms)
+✔ T107 (1096) focus choices and real permanent modifiers survive reload (5077.9504ms)
+✔ T107 (1096) national research completes exactly once and applies to special units (864.2377ms)
+✔ T107 (1096) fulfilled transport against closed road and retry (357.8076ms)
+✔ T108 NIBR01.A rights, rollback, one receipt and correct successors (31.2005ms)
+✔ T108 NIBR01.B rights, rollback, one receipt and correct successors (35.8615ms)
+✔ T108 NIBR02.A rights, rollback, one receipt and correct successors (41.0292ms)
+✔ T108 NIBR02.B rights, rollback, one receipt and correct successors (47.0609ms)
+✔ T108 NIBR03.A rights, rollback, one receipt and correct successors (57.7628ms)
+✔ T108 NIBR03.B rights, rollback, one receipt and correct successors (53.0073ms)
+✔ T108 roster, seat, objective and actual starting unit (9.3235ms)
+✔ T108 specialty isolated active and inactive (0.2164ms)
+✔ T108 (1096) focus choices and real permanent modifiers survive reload (8711.7224ms)
+✔ T108 (1096) national research completes exactly once and applies to special units (1419.3947ms)
+✔ T108 (1096) fulfilled transport against closed road and retry (420.6813ms)
+✔ T109 NRIM01.A rights, rollback, one receipt and correct successors (33.9551ms)
+✔ T109 NRIM01.B rights, rollback, one receipt and correct successors (32.1999ms)
+✔ T109 NRIM02.A rights, rollback, one receipt and correct successors (45.3003ms)
+✔ T109 NRIM02.B rights, rollback, one receipt and correct successors (44.0296ms)
+✔ T109 NRIM03.A rights, rollback, one receipt and correct successors (57.7605ms)
+✔ T109 NRIM03.B rights, rollback, one receipt and correct successors (52.8007ms)
+✔ T109 roster, seat, objective and actual starting unit (9.8304ms)
+✔ T109 specialty isolated active and inactive (0.1915ms)
+✔ T109 (1096) focus choices and real permanent modifiers survive reload (7651.5328ms)
+✔ T109 (1096) national research completes exactly once and applies to special units (1168.898ms)
+✔ T109 (1096) fulfilled transport against closed road and retry (391.4553ms)
+✔ T110 NSAR01.A rights, rollback, one receipt and correct successors (34.8036ms)
+✔ T110 NSAR01.B rights, rollback, one receipt and correct successors (31.1179ms)
+✔ T110 NSAR02.A rights, rollback, one receipt and correct successors (42.1386ms)
+✔ T110 NSAR02.B rights, rollback, one receipt and correct successors (45.2876ms)
+✔ T110 roster, seat, objective and actual starting unit (8.8703ms)
+✔ T110 specialty isolated active and inactive (0.1979ms)
+✔ T110 (1096) focus choices and real permanent modifiers survive reload (8400.8227ms)
+✔ T110 (1096) national research completes exactly once and applies to special units (1383.6974ms)
+✔ T110 (1096) fulfilled transport against closed road and retry (508.3945ms)
+✔ T111 NMIN01.A rights, rollback, one receipt and correct successors (32.61ms)
+✔ T111 NMIN01.B rights, rollback, one receipt and correct successors (32.0876ms)
+✔ T111 NMIN02.A rights, rollback, one receipt and correct successors (46.6594ms)
+✔ T111 NMIN02.B rights, rollback, one receipt and correct successors (52.4843ms)
+✔ T111 NMIN03.A rights, rollback, one receipt and correct successors (45.6856ms)
+✔ T111 NMIN03.B rights, rollback, one receipt and correct successors (50.0152ms)
+✔ T111 NMIN04.A rights, rollback, one receipt and correct successors (70.8867ms)
+✔ T111 NMIN04.B rights, rollback, one receipt and correct successors (72.8181ms)
+✔ T111 roster, seat, objective and actual starting unit (6.6805ms)
+✔ T111 specialty isolated active and inactive (0.1692ms)
+✔ T111 (1096) focus choices and real permanent modifiers survive reload (6270.4347ms)
+✔ T111 (1096) national research completes exactly once and applies to special units (1033.7409ms)
+✔ T111 (1096) fulfilled transport against closed road and retry (327.177ms)
+✔ T112 NSIE01.A rights, rollback, one receipt and correct successors (24.7253ms)
+✔ T112 NSIE01.B rights, rollback, one receipt and correct successors (24.8142ms)
+✔ T112 NSIE02.A rights, rollback, one receipt and correct successors (32.6996ms)
+✔ T112 NSIE02.B rights, rollback, one receipt and correct successors (29.1519ms)
+✔ T112 NSIE03.A rights, rollback, one receipt and correct successors (28.3937ms)
+✔ T112 NSIE03.B rights, rollback, one receipt and correct successors (40.9325ms)
+✔ T112 roster, seat, objective and actual starting unit (6.3418ms)
+✔ T112 specialty isolated active and inactive (0.1847ms)
+✔ T112 (1096) focus choices and real permanent modifiers survive reload (4503.9887ms)
+✔ T112 (1096) national research completes exactly once and applies to special units (818.7791ms)
+✔ T112 (1096) fulfilled transport against closed road and retry (183.9203ms)
+✔ T113 NBOL01.A rights, rollback, one receipt and correct successors (36.7526ms)
+✔ T113 NBOL01.B rights, rollback, one receipt and correct successors (27.8575ms)
+✔ T113 NBOL02.A rights, rollback, one receipt and correct successors (38.3912ms)
+✔ T113 NBOL02.B rights, rollback, one receipt and correct successors (39.6658ms)
+✔ T113 NBOL03.A rights, rollback, one receipt and correct successors (51.8155ms)
+✔ T113 NBOL03.B rights, rollback, one receipt and correct successors (50.8346ms)
+✔ T113 NBOL04.A rights, rollback, one receipt and correct successors (71.532ms)
+✔ T113 NBOL04.B rights, rollback, one receipt and correct successors (65.1621ms)
+✔ T113 roster, seat, objective and actual starting unit (6.7472ms)
+✔ T113 specialty isolated active and inactive (0.1822ms)
+✔ T113 (1096) focus choices and real permanent modifiers survive reload (16143.4549ms)
+✔ T113 (1096) national research completes exactly once and applies to special units (2502.4689ms)
+✔ T113 (1096) fulfilled transport against closed road and retry (488.3561ms)
+✔ T114 NCOL01.A rights, rollback, one receipt and correct successors (39.2519ms)
+✔ T114 NCOL01.B rights, rollback, one receipt and correct successors (37.3514ms)
+✔ T114 NCOL02.A rights, rollback, one receipt and correct successors (44.9181ms)
+✔ T114 NCOL02.B rights, rollback, one receipt and correct successors (45.9095ms)
+✔ T114 roster, seat, objective and actual starting unit (9.4456ms)
+✔ T114 specialty isolated active and inactive (0.3887ms)
+✔ T114 (1096) focus choices and real permanent modifiers survive reload (10217.5106ms)
+✔ T114 (1096) national research completes exactly once and applies to special units (1650.506ms)
+✔ T114 (1096) fulfilled transport against closed road and retry (323.9196ms)
+✔ T115 NKJE01.A rights, rollback, one receipt and correct successors (30.5349ms)
+✔ T115 NKJE01.B rights, rollback, one receipt and correct successors (28.9768ms)
+✔ T115 NKJE02.A rights, rollback, one receipt and correct successors (35.3272ms)
+✔ T115 NKJE02.B rights, rollback, one receipt and correct successors (31.948ms)
+✔ T115 roster, seat, objective and actual starting unit (6.2748ms)
+✔ T115 specialty isolated active and inactive (0.2581ms)
+✔ T115 (1096) focus choices and real permanent modifiers survive reload (5024.5904ms)
+✔ T115 (1096) national research completes exactly once and applies to special units (865.9093ms)
+✔ T115 (1096) fulfilled transport against closed road and retry (239.7201ms)
+✔ T116 NSAM01.A rights, rollback, one receipt and correct successors (29.6592ms)
+✔ T116 NSAM01.B rights, rollback, one receipt and correct successors (28.612ms)
+✔ T116 NSAM02.A rights, rollback, one receipt and correct successors (30.8099ms)
+✔ T116 NSAM02.B rights, rollback, one receipt and correct successors (26.0824ms)
+✔ T116 roster, seat, objective and actual starting unit (6.564ms)
+✔ T116 specialty isolated active and inactive (0.1211ms)
+✔ T116 (1096) focus choices and real permanent modifiers survive reload (6529.616ms)
+✔ T116 (1096) national research completes exactly once and applies to special units (1088.5097ms)
+✔ T116 (1096) fulfilled transport against closed road and retry (279.9993ms)
+✔ T117 NGAU01.A rights, rollback, one receipt and correct successors (35.2009ms)
+✔ T117 NGAU01.B rights, rollback, one receipt and correct successors (32.3551ms)
+✔ T117 NGAU02.A rights, rollback, one receipt and correct successors (45.3441ms)
+✔ T117 NGAU02.B rights, rollback, one receipt and correct successors (38.1019ms)
+✔ T117 NGAU03.A rights, rollback, one receipt and correct successors (47.9498ms)
+✔ T117 NGAU03.B rights, rollback, one receipt and correct successors (49.7079ms)
+✔ T117 NGAU04.A rights, rollback, one receipt and correct successors (52.5585ms)
+✔ T117 NGAU04.B rights, rollback, one receipt and correct successors (53.5487ms)
+✔ T117 NGAU05.A rights, rollback, one receipt and correct successors (45.1348ms)
+✔ T117 NGAU05.B rights, rollback, one receipt and correct successors (51.1803ms)
+✔ T117 NGAU06.A rights, rollback, one receipt and correct successors (53.277ms)
+✔ T117 NGAU06.B rights, rollback, one receipt and correct successors (55.0589ms)
+✔ T117 NGAU07.A rights, rollback, one receipt and correct successors (51.8487ms)
+✔ T117 NGAU07.B rights, rollback, one receipt and correct successors (54.8445ms)
+✔ T117 NGAU08.A rights, rollback, one receipt and correct successors (60.9891ms)
+✔ T117 NGAU08.B rights, rollback, one receipt and correct successors (72.7537ms)
+✔ T117 NGAU09.A rights, rollback, one receipt and correct successors (55.0563ms)
+✔ T117 NGAU09.B rights, rollback, one receipt and correct successors (51.5544ms)
+✔ T117 NGAU10.A rights, rollback, one receipt and correct successors (51.6908ms)
+✔ T117 NGAU10.B rights, rollback, one receipt and correct successors (48.2898ms)
+✔ T117 NGAU11.A rights, rollback, one receipt and correct successors (39.1883ms)
+✔ T117 NGAU11.B rights, rollback, one receipt and correct successors (38.3857ms)
+✔ T117 NGAU12.A rights, rollback, one receipt and correct successors (46.1581ms)
+✔ T117 NGAU12.B rights, rollback, one receipt and correct successors (45.6551ms)
+✔ T117 roster, seat, objective and actual starting unit (8.1785ms)
+✔ T117 specialty isolated active and inactive (0.1532ms)
+✔ T117 (1029) focus choices and real permanent modifiers survive reload (11432.4754ms)
+✔ T117 (1029) national research completes exactly once and applies to special units (1817.8708ms)
+✔ T117 (1029) fulfilled transport against closed road and retry (416.2765ms)
+✔ T099 empty c.followUps preserves [] in watch and priority never substitutes for prerequisites (441.561ms)
+✔ T102 NLEI07.A/B capacity command adjusts road capacity for exact duration and recovers (59.5482ms)
+✔ T108 NIBR01.B survey only records SEA2 survey without granting agreements or beacons (14.3332ms)
+✔ T112 SIE01 retains 1096 fixed-settlement property and SPEC_SIE disaster specialty toggles cleanly (8.0362ms)
+✔ T113 BOL01 vs BOL57 legal/admin/control/tax, SPEC_BOL cut_supply specialty, and B23/D05/D06 non-eligible at 1096 start (10.0431ms)
+✔ T114 SPEC_COL new_town specialty toggles cleanly by age without altering 1096 town rules, and NCOL01/02 coexist with B12/D12 (51.4006ms)
+✔ T115 SPEC_KJE mountain specialty toggles cleanly on m vs . terrain, and NKJE01-02 do not interfere with B10 or D07 three-condition probes (339.8958ms)
+✔ T116 SAM01 non-city seat & SAM51 depot handling, SPEC_SAM stale_intel bounded scout, and NSAM01-02 do not interfere with B16/D08 watchPost (451.0938ms)
+✔ T117 GAU is 1029-only across loadScenario, openCampaign/ordersFrom and events (430.0291ms)
+✔ T117 SPEC_GAU after_capture specialty toggles cleanly by participated and sinceCapture === 1 (10.4683ms)
+✔ T117 NGAU01-12 special deltas (ip:+4, tax:-2, mandate:-2) and post-162 windows do not interfere with A01-A48 or C01-C12 (146.0549ms)
+✔ T080 H03 B09 requires every field, the exact warning, date and a single eligible actor (198.2438ms)
+✔ T080 H03 one step then stop, use eight IP once, restore 30 hours and settle the month once (1466.2568ms)
+✔ T080 H03 third-step replay, pause, cross-year restore, one evacuation and six steps (2384.4633ms)
+✔ T080 alarm in the last January turn may finish in February (1621.6329ms)
+✔ T080 D11 uses a verified contact warning on the YEN side, with B09 reserved for URS (14.0944ms)
+✔ T080 X33 alternate old 1029 and 1096 campaigns during a paused alert (3764.9949ms)
+✔ V7 has 19 read-only polities, including shared eras (496.2666ms)
+✔ duplicate id reports its row (50.5059ms)
+✔ missing field reports its row and key (340.8494ms)
+✔ absent file is diagnosed only on request (153.7257ms)
+✔ T038 national research in 22 starts and exclusive scope (2129.5286ms)
+✔ T038 physical import, cancellation, shipment, installation, reload and expiry (2762.133ms)
+✔ T038 one-use maintenance, no premature consumption or re-entry (1.5955ms)
+✔ T039 voting and seats, strict thresholds, PP, monthly replay (679.2677ms)
+✔ T040 proportional cancellation, minimum term, real production and replacement (2778.9434ms)
+✔ T041 P01 all 19 nations, both routes, exclusive receipt and delivery (167311.4228ms)
+✔ T042 negotiation delay, treaty tariff, transit scope, embargo and expiry (2809.531ms)
+✔ T043 six-turn phases, claims, withdrawal, mediation, failed talks and replay (2470.9455ms)
+✔ T044 actual war authorization, truce scope, neutral third party, one peace settlement (1696.21ms)
+✔ T045 army headcount, kit ledger, workshop, technology, retirement (305.7021ms)
+✔ T046 march, hold, scout, contact, withdrawal and fog (3273.3149ms)
+✔ T046 invalid paths, revoked entry and same tile encounter (0.929ms)
+✔ T047 M01 defense, counter, zero, prisoner (0.6479ms)
+✔ T047 actual combat and replay (2895.7465ms)
+✔ T047 encirclement, no distant retaliation and demobilization (8.9863ms)
+✔ T048 shared capacity on a closed road, medicine and food (135.9ms)
+✔ T048 supply depleted and restored without double charging (1041.0416ms)
+✔ T048 delayed medicine and beds, overdue missing people (0.6294ms)
+✔ T049 anti-air deduplication, landing slots, abort and weather (7.1854ms)
+✔ T049 actual defensive works (160.3651ms)
+✔ T050 M02 split network and 19 conditional specialties (9.1635ms)
+✔ T051 roster and handover across starts (147.6397ms)
+✔ T051 officer expiration, skill maximum and XP cap (1.8193ms)
+✔ T051 real battle grants XP once (1757.3424ms)
+✔ T052 phase, priority, actor, end of window and missing power (39.9944ms)
+✔ T053 C09 transaction, delayed settlement, restart and rollback (12483.1904ms)
+✔ T053 real receipt required, delivery and duplicate decision (199.0187ms)
+✔ 24-01 24-02 25-01 25-02 actual openings, five restricted and five nonresident posts (563.669ms)
+✔ 24-03 rights fixture: changing control affects reload and restores the same stock (22.9778ms)
+✔ 25-03/04 real command handler at exact limits and replay (10.671ms)
+✔ 25-06 release after reload is idempotent (29.8309ms)
+✔ T026 signed carry, zero rate, shortage on following month and losses (1.5094ms)
+✔ T026 limited housing, two sources, 1% aggregate cap and road interruption (3.8045ms)
+✔ T026 E03 month-end reload at each stage and double sign (1508.9709ms)
+✔ T027 ration rounding, two months, exactly 20%, recovery and labor allocation (37.8944ms)
+✔ T027 pressure limits, shutdown, restoration, live resource cells (1298.725ms)
+✔ T028 nine recipes, exact fractional debits and one month limits (58.1801ms)
+✔ T028 hands off reserved stock and restores production from turn 6 (417.2551ms)
+✔ T029 E04 66 comparisons, monthly key, local cash, control and bonds (333.2289ms)
+✔ T030 E02, extremes, restricted supply, closures and replay (232.6637ms)
+✔ T031 E02 trade escrow, cancellation, receipt and resume (679.9113ms)
+✔ T031 changed authorization, reversal, insufficient cash, protected and unprotected losses (110.7037ms)
+✔ T032 survey, pause, held materials, locked workers, cancellation and completion (1919.5816ms)
+✔ T033 one changed facility per pair, grid prerequisites, damage and restart (1227.657ms)
+✔ T034 build, rights, duplicate crew, reroute and retained lorry (846.1568ms)
+✔ T035 1029 genuine road plot, authorized fixture, town isolation and BLOCK capacity (2801.2072ms)
+✔ T036 E02 isolated legal 49-hex invoice through actual market, ledger and shipment (112.9902ms)
+✔ T036 E03 three-city residents, labor at limit, active and migrants separate (206.2108ms)
+✔ T028 limited winter power serves clinic before heating and production, once after reload (410.6127ms)
+✔ T088 A31.A eligibility, rights, exact rollback, choice, retry and observers (213.2685ms)
+✔ T088 A31.B eligibility, rights, exact rollback, choice, retry and observers (44.0616ms)
+✔ T088 A32.A eligibility, rights, exact rollback, choice, retry and observers (70.2805ms)
+✔ T088 A32.B eligibility, rights, exact rollback, choice, retry and observers (44.201ms)
+✔ T088 A33.A eligibility, rights, exact rollback, choice, retry and observers (64.5756ms)
+✔ T088 A33.B eligibility, rights, exact rollback, choice, retry and observers (74.1079ms)
+✔ T088 A34.A eligibility, rights, exact rollback, choice, retry and observers (34.9912ms)
+✔ T088 A34.B eligibility, rights, exact rollback, choice, retry and observers (31.4713ms)
+✔ T088 A35.A eligibility, rights, exact rollback, choice, retry and observers (29.7719ms)
+✔ T088 A35.B eligibility, rights, exact rollback, choice, retry and observers (26.1829ms)
+✔ T088 A36.A eligibility, rights, exact rollback, choice, retry and observers (47.5952ms)
+✔ T088 A36.B eligibility, rights, exact rollback, choice, retry and observers (65.7246ms)
+✔ T089 A37.A eligibility, rights, exact rollback, choice, retry and observers (31.3371ms)
+✔ T089 A37.B eligibility, rights, exact rollback, choice, retry and observers (38.2883ms)
+✔ T089 A38.A eligibility, rights, exact rollback, choice, retry and observers (30.0154ms)
+✔ T089 A38.B eligibility, rights, exact rollback, choice, retry and observers (54.346ms)
+✔ T089 A39.A eligibility, rights, exact rollback, choice, retry and observers (40.2975ms)
+✔ T089 A39.B eligibility, rights, exact rollback, choice, retry and observers (38.4175ms)
+✔ T089 A40.A eligibility, rights, exact rollback, choice, retry and observers (34.2003ms)
+✔ T089 A40.B eligibility, rights, exact rollback, choice, retry and observers (33.2601ms)
+✔ T089 A41.A eligibility, rights, exact rollback, choice, retry and observers (41.9514ms)
+✔ T089 A41.B eligibility, rights, exact rollback, choice, retry and observers (34.1041ms)
+✔ T089 A42.A eligibility, rights, exact rollback, choice, retry and observers (21.7915ms)
+✔ T089 A42.B eligibility, rights, exact rollback, choice, retry and observers (15.9983ms)
+✔ T090 A43.A eligibility, rights, exact rollback, choice, retry and observers (36.7945ms)
+✔ T090 A43.B eligibility, rights, exact rollback, choice, retry and observers (34.2647ms)
+✔ T090 A44.A eligibility, rights, exact rollback, choice, retry and observers (34.1811ms)
+✔ T090 A44.B eligibility, rights, exact rollback, choice, retry and observers (25.7154ms)
+✔ T090 A45.A eligibility, rights, exact rollback, choice, retry and observers (32.1691ms)
+✔ T090 A45.B eligibility, rights, exact rollback, choice, retry and observers (32.4855ms)
+✔ T090 A46.A eligibility, rights, exact rollback, choice, retry and observers (28.2328ms)
+✔ T090 A46.B eligibility, rights, exact rollback, choice, retry and observers (30.4294ms)
+✔ T090 A47.A eligibility, rights, exact rollback, choice, retry and observers (50.8673ms)
+✔ T090 A47.B eligibility, rights, exact rollback, choice, retry and observers (53.6789ms)
+✔ T090 A48.A eligibility, rights, exact rollback, choice, retry and observers (38.5459ms)
+✔ T090 A48.B eligibility, rights, exact rollback, choice, retry and observers (24.1037ms)
+✔ T088 A31 half of unused work refunded once on loss. Two real wagons conserve stock. (29.6815ms)
+✔ T088 A32 position, old site and moving population, pause / speed and normal docking (95.385ms)
+✔ T088 A33–35 material consequences and failed shift contract (62.9052ms)
+✔ T088 A36 and A08 share one observation per depot per turn (7.3053ms)
+✔ T089 A38 unpaid wages settled once, any remainder is a donation. No reset on peace. (38.2713ms)
+✔ T089 A39 ownership cancels real reservations, A40 returns workers and never double-counts evacuees (52.8532ms)
+✔ T089 A41 unlicensed manuscript custody prevents movement, recovery preserves the original wagons (18.002ms)
+✔ T090 A43 local custody reduces actual tax, never grants control of Amiens (20.4829ms)
+✔ T090 A44 technical transfer requires signed arrival, lost machine names actual recipient (11.3098ms)
+✔ T090 A45 partial repair gives no second resonance. A46 exact two-part return with jobs and research. (24.7529ms)
+✔ T090 A48 a blocked convoy cannot clear its next-station audit before arrival (31.8778ms)
+✔ T091 C01.A eligibility, rights, exact rollback, choice, retry and observers (27.082ms)
+✔ T091 C01.B eligibility, rights, exact rollback, choice, retry and observers (41.2928ms)
+✔ T091 C02.A eligibility, rights, exact rollback, choice, retry and observers (18.1447ms)
+✔ T091 C02.B eligibility, rights, exact rollback, choice, retry and observers (37.5799ms)
+✔ T091 C03.A eligibility, rights, exact rollback, choice, retry and observers (48.6416ms)
+✔ T091 C03.B eligibility, rights, exact rollback, choice, retry and observers (32.291ms)
+✔ T091 C04.A eligibility, rights, exact rollback, choice, retry and observers (44.8126ms)
+✔ T091 C04.B eligibility, rights, exact rollback, choice, retry and observers (41.5607ms)
+✔ T091 C05.A eligibility, rights, exact rollback, choice, retry and observers (34.3152ms)
+✔ T091 C05.B eligibility, rights, exact rollback, choice, retry and observers (39.4381ms)
+✔ T091 C06.A eligibility, rights, exact rollback, choice, retry and observers (63.5987ms)
+✔ T091 C06.B eligibility, rights, exact rollback, choice, retry and observers (34.3758ms)
+✔ T091 C01 exact pause and next-turn resume, no credit from an empty order book (20.7884ms)
+✔ T091 A41 signed copies change C02 actual debit only while recoverable (27.6435ms)
+✔ T091 C03 conversion moves existing fitters, local work changes jobs only (31.8378ms)
+✔ T091 C04 settlement at the border waits for space, credits once (24.7944ms)
+✔ T091 C05 signed machine waives one fee only on a legal proposal (31.7833ms)
+✔ T091 C06 designated old district returns must match one real A20 household (24.8695ms)
+✔ T092 C07.A eligibility, rights, exact rollback, choice, retry and observers (39.6363ms)
+✔ T092 C07.B eligibility, rights, exact rollback, choice, retry and observers (27.2166ms)
+✔ T092 C08.A eligibility, rights, exact rollback, choice, retry and observers (19.0547ms)
+✔ T092 C08.B eligibility, rights, exact rollback, choice, retry and observers (34.6721ms)
+✔ T092 C09.A eligibility, rights, exact rollback, choice, retry and observers (32.5387ms)
+✔ T092 C09.B eligibility, rights, exact rollback, choice, retry and observers (20.8557ms)
+✔ T092 C10.A eligibility, rights, exact rollback, choice, retry and observers (35.3565ms)
+✔ T092 C10.B eligibility, rights, exact rollback, choice, retry and observers (51.7048ms)
+✔ T092 C11.A eligibility, rights, exact rollback, choice, retry and observers (138.2538ms)
+✔ T092 C11.B eligibility, rights, exact rollback, choice, retry and observers (70.1097ms)
+✔ T092 C12.A eligibility, rights, exact rollback, choice, retry and observers (25.781ms)
+✔ T092 C12.B eligibility, rights, exact rollback, choice, retry and observers (41.4689ms)
+✔ T092 C07 mutual station real freight saves two turns, actual duty split once, no military shortcut (22.6906ms)
+✔ T092 C08 snow inspects only pending workers, names the rescue, never repeats penalty (23.1345ms)
+✔ T092 C09 without earlier concession reviews actual food queues without charging or veto (61.5798ms)
+✔ T092 C10 failed vote does not restore state, C12 cannot bypass missing signatory (36.1253ms)
+✔ T092 C11 both directions settle through a restored gate only after travel (13.9655ms)
+✔ T093 B01.A eligibility, rights, exact rollback, choice, retry and observers (122.2147ms)
+✔ T093 B01.B eligibility, rights, exact rollback, choice, retry and observers (41.6169ms)
+✔ T093 B02.A eligibility, rights, exact rollback, choice, retry and observers (432.9348ms)
+✔ T093 B02.B eligibility, rights, exact rollback, choice, retry and observers (335.9367ms)
+✔ T093 B03.A eligibility, rights, exact rollback, choice, retry and observers (28.6192ms)
+✔ T093 B03.B eligibility, rights, exact rollback, choice, retry and observers (31.2948ms)
+✔ T093 B04.A eligibility, rights, exact rollback, choice, retry and observers (28.7479ms)
+✔ T093 B04.B eligibility, rights, exact rollback, choice, retry and observers (34.4526ms)
+✔ T093 B05.A eligibility, rights, exact rollback, choice, retry and observers (52.062ms)
+✔ T093 B05.B eligibility, rights, exact rollback, choice, retry and observers (34.987ms)
+✔ T093 B06.A eligibility, rights, exact rollback, choice, retry and observers (65.7357ms)
+✔ T093 B06.B eligibility, rights, exact rollback, choice, retry and observers (42.9175ms)
+✔ T093 B01 requires two real bidder predicates and checks two-year depot receipts on the due turn (23.1274ms)
+✔ T093 B02 both responses close the old coast, separate sea rescue from evacuation and charge customs at month end (233.2483ms)
+✔ T093 B03 defense proposes real bilateral terms with no forced loss, interrupted handover never spends twice (29.4312ms)
+✔ T093 B04 actual foreign negotiation timing differs, B05 uses fallback, B06 records two outposts (85.9335ms)
+✔ T094 B07.A eligibility, rights, exact rollback, choice, retry and observers (30.1005ms)
+✔ T094 B07.B eligibility, rights, exact rollback, choice, retry and observers (31.7252ms)
+✔ T094 B08.A eligibility, rights, exact rollback, choice, retry and observers (32.127ms)
+✔ T094 B08.B eligibility, rights, exact rollback, choice, retry and observers (25.493ms)
+✔ T094 B09.A eligibility, rights, exact rollback, choice, retry and observers (35.3526ms)
+✔ T094 B09.B eligibility, rights, exact rollback, choice, retry and observers (54.4755ms)
+✔ T094 B10.A eligibility, rights, exact rollback, choice, retry and observers (25.3095ms)
+✔ T094 B10.B eligibility, rights, exact rollback, choice, retry and observers (27.7885ms)
+✔ T094 B11.A eligibility, rights, exact rollback, choice, retry and observers (26.1322ms)
+✔ T094 B11.B eligibility, rights, exact rollback, choice, retry and observers (27.268ms)
+✔ T094 B12.A eligibility, rights, exact rollback, choice, retry and observers (30.859ms)
+✔ T094 B12.B eligibility, rights, exact rollback, choice, retry and observers (31.9124ms)
+✔ T094 B07 September only, cannot rename if control or vote lost, recheck when tower is rebuilt (15.2425ms)
+✔ T094 B08 no prisoner exchange without a pair, occupied capital has no warehouse rights (22.7712ms)
+✔ T094 B10 normal winter agenda closes if a trial is rejected, trade never grants garrison rights (211.6071ms)
+✔ T094 B11 envoys wait when a treaty expires mid-route, an invitation is no signature (5.5627ms)
+✔ T094 B12 budget requires a live lab, military production and six energy, modifies hospital and factory load (20.6931ms)
+✔ T095 B13.A eligibility, rights, exact rollback, choice, retry and observers (1130.8913ms)
+✔ T095 B13.B eligibility, rights, exact rollback, choice, retry and observers (221.1157ms)
+✔ T095 B14.A eligibility, rights, exact rollback, choice, retry and observers (466.7446ms)
+✔ T095 B14.B eligibility, rights, exact rollback, choice, retry and observers (57.7559ms)
+✔ T095 B15.A eligibility, rights, exact rollback, choice, retry and observers (41.4891ms)
+✔ T095 B15.B eligibility, rights, exact rollback, choice, retry and observers (35.4471ms)
+✔ T095 B16.A eligibility, rights, exact rollback, choice, retry and observers (64.6643ms)
+✔ T095 B16.B eligibility, rights, exact rollback, choice, retry and observers (36.8148ms)
+✔ T095 B17.A eligibility, rights, exact rollback, choice, retry and observers (1167.9003ms)
+✔ T095 B17.B eligibility, rights, exact rollback, choice, retry and observers (201.7846ms)
+✔ T095 B18.A eligibility, rights, exact rollback, choice, retry and observers (167.7606ms)
+✔ T095 B18.B eligibility, rights, exact rollback, choice, retry and observers (72.1253ms)
+✔ T095 B13 one caravan is insufficient, shared water grants one rescue slot only after three turns (749.4722ms)
+✔ T095 B14 two actual district stamps and the previous bill, no direct warehouse access (22.8073ms)
+✔ T095 B15 notarial detour waits for signature and cannot keep using the implicated road (29.1744ms)
+✔ T095 B16 actual patrol coverage resets missed observations (4.617ms)
+✔ T095 B17 requires a real mover, two physical post roads and access, and preserves the old site (110.5761ms)
+✔ T095 B18 no extraction means no echo, contact keeps two routes and stops six turns (113.126ms)
+✔ T096 B19.A eligibility, rights, exact rollback, choice, retry and observers (31.8541ms)
+✔ T096 B19.B eligibility, rights, exact rollback, choice, retry and observers (20.6141ms)
+✔ T096 B20.A eligibility, rights, exact rollback, choice, retry and observers (14.3677ms)
+✔ T096 B20.B eligibility, rights, exact rollback, choice, retry and observers (15.6342ms)
+✔ T096 B21.A eligibility, rights, exact rollback, choice, retry and observers (21.9076ms)
+✔ T096 B21.B eligibility, rights, exact rollback, choice, retry and observers (28.8959ms)
+✔ T096 B22.A eligibility, rights, exact rollback, choice, retry and observers (16.6668ms)
+✔ T096 B22.B eligibility, rights, exact rollback, choice, retry and observers (24.5885ms)
+✔ T096 B23.A eligibility, rights, exact rollback, choice, retry and observers (18.8002ms)
+✔ T096 B23.B eligibility, rights, exact rollback, choice, retry and observers (17.6594ms)
+✔ T096 B24.A eligibility, rights, exact rollback, choice, retry and observers (28.4032ms)
+✔ T096 B24.B eligibility, rights, exact rollback, choice, retry and observers (27.7749ms)
+✔ T096 B19 succession and garrison are both required. Guards and withdrawal leave different receipts (26.3598ms)
+✔ T096 B23 watch exactly the unexpired local opportunities (7.0038ms)
+✔ T096 B23 arms aid is repaid once per month with a hard cap (5.8824ms)
+✔ T096 B24 education takes two years, then increases throughput at stations only (10.7738ms)
+✔ T097 D01.A eligibility, rights, exact rollback, choice, retry and observers (20.3024ms)
+✔ T097 D01.B eligibility, rights, exact rollback, choice, retry and observers (15.8725ms)
+✔ T097 D02.A eligibility, rights, exact rollback, choice, retry and observers (31.2847ms)
+✔ T097 D02.B eligibility, rights, exact rollback, choice, retry and observers (21.4588ms)
+✔ T097 D03.A eligibility, rights, exact rollback, choice, retry and observers (20.6085ms)
+✔ T097 D03.B eligibility, rights, exact rollback, choice, retry and observers (14.1634ms)
+✔ T097 D04.A eligibility, rights, exact rollback, choice, retry and observers (13.3031ms)
+✔ T097 D04.B eligibility, rights, exact rollback, choice, retry and observers (24.8385ms)
+✔ T097 D05.A eligibility, rights, exact rollback, choice, retry and observers (23.3063ms)
+✔ T097 D05.B eligibility, rights, exact rollback, choice, retry and observers (13.3555ms)
+✔ T097 D06.A eligibility, rights, exact rollback, choice, retry and observers (66.0037ms)
+✔ T097 D06.B eligibility, rights, exact rollback, choice, retry and observers (16.674ms)
+✔ T097 D01–06 independent background never forges predecessor choices in inherited play (9.9526ms)
+✔ T097 D01 beacon survey needs treaty, alternative actually loads a land convoy (9.8302ms)
+✔ T097 D02 routes tie up caravans or escort medicine. D04 suspends reinforcement (16.2854ms)
+✔ T097 D06 civilian path never grants military access (8.9743ms)
+✔ T098 D07.A eligibility, rights, exact rollback, choice, retry and observers (163.1956ms)
+✔ T098 D07.B eligibility, rights, exact rollback, choice, retry and observers (78.1801ms)
+✔ T098 D08.A eligibility, rights, exact rollback, choice, retry and observers (38.3563ms)
+✔ T098 D08.B eligibility, rights, exact rollback, choice, retry and observers (36.2853ms)
+✔ T098 D09.A eligibility, rights, exact rollback, choice, retry and observers (83.6675ms)
+✔ T098 D09.B eligibility, rights, exact rollback, choice, retry and observers (44.9754ms)
+✔ T098 D10.A eligibility, rights, exact rollback, choice, retry and observers (142.237ms)
+✔ T098 D10.B eligibility, rights, exact rollback, choice, retry and observers (92.6252ms)
+✔ T098 D11.A eligibility, rights, exact rollback, choice, retry and observers (262.8561ms)
+✔ T098 D11.B eligibility, rights, exact rollback, choice, retry and observers (34.1573ms)
+✔ T098 D12.A eligibility, rights, exact rollback, choice, retry and observers (356.6648ms)
+✔ T098 D12.B eligibility, rights, exact rollback, choice, retry and observers (84.786ms)
+✔ T098 D07 requires simultaneous pass closure, local medical shortage and snow, preserves independent blockades (68.5546ms)
+✔ T098 D08 requires two distinct survey roads. A scout review does not lift fog (14.6657ms)
+✔ T098 D09 repair labor is counted only after confirmed settlement, never on departure (14.1496ms)
+✔ T098 D10 two mines share one worn road, alternative keeps quantity on different branches (33.9402ms)
+✔ T098 D11 verifies the foreign warning, rejection without a local permit leaves the clock intact (20.3814ms)
+✔ T098 D12 overload requires an actual prior receipt, hospital, research and arms demand (98.4556ms)
+✔ T118 all 18 recurring tasks trigger, grant bounded single reward, respect cooldown and repeat after expiry (1175.2691ms)
+✔ T118 fieldTasks state and cooldowns remain completely separate from one-off events (50.8148ms)
+✔ T118 location handoff, blocked city, and missing location refuse resolve and allow clean skip (59.2372ms)
+✔ T118 cross-month save and reload preserves fieldTasks state, cooldowns, and reports identically (1515.7826ms)
+✔ T118 multi-turn trackers, delayed food delivery, and system warnings settle cleanly (408.1631ms)
+✔ T056 war validates target, arguments, authority, rollback and replay (260.6803ms)
+✔ T056 requestPass validates target, arguments, authority, rollback and replay (27.7044ms)
+✔ T056 aid validates target, arguments, authority, rollback and replay (49.4655ms)
+✔ T056 openCorridor validates target, arguments, authority, rollback and replay (60.0823ms)
+✔ T056 civilPass validates target, arguments, authority, rollback and replay (51.0916ms)
+✔ T056 proposeCease validates target, arguments, authority, rollback and replay (56.5533ms)
+✔ T056 A06.A no unilateral passage, parliamentary review and scoped road access (193.5907ms)
+✔ T056 A18.A civilian traffic only on the two designated legs until declaration (60.5802ms)
+✔ T056 A10.B both routes carry population and unspent research exactly once (28.0361ms)
+✔ T056 A42.A rechecks the parties and enforces local truce for six turns (180.7665ms)
+✔ T056 A07 joint mobilization cannot partially declare war (20.5071ms)
+✔ T056 A06.B replay in transit and after receipt, one cost and one shipment (4474.4743ms)
+✔ T056 A10 one-turn decision survives a normal save and expires on the following turn (7387.1234ms)
+✔ T056 changed border control or embargo prevents signing and releases reserved aid (148.3454ms)
+✔ T056 neutral A42 mediator cannot sign for others after losing its station (3677.9987ms)
+✔ T056 X02 X08 rejected second order does not consume the decision; replay at each approval (2813.1086ms)
+✔ T056 X03 matching event and diplomatic aid use a single entry and receipt (4480.4764ms)
+✔ T016 E01 one debit, 3 lines, correct receipts after replay (795.2529ms)
+✔ T016 49 tiles, paused, reload at 48, atomic rejection, real city stock (956.7848ms)
+✔ T017 shared bottleneck both ways, stable queues, blocked then restored (1449.0129ms)
+✔ T017 detour preserves travelled cells, pays for withdrawal and cannot repeat it (101.5314ms)
+✔ T018 G03/G05 rail threshold, shared track, no duplicate travel across reload (400.6837ms)
+✔ T019 SEA2 reverse, blockade, days across month, permissions and layers (306.2744ms)
+✔ T020 Linz G04, departure cancellation, 46 cells and 12 energy after docking reload (1426.539ms)
+✔ T020 terrain closure and genuine fuel shortage keep last cell (1321.4693ms)
+✔ T021 all 10 original moves retain every step, totals and unique stops (4182.7232ms)
+✔ T021 9 applications, territory, station authorization and blocked hex (366.4416ms)
+✔ T021 cargo already in transit distinguishes fixed station and mobile receiver (971.3363ms)
+✔ T086 A24.B actual opening → cancel unstarted service → extend → rebook → sign → restore (9628.4701ms)
+✔ T086 X08 A24.B exact funds, failure after credit, construction spends only the shortfall (13.5075ms)
+✔ T086 A24.A monthly industry suspends when mine roads close and resumes on reopening (13.1271ms)
+✔ T079 X11 independent starts use 13 layers without early event replay (390.9727ms)
+✔ T079 no inherited change by date, no silent overwrite of player administration or name (20.7263ms)
+✔ T079 peace receipts use T044 actual returns only, never the proposed partition (7.2642ms)
+✔ T079 H02 coastal grid roundtrip and incompatible roads or duplicate patches rejected (169.6284ms)
+✔ T079 H02 live order, hold cargo, berth recheck then resume, never debit twice (344.0489ms)
+✔ T082 H04 168 exact round trips regardless of spelling (2.4872ms)
+✔ T082 S01 branches retain holds only on parent and never sum old with modern stocks (775.1388ms)
+✔ T082 H04 actual balance replacement, collection and no invented history, moved and destroyed held (32.4272ms)
+✔ T082 unpaired Gaul can carry its history but cannot give modern Victoria its assets (135.8816ms)
+✔ T082 H04 S01 real decision and cargo survive departure, receipt, replay and transfer without refiring (574.1818ms)
+✔ T008 odd-r centers, ratio, corners, trailing spaces and limits (11.7912ms)
+✔ T010 ring parity matches both claims including hole and sea (59.1951ms)
+✔ T011 all places, exact aliases and stable cross-map IDs (34.9641ms)
+✔ T012 raw potential, city summary and inaccessible cells (33.8106ms)
+✔ T013 authentic bidirectional roads, G01, self, disconnected and unknown (161.4328ms)
+✔ T014 G01/G02 road closures in both directions, station hold, diversion and single handoff (60.2146ms)
+✔ T014 foot terrain costs, fatigue and impassable cells (61.3609ms)
+✔ T015 local border, medical scope, expiry, wrong actor, foot and garrison (182.4697ms)
+✔ T015 all parties along the path, directional permits and no re-entry after expiry (128.757ms)
+✔ T057 B22.B exchangePOW choice (214.1242ms)
+✔ T057 C10.A jointDefence choice (97.9396ms)
+✔ T057 C10.B referendum choice (21.819ms)
+✔ T057 C12.A proposePass choice (119.7062ms)
+✔ T057 C12.B guarantee choice (112.5975ms)
+✔ T057 B19.A withdraw choice (43.0125ms)
+✔ T057 A42.B needs bed reservation before any exchange (11.3605ms)
+✔ T058 B22.A arbitration domain (20.2014ms)
+✔ T058 B21.A defencePact choice (19.5496ms)
+✔ T058 B21.B recognise choice (33.7006ms)
+✔ T058 B06.B proposeAid choice (36.8864ms)
+✔ T058 B07.A rename choice (26.7974ms)
+✔ T058 B07.B deferRename choice (17.7079ms)
+✔ T059 B09.A stopCore choice (37.5624ms)
+✔ T059 B10.A supervisedTrade choice (22.0023ms)
+✔ T059 B10.B trialPass choice (33.466ms)
+✔ T059 B10.B vote choice (30.5586ms)
+✔ T059 B11.A summitDelay choice (33.9777ms)
+✔ T059 B11.B medTreaty choice (19.5174ms)
+✔ T060 B14.A removeTax choice (18.1271ms)
+✔ T060 B15.B hearingDelay choice (83.8153ms)
+✔ T060 B18.A tunnelContact domain (27.9929ms)
+✔ T061 A01.A dispatch choice (43.4006ms)
+✔ T061 A17.A cargo choice (26.1101ms)
+✔ T061 A16.B supplyFirst choice (31.5418ms)
+✔ T061 A21.B medOnly choice (21.0443ms)
+✔ T061 A20.B evacTrucks choice (17.1581ms)
+✔ T061 A28.B supplyRoad domain (20.0211ms)
+✔ T061 A01 save before and after departure (122.9639ms)
+✔ T061 X07 A12.A exact, short, surplus, cancellation (137.239ms)
+✔ T061 X07 A16.A exact, short, surplus, cancellation (14.0472ms)
+✔ T061 X07 A17.A exact, short, surplus, cancellation (27.0521ms)
+✔ T061 X07 A17.B exact, short, surplus, cancellation (24.7443ms)
+✔ T061 X07 A39.A exact, short, surplus, cancellation (13.0472ms)
+✔ T062 A30.B grainDelay choice (23.0551ms)
+✔ T062 A34.A armsDelay domain (37.6725ms)
+✔ T062 A41.A bookCargo choice (27.1409ms)
+✔ T062 A41.A truckLock choice (20.0307ms)
+✔ T062 A43.B capacity choice (17.2691ms)
+✔ T062 A44.A moveMachine domain (18.3891ms)
+✔ T063 A48.B moveNow domain (20.1385ms)
+✔ T063 C08.B deliverOre choice (19.1792ms)
+✔ T063 B13.A packLock choice (16.3785ms)
+✔ T063 B15.A escort choice (17.1766ms)
+✔ T063 B18.B reroute choice (32.004ms)
+✔ T063 D01.B landConvoy choice (37.5838ms)
+✔ T064 D02.A tradeStop choice (12.3752ms)
+✔ T064 D04.B trainStop choice (32.0448ms)
+✔ T065 A02.A move choice (26.8874ms)
+✔ T065 B09.B evacuate choice (25.3837ms)
+✔ T065 A10.A resettleDelay choice (21.393ms)
+✔ T065 A12.B evacuateWorkers choice (31.47ms)
+✔ T065 A14.A pauseCity choice (21.7763ms)
+✔ T065 A14.B restartDelay choice (21.1454ms)
+✔ T065 X23 46 hexes SMALL (4.679ms)
+✔ T065 X23 46 hexes MEDIUM (5.602ms)
+✔ T065 X23 46 hexes LARGE (6.0301ms)
+✔ T065 X23 46 hexes MEGA (13.1135ms)
+✔ T066 A23.A repairShip domain (21.0237ms)
+✔ T066 A23.B tow choice (17.9492ms)
+✔ T066 A26.B relocate domain (22.3448ms)
+✔ T066 A27.B moveCivilians choice (21.2694ms)
+✔ T066 D10.B split choice (194.7838ms)
+✔ T066 A34.A repairCity choice (17.1623ms)
+✔ T066 A32.A repairCity choice (17.5292ms)
+✔ T067 A34.B dock domain (19.3421ms)
+✔ T067 C03.A convertTow choice (40.78ms)
+✔ T067 A46.B repatriate choice (21.9278ms)
+✔ T067 C05.A register choice (18.6642ms)
+✔ T067 C04.A demobilize choice (16.4864ms)
+✔ T067 A42.B bedsLock choice (15.0826ms)
+✔ T068 B20.A mobilizeTowns choice (19.5621ms)
+✔ T069 A11.A setGate choice (19.1152ms)
+✔ T069 A13.A gateBoost choice (18.7762ms)
+✔ T069 A13.B scoutRoute choice (17.5512ms)
+✔ T069 A22.B clearPass choice (10.4583ms)
+✔ T069 A29.A closeGate choice (68.3885ms)
+✔ T069 A29.B lightOnly choice (19.2905ms)
+✔ T070 A32.B speedLimit choice (20.9207ms)
+✔ T070 C07.A checkpointOff choice (20.0093ms)
+✔ T070 C11.B gateRaise choice (36.9601ms)
+✔ T070 B22.A openCheckpoint choice (13.8928ms)
+✔ T070 B16.A sealRoute choice (17.2619ms)
+✔ T070 D06.A openTrail choice (88.4664ms)
+✔ T071 A04.A taxLoss domain (19.3981ms)
+✔ T071 A08.B factoryStop choice (37.4236ms)
+✔ T071 A23.A factoryStop choice (25.3645ms)
+✔ T071 A44.A factoryStop choice (20.62ms)
+✔ T071 A09.A repairWalls choice (15.6697ms)
+✔ T071 A09.B savePlans choice (23.3184ms)
+✔ T071 A09.B freezeRepair choice (20.2833ms)
+✔ T071 A24.A assignEng choice (86.6362ms)
+✔ T072 A26.B restoreFarm choice (18.9428ms)
+✔ T072 A33.B restoreWorkshop choice (27.9692ms)
+✔ T072 A36.B savePlates choice (14.9637ms)
+✔ T072 A39.B keepDepot domain (13.9568ms)
+✔ T072 A40.A laborLock domain (14.7565ms)
+✔ T072 A45.B dismantle choice (15.6856ms)
+✔ T073 A46.A convertBarracks choice (14.6698ms)
+✔ T073 A48.A audit choice (12.9264ms)
+✔ T073 A48.B auditNext choice (13.6215ms)
+✔ T073 C01.A noNewTax choice (13.8638ms)
+✔ T073 C01.B freezeOrder choice (15.0718ms)
+✔ T073 C05.B recoverPlant choice (16.608ms)
+✔ T074 C06.A restoreRights choice (14.8953ms)
+✔ T074 C06.B shareHeat choice (12.4785ms)
+✔ T074 B03.A modules choice (70.0039ms)
+✔ T074 B18.A mineStop choice (17.5929ms)
+✔ T074 D10.A mineStop choice (45.1199ms)
+✔ T074 B20.B lockFood choice (22.1382ms)
+✔ T075 A04.A militia choice (18.035ms)
+✔ T075 A40.A militia choice (16.0943ms)
+✔ T075 A05.B protectConvoy choice (16.4111ms)
+✔ T075 A07.A orderSouth choice (54.7572ms)
+✔ T075 A15.B sightBoth choice (13.5304ms)
+✔ T075 A16.A restCav choice (9.1042ms)
+✔ T075 A21.A lockGuard choice (10.2843ms)
+✔ T076 A25.A vision choice (13.6341ms)
+✔ T076 A25.B boostNorth choice (19.8472ms)
+✔ T076 A27.A reserveDelay choice (16.4976ms)
+✔ T076 A28.B recall choice (17.5076ms)
+✔ T076 A47.A recall choice (32.5077ms)
+✔ T076 C04.B recall choice (20.289ms)
+✔ T076 A34.B armGuard choice (11.6343ms)
+✔ T076 A36.A sendMessengers choice (20.1958ms)
+✔ T077 A37.A frostShield choice (13.1735ms)
+✔ T077 A39.B withdrawPhases choice (11.7758ms)
+✔ T077 A47.B hireGuard choice (7.5076ms)
+✔ T077 B19.B guardDepot choice (22.0971ms)
+✔ T077 B02.A searchFleet choice (32.1333ms)
+✔ T077 B05.A recoverIfLost choice (18.9536ms)
+✔ T078 B06.A clearOutposts choice (32.9571ms)
+✔ T078 D01.A survey choice (19.1776ms)
+✔ T078 NIBR01.B survey choice (16.8043ms)
+✔ T078 D08.B scoutsLock choice (56.6209ms)
+✔ T078 D11.B requireMedical choice (34.5394ms)
+✔ T078 D11 rejects wrong, absent and expired local permissions (29.7004ms)
+✔ T078 132 unique production handlers match the original command projection (0.9082ms)
+✔ T077 B05.A recoverIfLost choice (20.9547ms)
+✔ T037-01 · common graph, invalid references and all starts (350.8789ms)
+✔ T037-02 · inclusive year and all prerequisites are required together (7.7498ms)
+✔ T037-03 · same frame, occupied slot, full capacity and permissions (13.8211ms)
+✔ T037-04 · isolated pre-T01 start, one award, permanent dependency unlock after replay (710.2619ms)
+✔ T037-05 · point conservation, simultaneous requests, minimum time and monthly limit (1.7821ms)
+✔ T037-06 · loss of power, laboratory or debt service only suspends acceleration (1.3007ms)
+✔ T037-07 · retained work, monthly fee, retries, pause and fiscal entries after reload (804.5066ms)
+✔ T037-08 · 1096 URS earns a sixth slot on the actual chain, cap and replay (3752.3568ms)
+✔ T037-09 · T02 unlock, mineral remainder, T07 actual industrial consumption and replay (3359.0372ms)
+✔ T037-10 · live production, pause and research credit survive a campaign reload (292.6238ms)
+✔ T081 H01 all 22 openings have five objective rows and previews only (1530.5368ms)
+✔ T081 H01 score threshold alone does not award victory, partial scores and empty ratios (6.6382ms)
+✔ T081 H01 actual 162, 163, 420 and 421 no forced transfer (15140.4871ms)
+✔ T081 H01 modern 216 and 288 hold snapshots exactly once across saves (11669.6847ms)
+✔ T081 delivered aid, due terms and idempotent report on a live state (6.4567ms)
+[31m(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: [31m  Failed to scan for dependencies from entries:
+  D:/Entelechia/Gemini/TERRA/earth-and-crown/index.html
+
+  [31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    main.ts:17:50:
+[37m      17 │ import {canInspect,createOrders,type Orders} from [32m'./warehouse.mjs'[37m
+         ╵                                                   [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    stock-panel.ts:1:25:
+[37m      1 │ import {booksPanel} from [32m'./books-panel'[37m
+        ╵                          [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    stock-panel.ts:2:27:
+[37m      2 │ import {freightPanel} from [32m'./freight-panel'[37m
+        ╵                            [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    directions.ts:2:35:
+[37m      2 │ import {routing,courierDrill} from [32m'./routes.mjs'[37m
+        ╵                                    [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    saves.ts:2:39:
+[37m      2 │ import {createOrders,type Orders} from [32m'./warehouse.mjs'[37m
+        ╵                                        [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    relocation.mjs:2:23:
+[37m      2 │ import {overland} from [32m'./routes.mjs'[37m
+        ╵                        [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    country-stories.mjs:3:25:
+[37m      3 │ import {controller} from [32m'./foreign.mjs'[37m
+        ╵                          [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    stock-panel.ts:3:50:
+[37m      3 │ import {createOrders,type Order,type Orders} from [32m'./warehouse.mjs'[37m
+        ╵                                                   [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    scenario.ts:4:27:
+[37m      4 │ import {staticLookup} from [32m'./keys'[37m
+        ╵                            [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    country-stories.mjs:4:38:
+[37m      4 │ import {otherCountries,relation} from [32m'./relations.mjs'[37m
+        ╵                                       [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    country-stories.mjs:5:20:
+[37m      5 │ import {reach} from [32m'./finance.mjs'[37m
+        ╵                     [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    country-stories.mjs:6:24:
+[37m      6 │ import {condition} from [32m'./production.mjs'[37m
+        ╵                         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    country-stories.mjs:7:22:
+[37m      7 │ import {compare} from [32m'./vendor/dot/event-window.mjs'[37m
+        ╵                       [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    relocation.mjs:9:22:
+[37m      9 │ import {traffic} from [32m'./traffic.mjs'[37m
+        ╵                       [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe server is being restarted or closed. Request is outdated[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1502:27:
+[37m      1502 │         let result = await [32m[37mcallback({
+           ╵                            [32m^[0m
+
+    at throwClosedServerError (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28810:32)
+    at EnvironmentPluginContainer.resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:28942:65)
+    at resolveId (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31752:38)
+    at resolve$4 (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31757:22)
+    at file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31910:28
+    at requestCallbacks.on-resolve (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1502:28)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:20)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1426:20:
+[37m      1426 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31909:12)
+    at handlePlugins (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1426:21)
+    at buildOrContextImpl (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1139:5)
+    at Object.buildOrContext (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:963:5)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:68
+    at new Promise (<anonymous>)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2329:27)
+    at Object.context (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:2171:58)
+    at prepareEsbuildScanner (file:///D:/Entelechia/Gemini/TERRA/earth-and-crown/node_modules/vite/dist/node/chunks/config.js:31706:23)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    relocation.mjs:10:23:
+[37m      10 │ import {transact} from [32m'./vendor/dot/ledger.mjs'[37m
+         ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+    at failureErrorWithLog (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1752:15)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1211:25
+    at runOnEndCallbacks (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1592:45)
+    at buildResponseToResult (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1209:7)
+    at D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1221:9
+    at new Promise (<anonymous>)
+    at requestCallbacks.on-end (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:1220:54)
+    at handleRequest (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:911:17)
+    at handleIncomingPacket (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:936:7)
+    at Socket.readFromStdout (D:\Entelechia\Gemini\TERRA\earth-and-crown\node_modules\esbuild\lib\main.js:864:7)[39m
+✔ V7 scenario choices, epochs and immutable previews (1120.0759ms)
+✔ T083 A01.A windows, actor, choice, atomicity, repeat and follow-ups (180.4662ms)
+✔ T083 A01.B windows, actor, choice, atomicity, repeat and follow-ups (33.829ms)
+✔ T083 A02.A windows, actor, choice, atomicity, repeat and follow-ups (44.7766ms)
+✔ T083 A02.B windows, actor, choice, atomicity, repeat and follow-ups (30.221ms)
+✔ T083 A03.A windows, actor, choice, atomicity, repeat and follow-ups (36.829ms)
+✔ T083 A03.B windows, actor, choice, atomicity, repeat and follow-ups (26.736ms)
+✔ T083 A04.A windows, actor, choice, atomicity, repeat and follow-ups (22.8698ms)
+✔ T083 A04.B windows, actor, choice, atomicity, repeat and follow-ups (48.0968ms)
+✔ T083 A05.A windows, actor, choice, atomicity, repeat and follow-ups (40.2755ms)
+✔ T083 A05.B windows, actor, choice, atomicity, repeat and follow-ups (34.314ms)
+✔ T083 A06.A windows, actor, choice, atomicity, repeat and follow-ups (50.7738ms)
+✔ T083 A06.B windows, actor, choice, atomicity, repeat and follow-ups (64.375ms)
+✔ T084 A07.A windows, actor, choice, atomicity, repeat and follow-ups (105.1648ms)
+✔ T084 A07.B windows, actor, choice, atomicity, repeat and follow-ups (54.2756ms)
+✔ T084 A08.A windows, actor, choice, atomicity, repeat and follow-ups (99.1175ms)
+✔ T084 A08.B windows, actor, choice, atomicity, repeat and follow-ups (60.8778ms)
+✔ T084 A09.A windows, actor, choice, atomicity, repeat and follow-ups (15.5548ms)
+✔ T084 A09.B windows, actor, choice, atomicity, repeat and follow-ups (18.0654ms)
+✔ T084 A10.A windows, actor, choice, atomicity, repeat and follow-ups (27.3716ms)
+✔ T084 A10.B windows, actor, choice, atomicity, repeat and follow-ups (36.5238ms)
+✔ T084 A11.A windows, actor, choice, atomicity, repeat and follow-ups (33.3832ms)
+✔ T084 A11.B windows, actor, choice, atomicity, repeat and follow-ups (19.4116ms)
+✔ T084 A12.A windows, actor, choice, atomicity, repeat and follow-ups (92.3294ms)
+✔ T084 A12.B windows, actor, choice, atomicity, repeat and follow-ups (71.0459ms)
+✔ T085 A13.A windows, actor, choice, atomicity, repeat and follow-ups (37.5804ms)
+✔ T085 A13.B windows, actor, choice, atomicity, repeat and follow-ups (37.8518ms)
+✔ T085 A14.A windows, actor, choice, atomicity, repeat and follow-ups (24.5527ms)
+✔ T085 A14.B windows, actor, choice, atomicity, repeat and follow-ups (21.058ms)
+✔ T085 A15.A windows, actor, choice, atomicity, repeat and follow-ups (49.6815ms)
+✔ T085 A15.B windows, actor, choice, atomicity, repeat and follow-ups (25.6052ms)
+✔ T085 A16.A windows, actor, choice, atomicity, repeat and follow-ups (42.1779ms)
+✔ T085 A16.B windows, actor, choice, atomicity, repeat and follow-ups (28.4274ms)
+✔ T085 A17.A windows, actor, choice, atomicity, repeat and follow-ups (37.5013ms)
+✔ T085 A17.B windows, actor, choice, atomicity, repeat and follow-ups (33.9346ms)
+✔ T085 A18.A windows, actor, choice, atomicity, repeat and follow-ups (45.4481ms)
+✔ T085 A18.B windows, actor, choice, atomicity, repeat and follow-ups (32.9203ms)
+✔ T086 A19.A windows, actor, choice, atomicity, repeat and follow-ups (24.0744ms)
+✔ T086 A19.B windows, actor, choice, atomicity, repeat and follow-ups (21.4968ms)
+✔ T086 A20.A windows, actor, choice, atomicity, repeat and follow-ups (23.0164ms)
+✔ T086 A20.B windows, actor, choice, atomicity, repeat and follow-ups (34.2569ms)
+✔ T086 A21.A windows, actor, choice, atomicity, repeat and follow-ups (43.5256ms)
+✔ T086 A21.B windows, actor, choice, atomicity, repeat and follow-ups (38.7424ms)
+✔ T086 A22.A windows, actor, choice, atomicity, repeat and follow-ups (44.8349ms)
+✔ T086 A22.B windows, actor, choice, atomicity, repeat and follow-ups (42.663ms)
+✔ T086 A23.A windows, actor, choice, atomicity, repeat and follow-ups (18.9041ms)
+✔ T086 A23.B windows, actor, choice, atomicity, repeat and follow-ups (30.7519ms)
+✔ T086 A24.A windows, actor, choice, atomicity, repeat and follow-ups (30.9393ms)
+✔ T086 A24.B windows, actor, choice, atomicity, repeat and follow-ups (17.5908ms)
+✔ T087 A25.A windows, actor, choice, atomicity, repeat and follow-ups (25.5349ms)
+✔ T087 A25.B windows, actor, choice, atomicity, repeat and follow-ups (37.6171ms)
+✔ T087 A26.A windows, actor, choice, atomicity, repeat and follow-ups (33.0051ms)
+✔ T087 A26.B windows, actor, choice, atomicity, repeat and follow-ups (25.9936ms)
+✔ T087 A27.A windows, actor, choice, atomicity, repeat and follow-ups (32.2293ms)
+✔ T087 A27.B windows, actor, choice, atomicity, repeat and follow-ups (31.3557ms)
+✔ T087 A28.A windows, actor, choice, atomicity, repeat and follow-ups (42.7981ms)
+✔ T087 A28.B windows, actor, choice, atomicity, repeat and follow-ups (40.4646ms)
+✔ T087 A29.A windows, actor, choice, atomicity, repeat and follow-ups (37.5499ms)
+✔ T087 A29.B windows, actor, choice, atomicity, repeat and follow-ups (36.1547ms)
+✔ T087 A30.A windows, actor, choice, atomicity, repeat and follow-ups (36.5253ms)
+✔ T087 A30.B windows, actor, choice, atomicity, repeat and follow-ups (31.3564ms)
+✔ T083 A01 actual opening to reload and receipt (99.8395ms)
+✔ T083 real winter fallback has zero cost and a non-captured tower cannot grant study (1009.6072ms)
+✔ T084 A07 neutral, mobilize and save across declaration, northern reserve affects review (3825.8274ms)
+✔ T085 A13 gateDown requires real restriction, maintenance release keeps A11 limit; both branches survive reload (907.7012ms)
+✔ T085 A14 paused Linz rescue conserves total population, jobs and save replay (439.6597ms)
+✔ T085 A17.B cold protection waits for a genuine receipt and saves one fuel in one winter month (14.4268ms)
+✔ T054 A02.B shields exactly one hit under threat (103.9839ms)
+✔ T054 A03.B targets the first intact occupied tower and locks repair for 12 turns (24.609ms)
+✔ T054 A05.A current sightings, 30% of max and one energy debit (34.9221ms)
+✔ T054 A05.A civilian warning, no energy debit and replay (1567.975ms)
+✔ T054 A12.A ships energy once and restores T1 after three turns (84.5554ms)
+✔ T054 A19.A delayed repair checks control and can retry, A45.A is warning only (60.9702ms)
+✔ T054 A19.B bypass lasts eight turns at most and is lost with either endpoint (14.5708ms)
+✔ T055 A37.B one southern link, energy credited only once and thaw (27.3444ms)
+✔ T055 actual second winter, storage, saved game and restoration (3982.2134ms)
+✔ T055 C02.A six industrial units for a six-turn early warning, no second pulse (19.8586ms)
+✔ T055 C02.B restores dispatch speed at a damaged relay for three energy (13.7951ms)
+✔ six segments, month lengths, years and checkpoints (9.525ms)
+✔ empty turns retain the old clock and only signal each boundary once (1.1578ms)
+✔ replay is independent of date queries and other streams (2.9445ms)
+✔ V7 opening ownership, availability and cross-faction visibility (373.5519ms)
+✔ single ledger follows V7 sample without pretending to dispatch (11.8623ms)
+✔ overspend, foreign identity, other depot and unimplemented actions never write (10.0167ms)
+✔ locked hold carries to the next turn and exact retry survives a new process (666.5913ms)
+✔ ordinary depot in a copy loads without changing active state, duplicates and dangling sites fail (31.9931ms)
+ℹ tests 854
+ℹ suites 0
+ℹ pass 854
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401077.9372
+
+> earth-and-crown@0.1.119 check:data
+> node check-data.mjs
+
+{
+  "version": "V7",
+  "ok": true,
+  "counts": {
+    "1029": {
+      "places": 485,
+      "cities": 360,
+      "passable": 95582,
+      "roads": 859,
+      "rail": 0,
+      "sea": 0,
+      "starts": 4,
+      "events": 91
+    },
+    "1096": {
+      "places": 613,
+      "cities": 509,
+      "passable": 273881,
+      "roads": 1200,
+      "rail": 177,
+      "sea": 4,
+      "starts": 18,
+      "events": 81
+    },
+    "events": 172,
+    "polities": 19,
+    "fieldTasks": 18,
+    "ai": 19
+  },
+  "firstInvalidReference": null,
+  "checks": {
+    "references": "OK",
+    "validate.py": "OK",
+    "check_schema.py": "OK 47 files against 41 schemas"
+  }
+}
+

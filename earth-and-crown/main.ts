@@ -23,12 +23,14 @@ const fmt=(v:number|null)=>v==null?'—':v.toLocaleString('zh-CN')
 let current:Scenario,atlas:Atlas,base:ReturnType<typeof landscape>,chosen:Readonly<Town>,seats:Set<string>
 const cover=el('cover') as HTMLSelectElement
 const boundaries=el('boundaries') as HTMLInputElement
+const colorblind=el('colorblind') as HTMLInputElement
 function updateLegend(){
   const legend=el('legend')
   legend.replaceChildren()
   if(ramps[cover.value]){
     const bar=document.createElement('div')
-    bar.className='gradient';bar.style.background='linear-gradient(90deg,#f3e5bb,'+ramps[cover.value]+')'
+    const endColor=colorblind.checked?'#0072B2':ramps[cover.value]
+    bar.className='gradient';bar.style.background='linear-gradient(90deg,#f3e5bb,'+endColor+')'
     legend.append('0 弱',bar,'9 强')
   }
   if(cover.value==='terrain')for(const [code,color] of Object.entries(terrainColors)){
@@ -41,7 +43,8 @@ function updateLegend(){
 const hubs=el('hubs') as HTMLSelectElement
 hubs.onchange=()=>{
   if(!hubs.value)return
-  const site=cityAt(current.map,hubs.value)!
+  const site=currentSite(hubs.value)
+  if(!site)return
   show(site,true)
   inspect(moving.get(site.id)?.position??[site.col,site.row]);draw()
   ;(el('layer-panel') as HTMLDialogElement).close()
@@ -79,10 +82,27 @@ el('layers').onclick=()=>{
   }))
   updateLegend();(el('layer-panel') as HTMLDialogElement).showModal()}
 cover.onchange=updateLegend
+colorblind.onchange=()=>{updateLegend();inspect(selectedCell);draw()}
 el('layer-panel').addEventListener('submit',()=>{inspect(selectedCell);draw()})
 el('layer-panel').addEventListener('cancel',()=>{inspect(selectedCell);draw()})
 let planner:ReturnType<typeof routePanel>|undefined
+type OrderPreview={
+  title:string,summary:string,mode:string,distance:number,rounds:number,parts:number[],
+  blocked:boolean,reason:string,
+  waypoints:{id:string,name:string,col:number,row:number}[],
+  segments:{roadId:string,from:string,to:string,fromName?:string,toName?:string,length:number,capacity:number,rail:boolean,closed:boolean,path:number[][]}[],
+  path:number[][]
+}
+let freightPreview:OrderPreview|null=null
 el('routes').onclick=()=>{
+  const traceBtn=el('trace') as HTMLButtonElement
+  const hadFreight=!!freightPreview||traceBtn.dataset.source==='freight'
+  freightPreview=null
+  if(traceBtn.dataset.source==='freight'){
+    traceBtn.hidden=true
+    delete traceBtn.dataset.source
+  }
+  if(hadFreight)draw()
   planner??=routePanel(current,grid,chosen,()=>clock?.turn,()=>[...supplies?.orders.weather().roads??[],...upgrades.filter(e=>e.closed).map(e=>e.id)],(points)=>{
     if(points.length){
       const x=points.map(p=>p[0]),y=points.map(p=>p[1])
@@ -92,11 +112,13 @@ el('routes').onclick=()=>{
     }
     draw()
   },supplies?.orders.network().edges,supplies?.orders.towns())
+  traceBtn.onclick=()=>planner?.open()
   planner.open()
 }
 let grid:ReturnType<typeof createGrid>
 let selectedCell:number[]|null=null
 function cellAt(x:number,y:number){
+  if(!w||!h||!scale)return null
   return grid.pick(cx+(x-w/2)/(scale*zoom),cy+(y-h/2)/(scale*zoom))
 }
 function inspect(cell:number[]|null){
@@ -166,34 +188,112 @@ function project(t:Town){
   const [x,y]=position(t)
   return [w/2+(x-cx)*scale*zoom,h/2+(y-cy)*scale*zoom]
 }
+function paintOrderPreview(left:number,top:number,s:number){
+  if(!freightPreview)return
+  const cb=colorblind.checked
+  c.save()
+  c.lineCap='round';c.lineJoin='round'
+  if(freightPreview.segments.length){
+    for(const seg of freightPreview.segments){
+      if(!seg.path.length)continue
+      c.beginPath()
+      for(const [col,row] of seg.path){
+        const [x,y]=xy(col,row)
+        c.lineTo(left+x*s,top+y*s)
+      }
+      c.setLineDash([])
+      c.strokeStyle='#0f172a';c.lineWidth=7;c.stroke()
+      if(seg.closed){
+        c.strokeStyle=cb?'#D55E00':'#b83227';c.lineWidth=4;c.setLineDash([8,5]);c.stroke()
+        const mid=seg.path[Math.floor(seg.path.length/2)]
+        if(mid){
+          const [mx,my]=xy(mid[0],mid[1]),px=left+mx*s,py=top+my*s
+          c.setLineDash([]);c.strokeStyle='#ffffff';c.lineWidth=4
+          c.beginPath();c.moveTo(px-6,py-6);c.lineTo(px+6,py+6);c.moveTo(px+6,py-6);c.lineTo(px-6,py+6);c.stroke()
+          c.strokeStyle=cb?'#D55E00':'#b83227';c.lineWidth=2.4;c.stroke()
+        }
+      }else if(seg.rail){
+        c.strokeStyle=cb?'#0072B2':'#1e6091';c.lineWidth=4.5;c.stroke()
+        c.strokeStyle='#e0f2fe';c.lineWidth=1.8;c.setLineDash([3,5]);c.stroke()
+      }else{
+        c.strokeStyle=cb?'#E69F00':'#ffdb69';c.lineWidth=4;c.setLineDash(cb?[12,4]:[]);c.stroke()
+      }
+    }
+  }else if(freightPreview.path.length>=2){
+    c.beginPath()
+    for(const [col,row] of freightPreview.path){
+      const [x,y]=xy(col,row)
+      c.lineTo(left+x*s,top+y*s)
+    }
+    c.strokeStyle='#0f172a';c.lineWidth=6.5;c.stroke()
+    c.strokeStyle=freightPreview.blocked?(cb?'#D55E00':'#b83227'):(cb?'#0072B2':'#2f8f83')
+    c.lineWidth=3.8;c.setLineDash([8,5]);c.stroke()
+  }
+  c.setLineDash([])
+  for(const [i,wp] of freightPreview.waypoints.entries()){
+    const [wx,wy]=xy(wp.col,wp.row),px=left+wx*s,py=top+wy*s
+    const isStart=i===0,isEnd=i===freightPreview.waypoints.length-1
+    c.beginPath();c.arc(px,py,isStart||isEnd?8:5.5,0,2*Math.PI)
+    c.fillStyle=isStart?(cb?'#009E73':'#16685e'):isEnd?(freightPreview.blocked?(cb?'#D55E00':'#b83227'):(cb?'#D55E00':'#a23f27')):(cb?'#E69F00':'#ffd166')
+    c.fill()
+    c.lineWidth=2.5;c.strokeStyle='#fff8e4';c.stroke()
+  }
+  c.restore()
+}
 function draw(){
-  const [W,H]=dim(),s=scale*zoom
+  const [W,H]=dim(),s=scale*zoom,cb=colorblind.checked
   cx=Math.max(0,Math.min(cx,W));cy=Math.max(0,Math.min(cy,H))
+  document.body.dataset.colorblind=String(cb)
+  map.dataset.colorblind=String(cb)
   const left=w/2-cx*s,top=h/2-cy*s
   c.fillStyle='#decca4';c.fillRect(0,0,w,h)
-  base.render(c,left,top,s,w,h,cover.value,boundaries.checked)
+  base.render(c,left,top,s,w,h,cover.value,boundaries.checked,cb)
   for(const edge of upgrades){
+    c.save()
     c.beginPath()
     for(const [col,row] of edge.path){
       const [x,y]=xy(col,row)
       c.lineTo(left+x*s,top+y*s)
     }
-    c.strokeStyle=edge.closed?'#ab3725':edge.rail?'#133646':'#eebf57'
-    c.lineWidth=2.4;c.stroke()
+    if(cb){
+      c.lineCap='round';c.lineJoin='round'
+      c.strokeStyle='#0f172a';c.lineWidth=4.2;c.stroke()
+      if(edge.closed){
+        c.strokeStyle='#D55E00';c.lineWidth=2.6;c.setLineDash([6,4]);c.stroke()
+      }else if(edge.rail){
+        c.strokeStyle='#0072B2';c.lineWidth=2.8;c.stroke()
+        c.strokeStyle='#f0f9ff';c.lineWidth=1.4;c.setLineDash([2,4]);c.stroke()
+      }else{
+        c.strokeStyle='#E69F00';c.lineWidth=2.4;c.stroke()
+      }
+    }else{
+      c.strokeStyle=edge.closed?'#ab3725':edge.rail?'#133646':'#eebf57'
+      c.lineWidth=2.4;c.stroke()
+    }
+    c.restore()
   }
   planner?.paint(c,left,top,s)
+  paintOrderPreview(left,top,s)
   weather.paint(c,left,top,s)
   c.strokeStyle='#725b37';c.lineWidth=1
   for(const n of [1,5])c.strokeRect(left-n,top-n,W*s+2*n,H*s+2*n)
   document.querySelector('output')!.textContent=Math.round(zoom*100)+'%'
   if(selectedCell){
     const [x,y]=xy(selectedCell[0],selectedCell[1])
+    c.save()
     c.beginPath()
     for(let i=0;i<6;i++){
       const a=i*Math.PI/3
       c.lineTo(left+x*s+Math.sin(a)*s/Math.sqrt(3),top+y*s+Math.cos(a)*s/Math.sqrt(3))
     }
-    c.closePath();c.strokeStyle='#95280f';c.lineWidth=2;c.stroke()
+    c.closePath()
+    if(cb){
+      c.strokeStyle='#0f172a';c.lineWidth=4;c.stroke()
+      c.strokeStyle='#38bdf8';c.lineWidth=2;c.stroke()
+    }else{
+      c.strokeStyle='#95280f';c.lineWidth=2;c.stroke()
+    }
+    c.restore()
   }
   const towns=atlas.cities.filter(t=>{
     if(!t.isCity&&t!==chosen&&!seats.has(t.id)&&zoom<2.5&&t.strategic<50)return false
@@ -201,15 +301,19 @@ function draw(){
     return x>=-16&&x<=w+16&&y>=-16&&y<=h+16
   }).sort((a,b)=>rank(b)-rank(a))
   function rank(t:Town){return t===chosen?1e9:seats.has(t.id)?1e8:t.strategic*1000000+(t.population||0)}
+  const margin=6
   const occupied:number[][]=[]
-  function label(text:string,x:number,y:number,size:number,large=false){
+  const placedLabels:{text:string,x:number,y:number,left:number,top:number,right:number,bottom:number,kind:string}[]=[]
+  function label(text:string,x:number,y:number,size:number,kind:string,large=false){
     c.font='bold '+size+'px "Noto Serif CJK SC",SimSun,serif'
     c.textAlign='center';c.textBaseline='middle'
-    const width=c.measureText(text).width/2
-    if(x<width||x>w-width||y<Math.max(top,0)+size*.55||y>Math.min(h,top+H*s)-size*.55||occupied.some(([a,b,r,d])=>Math.abs(a-x)<width+r+6&&Math.abs(b-y)<d+size*.56))return
-    occupied.push([x,y,width,size*.6])
-    c.strokeStyle=large?'#f8eac575':'#f9edcf';c.lineWidth=large?4:3
-    c.lineJoin='round';c.strokeText(text,x,y);c.fillStyle=large?'#392c23cf':'#30271d';c.fillText(text,x,y)
+    const width=c.measureText(text).width/2,hh=size*.6
+    if(x<width+margin||x>w-width-margin||y<Math.max(top,0)+hh+margin||y>Math.min(h,top+H*s)-hh-margin||occupied.some(([a,b,r,d])=>Math.abs(a-x)<width+r+6&&Math.abs(b-y)<d+hh+2))return false
+    occupied.push([x,y,width,hh])
+    placedLabels.push({text,x,y,left:x-width,top:y-hh,right:x+width,bottom:y+hh,kind})
+    c.strokeStyle=large?(cb?'#fffbebcc':'#f8eac575'):'#f9edcf';c.lineWidth=large?4:3
+    c.lineJoin='round';c.strokeText(text,x,y);c.fillStyle=large?(cb?'#111827':'#392c23cf'):'#30271d';c.fillText(text,x,y)
+    return true
   }
   function dot(x:number,y:number,r:number,fill:string,stroke:string){
     c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.2;c.stroke()
@@ -218,7 +322,6 @@ function draw(){
     const old=cityAt(current.map,id)!
     const [u,v]=xy(old.col,old.row),x=left+u*s,y=top+v*s
     dot(x,y,4,'#d8ccb0','#61402a')
-    if(zoom>=2)label(old.name+'旧址',x,y+15,12)
   }
   for(const t of towns.slice().reverse()){
     const [x,y]=project(t)
@@ -237,21 +340,48 @@ function draw(){
       c.fillStyle='#ffe3a0';c.fillRect(x-1.5,y-1.5,3,3)
     }else dot(x,y,t===chosen?6:Math.min(3.6,1.25+s*.34),t===chosen?'#9f3520':'#f7e5b9','#594125')
   }
+  const labelOf=(t:Town)=>supplies?.orders.cityName(t.id)??t.name
+  if(chosen){
+    const [x,y]=project(chosen)
+    if(x>=0&&x<=w&&y>=0&&y<=h){
+      if(!label(labelOf(chosen),x,y+28,16,'chosen'))label(labelOf(chosen),x,y-24,16,'chosen')
+    }
+  }
   for(const t of towns){
-    const [x,y]=project(t),seat=seats.has(t.id)
-    if((t===chosen||seat)&&x>=0&&x<=w&&y>=0&&y<=h)label(supplies?.orders.cityName(t.id)??t.name,x,y+(t===chosen?28:20),t===chosen?16:14)
+    if(t===chosen||!seats.has(t.id))continue
+    const [x,y]=project(t)
+    if(x>=0&&x<=w&&y>=0&&y<=h){
+      if(!label(labelOf(t),x,y+20,14,'seat'))label(labelOf(t),x,y-18,14,'seat')
+    }
+  }
+  const isHighPriority=(t:Town)=>t.strategic>=60||(t.population||0)>=80000
+  if(s>=1.6)for(const t of towns){
+    if(t===chosen||seats.has(t.id)||!isHighPriority(t))continue
+    if(zoom<5&&t.strategic<60&&(t.population||0)<(current.map===1029?96000:135000)/zoom)continue
+    const [x,y]=project(t)
+    label(labelOf(t),x,y+13,12,'major')
+  }
+  if(zoom>=2)for(const [id] of moving){
+    const old=cityAt(current.map,id)!
+    const [u,v]=xy(old.col,old.row),x=left+u*s,y=top+v*s
+    label(old.name+'旧址',x,y+15,12,'old')
+  }
+  if(s>=1.6)for(const t of towns){
+    if(t===chosen||seats.has(t.id)||isHighPriority(t))continue
+    if(zoom<5&&t.strategic<60&&(t.population||0)<(current.map===1029?96000:135000)/zoom)continue
+    const [x,y]=project(t)
+    label(labelOf(t),x,y+13,12,'town')
   }
   if(current.map===1029&&zoom<2.4&&s>1.25){
     const centers=[[.245,.465],[.73,.72],[.207,.745],[.537,.126]]
-    atlas.countries.forEach((n,i)=>label(n.name.split('').join(' '),left+centers[i][0]*W*s,top+centers[i][1]*H*s,Math.max(15,Math.min(32,w/37)),true))
+    atlas.countries.forEach((n,i)=>label(n.name.split('').join(' '),left+centers[i][0]*W*s,top+centers[i][1]*H*s,Math.max(15,Math.min(32,w/37)),'region',true))
   }
-  for(const t of towns){
-    if(t===chosen||seats.has(t.id))continue
-    if(s<1.6)break
-    if(zoom<5&&t.strategic<60&&(t.population||0)<(current.map===1029?96000:135000)/zoom)continue
-    const [x,y]=project(t)
-    label(t.name,x,y+13,12)
-  }
+  map.dataset.labelCount=String(placedLabels.length)
+  map.dataset.zoom=zoom.toFixed(4)
+  ;(window as unknown as Record<string,unknown>).__terraMapDebug=Object.freeze({
+    zoom,cx,cy,scale,w,h,colorblind:cb,
+    labels:Object.freeze(placedLabels.map(l=>Object.freeze({...l})))
+  })
 }
 function show(t:Town,focus=false){
   chosen=t
@@ -305,8 +435,44 @@ document.addEventListener('story-place',event=>{
   if(typeof id!=='string'||!id)return
   const site=currentSite(id)
   if(!site)return
-  for(const panel of ['books','stock-panel'])(el(panel) as HTMLDialogElement).close()
+  for(const panel of ['books','stock-panel','layer-panel','freight','weather-panel','industry-panel','planner'])
+    (el(panel) as HTMLDialogElement).close()
+  freightPreview=null
+  const traceBtn=el('trace') as HTMLButtonElement
+  if(traceBtn.dataset.source==='freight'){traceBtn.hidden=true;delete traceBtn.dataset.source}
   show(site,true)
+  inspect(moving.get(site.id)?.position??[site.col,site.row])
+  draw()
+})
+el('freight-open').addEventListener('click',()=>{planner?.clear()})
+document.addEventListener('freight-preview',event=>{
+  const detail=(event as CustomEvent).detail as (OrderPreview & {focus?:boolean}) | null
+  const traceBtn=el('trace') as HTMLButtonElement
+  if(detail)planner?.clear()
+  freightPreview=detail
+  if(detail?.focus){
+    traceBtn.hidden=false
+    traceBtn.dataset.source='freight'
+    traceBtn.textContent='预览 · '+detail.summary+'　›'
+    traceBtn.onclick=()=>{
+      planner?.clear()
+      traceBtn.hidden=true
+      freightPreview=null
+      delete traceBtn.dataset.source
+      el('freight-open').click()
+    }
+    const pts=(detail.path.length?detail.path:detail.waypoints.map(p=>[p.col,p.row])).map(([col,row])=>xy(col,row))
+    if(pts.length){
+      const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+      const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys)
+      cx=(xmin+xmax)/2;cy=(ymin+ymax)/2
+      zoom=Math.max(1,Math.min(16,.78*w/(xmax-xmin+2)/scale,.57*h/(ymax-ymin+2)/scale))
+    }
+  }else if(!detail&&traceBtn.dataset.source==='freight'){
+    traceBtn.hidden=true
+    delete traceBtn.dataset.source
+  }
+  draw()
 })
 el('report-open').onclick=()=>{
   el('economy-open').click()
@@ -350,7 +516,9 @@ function install(next:Scenario, start=false, restored?:Orders){
   const panel=start?stockPanel(next,restored):undefined
   const options=data.countries.map(n=>new Option(n.name,n.id))
   grid=nextBase.cells;inspect(null)
-  planner=undefined;el('trace').hidden=true
+  planner=undefined;freightPreview=null
+  const traceBtn=el('trace') as HTMLButtonElement
+  traceBtn.hidden=true;delete traceBtn.dataset.source
   current=next;atlas=data;base=nextBase
   seats=new Set(data.countries.map(n=>n.seat))
   nation.replaceChildren(...options)
@@ -516,45 +684,114 @@ function closest(x:number,y:number){
 }
 let drag:number[]|undefined
 const fingers=new Map<number,number[]>()
+let longPressTimer:number|undefined
+let longPressFired=false
+let pointerStart:[number,number]|undefined
+function localPoint(e:PointerEvent):[number,number]{
+  const rect=map.getBoundingClientRect()
+  return [e.clientX-rect.left,e.clientY-rect.top]
+}
+function cancelLongPress(){
+  if(longPressTimer!==undefined){clearTimeout(longPressTimer);longPressTimer=undefined}
+}
 function pinch(){
   const [a,b]=[...fingers.values()]
   return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]
 }
 map.onpointerdown=e=>{
-  map.setPointerCapture(e.pointerId)
-  fingers.set(e.pointerId,[e.offsetX,e.offsetY])
-  if(fingers.size>1){drag=undefined;return}
-  drag=[e.offsetX,e.offsetY,cx,cy];el('hint').hidden=true
+  if(e.pointerType==='mouse'&&e.button!==0)return
+  if(!document.querySelector('dialog[open]'))map.focus({preventScroll:true})
+  const [x,y]=localPoint(e)
+  try{map.setPointerCapture(e.pointerId)}catch{}
+  fingers.set(e.pointerId,[x,y])
+  if(fingers.size>1){cancelLongPress();longPressFired=false;drag=undefined;pointerStart=undefined;return}
+  longPressFired=false
+  pointerStart=[x,y]
+  drag=[x,y,cx,cy];el('hint').hidden=true
+  cancelLongPress()
+  longPressTimer=window.setTimeout(()=>{
+    longPressTimer=undefined
+    if(!drag||fingers.size!==1)return
+    longPressFired=true
+    drag=undefined
+    const cell=cellAt(x,y)
+    inspect(cell)
+    const near=closest(x,y),tip=el('hint')
+    const a=cell&&grid.get(cell[0],cell[1])
+    if(near||a){
+      const cityLabel=near?(supplies?.orders.cityName(near.id)??near.name):''
+      const cellLabel=a?a.col+' , '+a.row+' · '+a.name:''
+      tip.textContent=cityLabel&&cellLabel?cityLabel+' · '+cellLabel:(cityLabel||cellLabel)
+      tip.hidden=false
+      tip.style.left=Math.max(6,Math.min(x+12,w-180))+'px'
+      tip.style.top=Math.max(6,y-45)+'px'
+    }else tip.hidden=true
+    draw()
+  },460)
 }
 map.onpointermove=e=>{
+  const [x,y]=localPoint(e)
   if(fingers.size===2&&fingers.has(e.pointerId)){
+    cancelLongPress()
     const [a,b,d]=pinch()
-    fingers.set(e.pointerId,[e.offsetX,e.offsetY])
-    const [x,y,r]=pinch()
-    cx+=(a-x)/(scale*zoom);cy+=(b-y)/(scale*zoom)
-    magnify(r/d,x,y);return
+    fingers.set(e.pointerId,[x,y])
+    const [nx,ny,r]=pinch()
+    cx+=(a-nx)/(scale*zoom);cy+=(b-ny)/(scale*zoom)
+    magnify(r/d,nx,ny);return
   }
   if(!e.isPrimary)return
-  const x=e.offsetX,y=e.offsetY
   if(fingers.has(e.pointerId))fingers.set(e.pointerId,[x,y])
+  if(pointerStart&&Math.hypot(x-pointerStart[0],y-pointerStart[1])>=5)cancelLongPress()
+  if(longPressFired)return
   if(drag){
+    if(longPressTimer!==undefined&&Math.hypot(x-drag[0],y-drag[1])<5)return
     cx=drag[2]-(x-drag[0])/(scale*zoom);cy=drag[3]-(y-drag[1])/(scale*zoom)
     draw();return
   }
   const t=closest(x,y),tip=el('hint')
   map.style.cursor=t?'pointer':'grab'
   tip.hidden=!t
-  if(t){tip.textContent=t.name;tip.style.left=Math.min(x+12,w-145)+'px';tip.style.top=Math.max(y-45,0)+'px'}
+  if(t){tip.textContent=supplies?.orders.cityName(t.id)??t.name;tip.style.left=Math.min(x+12,w-145)+'px';tip.style.top=Math.max(y-45,0)+'px'}
 }
-map.onpointerleave=()=>el('hint').hidden=true
-map.onpointercancel=e=>{fingers.delete(e.pointerId);drag=undefined}
+map.onpointerleave=e=>{
+  cancelLongPress()
+  if(e.pointerType==='mouse')el('hint').hidden=true
+}
+map.onpointercancel=e=>{
+  cancelLongPress()
+  longPressFired=false
+  fingers.delete(e.pointerId);drag=undefined;pointerStart=undefined
+}
 map.onpointerup=e=>{
+  cancelLongPress()
   fingers.delete(e.pointerId)
+  if(longPressFired){
+    if(e.isPrimary){longPressFired=false;drag=undefined;pointerStart=undefined}
+    return
+  }
   if(!drag||!e.isPrimary)return
-  const d=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]);drag=undefined
-  const t=closest(e.offsetX,e.offsetY)
-  if(d<5){inspect(cellAt(e.offsetX,e.offsetY));if(t){show(t);planner?.pick(t)}else draw()}
+  const [x,y]=localPoint(e)
+  const d=Math.hypot(x-drag[0],y-drag[1]);drag=undefined;pointerStart=undefined
+  const t=closest(x,y)
+  if(d<5){inspect(cellAt(x,y));if(t){show(t);planner?.pick(t)}else draw()}
 }
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(document.querySelector('dialog[open]'))return
+  const target=e.target as HTMLElement|null
+  if(target&&(['INPUT','SELECT','TEXTAREA'].includes(target.tagName)||target.isContentEditable))return
+  const panStep=(e.shiftKey?140:60)/(scale*zoom)
+  let handled=true
+  if(e.key==='ArrowLeft')cx-=panStep
+  else if(e.key==='ArrowRight')cx+=panStep
+  else if(e.key==='ArrowUp')cy-=panStep
+  else if(e.key==='ArrowDown')cy+=panStep
+  else if(e.key==='+'||e.key==='='){el('hint').hidden=true;e.preventDefault();magnify(1.5);return}
+  else if(e.key==='-'||e.key==='_'){el('hint').hidden=true;e.preventDefault();magnify(1/1.5);return}
+  else if(e.key==='0'){el('hint').hidden=true;e.preventDefault();fit();return}
+  else handled=false
+  if(handled){e.preventDefault();el('hint').hidden=true;draw()}
+})
 const hits=el('hits')
 function search(){
   const q=query.value.trim()

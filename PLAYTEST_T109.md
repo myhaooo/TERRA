@@ -135,3 +135,11 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T120 · 外交与事件 AI
 
 定向 `ai-diplomacy.test.mjs` 5/5（同种子回放与存读档一致、外交授权过期拒绝且零副作用、互斥条约/承诺拒绝、无力支付过滤与无合法选项 `NO_LEGAL_OPTION` 零扣费、事件 `aiWeight × exp(clamp(-2, 2, gain/40))` 与提案/签署/生效/过期生命周期及接受度阈值/违约重算）、`golden_smoke.py`、`economic_golden.py` 及全量 `npm test` 842/842 与 `check:data` 通过（独立证据见 `evidence/T120-run01/`；`1029` / `1096` `ai.turn` 耗时分别为 `0.235 / 0.419 ms/turn`）。
+
+### T121 · 战场与补给 AI
+
+定向 `ai-battle.test.mjs` 4/4 与 `ai-battle-challenger.test.mjs` 8/8（共 `12/12`：前线 `restock`/`supply_convoy`/`reinforce` 优先于撤退与前线进攻调度、严控 `S02` 有界侦察与 `lastSeen` 3 回合过期零泄漏未观测敌军、AI 作用域 `permitsFor`/`hostileFor`/`legalFor`、封路逐段安全撤回/改道与干净 `ROAD_CLOSED` 停步、`sample(seed, turn, 'ai-battle', nation, index)` 确定性与 `st.receipts` 幂等回执、`T046`/`T047`/`T054`/`B05.A` 行为保持）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` `854/854` + `check:data` 与 `npm run build` 通过（独立证据见 `evidence/T121-run01/`；`1096` 开销 `< 2 ms/turn`，冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`）。
+
+### T122 · 地图操作与平板适配
+
+浏览器 UI 实测（`domain_ui.py T122` 输出 `T122 OK`、`smoke.py`、`golden_smoke.py`、`economic_golden.py`、`domain_ui.py T118`）、`npm run build`、单独 `ai-diplomacy + ai-battle + ai-battle-challenger` `17/17` 与 `check:data` 均通过（`full122.log` 并行 `npm test` 为 `852/854`，0 项功能失败，2 项并行 CPU 争抢引起 T120/T121 `< 2ms/turn` 计时告警；独立证据见 `evidence/T122-run01/`）。验证内容覆盖键盘/鼠标/触控平移缩放等价性、460ms 触控长按查看与 `longPressFired` 点击防误触、连续缩放 `cellAt`/`closest` 命中检测、按优先级地名避让与 `__terraMapDebug`、`quoteTrip` 返回 `segments`/`path` 并在 `#freight-map` 绘制长单路径预览、`#routes`↔`#freight` `#trace` 跳转与 `planner.clear()` 交接、`#colorblind` 模式（`paint.ts` `cacheKey` 刷新与 `saves.ts` `camera` 排除）、`#hubs`/军报跳转，以及 `1024x768`、`768x1024`、`390x844` 响应式布局。`Q13` 物理 iPad 真机实测记为 `BLOCKED`（`evidence/T122-run01/ipad_blocked.md`）：无物理 iPadOS 真机，桌面 Playwright `has_touch=True` 触控模拟不可替代物理 iPadOS 设备测试（Safari 捏合惯性、虚拟键盘 `visualViewport` 缩放、Safari 导出共享面板及实机握持手感）。

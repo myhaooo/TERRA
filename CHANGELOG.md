@@ -464,3 +464,11 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T120 · v0.1.119
 
 通过。新建 `ai-diplomacy.mjs` 并集成至 `ai.mjs`，实现谈判、担保、退让与事件加权 AI（先过滤非法、过期授权、互斥条约及无力支付项，区分提案/签署/生效/过期生命周期，按接受度公式与 `aiWeight` × `exp(clamp(-2, 2, gain/40))` 选型并记录种子与拒绝明细；无合法选项时返回 `NO_LEGAL_OPTION` 且零扣费）；新建 `ai-diplomacy.test.mjs`。定向 5 项、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 842/842 通过，独立证据见 `evidence/T120-run01/`。下一卡 T121。回退基准：commit `d2e560d`（T119 v0.1.118）。
+
+## T121 · v0.1.120
+
+通过。新建 `ai-battle.mjs` 并集成至 `ai.mjs`，实现战场与补给 AI：优先于撤退或前线推进前处理 `restock` / `supply_convoy` / `reinforce`，严格遵守 `S02` 有界侦察与 `lastSeen` 缓存（3 回合过期、零泄漏未观测敌军），按 AI 自身作用域构建 `permitsFor` / `hostileFor` / `legalFor`，在封路或断线时执行逐段安全撤回/改道或干净 `ROAD_CLOSED` 停步，并以 `sample(seed, turn, 'ai-battle', nation, index)` 与 `st.receipts` 保障确定性与幂等回执；`1096` 整回合耗时 `< 2 ms/turn`（冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`），保持 `T046` / `T047` / `T054` / `B05.A` 语义不变；新建 `ai-battle.test.mjs`（4/4）与 `ai-battle-challenger.test.mjs`（8/8）。定向 12/12、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 854/854、`check:data` 与 `npm run build` 通过，独立证据见 `evidence/T121-run01/`。下一卡 T122。回退基准：commit `368ba4c`（T120 v0.1.119）。
+
+## T122 · v0.1.121
+
+通过（软件/桌面触控模拟通过；`Q13` iPad 真机实测 `BLOCKED`）。修改 `main.ts`、`paint.ts`、`directions.ts`、`freight.mjs`、`freight-panel.ts`、`index.html`、`style.css` 与 `domain_ui.py T122`，实现地图操作与平板/窄屏适配：统一键盘/鼠标/触控缩放与平移、460ms 触控长按查看与 `longPressFired` 点击防误触、连续缩放 `cellAt`/`closest` 命中检测、按优先级地名避让与 `__terraMapDebug`；在 `freight.mjs` `quoteTrip` 增量返回 `segments`/`path` 并接入 `#freight-map` 长单画布路径预览、打通 `#routes`↔`#freight` `#trace` 跳转与 `planner.clear()` 交接；接入 `#colorblind` 色盲模式（联动 `paint.ts` `cacheKey` 且保持 `saves.ts` 排除 `camera`）、`#hubs`/军报跳转及 `1024x768`/`768x1024`/`390x844` 响应式布局。`npm run build`、`domain_ui.py T122`（`T122 OK`）、`smoke.py`、`golden_smoke.py`、`economic_golden.py`、`domain_ui.py T118`、单独 `ai-diplomacy + ai-battle + ai-battle-challenger` `17/17` 与 `check:data` 通过（`full122.log` 并行 `npm test` `852/854`，0 功能失败、2 项 CPU 争抢导致 T120/T121 `< 2ms/turn` 计时告警）。`Q13` 物理 iPad 实机测试标记 `BLOCKED`（`evidence/T122-run01/ipad_blocked.md`），桌面 Playwright `has_touch=True` 不可替代物理 iPadOS 设备实测。独立证据见 `evidence/T122-run01/`。下一卡 T123。回退基准：commit `0bd834b`（T121 v0.1.120）。

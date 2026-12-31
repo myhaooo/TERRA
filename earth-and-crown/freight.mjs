@@ -113,10 +113,11 @@ export function quoteTrip(state,body){
   const mode=body.mode??'road'
   if(body.via!=null&&(mode!=='road'||cargo==='supply'))throw Error('战后道口只办民用公路货运')
   if(mode==='sea'){
-    const {id,distance,days,rounds,capacity}=sailing(state,source,target)
+    const {id,distance,days,rounds,capacity,path}=sailing(state,source,target)
     const used=state.freight.shipments.filter(s=>s.sea===id&&s.created===state.turn).reduce((n,s)=>n+s.quantity,0)
     requireRule(used+quantity<=capacity,'CAPACITY')
-    return {...(purpose?{purpose}:{}),distance,days,rounds,capacity:capacity-used,railTiles:0,parts:[quantity]}
+    return {...(purpose?{purpose}:{}),distance,days,rounds,capacity:capacity-used,railTiles:0,parts:[quantity],
+      segments:[],path:Array.isArray(path)?path.map(p=>p.slice()):[]}
   }
   const route=road(state,start,station,body.via)
   requireRule(['road','rail'].includes(mode),'CORRUPT')
@@ -128,7 +129,14 @@ export function quoteTrip(state,body){
     const lead=route.segments.slice(0,route.segments.indexOf(fast)).reduce((n,k)=>n+k.length,0)
     profile.rounds=Math.max(Math.floor(lead/6)+1,profile.rounds-2)
   }
-  return {...(purpose?{purpose}:{}),distance:route.distance,...profile,rounds:profile.rounds+parts.length-1,capacity:Math.min(12,...route.segments.map(leg=>conditions.capacity(leg,mode))),parts}
+  const segments=route.segments.map(leg=>({
+    roadId:leg.roadId,from:leg.from,to:leg.to,length:leg.length,
+    capacity:conditions.capacity(leg,mode),rail:Boolean(conditions.rail(leg)),
+    closed:conditions.capacity(leg,mode)<=0,
+    path:leg.path.map(p=>p.slice())
+  }))
+  const path=(route.path??segments.flatMap((seg,i)=>i?seg.path.slice(1):seg.path)).map(p=>p.slice())
+  return {...(purpose?{purpose}:{}),distance:route.distance,...profile,rounds:profile.rounds+parts.length-1,capacity:Math.min(12,...route.segments.map(leg=>conditions.capacity(leg,mode))),parts,segments,path}
 }
 function load(state,source,target,quantity,issued,cargo='supply',mode='road',address='mobile',via){
   const {start,station}=terminals(state,source,target,address)

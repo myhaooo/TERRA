@@ -30,7 +30,7 @@
 </section>
 </aside>
 <div class="viewport">
-<canvas aria-label="战略地图，可拖动、缩放并点选城市" id="map"></canvas>
+<canvas aria-label="战略地图，可拖动、缩放并点选城市" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - 0" id="map" tabindex="0"></canvas>
 <div class="start-bar"><time id="date"></time><button id="new-game" aria-haspopup="dialog">新建开局</button></div>
 <button id="forecast" hidden></button>
 <div id="turn-bar" hidden><span id="turn-info" aria-live="polite"></span><button id="report-open" hidden>查看评定</button><button id="economy-open" aria-haspopup="dialog">经济</button><button id="stock-open" aria-haspopup="dialog"></button><button id="advance">下一回合 →</button></div>
@@ -75,6 +75,7 @@
 <details><summary>地理档案</summary><p id="geography"></p></details>
 <label>底图<select id="cover"><option value="realm">管辖区域</option><option value="terrain">自然地形</option><option value="food">粮食潜力</option><option value="timber">木材潜力</option><option value="iron">铁矿潜力</option><option value="ore">源石原矿潜力</option></select></label>
 <label><input id="boundaries" type="checkbox" checked> 显示国界</label>
+<label><input id="colorblind" type="checkbox"> 色弱高对比模式</label>
 <div id="legend"></div>
 <label>枢纽与矿区定位<select id="hubs"></select></label>
 <form method="dialog"><button>查看地图</button></form>
@@ -144,7 +145,7 @@
 <div class="stop" id="gate-stop" hidden><label for="via-gate">民运道口</label><select id="via-gate"></select></div>
 <div class="stop" id="binding"><label for="address">地址</label><select id="address"><option value="mobile">追随城体</option><option value="site">送到旧址</option></select></div>
 <div id="trip-options"><div class="stop"><label for="mode">方式</label><select id="mode"><option value="road">公路</option><option value="rail">铁路优先 · 现有轨道</option><option value="sea">海路 · 两港直航</option></select></div><div id="mode-note"></div><div class="stop"><label for="cargo">用途</label><select id="cargo"><option value="supply">军需 · 优先</option><option value="food">粮食 · 民用</option><option value="energy">能源</option><option value="med">药品</option></select></div></div>
-<div class="stop"><label for="units">数量</label><input id="units" type="number" value="1" min="1" max="12"><button id="send">预留并装车</button></div>
+<div class="stop"><label for="units">数量</label><input id="units" type="number" value="1" min="1" max="12"><button id="send">预留并装车</button><button id="freight-map" type="button">地图预览路线</button></div>
 <div id="trip"></div></details>
 <details id="relocate"><summary>行城迁移</summary>
 <div class="stop"><label for="mobile">城体</label><select id="mobile"></select></div>

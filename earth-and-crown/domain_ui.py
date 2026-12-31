@@ -1396,3 +1396,268 @@ elif card=='T118':
     assert p.locator('#fieldtask-skip-G1-recon').count()==0
     p.evaluate("document.dispatchEvent(new CustomEvent('story-place',{detail:'MISSING_ENTITY_404'}))")
     ok(card)
+elif card=='T122':
+    from playtest import save,reload_latest,freight,transfer,turns
+    import json
+    from pathlib import Path
+    p.set_default_timeout(25000)
+    atlas_data=json.loads(Path('atlas.json').read_text(encoding='utf-8'))
+    def city_info(year,cid):
+        return next(c for c in atlas_data[str(year)]['cities'] if c['id']==cid)
+    def dbg():
+        return p.evaluate('()=>window.__terraMapDebug')
+    def hex_screen(col,row):
+        d=dbg();b=p.locator('#map').bounding_box()
+        u=col+0.5+(row&1)*0.5
+        v=(row+0.5)*(0.75**0.5)
+        return (b['x']+d['w']/2+(u-d['cx'])*d['scale']*d['zoom'],
+                b['y']+d['h']/2+(v-d['cy'])*d['scale']*d['zoom'])
+    def check_hud_and_overflow(label_ctx):
+        assert p.evaluate('()=>document.body.scrollWidth<=document.body.clientWidth&&document.documentElement.scrollWidth<=document.documentElement.clientWidth'),f'overflow body at {label_ctx}'
+        res=p.evaluate('''()=>{
+          const vis=s=>{const el=document.querySelector(s);if(!el||el.hidden)return null;const r=el.getBoundingClientRect();return (r.width>0&&r.height>0)?r:null};
+          const pairs=[['#turn-bar','.controls'],['#turn-bar','.start-bar'],['#trace','#turn-bar'],['#trace','.controls'],['.start-bar','.controls']];
+          const overlap=(a,b)=>a&&b&&!(a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5);
+          for(const [sa,sb] of pairs){const a=vis(sa),b=vis(sb);if(overlap(a,b))return sa+' overlaps '+sb+': '+JSON.stringify([a,b]);}
+          return '';
+        }''')
+        assert not res,f'HUD overlap at {label_ctx}: {res}'
+    def check_labels_no_overlap(ctx_name):
+        d=dbg()
+        assert int(p.get_attribute('#map','data-label-count'))==len(d['labels'])>0,f'missing labels {ctx_name}'
+        labels=d['labels']
+        for i,a in enumerate(labels):
+            assert a['left']>=0 and a['right']<=d['w']+0.5 and a['top']>=0 and a['bottom']<=d['h']+0.5,f'label out of bounds {ctx_name}: {a}'
+            for b in labels[i+1:]:
+                sep=(a['right']<=b['left'] or b['right']<=a['left'] or a['bottom']<=b['top'] or b['bottom']<=a['top'])
+                assert sep,f'overlapping labels {ctx_name}: {a} vs {b}'
+    def send_touch(etype,x,y,pid=1,primary=True):
+        p.evaluate('''([etype,x,y,pid,primary])=>{
+          const m=document.getElementById('map');
+          m.dispatchEvent(new PointerEvent(etype,{bubbles:true,cancelable:true,pointerId:pid,pointerType:'touch',isPrimary:primary,clientX:x,clientY:y,buttons:etype==='pointerup'?0:1}));
+        }''',[etype,x,y,pid,primary])
+
+    # 1. Multi-viewport responsive check (has_touch=True): 1024x768, 768x1024, 390x844, 1280x800
+    for vw,vh in [(1024,768),(768,1024),(390,844),(1280,800)]:
+        p.set_viewport_size({'width':vw,'height':vh})
+        run('domain-ui')
+        p.click('#new-game');p.click('#begin')
+        check_hud_and_overflow(f'{vw}x{vh}:hud')
+        # Check open dialogs scrollWidth <= clientWidth
+        for open_fn,dlg in [
+            (lambda:p.click('#layers'),'#layer-panel'),
+            (lambda:p.click('#routes'),'#planner'),
+            (lambda:p.click('#stock-open'),'#stock-panel'),
+            (lambda:(p.click('#stock-open'),p.click('#freight-open')),'#freight'),
+            (lambda:p.click('#economy-open'),'#books'),
+        ]:
+            open_fn()
+            p.wait_for_selector(dlg+'[open]')
+            assert p.evaluate(f'()=>{{const d=document.querySelector("{dlg}");return d.scrollWidth<=d.clientWidth+1}}'),f'{dlg} horizontal overflow at {vw}x{vh}'
+            p.keyboard.press('Escape')
+        # Trigger #trace via freight preview on this viewport too
+        p.click('#stock-open');p.click('#freight-open')
+        if not p.is_visible('#origin'):p.click('#transfer summary')
+        p.select_option('#origin','G1');p.select_option('#destination','G18')
+        p.click('#freight-map')
+        p.wait_for_selector('#trace:not([hidden])')
+        check_hud_and_overflow(f'{vw}x{vh}:with-trace')
+        p.click('#trace');p.click('#freight-close')
+
+    # 2. Mouse, keyboard, and touch pan-zoom parity + continuous zoom hit-testing + long-press (at 1024x768)
+    p.set_viewport_size({'width':1024,'height':768})
+    run('domain-ui')
+    p.click('#new-game');p.click('#begin')
+    assert p.get_attribute('#map','tabindex')=='0'
+    # Focus map and test keyboard pan & zoom
+    p.eval_on_selector('#map','m=>m.focus()')
+    d0=dbg()
+    p.keyboard.press('ArrowRight');p.keyboard.press('ArrowDown')
+    d1=dbg()
+    assert d1['cx']>d0['cx'] and d1['cy']>d0['cy'],(d0,d1)
+    p.keyboard.press('ArrowLeft');p.keyboard.press('ArrowUp')
+    d2=dbg()
+    assert abs(d2['cx']-d0['cx'])<0.01 and abs(d2['cy']-d0['cy'])<0.01
+    p.keyboard.press('+');p.keyboard.press('+')
+    assert dbg()['zoom']>2.0
+    p.keyboard.press('-')
+    assert 1.4<dbg()['zoom']<1.6
+    p.keyboard.press('0')
+    d_reset=dbg()
+    assert abs(d_reset['zoom']-1.0)<1e-6 and abs(d_reset['cx']-d0['cx'])<0.01
+
+    # Mouse drag pan parity
+    mb=p.locator('#map').bounding_box()
+    mx,my=mb['x']+mb['width']/2,mb['y']+mb['height']/2
+    p.mouse.move(mx,my);p.mouse.down();p.mouse.move(mx-60,my-40,steps=4);p.mouse.up()
+    d_mouse=dbg()
+    assert d_mouse['cx']>d0['cx'] and d_mouse['cy']>d0['cy']
+    p.keyboard.press('0')
+
+    # Touch drag pan + 2-finger pinch zoom parity
+    send_touch('pointerdown',mx,my,pid=10,primary=True)
+    send_touch('pointermove',mx-50,my-35,pid=10,primary=True)
+    send_touch('pointerup',mx-50,my-35,pid=10,primary=True)
+    d_tdrag=dbg()
+    assert d_tdrag['cx']>d0['cx'] and d_tdrag['cy']>d0['cy']
+    p.keyboard.press('0')
+    # 2-finger pinch out -> zoom in
+    send_touch('pointerdown',mx-40,my,pid=21,primary=True)
+    send_touch('pointerdown',mx+40,my,pid=22,primary=False)
+    send_touch('pointermove',mx-100,my,pid=21,primary=True)
+    send_touch('pointermove',mx+100,my,pid=22,primary=False)
+    send_touch('pointerup',mx-100,my,pid=21,primary=True)
+    send_touch('pointerup',mx+100,my,pid=22,primary=False)
+    assert dbg()['zoom']>2.0,dbg()
+    p.keyboard.press('0')
+
+    # Touch long-press (>= 460ms) inspect without opening dialog or shifting camera or double-firing tap
+    verdun=city_info(1029,'B3')
+    vx,vy=hex_screen(verdun['col'],verdun['row'])
+    cam_before=dbg()
+    city_before=get('#city')
+    send_touch('pointerdown',vx,vy,pid=31,primary=True)
+    p.wait_for_timeout(540)
+    assert not p.evaluate('()=>!!document.querySelector("dialog[open]")')
+    assert p.is_visible('#cell') and get('#cell').startswith(f"{verdun['col']} , {verdun['row']} ")
+    assert p.is_visible('#hint') and verdun['name'] in get('#hint')
+    assert get('#city')==city_before
+    cam_after=dbg()
+    assert abs(cam_after['cx']-cam_before['cx'])<1e-6 and abs(cam_after['cy']-cam_before['cy'])<1e-6 and abs(cam_after['zoom']-cam_before['zoom'])<1e-6
+    send_touch('pointerup',vx,vy,pid=31,primary=True)
+    assert get('#city')==city_before,'long-press pointerup must not double-fire tap show()'
+    # Verify normal tap does select city
+    send_touch('pointerdown',vx,vy,pid=32,primary=True)
+    send_touch('pointerup',vx,vy,pid=32,primary=True)
+    assert get('#city')==verdun['name']
+
+    # Continuous zoom (1.0 -> 2.37 -> 6.84 -> 14.2) hit-testing & label non-overlap
+    import math
+    reims=city_info(1029,'G4')
+    p.click('#reset')
+    for target_z in [1.0,2.37,6.84,14.2]:
+        cur_z=dbg()['zoom']
+        if abs(target_z-cur_z)>0.05:
+            rx,ry=hex_screen(reims['col'],reims['row'])
+            p.mouse.move(rx,ry)
+            p.mouse.wheel(0,-math.log(target_z/cur_z)/0.0017)
+            p.wait_for_timeout(80)
+        z_now=dbg()['zoom']
+        assert abs(z_now-target_z)<0.25,(target_z,z_now)
+        check_labels_no_overlap(f'1029-z{target_z}')
+        hx,hy=hex_screen(reims['col'],reims['row'])
+        p.mouse.click(hx,hy)
+        assert get('#cell').startswith(f"{reims['col']} , {reims['row']} "),get('#cell')
+        assert get('#city')==reims['name'],get('#city')
+
+    # 3. Colorblind toggle (#colorblind): visual diff, zero world mutation, excluded from saves.ts camera
+    p.click('#reset')
+    state_before=p.evaluate('''()=>{
+      const item=document.querySelector('#turn-info').textContent;
+      return {turn:item,city:document.querySelector('#city').textContent};
+    }''')
+    canvas_before=p.eval_on_selector('#map','m=>m.toDataURL()')
+    p.click('#layers')
+    p.check('#colorblind')
+    p.click('#layer-panel form button')
+    assert p.get_attribute('body','data-colorblind')=='true'
+    assert p.get_attribute('#map','data-colorblind')=='true'
+    canvas_after=p.eval_on_selector('#map','m=>m.toDataURL()')
+    assert canvas_after!=canvas_before,'#colorblind must visibly change canvas rendering'
+    save()
+    saved_cam=p.evaluate('''()=>{
+      const idx=JSON.parse(localStorage.getItem('earth-and-crown:v7:save:index'))[0];
+      return JSON.parse(localStorage.getItem(idx.key)).camera;
+    }''')
+    assert 'colorblind' not in saved_cam and set(saved_cam.keys())<={'id','placeId','cx','cy','zoom','cover','edges'},saved_cam
+    assert p.evaluate('''()=>{
+      const item=document.querySelector('#turn-info').textContent;
+      return {turn:item,city:document.querySelector('#city').textContent};
+    }''')==state_before
+    p.click('#layers');p.uncheck('#colorblind');p.click('#layer-panel form button')
+
+    # 4. Long-order canvas preview in #freight (#freight-map) + Layer hub jump + Military dispatch (军报) jump
+    freight()
+    if not p.is_visible('#origin'):p.click('#transfer summary')
+    p.select_option('#origin','G1');p.select_option('#destination','G18')
+    assert '经 ' in get('#trip') and '段' in get('#trip'),get('#trip')
+    before_freight_px=p.eval_on_selector('#map','m=>m.toDataURL()')
+    p.click('#freight-map')
+    p.wait_for_selector('#freight',state='hidden')
+    assert p.is_visible('#trace') and p.get_attribute('#trace','data-source')=='freight'
+    assert '预览 · ' in get('#trace')
+    assert p.eval_on_selector('#map','m=>m.toDataURL()')!=before_freight_px
+    p.click('#trace')
+    p.wait_for_selector('#freight[open]')
+    assert '在途 0' in get('#freight-summary'),'freight preview must not submit/mutate shipments'
+    # Regression: #freight-map -> #routes -> #dismiss clears #trace; #routes #follow -> #freight-map -> #trace -> #freight-close handoff
+    p.click('#freight-map')
+    p.wait_for_selector('#trace[data-source="freight"]')
+    p.click('#routes')
+    p.wait_for_selector('#planner[open]')
+    assert not p.is_visible('#trace') and p.get_attribute('#trace','data-source') is None
+    p.click('#dismiss')
+    p.wait_for_selector('#planner',state='hidden')
+    assert not p.is_visible('#trace')
+    p.click('#routes');p.select_option('#from','G1');p.select_option('#to','G18');p.click('#follow')
+    p.wait_for_selector('#trace:not([hidden])')
+    assert p.get_attribute('#trace','data-source') is None
+    p.click('#stock-open');p.click('#freight-open')
+    if not p.is_visible('#origin'):p.click('#transfer summary')
+    p.select_option('#origin','G1');p.select_option('#destination','G18')
+    p.click('#freight-map')
+    p.wait_for_selector('#trace[data-source="freight"]')
+    p.click('#trace')
+    p.wait_for_selector('#freight[open]')
+    p.click('#freight-close')
+    assert not p.is_visible('#trace')
+
+    # Layer hub jump
+    p.click('#layers');p.select_option('#hubs','G23')
+    p.wait_for_selector('#layer-panel',state='hidden')
+    assert get('#city')=='朗斯'
+
+    # Military dispatch (军报) jump + story-place close-all-dialogs jump
+    for _ in range(12):p.click('#advance')
+    p.click('#economy-open');p.select_option('#book-city','G1');p.select_option('#econ-mode','fieldTasks')
+    assert p.locator('#notice-jump-R-G1-recon-13').count()==1
+    p.click('#notice-jump-R-G1-recon-13')
+    assert p.input_value('#econ-mode')=='maneuver' and get('#city')=='林贡斯'
+    p.evaluate("document.dispatchEvent(new CustomEvent('story-place',{detail:'G18'}))")
+    p.wait_for_selector('#books',state='hidden')
+    assert get('#city')=='圣洛'
+
+    # 5. Dual-map (1029 & 1096) tablet landscape (1024x768) full E2E flow:
+    # inspect city -> select route -> submit order -> cancel/withdraw order -> submit shipment -> save & reload!
+    for year,actor,c_from,c_to,target_name in [(1029,'GAU','G1','G18','圣洛'),(1096,'URS','URS01','URS05','图利斯卡亚')]:
+        run('domain-ui')
+        if year==1096:change_map(1096)
+        p.click('#new-game');p.select_option('#actor',actor);p.click('#begin')
+        dest=city_info(year,c_to)
+        p.fill('#query',target_name);p.press('#query','Enter')
+        assert get('#city')==target_name
+        dx,dy=hex_screen(dest['col'],dest['row'])
+        send_touch('pointerdown',dx,dy,pid=41,primary=True)
+        send_touch('pointerup',dx,dy,pid=41,primary=True)
+        assert get('#cell').startswith(f"{dest['col']} , {dest['row']} ") and get('#city')==target_name
+        p.click('#routes')
+        p.select_option('#from',c_from);p.select_option('#to',c_to)
+        p.click('#follow')
+        assert p.is_visible('#trace') and target_name in get('#trace')
+        p.click('#trace');p.click('#erase')
+        p.click('#stock-open')
+        p.click('#reserve');assert get('#held')=='12'
+        p.click('#release');assert get('#held')=='0'
+        p.click('#freight-open')
+        transfer(c_from,c_to,1)
+        assert '在途 1' in get('#freight-summary')
+        p.click('#freight-close')
+        save()
+        p.reload()
+        reload_latest()
+        assert get('#city')==target_name
+        freight()
+        assert '在途 1' in get('#freight-summary')
+        p.click('#freight-close')
+        check_labels_no_overlap(f'e2e-{year}')
+    ok(card)

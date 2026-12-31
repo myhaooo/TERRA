@@ -30,7 +30,7 @@ export const terrainColors:Record<string,string>={'.':'#c9be81',f:'#689568',h:'#
 const inks=Object.fromEntries(Object.entries(terrainColors).map(([code,hex])=>[code,parseInt(hex.slice(1),16)]))
 const blockSize=64
 export function landscape({grid:g,roads}:Atlas,map:1029|1096){
-  let mode='realm',edges=true
+  let mode='realm',edges=true,colorblind=false
   const zones=borders[map].map(z=>{
     const path=new Path2D()
     let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
@@ -65,7 +65,7 @@ export function landscape({grid:g,roads}:Atlas,map:1029|1096){
   }
   function tile(col:number,row:number,x:number,y:number,W:number,H:number){
     const id=row*across+col
-    const cacheKey=mode+':'+edges+':'+id
+    const cacheKey=mode+':'+edges+':'+(colorblind?'cb1':'cb0')+':'+id
     const old=cache.get(cacheKey)
     if(old)return old
     const canvas=document.createElement('canvas'), density=g.width>400?3:6
@@ -79,7 +79,7 @@ export function landscape({grid:g,roads}:Atlas,map:1029|1096){
     const {width:pw,height:ph}=canvas
     const img=c.createImageData(pw,ph),pixels=img.data
     const resource=fields[map].resource.layers[mode]
-    const ramp=resource?parseInt(ramps[mode].slice(1),16):0
+    const ramp=resource?(colorblind?0x0072b2:parseInt(ramps[mode].slice(1),16)):0
     const shade=Array.from({length:10},(_,i)=>[16,8,0].reduce((v,b)=>{
       const a=(0xf3e5bb>>b)&255
       return v*256+Math.round(a+(((ramp>>b)&255)-a)*i/9)
@@ -121,21 +121,33 @@ export function landscape({grid:g,roads}:Atlas,map:1029|1096){
     }
     const road=paths.get(id)
     if(road){
-      c.lineJoin='round';c.strokeStyle='#fff1c396';c.lineWidth=.52;c.stroke(road)
-      c.strokeStyle='#66442f9a';c.lineWidth=.24;c.setLineDash([.78,.22]);c.stroke(road);c.setLineDash([])
+      c.lineJoin='round'
+      if(colorblind){
+        c.strokeStyle='#f8fafc';c.lineWidth=.68;c.stroke(road)
+        c.strokeStyle='#111827';c.lineWidth=.34;c.setLineDash([.9,.45]);c.stroke(road);c.setLineDash([])
+      }else{
+        c.strokeStyle='#fff1c396';c.lineWidth=.52;c.stroke(road)
+        c.strokeStyle='#66442f9a';c.lineWidth=.24;c.setLineDash([.78,.22]);c.stroke(road);c.setLineDash([])
+      }
     }
     if(edges)for(const {path} of nearby){
-      c.lineWidth=1.4;c.strokeStyle='#54361e2b';c.stroke(path)
-      c.lineWidth=.52;c.strokeStyle='#483424';c.stroke(path)
-      c.lineWidth=.16;c.strokeStyle='#ffeac0';c.stroke(path)
+      if(colorblind){
+        c.lineWidth=1.5;c.strokeStyle='#0f172a55';c.stroke(path)
+        c.lineWidth=.66;c.strokeStyle='#0f172a';c.stroke(path)
+        c.lineWidth=.24;c.strokeStyle='#ffffff';c.setLineDash([1.1,.45]);c.stroke(path);c.setLineDash([])
+      }else{
+        c.lineWidth=1.4;c.strokeStyle='#54361e2b';c.stroke(path)
+        c.lineWidth=.52;c.strokeStyle='#483424';c.stroke(path)
+        c.lineWidth=.16;c.strokeStyle='#ffeac0';c.stroke(path)
+      }
     }
     if(cache.size>=(g.width>400?260:60))cache.delete(cache.keys().next().value!)
     cache.set(cacheKey,canvas)
     return canvas
   }
-  function render(c:CanvasRenderingContext2D,left:number,top:number,s:number,w:number,h:number,layer:string,showEdges:boolean){
-    if(mode!==layer||edges!==showEdges){
-      mode=layer;edges=showEdges
+  function render(c:CanvasRenderingContext2D,left:number,top:number,s:number,w:number,h:number,layer:string,showEdges:boolean,highContrast=false){
+    if(mode!==layer||edges!==showEdges||colorblind!==highContrast){
+      mode=layer;edges=showEdges;colorblind=highContrast
     }
     const visible=cells.visibleChunks({minCol:-left/s-.5,maxCol:(w-left)/s,minRow:-top/s/step,maxRow:(h-top)/s/step},blockSize)
     c.canvas.dataset.blocks=String(visible.length)
