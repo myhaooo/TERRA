@@ -12,6 +12,45 @@ import atlas from './atlas.json' with {type:'json'}
 import {calendarAt, sample} from './turns.ts'
 import {cents, foodRequirement, fiscalStatic} from './vendor/dot/economy.mjs'
 import {activeRates, focusEligibility, monthlyPP, relationKey, vote} from './vendor/dot/government.mjs'
+import {
+  advanceDiplomacyTurn,
+  breachTreaty,
+  computeAcceptance,
+  createDiplomacyState,
+  createEventState,
+  diplomacyCandidates,
+  evaluateDiplomacy,
+  evaluateEvents,
+  hasEligibleEventWindow,
+  isAuthorizationValid,
+  isTreatyEffective,
+  observeDiplomacy,
+  quoteDiplomacy,
+  quoteEventChoice,
+  scoreDiplomacy,
+  scoreEventChoice,
+  submitDiplomacy,
+  submitEventChoice,
+  treatyLifecycleStatus
+} from './ai-diplomacy.mjs'
+
+export {
+  breachTreaty,
+  computeAcceptance,
+  diplomacyCandidates,
+  evaluateDiplomacy,
+  evaluateEvents,
+  isAuthorizationValid,
+  isTreatyEffective,
+  observeDiplomacy,
+  quoteDiplomacy,
+  quoteEventChoice,
+  scoreDiplomacy,
+  scoreEventChoice,
+  submitDiplomacy,
+  submitEventChoice,
+  treatyLifecycleStatus
+}
 
 const PROFILE_BY_NATION = new Map(aiProfiles.map(p => [p.nation, Object.freeze({
   ...p,
@@ -159,6 +198,8 @@ function buildNationState(map, nation) {
     deficitMonths: 0,
     months: [],
     austerityUntil: 0,
+    diplomacy: createDiplomacyState(),
+    events: createEventState(),
     receipts: {},
     log: []
   }
@@ -1180,6 +1221,8 @@ function advanceNationTurn(s, st) {
       st.stock.food = Math.max(0, (st.stock.food ?? 0) + foodDelta)
     }
   }
+
+  advanceDiplomacyTurn(s, st)
 }
 
 export const ai = {
@@ -1196,13 +1239,20 @@ export const ai = {
   turn(s) {
     const aiState = s.civic?.ai
     if (!aiState) return
-    const runDecisions = s.turn === 1 || s.turn % 6 === 0
+    const runPolitics = s.turn === 1 || s.turn % 6 === 0
+    const runDiplomacyQuarterly = s.turn === 1 || s.turn % 18 === 0
     for (const nation of aiState.order) {
       const st = aiState.nations[nation]
       if (!st) continue
       advanceNationTurn(s, st)
-      if (runDecisions) {
+      if (runPolitics) {
         evaluatePolitics(s, nation)
+      }
+      if (runDiplomacyQuarterly || (st.diplomacy?.recalculate?.length ?? 0) > 0) {
+        evaluateDiplomacy(s, nation)
+      }
+      if (st.events && hasEligibleEventWindow(s, st, nation)) {
+        evaluateEvents(s, nation)
       }
     }
   },
@@ -1218,10 +1268,13 @@ export const ai = {
         treasury: st.treasury,
         pp: st.pp,
         stability: st.stability,
+        goodwill: st.goodwill,
         focus: st.focus,
         completed: [...st.completed],
         research: structuredClone(st.research),
         policies: structuredClone(st.policies),
+        diplomacy: structuredClone(st.diplomacy ?? createDiplomacyState()),
+        events: structuredClone(st.events ?? createEventState()),
         stock: {...st.stock},
         deficitMonths: st.deficitMonths,
         log: st.log.slice(-10)

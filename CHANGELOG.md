@@ -460,3 +460,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T119 · v0.1.118
 
 通过。`prepare.py` 导出 `content/v7/ai.json`（19 国偏好）并在 `check-data.mjs` 校验；新建 `ai.mjs`（接入 `domains.mjs`），实现基于 `observe → quote → submit` 的政治/建设/科研/国策 AI（同规则校验、幂等回执、无透支无双扣、`sample` 确定性与 `+1.577 ms/turn` 轻量开销）；新建 `ai-politics.test.mjs` 覆盖 19 套国别偏好与饥荒/赤字/和平繁荣三快照。定向 4 项、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 837/837 通过，独立证据见 `evidence/T119-run01/`。下一卡 T120。回退基准：commit `89e0ef7`（T118 v0.1.117）。
+
+## T120 · v0.1.119
+
+通过。新建 `ai-diplomacy.mjs` 并集成至 `ai.mjs`，实现谈判、担保、退让与事件加权 AI（先过滤非法、过期授权、互斥条约及无力支付项，区分提案/签署/生效/过期生命周期，按接受度公式与 `aiWeight` × `exp(clamp(-2, 2, gain/40))` 选型并记录种子与拒绝明细；无合法选项时返回 `NO_LEGAL_OPTION` 且零扣费）；新建 `ai-diplomacy.test.mjs`。定向 5 项、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 842/842 通过，独立证据见 `evidence/T120-run01/`。下一卡 T121。回退基准：commit `d2e560d`（T119 v0.1.118）。

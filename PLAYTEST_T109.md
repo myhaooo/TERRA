@@ -131,3 +131,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T119 · 发展与政治 AI
 
 定向 `ai-politics.test.mjs` 4/4（19 国 `ai.json` 权重/分支/科研/安全储备偏好明细、饥荒/财政赤字/和平繁荣三快照对照、非法/越权/不支持度 `< 30` 候选零副作用拒绝、幂等重放不双扣、同种子回放与单玩家 `apply(r)` 隔离）、`golden_smoke.py`、`economic_golden.py` 及全量 `npm test` 837/837 与 `check:data` 通过（独立证据见 `evidence/T119-run01/`；1096 17 个 AI 国家每回合开销 `+1.577 ms/turn`）。
+
+### T120 · 外交与事件 AI
+
+定向 `ai-diplomacy.test.mjs` 5/5（同种子回放与存读档一致、外交授权过期拒绝且零副作用、互斥条约/承诺拒绝、无力支付过滤与无合法选项 `NO_LEGAL_OPTION` 零扣费、事件 `aiWeight × exp(clamp(-2, 2, gain/40))` 与提案/签署/生效/过期生命周期及接受度阈值/违约重算）、`golden_smoke.py`、`economic_golden.py` 及全量 `npm test` 842/842 与 `check:data` 通过（独立证据见 `evidence/T120-run01/`；`1029` / `1096` `ai.turn` 耗时分别为 `0.235 / 0.419 ms/turn`）。

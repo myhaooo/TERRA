@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T119 · v0.1.118
+# 《泰拉：帝国时代》当前交接 · T120 · v0.1.119
 
-原工程 earth-and-crown。下一项 T120。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T121。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -575,3 +575,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T119 · v0.1.118
 
 通过。接入发展与政治 AI（`prepare.py` 导出 `content/v7/ai.json` 并在 `check-data.mjs` 校验 19 国权重与阈值；新建 `ai.mjs` 并接入 `domains.mjs`），以轻量分国隔离态运行 `observe → quote → submit`（同规则/成本/前置/议会支持门限校验，严格幂等不重扣不透支，使用 `sample(seed, turn, 'ai-politics', nation, index)` 保持确定性；1096 17 个 AI 国家整回合增量仅 `+1.577 ms/turn`）。定向 `ai-politics.test.mjs` 4/4（19 国偏好明细与回执、饥荒/赤字/和平繁荣三组快照、非法/越权拒绝、同种子与单玩家隔离）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 837/837 与 `check:data` 通过。独立证据见 `evidence/T119-run01/`。下一卡 T120。回退基准：commit `89e0ef7`（T118 v0.1.117）。
+
+## T120 · v0.1.119
+
+通过。接入外交与事件 AI（新建 `ai-diplomacy.mjs` 并集成至 `ai.mjs`），严格执行先过滤非法/不可支付项再评分（`observe → filter → quote → score → submit`），区分提案、签署、生效窗口与过期授权，按 `04_政治科研与AI.md` 接受度公式、违约信誉 `-8` 重算及 `aiWeight` × `exp(clamp(-2, 2, gain/40))` 决策并记录候选分值、种子与拒绝原因；无合法选项时安全空转且零扣费（`1029` / `1096` 整回合 AI 耗时 `0.235 / 0.419 ms/turn`）。定向 `ai-diplomacy.test.mjs` 5/5（同种子存读档一致、外交授权过期拒绝、互斥承诺拒绝、无合法选项零扣费、`aiWeight`/条约生命周期/接受度阈值）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 842/842 与 `check:data` 通过。独立证据见 `evidence/T120-run01/`。下一卡 T121。回退基准：commit `d2e560d`（T119 v0.1.118）。
