@@ -115,3 +115,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T115 · 谢拉格（雪线接力队）
 
 定向 10 项（`country-cards.test.mjs` 含 `NKJE01–02` 双案、国策 `KJE_F1..6`/专研 `KJE_T1..2`/军官 `KJE_O1..2`/开局驻地 `KJE01`、`SPEC_KJE` `mountain` 专长山地/平地对照及 `B10`/`D07` 三条件反例不干扰回归、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NKJE01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NKJE01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 786/786 通过（独立证据见 `evidence/T115-run01/`）。浏览器 UI 实测（`domain_ui.py T115`）：1096 谢拉格（`KJE01`）核验 `KJE_F1` / `KJE_F2` 启用与前置限制、军官任免、专研与 `SPEC_KJE` 专长及国家目标显示；开局启动 `KJE_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NKJE01` 窗口，确认 `NKJE01.A`（`med -2`、`repair 4`、6 回合后 `goodwill 2`）与 `NKJE01.B`（`pp -3`、`credit 3`、6 回合后 `intel 2`）预览与选项均可用，导出 `KJE-10.json` 后执行 `NKJE01.A` 并存档刷新推进一回合确认 `已决 NKJE01.A` 持久留存且不可重复提交。
+
+### T116 · 萨米（树痕向导）
+
+定向 10 项（`country-cards.test.mjs` 含 `NSAM01–02` 双案、国策 `SAM_F1..6`/专研 `SAM_T1..2`/军官 `SAM_O1..2`、`SAM01` 非城市 `seat` 与 `SAM51` 开局仓站兼容、`SPEC_SAM` `stale_intel` 有界侦察对照及 `B16`/`D08` 不干扰回归、通畅与封路履约）、原验收 60/60（`PASS_REPORTED_RUNTIME_TRACE`）、V8 审阅 3/3（`NSAM01–02` 为 `FIXTURE_TRACE_CONSISTENT_REVIEW`，`NSAM01-normal` 为 `NORMAL_TRACE_CONSISTENT_REVIEW`）及全量 `npm test` 796/796 通过（独立证据见 `evidence/T116-run01/`）。浏览器 UI 实测（`domain_ui.py T116`）：1096 萨米（因 `SAM01` 非城市，开在可调度仓站 `SAM51`）核验 `SAM_F1` / `SAM_F2` 启用与前置限制、军官任免、专研与 `SPEC_SAM` 专长及国家目标显示；开局启动 `SAM_F1`、专研与 `REC01` 并推进至第 10 回合进入 `NSAM01` 窗口，确认 `NSAM01.A`（`supply -3`、`intel 5`、6 回合后 `justice 1`）与 `NSAM01.B`（`timber -4`、`risk -4`、6 回合后 `loyalty 2`）预览与选项均可用，导出 `SAM-10.json` 后执行 `NSAM01.A` 并存档刷新推进一回合确认 `已决 NSAM01.A` 持久留存且不可重复提交。

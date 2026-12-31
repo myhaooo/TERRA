@@ -1,0 +1,270 @@
+[
+  {
+    "id": "NSAM01",
+    "card": "T116",
+    "title": "树影缺一格",
+    "scenario": 1096,
+    "nation": "SAM",
+    "actorLabel": "萨米",
+    "placeRefs": [
+      {
+        "id": "SAM01",
+        "name": "察帕特",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        10,
+        70
+      ],
+      "rule": "local",
+      "condition": "当地仍有行政或救济组织",
+      "check": {
+        "field": "localOpen",
+        "op": "eq",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start"
+    },
+    "ruleSource": "当地仍有行政或救济组织",
+    "system": "地方治理",
+    "normalProbePlan": "保持本地合法行政/救济组织，核真实开闭状态与权限；仅有城市名不证明组织开门。",
+    "domainReadsRequired": "local administrative or relief organization",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NSAM01.A",
+        "text": "重走旧路",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "supply",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "intel",
+            "value": 5
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM01",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "justice",
+            "after": 6,
+            "value": 1
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [
+          "NSAM02"
+        ],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NSAM01.B",
+        "text": "暂缓并设回返点",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "timber",
+            "value": -4
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "risk",
+            "value": -4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM01",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "loyalty",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [
+      "NSAM02"
+    ],
+    "afterText": "6 回合后，甲案中登记册核验结束，乙案中地方代表带回回执。第一案还会提高下一项关联议案的优先级。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  },
+  {
+    "id": "NSAM02",
+    "card": "T116",
+    "title": "归程的第四盏灯",
+    "scenario": 1096,
+    "nation": "SAM",
+    "actorLabel": "萨米",
+    "placeRefs": [
+      {
+        "id": "SAM08",
+        "name": "瓦尔德",
+        "region": "SAM",
+        "originalMobileFlag": false,
+        "originalIsCity": false
+      }
+    ],
+    "trigger": {
+      "window": [
+        18,
+        78
+      ],
+      "rule": "border",
+      "condition": "至少一个可联系的外部主体",
+      "check": {
+        "field": "foreignContact",
+        "op": "gte",
+        "value": 1
+      },
+      "phase": "afterOrders",
+      "priority": 25,
+      "once": true,
+      "years": [
+        1096,
+        null
+      ],
+      "clock": "modern_start",
+      "boostIf": {
+        "flag": "choice.NSAM01",
+        "is": "A",
+        "priorityPlus": 15
+      }
+    },
+    "ruleSource": "至少一个可联系的外部主体",
+    "system": "外交/外部联系",
+    "normalProbePlan": "按正常外交/贸易接触系统核合法可联系主体，不直接操作外国。",
+    "domainReadsRequired": "foreignContact, visibility permission and legal relation",
+    "sourceStartAnchor": {
+      "countryStart": true,
+      "seat": "SAM01",
+      "startingDataHint": {}
+    },
+    "reachabilityCategory": "DIRECT_ELIGIBLE_START_UNVERIFIED",
+    "normalStartStatus": "UNKNOWN_NOT_RUN",
+    "completedCardStatus": "UPCOMING_NOT_RUN",
+    "fixtureStatus": "NOT_RUN",
+    "risks": [
+      "boostIf only raises priority, not required predecessor",
+      "verify each explicit predicate field, including exact scope",
+      "modern_start clock: use actual scenario-relative clock, not global turn",
+      "delayed outcome - scheduled is not settled"
+    ],
+    "choices": [
+      {
+        "id": "NSAM02.A",
+        "text": "让向导带队",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "food",
+            "value": -3
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "rescue",
+            "value": 4
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM02",
+            "value": "A",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "goodwill",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      },
+      {
+        "id": "NSAM02.B",
+        "text": "保持监听",
+        "expectedEffects": [
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "energy",
+            "value": -2
+          },
+          {
+            "after": 0,
+            "op": "delta",
+            "key": "forecast",
+            "value": 2
+          },
+          {
+            "op": "flag",
+            "key": "choice.NSAM02",
+            "value": "B",
+            "after": 0
+          },
+          {
+            "op": "delta",
+            "key": "archive",
+            "after": 6,
+            "value": 2
+          }
+        ],
+        "operatorCards": [],
+        "followUpObserve": [],
+        "expectedNonFlagCount": 3,
+        "actualRuntime": "NOT_RUN"
+      }
+    ],
+    "eventFollowups": [],
+    "afterText": "6 回合后，甲案中对方确认照会，乙案中本地取得见证文书。",
+    "expiry": "未满足则归档。关键节点先对实际控制、撤离或存续做替代检查。"
+  }
+]

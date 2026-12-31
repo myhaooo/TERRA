@@ -1,0 +1,1596 @@
+{
+  "eventId": "NSAM01",
+  "mode": "normal",
+  "engineBuild": "v0.1.115",
+  "evidenceRefs": [
+    "samples/SAM-10.json",
+    "v8-evidence.mjs#context"
+  ],
+  "singlePlayerFaction": "SAM",
+  "seed": 1,
+  "checkpoint": {
+    "scenario": 1096,
+    "nation": "SAM",
+    "phase": "afterOrders",
+    "year": 1096,
+    "month": 12,
+    "turn": 10,
+    "modernStartTurn": 10,
+    "actorExists": true,
+    "onceChosen": false,
+    "authorized": true,
+    "ruleTrue": true,
+    "engineEligible": true,
+    "observedFields": {
+      "staleTurns": 9,
+      "localOpen": 1,
+      "foreignContact": 17,
+      "activeFormations": 1
+    },
+    "placeIds": [
+      "SAM01"
+    ],
+    "predicateReads": [
+      {
+        "sourcePath": "actors[0]",
+        "value": "SAM",
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.events.fields",
+        "value": {
+          "staleTurns": 9,
+          "localOpen": 1,
+          "foreignContact": 17,
+          "activeFormations": 1
+        },
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "ledger.balances.SAM01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "civic.foreign.control.SAM01",
+        "value": null,
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      {
+        "sourcePath": "sky",
+        "value": {
+          "version": 4388,
+          "season": "冬季",
+          "temperature": -4.43575306981802,
+          "winter": true,
+          "warning": 3,
+          "snow": 7.43575306981802,
+          "events": [
+            {
+              "id": "1096/1096/north",
+              "kind": "暴雪",
+              "month": 12,
+              "segment": 2,
+              "site": "DURS01",
+              "radius": 3,
+              "delta": [
+                1,
+                0
+              ],
+              "duration": 3,
+              "road": "XR0862",
+              "start": 8,
+              "end": 10,
+              "name": "喀山",
+              "origin": [
+                503,
+                173
+              ],
+              "confidence": 100,
+              "center": [
+                505,
+                173
+              ],
+              "last": [
+                505,
+                173
+              ]
+            }
+          ],
+          "roads": [
+            "XR0862"
+          ]
+        },
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      }
+    ],
+    "prehist": {},
+    "evidenceRefs": [
+      "samples/SAM-10.json",
+      "v8-evidence.mjs#context"
+    ],
+    "stateHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+    "afterProbeHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+    "noMutationEvidenceRefs": [
+      "samples/SAM-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "negativeProbes": {
+    "wrong_map": {
+      "scenario": 1029,
+      "nation": "VIC",
+      "phase": "afterOrders",
+      "year": 1029,
+      "month": 8,
+      "turn": 1,
+      "modernStartTurn": 1,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": false,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 1,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "VIC",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 1,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4118,
+            "season": "夏季",
+            "temperature": 23.37916197674349,
+            "winter": false,
+            "warning": 3,
+            "snow": 0,
+            "events": [
+              {
+                "id": "1029/1029/linz",
+                "kind": "天灾带",
+                "month": 8,
+                "segment": 4,
+                "site": "L2",
+                "radius": 1,
+                "delta": [
+                  -1,
+                  0
+                ],
+                "duration": 3,
+                "start": 4,
+                "end": 6,
+                "name": "林茨",
+                "origin": [
+                  224,
+                  85
+                ],
+                "confidence": 67.45175118092448,
+                "center": [
+                  224,
+                  85
+                ],
+                "last": [
+                  222,
+                  85
+                ]
+              }
+            ],
+            "roads": []
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "86050309fd37a6ba168388d63f3661e17f2eccce22d94caed62b02a311b6b5a2",
+      "afterProbeHash": "86050309fd37a6ba168388d63f3661e17f2eccce22d94caed62b02a311b6b5a2",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "wrong_phase": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "beforeOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 1,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 1,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+      "afterProbeHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "before_window": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 9,
+      "modernStartTurn": 9,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 1,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 1,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "46dc7022fc24309181259e91f1ee13cbd7a0b3c6f586ce289e4b92c21004a1c3",
+      "afterProbeHash": "46dc7022fc24309181259e91f1ee13cbd7a0b3c6f586ce289e4b92c21004a1c3",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "after_window": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1097,
+      "month": 10,
+      "turn": 71,
+      "modernStartTurn": 71,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 1,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 1,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "e7fb3bd813147bc2e44086173f1ba520bdcc85d3a5dff0de9789a09f9faca192",
+      "afterProbeHash": "e7fb3bd813147bc2e44086173f1ba520bdcc85d3a5dff0de9789a09f9faca192",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "one_constraint_false": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 0,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 0,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "4217f6dc3e63950081839aaa739934a7850476058935c47fb808bd08c30b56c3",
+      "afterProbeHash": "4217f6dc3e63950081839aaa739934a7850476058935c47fb808bd08c30b56c3",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "rule_false": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 0,
+        "localOpen": 0,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 0,
+            "localOpen": 0,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "458e942d7eeed7a2f5bfa0afc0c2a75850666b17a8c4a2398a7fc0a58a953c4b",
+      "afterProbeHash": "458e942d7eeed7a2f5bfa0afc0c2a75850666b17a8c4a2398a7fc0a58a953c4b",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    "already_chosen": {
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": true,
+      "authorized": true,
+      "ruleTrue": true,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 1,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 1,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "eb5ad2ec86ef11fb1e3124f07c83bf9bb25d4cc17f2a3bad6186e65128f7dd04",
+      "afterProbeHash": "eb5ad2ec86ef11fb1e3124f07c83bf9bb25d4cc17f2a3bad6186e65128f7dd04",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "constraintNegatives": {
+    "localOpen": {
+      "actualValue": 0,
+      "scenario": 1096,
+      "nation": "SAM",
+      "phase": "afterOrders",
+      "year": 1096,
+      "month": 12,
+      "turn": 10,
+      "modernStartTurn": 10,
+      "actorExists": true,
+      "onceChosen": false,
+      "authorized": true,
+      "ruleTrue": false,
+      "engineEligible": false,
+      "observedFields": {
+        "staleTurns": 9,
+        "localOpen": 0,
+        "foreignContact": 17,
+        "activeFormations": 1
+      },
+      "placeIds": [
+        "SAM01"
+      ],
+      "predicateReads": [
+        {
+          "sourcePath": "actors[0]",
+          "value": "SAM",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.events.fields",
+          "value": {
+            "staleTurns": 9,
+            "localOpen": 0,
+            "foreignContact": 17,
+            "activeFormations": 1
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "ledger.balances.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "civic.foreign.control.SAM01",
+          "value": null,
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        },
+        {
+          "sourcePath": "sky",
+          "value": {
+            "version": 4388,
+            "season": "冬季",
+            "temperature": -4.43575306981802,
+            "winter": true,
+            "warning": 3,
+            "snow": 7.43575306981802,
+            "events": [
+              {
+                "id": "1096/1096/north",
+                "kind": "暴雪",
+                "month": 12,
+                "segment": 2,
+                "site": "DURS01",
+                "radius": 3,
+                "delta": [
+                  1,
+                  0
+                ],
+                "duration": 3,
+                "road": "XR0862",
+                "start": 8,
+                "end": 10,
+                "name": "喀山",
+                "origin": [
+                  503,
+                  173
+                ],
+                "confidence": 100,
+                "center": [
+                  505,
+                  173
+                ],
+                "last": [
+                  505,
+                  173
+                ]
+              }
+            ],
+            "roads": [
+              "XR0862"
+            ]
+          },
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ]
+        }
+      ],
+      "prehist": {},
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "stateHash": "4217f6dc3e63950081839aaa739934a7850476058935c47fb808bd08c30b56c3",
+      "afterProbeHash": "4217f6dc3e63950081839aaa739934a7850476058935c47fb808bd08c30b56c3",
+      "noMutationEvidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "choiceId": "NSAM01.A",
+      "samePreStateHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+      "seed": 1,
+      "selectionReceipt": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "supply",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.SAM51.supply",
+          "before": 18,
+          "after": 15,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.SAM51.supply",
+              "before": 18,
+              "after": 15
+            },
+            {
+              "sourcePath": "civic.cities.SAM51.flows.3",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "supply",
+                "n": -3,
+                "reason": "NSAM01.A"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "intel",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.intel",
+          "before": 0,
+          "after": 5,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "intel": 5
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NSAM01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NSAM01",
+          "after": "A"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "justice",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.justice",
+          "before": 0,
+          "after": 1,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.SAM51.trust",
+              "before": 50,
+              "after": 51
+            },
+            {
+              "sourcePath": "civic.gov.grants.justice",
+              "before": null,
+              "after": 1
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+        "afterHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "军需 -3"
+        },
+        {
+          "text": "情报 +5"
+        }
+      ],
+      "watch": [
+        "NSAM02"
+      ],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "0d8b57b0fdb5ad7d5693cd25a2a9242f514bf94f77bb6693ce2bba3c80d3ab91",
+        "reloadedHash": "0d8b57b0fdb5ad7d5693cd25a2a9242f514bf94f77bb6693ce2bba3c80d3ab91",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "f291a03fba572dab1d7a58809bd09650e75333de645e6455f364ce1f2a86844b",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "a18a7744890c60ea6ff82c5064939710eff4bd06d12780edef9e47987317a6f2",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "0d8b57b0fdb5ad7d5693cd25a2a9242f514bf94f77bb6693ce2bba3c80d3ab91"
+    },
+    {
+      "choiceId": "NSAM01.B",
+      "samePreStateHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+      "seed": 1,
+      "selectionReceipt": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+      "effects": [
+        {
+          "index": 0,
+          "op": "delta",
+          "key": "timber",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "ledger.balances.SAM51.timber",
+          "before": 12,
+          "after": 8,
+          "actualStateChanges": [
+            {
+              "sourcePath": "ledger.balances.SAM51.timber",
+              "before": 12,
+              "after": 8
+            },
+            {
+              "sourcePath": "civic.cities.SAM51.flows.3",
+              "before": null,
+              "after": {
+                "turn": 10,
+                "key": "timber",
+                "n": -4,
+                "reason": "NSAM01.B"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "op": "delta",
+          "key": "risk",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.risk",
+          "before": 40,
+          "after": 36,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.gov.grants",
+              "before": null,
+              "after": {
+                "risk": 36
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "op": "flag",
+          "key": "choice.NSAM01",
+          "status": "applied",
+          "appliedTurn": 10,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.events.flags.choice.NSAM01",
+          "after": "B"
+        },
+        {
+          "index": 3,
+          "op": "delta",
+          "key": "loyalty",
+          "status": "applied",
+          "appliedTurn": 16,
+          "receiptId": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+          "evidenceRefs": [
+            "samples/SAM-10.json",
+            "v8-evidence.mjs#context"
+          ],
+          "sourcePath": "civic.gov.grants.loyalty",
+          "before": 5,
+          "after": 7,
+          "actualStateChanges": [
+            {
+              "sourcePath": "civic.cities.SAM51.trust",
+              "before": 50,
+              "after": 52
+            },
+            {
+              "sourcePath": "civic.gov.grants.loyalty",
+              "before": null,
+              "after": 7
+            }
+          ]
+        }
+      ],
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ],
+      "retry": {
+        "selectionReceipt": "[\"2110931503-274860661-2293999029-1945621751\",\"SAM\",\"10-12-National\"]",
+        "extraEffects": 0,
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "failureProbe": {
+        "rejected": true,
+        "mutationCount": 0,
+        "beforeHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+        "afterHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ]
+      },
+      "notice": [
+        {
+          "text": "木材 -4"
+        },
+        {
+          "text": "风险 -4"
+        }
+      ],
+      "watch": [],
+      "delayedReplay": {
+        "evidenceRefs": [
+          "samples/SAM-10.json",
+          "v8-evidence.mjs#context"
+        ],
+        "uninterruptedHash": "1cd3291356a42860d8b82a426ba235c40628bb98e1a2b12f9f3d82d9a72b9be1",
+        "reloadedHash": "1cd3291356a42860d8b82a426ba235c40628bb98e1a2b12f9f3d82d9a72b9be1",
+        "duplicateSettlementCount": 0,
+        "checkpoints": [
+          {
+            "turn": 15,
+            "hash": "dded3453ca7c5ba2861a09865e3c98572b6b0ca719b6de9237c3cff00cc22e78",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "hash": "3425961691bfec6948270be9e588ef84f8f14932785fbd63b69bf2c845394303",
+            "settlements": [
+              {
+                "index": 3,
+                "at": 16,
+                "done": 16,
+                "wait": null
+              }
+            ]
+          }
+        ]
+      },
+      "actualEndStateHash": "1cd3291356a42860d8b82a426ba235c40628bb98e1a2b12f9f3d82d9a72b9be1"
+    }
+  ],
+  "start": {
+    "kind": "new_game_ui",
+    "scenario": 1096,
+    "playerFaction": "SAM",
+    "stateHash": "cc97983f7d6c7fb3309d3728d7c143c12786fa7082fc23c032b6da8b52c09a5e",
+    "evidenceRefs": [
+      "samples/SAM-10.json",
+      "v8-evidence.mjs#context"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "cc97983f7d6c7fb3309d3728d7c143c12786fa7082fc23c032b6da8b52c09a5e",
+      "afterHash": "e3b3f0b0461089fe0dc5555c90a94b85f5b024bb26aad7fb9661bf40bb905f47",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "e3b3f0b0461089fe0dc5555c90a94b85f5b024bb26aad7fb9661bf40bb905f47",
+      "afterHash": "66bf310f852f7ea07ef5f7b5cb5ef343633c8d45d7dcbd59f4f900265f3d433c",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "legalUICommand",
+      "turn": 1,
+      "beforeHash": "66bf310f852f7ea07ef5f7b5cb5ef343633c8d45d7dcbd59f4f900265f3d433c",
+      "afterHash": "f78672c7d2d68f44bd071c7b5a34387d688a507b5045869e689785209ad2cac1",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 2,
+      "beforeHash": "f78672c7d2d68f44bd071c7b5a34387d688a507b5045869e689785209ad2cac1",
+      "afterHash": "34f6385f210eab09ed131b5ac182bc22f043990ab634ae2ac134112b52e2a17d",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 3,
+      "beforeHash": "34f6385f210eab09ed131b5ac182bc22f043990ab634ae2ac134112b52e2a17d",
+      "afterHash": "96c675075c32bebdd68bfd83b75b3883d25b8255f654c8729f1b714dea2a069a",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 4,
+      "beforeHash": "96c675075c32bebdd68bfd83b75b3883d25b8255f654c8729f1b714dea2a069a",
+      "afterHash": "242830e0342262b9a4ab95f9daa5eb9d6d38df76ac4bff978880480ec7a7d233",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 5,
+      "beforeHash": "242830e0342262b9a4ab95f9daa5eb9d6d38df76ac4bff978880480ec7a7d233",
+      "afterHash": "8bfc9bb032357a793a59d2721b97d0cd8d9ade1ad8d39b5ee0392cd224054697",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 6,
+      "beforeHash": "8bfc9bb032357a793a59d2721b97d0cd8d9ade1ad8d39b5ee0392cd224054697",
+      "afterHash": "407751af8ed531e2a427b5f538e9c275a2dc5fbc8361be222243a8970d35018d",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 7,
+      "beforeHash": "407751af8ed531e2a427b5f538e9c275a2dc5fbc8361be222243a8970d35018d",
+      "afterHash": "34f0593c9c82f884150a3314a4c5aeea2f6edbb3a6f0a8da3fbbc8ef5a33f342",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 8,
+      "beforeHash": "34f0593c9c82f884150a3314a4c5aeea2f6edbb3a6f0a8da3fbbc8ef5a33f342",
+      "afterHash": "fa03bf24cb85c0063c493fd17a4b9aeee76b35ad6757297ba6dd33b1a2d8550c",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 9,
+      "beforeHash": "fa03bf24cb85c0063c493fd17a4b9aeee76b35ad6757297ba6dd33b1a2d8550c",
+      "afterHash": "6e1b52b340274f1b8f9c07d114d37b5d232b0d475bf1f1cbfba4c0b2bab53171",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    },
+    {
+      "kind": "advance",
+      "turn": 10,
+      "beforeHash": "6e1b52b340274f1b8f9c07d114d37b5d232b0d475bf1f1cbfba4c0b2bab53171",
+      "afterHash": "49647720ac7cb979764e53b5f886cb04057245ac2ba8de2c40ec3f148c0f7470",
+      "evidenceRefs": [
+        "samples/SAM-10.json",
+        "v8-evidence.mjs#context"
+      ]
+    }
+  ]
+}

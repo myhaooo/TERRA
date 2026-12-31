@@ -444,3 +444,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T115 · v0.1.114
 
 通过。`prepare.py` 推至 `storyCard=115`，接入谢拉格 `NKJE01–02`（`service`/`merchant`）并核对 `KJE_F1..6`、`KJE_T1..2`、`KJE_O1..2`、`KJE01`；`country-cards.test.mjs` 新增 `SPEC_KJE` `mountain`（`ap +2 / 0`）地形动态校验及 `B10`/`D07` 三条件反例不干扰回归；`domain_ui.py` 与 `v8-run.mjs` 接入 `T115` 与 `NKJE01: 'KJE-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 786/786 通过，独立证据见 `evidence/T115-run01/`。下一卡 T116。回退基准：commit `6598709`（T114 v0.1.113）。
+
+## T116 · v0.1.115
+
+通过。`prepare.py` 推至 `storyCard=116`，接入萨米 `NSAM01–02`（`local`/`border`）并核对 `SAM_F1..6`、`SAM_T1..2`、`SAM_O1..2`、`SAM01`/`SAM51`；`country-cards.test.mjs` 新增 `SAM01` 非城市 `seat` 在 `reach`/`review`/`local()` 中的兼容、`SPEC_SAM` `stale_intel` 有界侦察（不揭全图）及 `B16`/`D08` 不干扰回归；`domain_ui.py`（`SAM51`）与 `v8-run.mjs` 接入 `T116` 与 `NSAM01: 'SAM-10'`。定向 10 项、原验收 60/60、V8 审阅 3/3、全量 `npm test` 796/796 通过，独立证据见 `evidence/T116-run01/`。下一卡 T117。回退基准：commit `943fa23`（T115 v0.1.114）。

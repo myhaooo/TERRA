@@ -25,6 +25,11 @@ import {modernSignals,gridRate} from './continental.mjs'
 import {districtSignals,passState} from './local-events.mjs'
 import {world} from './freight.mjs'
 import {settle} from './decisions.mjs'
+import {reach} from './finance.mjs'
+import {metrics} from './review.mjs'
+import {maneuver,opponents} from './maneuver.mjs'
+import {update} from './relations.mjs'
+import {hexDistance} from './vendor/dot/map.mjs'
 
 for(const [i,[actor,ids]] of Object.entries(release.national).entries()){
   const card='T'+String(i+99).padStart(3,'0')
@@ -372,4 +377,96 @@ test('T115 SPEC_KJE mountain specialty toggles cleanly on m vs . terrain, and NK
     change(probe)
     assert.ok(!eligible(probe,d07,'afterOrders'))
   }
+})
+
+test('T116 SAM01 non-city seat & SAM51 depot handling, SPEC_SAM stale_intel bounded scout, and NSAM01-02 do not interfere with B16/D08 watchPost',()=>{
+  const s01=atlas[1096].cities.find(c=>c.id==='SAM01')
+  const s51=atlas[1096].cities.find(c=>c.id==='SAM51')
+  assert.equal(s01.isCity,false)
+  assert.equal(s51.isCity,true)
+
+  const rec=openingRecord('SAM',1096)
+  assert.equal(rec.seat,'SAM01')
+  assert.ok(rec.objective_visible&&rec.station)
+
+  const w=ordersFrom(openCampaign,true)(start('SAM',1096),'t116-sam-seat')
+  assert.equal(w.view().account,'SAM51')
+  const s=w.snapshot()
+  assert.equal(s.civic.cities.SAM01,undefined)
+  assert.ok(s.civic.cities.SAM51)
+  const reached=reach(s,'SAM01')
+  for(const id of ['SAM01','SAM51','SAM52','SAM53','SAM54','DSAM01','DSAM02'])assert.ok(reached.has(id))
+  const rev=metrics(s)
+  assert.equal(rev.populationOnLiveRoutes,rev.population)
+
+  const nsam01=table.get('NSAM01')
+  const s10=structuredClone(s)
+  s10.turn=10
+  scan(s10,'afterOrders')
+  assert.equal(s10.civic.events.fields.localOpen,1)
+  assert.ok(eligible(s10,nsam01,'afterOrders'))
+  const blocked01=structuredClone(s10)
+  blocked01.blocked.push('SAM01')
+  scan(blocked01,'afterOrders')
+  assert.equal(blocked01.civic.events.fields.localOpen,0)
+  assert.ok(!eligible(blocked01,nsam01,'afterOrders'))
+  const occupied01=structuredClone(s10)
+  occupied01.civic.foreign.control.SAM01={occupier:'URS'}
+  scan(occupied01,'afterOrders')
+  assert.equal(occupied01.civic.events.fields.localOpen,0)
+  assert.ok(!eligible(occupied01,nsam01,'afterOrders'))
+
+  assert.equal(specialty('SPEC_SAM',true).observed_bonus,3)
+  assert.equal(specialty('SPEC_SAM',false).observed_bonus,0)
+  const g=s.civic.forces.groups.find(x=>x.units.some(u=>u.type==='SPEC_SAM'))
+  const u=g.units.find(x=>x.type==='SPEC_SAM')
+  update(s,'URS',{war:true})
+  const foes=opponents(s)
+  assert.ok(foes.length>=2)
+  const [fNear,fFar]=foes
+  fNear.position=[g.position[0]+7,g.position[1]]
+  fFar.position=[g.position[0]+12,g.position[1]]
+  assert.equal(hexDistance(g.position,fNear.position),7)
+  assert.equal(hexDistance(g.position,fFar.position),12)
+
+  s.turn=5
+  assert.equal(bonus(s,g,u,'sight'),0)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_SAM').active,0)
+  maneuver.order(s,{group:g.id,action:'scout'})
+  assert.deepEqual(Object.keys(s.civic.maneuver.lastSeen),[])
+
+  s.turn=6
+  delete g.scouted
+  assert.equal(bonus(s,g,u,'sight'),3)
+  assert.equal(towers.view(s).spec.find(x=>x.type==='SPEC_SAM').active,3)
+  maneuver.order(s,{group:g.id,action:'scout'})
+  assert.ok(s.civic.maneuver.lastSeen[fNear.id])
+  assert.equal(s.civic.maneuver.lastSeen[fFar.id],undefined)
+
+  s.civic.maneuver.lastSeen.recent={id:'recent',actor:'URS',position:g.position.slice(),turn:4}
+  s.turn=9
+  assert.equal(bonus(s,g,u,'sight'),0)
+  s.turn=10
+  assert.equal(bonus(s,g,u,'sight'),3)
+
+  const c=ordersFrom(openCampaign,true)(start('SAM',1096),'t116-watchpost')
+  while(c.view().turn<10)c.advance(c.view().turn+1)
+  const beforeN1=structuredClone(c.snapshot().civic.logistics.watchPost)
+  assert.ok(beforeN1&&beforeN1.reports?.length>=2)
+  assert.ok(eligible(c.snapshot(),table.get('B16'),'afterOrders'))
+  assert.ok(eligible(c.snapshot(),table.get('D08'),'afterOrders'))
+  const rN1=c.submit(c.operation('National',{city:'SAM51',domain:'events',action:'decide',event:'NSAM01',choice:'NSAM01.A'}))
+  assert.ok(rN1.accepted,rN1.reason)
+  assert.deepEqual(c.snapshot().civic.logistics.watchPost,beforeN1)
+  assert.ok(eligible(c.snapshot(),table.get('B16'),'afterOrders'))
+  assert.ok(eligible(c.snapshot(),table.get('D08'),'afterOrders'))
+
+  while(c.view().turn<18)c.advance(c.view().turn+1)
+  const beforeN2=structuredClone(c.snapshot().civic.logistics.watchPost)
+  assert.equal(priority(c.snapshot().civic.events,table.get('NSAM02')),40)
+  const rN2=c.submit(c.operation('National',{city:'SAM51',domain:'events',action:'decide',event:'NSAM02',choice:'NSAM02.A'}))
+  assert.ok(rN2.accepted,rN2.reason)
+  assert.deepEqual(c.snapshot().civic.logistics.watchPost,beforeN2)
+  assert.ok(eligible(c.snapshot(),table.get('B16'),'afterOrders'))
+  assert.ok(eligible(c.snapshot(),table.get('D08'),'afterOrders'))
 })

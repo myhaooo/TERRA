@@ -1,0 +1,498 @@
+{
+  "actor": "SAM",
+  "map": 1096,
+  "receipts": [
+    {
+      "branch": 2,
+      "turn": 1,
+      "id": "SAM_F1",
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"1-0-National\"]",
+      "received": {
+        "id": "SAM_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 13,
+      "id": "SAM_F2",
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"13-13-National\"]",
+      "received": {
+        "id": "SAM_F2",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "milIPBP": 1200,
+          "stability": -5
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 37,
+      "id": "SAM_F4",
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"37-38-National\"]",
+      "received": {
+        "id": "SAM_F4",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "intel",
+            "n": 4,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "mobilizeBP": 1500,
+          "upkeepBP": 800
+        }
+      }
+    },
+    {
+      "branch": 2,
+      "turn": 67,
+      "id": "SAM_F6",
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"67-69-National\"]",
+      "received": {
+        "id": "SAM_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "intelAge": -3,
+          "stability": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 1,
+      "id": "SAM_F1",
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"1-0-National\"]",
+      "received": {
+        "id": "SAM_F1",
+        "turn": 13,
+        "paid": 8,
+        "credited": 8,
+        "deliveries": [],
+        "applied": {
+          "pp": 8,
+          "stability": 2
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 13,
+      "id": "SAM_F3",
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"13-13-National\"]",
+      "received": {
+        "id": "SAM_F3",
+        "turn": 37,
+        "paid": 16,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "civilIPBP": 900,
+          "monthlyPP": -1
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 37,
+      "id": "SAM_F5",
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"37-38-National\"]",
+      "received": {
+        "id": "SAM_F5",
+        "turn": 67,
+        "paid": 20,
+        "credited": 0,
+        "deliveries": [
+          {
+            "key": "rescue",
+            "n": 2,
+            "status": "登记"
+          }
+        ],
+        "applied": {
+          "infectionStress": -8,
+          "goodwill": 4
+        }
+      }
+    },
+    {
+      "branch": 3,
+      "turn": 67,
+      "id": "SAM_F6",
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"67-69-National\"]",
+      "received": {
+        "id": "SAM_F6",
+        "turn": 103,
+        "paid": 28,
+        "credited": 0,
+        "deliveries": [],
+        "applied": {
+          "intelAge": -3,
+          "stability": 4
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "T116/SAM_F1/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F1/complete",
+      "completed": true,
+      "focus_id": "SAM_F1",
+      "turns": 12,
+      "pp_cost": 8,
+      "flag": "SAM_F1.done",
+      "effects": {
+        "pp": 8,
+        "stability": 2
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"1-0-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T116/SAM_F2/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F2/complete",
+      "completed": true,
+      "focus_id": "SAM_F2",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SAM_F2.done",
+      "effects": {
+        "milIPBP": 1200,
+        "stability": -5
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T116/SAM_F2/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F2/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAM_F1",
+      "before_hash": "781c751ff64b9e19274714df8ee5ba25d30cd7895a9994fd676913638bae0a20",
+      "after_hash": "781c751ff64b9e19274714df8ee5ba25d30cd7895a9994fd676913638bae0a20"
+    },
+    {
+      "case_id": "T116/SAM_F2/exclusive/SAM_F3",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F2/exclusive/SAM_F3",
+      "eligible": false,
+      "reason": "互斥 SAM_F2",
+      "before_hash": "235b74634ca0265fc7afdb734350bca88207cb9cbbeaceb21bcfd7893ad55c7d",
+      "after_hash": "235b74634ca0265fc7afdb734350bca88207cb9cbbeaceb21bcfd7893ad55c7d"
+    },
+    {
+      "case_id": "T116/SAM_F3/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F3/complete",
+      "completed": true,
+      "focus_id": "SAM_F3",
+      "turns": 24,
+      "pp_cost": 16,
+      "flag": "SAM_F3.done",
+      "effects": {
+        "civilIPBP": 900,
+        "monthlyPP": -1
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"13-13-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T116/SAM_F3/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F3/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAM_F1",
+      "before_hash": "b26371753fc57c7f06158c73cb2a2ff610f91edfe453f5f74747a0289b2ab6ac",
+      "after_hash": "b26371753fc57c7f06158c73cb2a2ff610f91edfe453f5f74747a0289b2ab6ac"
+    },
+    {
+      "case_id": "T116/SAM_F3/exclusive/SAM_F2",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F3/exclusive/SAM_F2",
+      "eligible": false,
+      "reason": "互斥 SAM_F3",
+      "before_hash": "72f58775c9db55ebbd9b1c93d707b1c4b592391783f1dcee4bd53d88343379af",
+      "after_hash": "72f58775c9db55ebbd9b1c93d707b1c4b592391783f1dcee4bd53d88343379af"
+    },
+    {
+      "case_id": "T116/SAM_F4/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F4/complete",
+      "completed": true,
+      "focus_id": "SAM_F4",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SAM_F4.done",
+      "effects": {
+        "mobilizeBP": 1500,
+        "upkeepBP": 800
+      },
+      "on_complete": {
+        "intel": 4
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-2\",\"SAM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "intel",
+          "n": 4,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T116/SAM_F4/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F4/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAM_F2",
+      "before_hash": "7c80de1a94fde3d7f1262cc5318131e3782addbd9d32eafb6b25c8e06d58ee30",
+      "after_hash": "7c80de1a94fde3d7f1262cc5318131e3782addbd9d32eafb6b25c8e06d58ee30"
+    },
+    {
+      "case_id": "T116/SAM_F5/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F5/complete",
+      "completed": true,
+      "focus_id": "SAM_F5",
+      "turns": 30,
+      "pp_cost": 20,
+      "flag": "SAM_F5.done",
+      "effects": {
+        "infectionStress": -8,
+        "goodwill": 4
+      },
+      "on_complete": {
+        "rescue": 2
+      },
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"37-38-National\"]",
+      "deliveries": [
+        {
+          "key": "rescue",
+          "n": 2,
+          "status": "登记"
+        }
+      ]
+    },
+    {
+      "case_id": "T116/SAM_F5/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F5/missing_prereq",
+      "eligible": false,
+      "reason": "需完成 SAM_F3",
+      "before_hash": "78adf385d56df3a216fdb844648de57842d34d4b0e4f6332a04af75b2af53fc5",
+      "after_hash": "78adf385d56df3a216fdb844648de57842d34d4b0e4f6332a04af75b2af53fc5"
+    },
+    {
+      "case_id": "T116/SAM_F6/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F6/complete",
+      "completed": true,
+      "focus_id": "SAM_F6",
+      "turns": 36,
+      "pp_cost": 28,
+      "flag": "SAM_F6.done",
+      "effects": {
+        "intelAge": -3,
+        "stability": 4
+      },
+      "on_complete": {},
+      "charge_count": 1,
+      "receipt": "[\"path-SAM-3\",\"SAM\",\"67-69-National\"]",
+      "deliveries": []
+    },
+    {
+      "case_id": "T116/SAM_F6/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_F6/missing_prereq",
+      "eligible": false,
+      "reason": "任一前置 SAM_F4 或 SAM_F5",
+      "before_hash": "7b3dc76165644b294758aac8ee19775a8992c2c5eab05980b34a7b63ea6cba05",
+      "after_hash": "7b3dc76165644b294758aac8ee19775a8992c2c5eab05980b34a7b63ea6cba05"
+    },
+    {
+      "case_id": "T116/SAM_T1/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_T1/complete",
+      "completed": true,
+      "tech_id": "SAM_T1",
+      "turns": 24,
+      "applied_effect": {
+        "specialTrainBP": -1200
+      },
+      "completion_count": 1,
+      "receipt": "SAM_T1"
+    },
+    {
+      "case_id": "T116/SAM_T1/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_T1/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 T01",
+      "before_hash": "313287bf4be0ca1fbc3bd56b0bbebc8f78a9c6724c843f402f67208947e70f87",
+      "after_hash": "313287bf4be0ca1fbc3bd56b0bbebc8f78a9c6724c843f402f67208947e70f87"
+    },
+    {
+      "case_id": "T116/SAM_T2/complete",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_T2/complete",
+      "completed": true,
+      "tech_id": "SAM_T2",
+      "turns": 36,
+      "applied_effect": {
+        "specialSkillBP": 2500
+      },
+      "completion_count": 1,
+      "receipt": "SAM_T2"
+    },
+    {
+      "case_id": "T116/SAM_T2/missing_prereq",
+      "status": "observed",
+      "evidence": "T116-national.json#SAM_T2/missing_prereq",
+      "eligible": false,
+      "reason": "缺少 SAM_T1、T03",
+      "before_hash": "20a9ad9fdcc6a4a7828bef247d9c69344afef93d676dedbe0476f4a4e328da4a",
+      "after_hash": "20a9ad9fdcc6a4a7828bef247d9c69344afef93d676dedbe0476f4a4e328da4a"
+    },
+    {
+      "case_id": "T116/ability/active",
+      "status": "observed",
+      "evidence": "T116-national.json#ability/active",
+      "active": true,
+      "stat": "sight",
+      "observed_bonus": 3,
+      "context": {
+        "stale": 6
+      },
+      "condition": "stale_intel"
+    },
+    {
+      "case_id": "T116/ability/inactive",
+      "status": "observed",
+      "evidence": "T116-national.json#ability/inactive",
+      "active": false,
+      "stat": "sight",
+      "observed_bonus": 0,
+      "context": {
+        "terrain": "."
+      },
+      "condition": "stale_intel"
+    },
+    {
+      "case_id": "T116/start/1096",
+      "status": "observed",
+      "evidence": "T116-national.json#start/1096",
+      "seat": "SAM01",
+      "station": "SAM52",
+      "starting_unit": "SPEC_SAM",
+      "focus": "SAM_F1",
+      "objective_visible": true,
+      "goal": "让两线哨报按期回传并撤出失联队伍",
+      "roster_ids": [
+        "SAM_O1",
+        "SAM_O2"
+      ],
+      "roles": [
+        {
+          "id": "SAM_O1",
+          "period": 1096,
+          "role": "指挥",
+          "unlock": "开局在册",
+          "available": true
+        },
+        {
+          "id": "SAM_O2",
+          "period": 1096,
+          "role": "后勤",
+          "unlock": "SAM_F1",
+          "available": false
+        }
+      ],
+      "stateHash": "72e8f9a807435d0bfb3daf1823c24bc9dfff8cfaf5c479d161c9038935c08646"
+    },
+    {
+      "case_id": "T116/fulfillment/clear",
+      "status": "observed",
+      "evidence": "T116-national.json#fulfillment/clear",
+      "fulfilled": true,
+      "delivery_count": 1,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SAM-0\",\"SAM\",\"1-0-National\"]",
+      "route": {
+        "city": "SAM51",
+        "target": "SAM52",
+        "roads": [
+          "XR0211",
+          "XR0657"
+        ],
+        "distance": 35
+      },
+      "blocked": false,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": {
+        "id": "[\"logistics-SAM-0\",\"SAM\",\"7-7-National\"]",
+        "turn": 7,
+        "quantity": 1,
+        "receiver": "SAM52"
+      },
+      "wait": "",
+      "transportStatus": "received",
+      "hash": "09fbf241b6ae39607e47b81d371bda104e279aa5e98605735bea6f13658304a6"
+    },
+    {
+      "case_id": "T116/fulfillment/blocked",
+      "status": "observed",
+      "evidence": "T116-national.json#fulfillment/blocked",
+      "fulfilled": false,
+      "delivery_count": 0,
+      "duplicate_debit_count": 0,
+      "receipt": "[\"logistics-SAM-1\",\"SAM\",\"1-0-National\"]",
+      "route": {
+        "city": "SAM51",
+        "target": "SAM52",
+        "roads": [
+          "XR0211",
+          "XR0657"
+        ],
+        "distance": 35
+      },
+      "blocked": true,
+      "shipmentId": "S1",
+      "debits": 1,
+      "signed": null,
+      "wait": "封路截停",
+      "transportStatus": "moving",
+      "hash": "275cf0dd7431158a6dcfd03015dca8d108db3599a9c862443c82f31a4fc467af"
+    }
+  ]
+}

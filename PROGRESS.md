@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T115 · v0.1.114
+# 《泰拉：帝国时代》当前交接 · T116 · v0.1.115
 
-原工程 earth-and-crown。下一项 T116。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T117。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -559,3 +559,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T115 · v0.1.114
 
 通过。KJE 谢拉格 `NKJE01–02`（1096，`service`/`merchant`；核验 `SPEC_KJE` `mountain` 专长在山地 `'m'` 与平地 `'.'`/`'h'` 切换 `ap +2 / 0`，确认 `NKJE01–02` 与 `B10`/`D07` 雪险/关口关闭/缺药三条件反例共存不干扰）、国策 `KJE_F1..6`/专研 `KJE_T1..2`/军官 `KJE_O1..2`/开局驻地 `KJE01`、通畅与封路履约及 `domain_ui.py T115`（导出 `KJE-10.json`）通过。定向 10 项、原验收 60/60、V8 审阅 3/3（`NKJE01–02` + `NKJE01-normal`）、全量 `npm test` 786/786 与 `check:data` 通过。独立证据见 `evidence/T115-run01/`。下一卡 T116。回退基准：commit `6598709`（T114 v0.1.113）。
+
+## T116 · v0.1.115
+
+通过。SAM 萨米 `NSAM01–02`（1096，`local`/`border`；验证 `seat` `SAM01`（`isCity: false`）在 `finance.reach`、`review.metrics`、`NSAM01` `local()` 与 `SAM51` 开局仓站锚点下兼容，`SPEC_SAM` `stale_intel` 仅按 `stale >= 6` 有界侦察而不揭全图，且 `NSAM01–02` 不干扰 `B16`/`D08` `watchPost` 复核）、国策 `SAM_F1..6`/专研 `SAM_T1..2`/军官 `SAM_O1..2`、通畅与封路履约及 `domain_ui.py T116`（`SAM51` 导出 `SAM-10.json`）通过。定向 10 项、原验收 60/60、V8 审阅 3/3（`NSAM01–02` + `NSAM01-normal`）、全量 `npm test` 796/796 与 `check:data` 通过。独立证据见 `evidence/T116-run01/`。下一卡 T117。回退基准：commit `943fa23`（T115 v0.1.114）。
