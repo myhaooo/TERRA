@@ -1,0 +1,21 @@
+﻿✔ T121 Challenger S02 multi-seed (1029, 1038, 1096) multi-turn counterfactual invariance on both maps (430.4627ms)
+✔ T121 Challenger: zero supply/stock, all cities blocked, empty armies[], and broken watchtower never crash or overdraft (27.9894ms)
+✔ T121 Challenger BUG-1: 1096 36-turn ai.turn(s) under active wartime conditions must stay < 2 ms/turn (65.0246ms)
+✔ T121 Challenger BUG-2: lastSeen contact from turn 1 must remain active at turn 3 (turn - contact.turn === 2 < 3) across ai.turn(s) (8.6215ms)
+✔ T121 Challenger BUG-3: closed road mid-march must reroute contiguously or stop cleanly with ROAD_CLOSED without convoy teleport (11.3742ms)
+✔ T121 Challenger BUG-4: submitBattle fingerprint distinguishes position/city/stance for same idempotencyKey (5.3396ms)
+✔ T121 Challenger BUG-5: deterministic tie-breaking under st.cities and rawCandidates permutation (18.9371ms)
+✔ T121 Challenger BUG-6: unpowered watchtower grants no vision, and reinforceNeeds considers strongest nearby enemy (10.9167ms)
+✔ T121 frontline supply/reinforcement takes priority over offensive targeting, and critical units retreat to nearest safe depot (128.0832ms)
+✔ T121 lastSeen expiry, supply radius, traffic prediction, and road closure reroute vs clean stop (30.339ms)
+✔ T121 S02 Counterfactual Fog-of-War: unobserved enemy changes leave AI battle output, state, and logs bit-for-bit identical (34.6005ms)
+✔ T121 determinism, idempotency, garrison-hold, fixture respect, save/reload parity, and 1096 < 2ms budget (2280.29ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2958.6184
+

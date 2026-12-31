@@ -1,6 +1,6 @@
-# 《泰拉：帝国时代》当前交接 · T120 · v0.1.119
+# 《泰拉：帝国时代》当前交接 · T121 · v0.1.120
 
-原工程 earth-and-crown。下一项 T121。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
+原工程 earth-and-crown。下一项 T122。Dot V8 的 02 目录按卡切片，参见 DOT_V8.md 和 PLAYTEST_T109.md。
 
 ---
 
@@ -579,3 +579,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T120 · v0.1.119
 
 通过。接入外交与事件 AI（新建 `ai-diplomacy.mjs` 并集成至 `ai.mjs`），严格执行先过滤非法/不可支付项再评分（`observe → filter → quote → score → submit`），区分提案、签署、生效窗口与过期授权，按 `04_政治科研与AI.md` 接受度公式、违约信誉 `-8` 重算及 `aiWeight` × `exp(clamp(-2, 2, gain/40))` 决策并记录候选分值、种子与拒绝原因；无合法选项时安全空转且零扣费（`1029` / `1096` 整回合 AI 耗时 `0.235 / 0.419 ms/turn`）。定向 `ai-diplomacy.test.mjs` 5/5（同种子存读档一致、外交授权过期拒绝、互斥承诺拒绝、无合法选项零扣费、`aiWeight`/条约生命周期/接受度阈值）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 842/842 与 `check:data` 通过。独立证据见 `evidence/T120-run01/`。下一卡 T121。回退基准：commit `d2e560d`（T119 v0.1.118）。
+
+## T121 · v0.1.120
+
+通过。接入战场与补给 AI（新建 `ai-battle.mjs` 并集成至 `ai.mjs`），优先执行前线补给/补给车队/增援（`restock` / `supply_convoy` / `reinforce`），再依据严控 `S02` 有界侦察与 `lastSeen` 缓存（3 回合过期、绝不泄漏未观测敌军）判定撤退或前线目标调度；路由与权限按 AI 主体作用域核算 `permitsFor` / `hostileFor` / `legalFor`，遇到封路/断线时执行逐段安全撤离/改道或干净停步并记录 `ROAD_CLOSED`；采用 `sample(seed, turn, 'ai-battle', nation, index)` 确定性抽取与 `st.receipts` 幂等提交，`1096` 整回合增量 `< 2 ms/turn`（冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`），且不破坏 `T046` / `T047` / `T054` / `B05.A` 原有机制。定向 `ai-battle.test.mjs` 4/4 + `ai-battle-challenger.test.mjs` 8/8（共 `12/12`）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` `854/854` + `check:data` 与 `npm run build` 均通过。独立证据见 `evidence/T121-run01/`。下一卡 T122。回退基准：commit `368ba4c`（T120 v0.1.119）。

@@ -135,3 +135,7 @@ KJE-14 的洛桑出境两路均封，雪险为正且药少于六期，接力站�
 ### T120 · 外交与事件 AI
 
 定向 `ai-diplomacy.test.mjs` 5/5（同种子回放与存读档一致、外交授权过期拒绝且零副作用、互斥条约/承诺拒绝、无力支付过滤与无合法选项 `NO_LEGAL_OPTION` 零扣费、事件 `aiWeight × exp(clamp(-2, 2, gain/40))` 与提案/签署/生效/过期生命周期及接受度阈值/违约重算）、`golden_smoke.py`、`economic_golden.py` 及全量 `npm test` 842/842 与 `check:data` 通过（独立证据见 `evidence/T120-run01/`；`1029` / `1096` `ai.turn` 耗时分别为 `0.235 / 0.419 ms/turn`）。
+
+### T121 · 战场与补给 AI
+
+定向 `ai-battle.test.mjs` 4/4 与 `ai-battle-challenger.test.mjs` 8/8（共 `12/12`：前线 `restock`/`supply_convoy`/`reinforce` 优先于撤退与前线进攻调度、严控 `S02` 有界侦察与 `lastSeen` 3 回合过期零泄漏未观测敌军、AI 作用域 `permitsFor`/`hostileFor`/`legalFor`、封路逐段安全撤回/改道与干净 `ROAD_CLOSED` 停步、`sample(seed, turn, 'ai-battle', nation, index)` 确定性与 `st.receipts` 幂等回执、`T046`/`T047`/`T054`/`B05.A` 行为保持）、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` `854/854` + `check:data` 与 `npm run build` 通过（独立证据见 `evidence/T121-run01/`；`1096` 开销 `< 2 ms/turn`，冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`）。

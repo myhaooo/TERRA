@@ -464,3 +464,7 @@ PASS。26 项定向测试，V5 完整检查 93/93。A25–30 双案与窗口。�
 ## T120 · v0.1.119
 
 通过。新建 `ai-diplomacy.mjs` 并集成至 `ai.mjs`，实现谈判、担保、退让与事件加权 AI（先过滤非法、过期授权、互斥条约及无力支付项，区分提案/签署/生效/过期生命周期，按接受度公式与 `aiWeight` × `exp(clamp(-2, 2, gain/40))` 选型并记录种子与拒绝明细；无合法选项时返回 `NO_LEGAL_OPTION` 且零扣费）；新建 `ai-diplomacy.test.mjs`。定向 5 项、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 842/842 通过，独立证据见 `evidence/T120-run01/`。下一卡 T121。回退基准：commit `d2e560d`（T119 v0.1.118）。
+
+## T121 · v0.1.120
+
+通过。新建 `ai-battle.mjs` 并集成至 `ai.mjs`，实现战场与补给 AI：优先于撤退或前线推进前处理 `restock` / `supply_convoy` / `reinforce`，严格遵守 `S02` 有界侦察与 `lastSeen` 缓存（3 回合过期、零泄漏未观测敌军），按 AI 自身作用域构建 `permitsFor` / `hostileFor` / `legalFor`，在封路或断线时执行逐段安全撤回/改道或干净 `ROAD_CLOSED` 停步，并以 `sample(seed, turn, 'ai-battle', nation, index)` 与 `st.receipts` 保障确定性与幂等回执；`1096` 整回合耗时 `< 2 ms/turn`（冷态 `1.9184 ms/turn` / 热态 `0.9851 ms/turn`），保持 `T046` / `T047` / `T054` / `B05.A` 语义不变；新建 `ai-battle.test.mjs`（4/4）与 `ai-battle-challenger.test.mjs`（8/8）。定向 12/12、`golden_smoke.py`、`economic_golden.py`、全量 `npm test` 854/854、`check:data` 与 `npm run build` 通过，独立证据见 `evidence/T121-run01/`。下一卡 T122。回退基准：commit `368ba4c`（T120 v0.1.119）。

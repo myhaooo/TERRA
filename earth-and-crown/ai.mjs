@@ -12,6 +12,9 @@ import atlas from './atlas.json' with {type:'json'}
 import {calendarAt, sample} from './turns.ts'
 import {cents, foodRequirement, fiscalStatic} from './vendor/dot/economy.mjs'
 import {activeRates, focusEligibility, monthlyPP, relationKey, vote} from './vendor/dot/government.mjs'
+import {world} from './freight.mjs'
+import {networkFor} from './roads.mjs'
+import {traffic} from './traffic.mjs'
 import {
   advanceDiplomacyTurn,
   breachTreaty,
@@ -33,20 +36,45 @@ import {
   submitEventChoice,
   treatyLifecycleStatus
 } from './ai-diplomacy.mjs'
+import {
+  advanceBattleTurn,
+  battleCandidates,
+  createBattleState,
+  evaluateBattle,
+  hasBattleActionNeeded,
+  hostileFor,
+  legalFor,
+  observeBattle,
+  permitsFor,
+  quoteBattle,
+  scoreBattle,
+  submitBattle
+} from './ai-battle.mjs'
 
 export {
+  advanceBattleTurn,
+  battleCandidates,
   breachTreaty,
   computeAcceptance,
+  createBattleState,
   diplomacyCandidates,
+  evaluateBattle,
   evaluateDiplomacy,
   evaluateEvents,
+  hostileFor,
   isAuthorizationValid,
   isTreatyEffective,
+  legalFor,
+  observeBattle,
   observeDiplomacy,
+  permitsFor,
+  quoteBattle,
   quoteDiplomacy,
   quoteEventChoice,
+  scoreBattle,
   scoreDiplomacy,
   scoreEventChoice,
+  submitBattle,
   submitDiplomacy,
   submitEventChoice,
   treatyLifecycleStatus
@@ -97,8 +125,27 @@ for (const mapId of [1029, 1096]) {
 }
 
 const RELATIONS_INDEX = new Map()
+const BASE_WARS_BY_MAP = new Map([[1029, new Set()], [1096, new Set()]])
+const PAIR_KEY_BY_MAP = new Map([[1029, new Map()], [1096, new Map()]])
+const COUNTRIES_BY_MAP = new Map()
 for (const r of diplomacyData.relations) {
   RELATIONS_INDEX.set(relationKey(r.map, r.parties[0], r.parties[1]), r)
+  if (r.war) {
+    BASE_WARS_BY_MAP.get(r.map)?.add(r.parties[0])
+    BASE_WARS_BY_MAP.get(r.map)?.add(r.parties[1])
+  }
+}
+for (const mapId of [1029, 1096]) {
+  const ids = atlas[mapId].countries.map(c => c.id)
+  COUNTRIES_BY_MAP.set(mapId, ids)
+  const pk = PAIR_KEY_BY_MAP.get(mapId)
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      const k = relationKey(mapId, ids[i], ids[j])
+      pk.set(`${ids[i]}:${ids[j]}`, k)
+      pk.set(`${ids[j]}:${ids[i]}`, k)
+    }
+  }
 }
 
 const NEIGHBORS_BY_MAP_NATION = new Map()
@@ -129,8 +176,56 @@ for (const mapId of [1029, 1096]) {
   NEIGHBORS_BY_MAP_NATION.set(mapId, neighbors)
 }
 
+const BASE_FRONTLINE_BY_MAP_NATION = new Map()
+for (const mapId of [1029, 1096]) {
+  const mapCountries = COUNTRIES_BY_MAP.get(mapId)
+  const pk = PAIR_KEY_BY_MAP.get(mapId)
+  const nbrs = NEIGHBORS_BY_MAP_NATION.get(mapId)
+  const mapResult = new Map()
+  for (const nation of mapCountries) {
+    let warCount = 0, hostileCount = 0
+    const myNbrs = nbrs.get(nation)
+    for (const other of mapCountries) {
+      if (other === nation) continue
+      const base = RELATIONS_INDEX.get(pk.get(`${nation}:${other}`))
+      if (base?.war) warCount++
+      else if ((base?.relation ?? 0) < 0 && myNbrs.has(other)) hostileCount++
+    }
+    mapResult.set(nation, Object.freeze({warCount, hostileCount, pressure: Math.min(1, warCount * 0.5 + hostileCount * 0.15)}))
+  }
+  BASE_FRONTLINE_BY_MAP_NATION.set(mapId, mapResult)
+}
+
+const PREFERRED_FOCUS_CACHE = new Map()
+for (const p of aiProfiles) {
+  const nodes = FOCUS_BY_NATION.get(p.nation) ?? []
+  const branchNum = p.preferredBranch.endsWith('_F2') ? 2 : 3
+  const followId = `${p.nation}_F${branchNum + 2}`
+  const altId = `${p.nation}_F${5 - branchNum}`
+  const raw = [`${p.nation}_F1`, p.preferredBranch, followId, `${p.nation}_F6`, altId, ...nodes.map(n => n.id)]
+  PREFERRED_FOCUS_CACHE.set(`${p.nation}:${p.preferredBranch}`, Object.freeze([...new Set(raw)]))
+}
+
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x))
-const stockWeight = stock => Object.entries(stock).reduce((n, [k, v]) => n + (v ?? 0) * (GOODS_BY_ID[k]?.weight ?? 1), 0)
+const yearCache = new Map()
+const yearAt = (epoch, turn) => {
+  const k = `${epoch?.[0]}:${epoch?.[1]}:${turn}`
+  let y = yearCache.get(k)
+  if (y === undefined) {
+    y = calendarAt(epoch, turn).date[0]
+    if (yearCache.size >= 16) yearCache.delete(yearCache.keys().next().value)
+    yearCache.set(k, y)
+  }
+  return y
+}
+const stockWeight = stock => {
+  let n = 0
+  for (const k in stock) {
+    const v = stock[k]
+    if (v) n += v * (GOODS_BY_ID[k]?.weight ?? 1)
+  }
+  return n
+}
 const totalStorageCap = st => st.cityCount * 100 + (st.buildings.DEPOT ?? 0) * 80
 const roomTotal = st => Math.max(0, totalStorageCap(st) - stockWeight(st.stock))
 const monthOf = turn => Math.floor((turn - 1) / 6)
@@ -148,7 +243,7 @@ function estimateBuilding(type, avgLevel) {
   }
 }
 
-function buildNationState(map, nation) {
+function buildNationState(map, nation, s = null) {
   const start = START_BY_MAP_NATION.get(`${map}:${nation}`) ?? START_FALLBACK.get(nation)
   if (!start) throw Error(`未知 AI 国家 ${map}:${nation}`)
   const actualMap = start.map
@@ -200,6 +295,7 @@ function buildNationState(map, nation) {
     austerityUntil: 0,
     diplomacy: createDiplomacyState(),
     events: createEventState(),
+    battle: createBattleState(actualMap, nation, s),
     receipts: {},
     log: []
   }
@@ -215,7 +311,7 @@ function getNationState(s, nation, createIfMissing = false) {
   if (aiState?.nations?.[nation]) return aiState.nations[nation]
   if (!createIfMissing) return null
   const container = ensureAI(s)
-  const st = buildNationState(s.map, nation)
+  const st = buildNationState(s.map, nation, s)
   container.nations[nation] = st
   if (!container.order.includes(nation)) container.order.push(nation)
   return st
@@ -243,31 +339,52 @@ function debtCeiling(st) {
   return Math.max(0, recentRev - owed)
 }
 
+const EST_CACHE = new WeakMap()
+
 function monthlyEstimate(st, map) {
-  const maint = Object.entries(st.buildings).reduce((sum, [k, n]) => sum + (BUILDING_BY_ID[k]?.upkeep100 ?? 0) * n, 0)
-  const base = fiscalStatic({
+  let maint = 0
+  for (const k in st.buildings) {
+    const n = st.buildings[k]
+    if (n) maint += (BUILDING_BY_ID[k]?.upkeep100 ?? 0) * n
+  }
+  const taxBP = st.modifiers.taxBP ?? 0
+  const cash = Math.max(0, st.treasury)
+  const key = `${map}|${st.stability}|${st.taxBaseCents}|${st.workers}|${st.activeForces}|${maint}|${cash}|${taxBP}`
+  const cached = EST_CACHE.get(st)
+  if (cached && cached.key === key) return cached.est
+  const est = fiscalStatic({
     map,
     stability: st.stability,
     taxBaseCents: st.taxBaseCents,
     workers: st.workers,
     active: st.activeForces,
     maintenanceCents: maint,
-    treasuryCents: Math.max(0, st.treasury),
-    taxFactorBP: 10000 + (st.modifiers.taxBP ?? 0)
+    treasuryCents: cash,
+    taxFactorBP: 10000 + taxBP
   })
-  return base
+  EST_CACHE.set(st, {key, est})
+  return est
 }
 
 function frontlinePressureFor(s, nation) {
-  const mapCountries = atlas[s.map]?.countries?.map(c => c.id) ?? []
-  if (!mapCountries.includes(nation)) return {warCount: 0, hostileCount: 0, pressure: 0}
+  const fChanges = s.civic?.foreign?.changes
+  let hasChanges = false
+  if (fChanges) {
+    for (const _ in fChanges) { hasChanges = true; break }
+  }
+  if (!hasChanges) {
+    return BASE_FRONTLINE_BY_MAP_NATION.get(s.map)?.get(nation) ?? {warCount: 0, hostileCount: 0, pressure: 0}
+  }
+  const mapCountries = COUNTRIES_BY_MAP.get(s.map)
+  if (!mapCountries || !mapCountries.includes(nation)) return {warCount: 0, hostileCount: 0, pressure: 0}
   const neighbors = NEIGHBORS_BY_MAP_NATION.get(s.map)?.get(nation) ?? new Set()
+  const pk = PAIR_KEY_BY_MAP.get(s.map)
   let warCount = 0, hostileCount = 0
   for (const other of mapCountries) {
     if (other === nation) continue
-    const k = relationKey(s.map, nation, other)
+    const k = pk.get(`${nation}:${other}`)
     const base = RELATIONS_INDEX.get(k)
-    const delta = s.civic?.foreign?.changes?.[k]
+    const delta = fChanges[k]
     const war = delta?.war ?? base?.war ?? false
     const rel = delta?.relation ?? base?.relation ?? 0
     if (war) warCount++
@@ -286,11 +403,11 @@ export function listProfiles() {
 }
 
 // 1. OBSERVE: read only this nation's own state + public map/relations/clock.
-export function observe(s, nation) {
+function _observe(s, nation, freeze = true) {
   const profile = getProfile(nation)
   if (!profile) throw Error(`未知 AI 配置 ${nation}`)
   const st = getNationState(s, nation, false) ?? buildNationState(s.map, nation)
-  const year = calendarAt(s.epoch, s.turn).date[0]
+  const year = yearAt(s.epoch, s.turn)
   const foodNeed = foodRequirement(st.population)
   const councilVote = vote(st.seats, st.support)
   const frontline = frontlinePressureFor(s, nation)
@@ -304,9 +421,26 @@ export function observe(s, nation) {
   const energyLow = energy < Math.max(4, Math.ceil((st.buildings.CIV ?? 0) * 0.5))
   const famine = food < foodNeed || supply < profile.supplyReserve
   const deficit = st.deficitMonths >= 2 || (st.deficitMonths >= 1 && st.treasury < monthlyUpkeepEst) || st.treasury < 1500
-  const activeProjects = st.projects.filter(p => !p.ended && p.status === '施工')
+  let activeProjectsCount = 0
+  for (const p of st.projects) {
+    if (!p.ended && p.status === '施工') activeProjectsCount++
+  }
+  let freeSlots = 0
+  for (const x of st.research.slots) {
+    if (x === null) freeSlots++
+  }
+  const activePolicies = {}
+  for (const k in st.policies.active) {
+    const v = st.policies.active[k]
+    activePolicies[k] = v ? {...v, rates: v.rates ? {...v.rates} : undefined} : v
+  }
+  const pendingPolicies = {}
+  for (const k in st.policies.pending) {
+    const v = st.policies.pending[k]
+    pendingPolicies[k] = v ? {...v} : v
+  }
 
-  return Object.freeze({
+  const out = {
     turn: s.turn,
     year,
     map: s.map,
@@ -318,7 +452,7 @@ export function observe(s, nation) {
     deficitMonths: st.deficitMonths,
     arrears: st.arrears,
     credit: st.credit,
-    debt: st.debt.map(d => ({...d})),
+    debt: st.debt.length ? st.debt.map(d => ({...d})) : [],
     debtCeiling: debtCeiling(st),
     monthlyNetEst: est.net,
     monthlyUpkeepEst,
@@ -330,13 +464,13 @@ export function observe(s, nation) {
     completedFocus: [...st.completed],
     flags: [...st.flags],
     policies: {
-      active: structuredClone(st.policies.active),
-      pending: structuredClone(st.policies.pending)
+      active: activePolicies,
+      pending: pendingPolicies
     },
     research: {
       slots: [...st.research.slots],
       completed: [...st.research.completed],
-      freeSlots: st.research.slots.filter(x => x === null).length
+      freeSlots
     },
     stock: {...st.stock},
     room: roomTotal(st),
@@ -344,7 +478,7 @@ export function observe(s, nation) {
     population: st.population,
     buildings: {...st.buildings},
     productionPlan: [...st.productionPlan],
-    activeProjectsCount: activeProjects.length,
+    activeProjectsCount,
     foodNeed,
     foodDeficit,
     supplyDeficit,
@@ -353,10 +487,17 @@ export function observe(s, nation) {
     famine,
     deficit,
     frontline
-  })
+  }
+  return freeze ? Object.freeze(out) : out
+}
+
+export function observe(s, nation) {
+  return _observe(s, nation, true)
 }
 
 function preferredFocusPath(nation, preferredBranch) {
+  const cached = PREFERRED_FOCUS_CACHE.get(`${nation}:${preferredBranch}`)
+  if (cached) return cached
   const nodes = FOCUS_BY_NATION.get(nation) ?? []
   const branchNum = preferredBranch.endsWith('_F2') ? 2 : 3
   const followId = `${nation}_F${branchNum + 2}`
@@ -417,10 +558,11 @@ export function candidates(obs, profile) {
   else if (profile.weights.economy >= 35) buildOrder.push('CIV', 'FARM', 'LAB', 'DEPOT')
   else buildOrder.push('CIV', 'CLINIC', 'FARM', 'DEPOT')
   let addedBuilds = 0
-  for (const type of [...new Set(buildOrder)]) {
+  for (const type of buildOrder) {
     if (addedBuilds >= 2) break
+    const prevLen = list.length
     add({kind: 'build', target: type, label: `建设 ${BUILDING_BY_ID[type]?.name ?? type}`})
-    addedBuilds++
+    if (list.length > prevLen) addedBuilds++
   }
 
   // C. Research (prefer national technology + weighted general tech)
@@ -431,32 +573,35 @@ export function candidates(obs, profile) {
       : ['T01', 'T04', 'T05', 'T12', 'T15', 'T20', 'T21', 'T16'])
   ]
   let addedTech = 0
-  for (const tid of [...new Set(techPriority)]) {
+  for (const tid of techPriority) {
     if (addedTech >= 2) break
     const t = TOPIC_BY_ID.get(tid)
     if (!t) continue
     if (obs.research.completed.includes(tid) || obs.research.slots.includes(tid)) continue
+    const prevLen = list.length
     add({kind: 'research', target: tid, label: `立项科研 ${t.name}`})
-    addedTech++
+    if (list.length > prevLen) addedTech++
   }
   if (addedTech === 0) {
     for (const t of [...(NATIONAL_TOPICS.get(obs.nation) ?? []), ...GENERAL_TOPICS]) {
       if (addedTech >= 2) break
       if (obs.research.completed.includes(t.id) || obs.research.slots.includes(t.id)) continue
+      const prevLen = list.length
       add({kind: 'research', target: t.id, label: `立项科研 ${t.name}`})
-      addedTech++
+      if (list.length > prevLen) addedTech++
     }
   }
 
   // D. Focus (prefer profile.preferredBranch line)
   const focusOrder = preferredFocusPath(obs.nation, profile.preferredBranch)
   let addedFocus = 0
-  for (const fid of [...new Set(focusOrder)]) {
+  for (const fid of focusOrder) {
     if (addedFocus >= 2) break
     const f = FOCUS_BY_ID.get(fid)
     if (!f || f.nation !== obs.nation || obs.completedFocus.includes(fid)) continue
+    const prevLen = list.length
     add({kind: 'focus', target: fid, label: `国策 ${f.name}`})
-    addedFocus++
+    if (list.length > prevLen) addedFocus++
   }
 
   // E. Policies
@@ -468,13 +613,14 @@ export function candidates(obs, profile) {
   else if (profile.weights.economy >= 35) policyOrder.push('P09', 'P12', 'P06', 'P01')
   else policyOrder.push('P07', 'P01', 'P05', 'P03')
   let addedPolicy = 0
-  for (const pid of [...new Set(policyOrder)]) {
+  for (const pid of policyOrder) {
     if (addedPolicy >= 2) break
     const p = POLICY_BY_ID.get(pid)
     if (!p) continue
     if (obs.policies.active[p.portfolio]?.id === pid || obs.policies.pending[p.portfolio]) continue
+    const prevLen = list.length
     add({kind: 'policy', target: pid, negotiate: obs.vote.status === 'negotiate', label: `施政 ${p.name}`})
-    addedPolicy++
+    if (list.length > prevLen) addedPolicy++
   }
 
   return list.slice(0, 12)
@@ -493,15 +639,14 @@ export function quote(s, nation, candidate) {
     return reject('无效候选指令')
   }
   const st = getNationState(s, nation, false) ?? buildNationState(s.map, nation)
-  const year = calendarAt(s.epoch, s.turn).date[0]
-  const room = roomTotal(st)
+  const year = yearAt(s.epoch, s.turn)
 
   switch (candidate.kind) {
     case 'focus': {
       const node = FOCUS_BY_ID.get(candidate.target)
       if (!node || node.nation !== nation) return reject('非本国国策')
       if (st.focus) return reject('国策槽已占用')
-      const elig = focusEligibility(govProxy(st), focusNodes, node.id, year)
+      const elig = focusEligibility(govProxy(st), FOCUS_BY_NATION.get(nation) ?? focusNodes, node.id, year)
       if (!elig.allowed) {
         if (st.completed.includes(node.id)) return reject('已完成')
         if (year < node.minYear) return reject(`限 ${node.minYear} 年起`)
@@ -594,7 +739,7 @@ export function quote(s, nation, candidate) {
         }
         const netWeightDelta = Object.entries(r.output).reduce((w, [k, n]) => w + (GOODS_BY_ID[k] ? n * GOODS_BY_ID[k].weight : 0), 0)
           - Object.entries(stockCost).reduce((w, [k, n]) => w + (GOODS_BY_ID[k] ? n * GOODS_BY_ID[k].weight : 0), 0)
-        if (netWeightDelta > room) return reject('仓容不足')
+        if (netWeightDelta > roomTotal(st)) return reject('仓容不足')
         return {accepted: true, reason: '', candidate, cost: {pp: 0, cash: cashCost, stock: stockCost}, negotiate: false}
       }
       if (st.productionPlan.includes(r.id)) return reject('已排产')
@@ -608,7 +753,7 @@ export function quote(s, nation, candidate) {
         const unitPriceCents = (GOODS_BY_ID.food?.price ?? 2) * 100
         const cashCost = qty * unitPriceCents
         if (st.treasury < cashCost) return reject('资金不足')
-        if (qty * (GOODS_BY_ID.food?.weight ?? 1) > room) return reject('仓容不足')
+        if (qty * (GOODS_BY_ID.food?.weight ?? 1) > roomTotal(st)) return reject('仓容不足')
         return {accepted: true, reason: '', candidate, cost: {pp: 0, cash: cashCost, stock: {}}, negotiate: false}
       }
       if (candidate.target === 'AUSTERITY') {
@@ -832,18 +977,10 @@ export function score(obs, candidate, profile, seed, turn) {
 }
 
 // 5. SUBMIT: strictly idempotent by idempotencyKey; zero overdraft, zero double charge.
-export function submit(s, nation, candidate, idempotencyKey) {
+export function submit(s, nation, candidate, idempotencyKey, preQuoted = null) {
   const st = getNationState(s, nation, true)
   const key = idempotencyKey ?? `${s.turn}:${nation}:${candidate?.kind ?? 'none'}:${candidate?.target ?? 'none'}`
-  const fingerprint = JSON.stringify({
-    nation,
-    turn: s.turn,
-    kind: candidate?.kind ?? null,
-    target: candidate?.target ?? null,
-    mode: candidate?.mode ?? null,
-    qty: candidate?.qty ?? null,
-    amount: candidate?.amount ?? null
-  })
+  const fingerprint = `${nation}|${s.turn}|${candidate?.kind ?? ''}|${candidate?.target ?? ''}|${candidate?.mode ?? ''}|${candidate?.qty ?? ''}|${candidate?.amount ?? ''}`
 
   if (Object.hasOwn(st.receipts, key)) {
     const existing = st.receipts[key]
@@ -858,7 +995,7 @@ export function submit(s, nation, candidate, idempotencyKey) {
     }
   }
 
-  const q = quote(s, nation, candidate)
+  const q = preQuoted ?? quote(s, nation, candidate)
   if (!q.accepted) {
     return {accepted: false, replayed: false, reason: q.reason, candidate, cost: {pp: 0, cash: 0, stock: {}}}
   }
@@ -972,15 +1109,18 @@ export function evaluatePolitics(s, nation, options = {}) {
   const profile = getProfile(nation)
   if (!profile) throw Error(`未知 AI 配置 ${nation}`)
   const st = getNationState(s, nation, true)
-  const obs = observe(s, nation)
+  const obs = _observe(s, nation, false)
   const rawCandidates = options.candidates ?? candidates(obs, profile)
   const quoted = []
   const rejected = []
+  const quoteByCand = new Map()
 
   for (const cand of rawCandidates.slice(0, 12)) {
     const q = quote(s, nation, cand)
     if (q.accepted) {
-      quoted.push(score(obs, cand, profile, s.seed, s.turn))
+      const scored = score(obs, cand, profile, s.seed, s.turn)
+      quoteByCand.set(scored.id, q)
+      quoted.push(scored)
     } else {
       rejected.push({id: cand.id ?? `${cand.kind}:${cand.target}`, kind: cand.kind, target: cand.target, reason: q.reason})
     }
@@ -1024,7 +1164,7 @@ export function evaluatePolitics(s, nation, options = {}) {
   let submitResult = null
   if (selectedScored && !options.dryRun) {
     const key = options.idempotencyKey ?? `${s.turn}:${nation}:${selectedScored.kind}:${selectedScored.target}`
-    submitResult = submit(s, nation, selectedScored, key)
+    submitResult = submit(s, nation, selectedScored, key, quoteByCand.get(selectedScored.id) ?? null)
   }
 
   const entry = {
@@ -1078,14 +1218,14 @@ function applyNationEffects(st, effects) {
   st.modifiers = activeRates(govProxy(st))
 }
 
-function advanceNationTurn(s, st) {
+function advanceNationTurn(s, st, sharedTurnCtx = null, nextYear = null) {
   const nextTurn = s.turn + 1
-  const year = calendarAt(s.epoch, nextTurn).date[0]
+  const year = nextYear ?? yearAt(s.epoch, nextTurn)
 
   // 1. Focus completion
   if (st.focus && nextTurn >= st.focus.end) {
     const node = FOCUS_BY_ID.get(st.focus.id)
-    if (node && focusEligibility(govProxy(st), focusNodes, node.id, year).allowed) {
+    if (node && focusEligibility(govProxy(st), FOCUS_BY_NATION.get(st.nation) ?? focusNodes, node.id, year).allowed) {
       st.completed.push(node.id)
       if (node.setsFlag) st.flags.push(node.setsFlag)
       for (const [k, n] of Object.entries(node.effects)) {
@@ -1107,7 +1247,8 @@ function advanceNationTurn(s, st) {
   }
 
   // 2. Policy completion
-  for (const [portfolio, pending] of Object.entries(st.policies.pending)) {
+  for (const portfolio in st.policies.pending) {
+    const pending = st.policies.pending[portfolio]
     if (nextTurn < pending.end) continue
     const p = POLICY_BY_ID.get(pending.id)
     if (p) {
@@ -1126,7 +1267,9 @@ function advanceNationTurn(s, st) {
 
   // 3. Research progress
   const rate = Math.min(6000, (st.research.effects.researchBP ?? 0) + (st.modifiers.researchBP ?? 0))
-  for (const [slot, id] of st.research.slots.entries()) {
+  const slots = st.research.slots
+  for (let slot = 0; slot < slots.length; slot++) {
+    const id = slots[slot]
     if (!id) continue
     const p = st.research.progress[id]
     if (!p || p.paused) continue
@@ -1223,6 +1366,7 @@ function advanceNationTurn(s, st) {
   }
 
   advanceDiplomacyTurn(s, st)
+  advanceBattleTurn(s, st, sharedTurnCtx)
 }
 
 export const ai = {
@@ -1231,7 +1375,7 @@ export const ai = {
     const order = atlas[s.map].countries.map(c => c.id).filter(id => id !== player).sort()
     const nations = {}
     for (const nation of order) {
-      nations[nation] = buildNationState(s.map, nation)
+      nations[nation] = buildNationState(s.map, nation, s)
     }
     s.civic.ai = {order, nations, logs: []}
   },
@@ -1241,10 +1385,45 @@ export const ai = {
     if (!aiState) return
     const runPolitics = s.turn === 1 || s.turn % 6 === 0
     const runDiplomacyQuarterly = s.turn === 1 || s.turn % 18 === 0
+    const nextYear = yearAt(s.epoch, s.turn + 1)
+    const sharedTurnCtx = {
+      _s: s,
+      _traffic: null,
+      _net: null,
+      _world: null,
+      routeCache: new Map(),
+      ownedCache: new Map(),
+      permitCache: new Map(),
+      relCache: new Map(),
+      get traffic() { return this._traffic ??= traffic(this._s.map, this._s.turn, this._s.sky, this._s.civic?.network) },
+      get net() { return this._net ??= networkFor(this._s) },
+      get world() { return this._world ??= world(this._s.map, this._s.civic?.network) }
+    }
+    const warNations = new Set(BASE_WARS_BY_MAP.get(s.map))
+    const fChanges = s.civic?.foreign?.changes
+    if (fChanges) {
+      for (const k in fChanges) {
+        if (!fChanges[k]?.war) continue
+        const parts = JSON.parse(k)
+        warNations.add(parts[1])
+        warNations.add(parts[2])
+      }
+    }
+    for (const n of aiState.order) {
+      const rels = aiState.nations[n]?.diplomacy?.relations
+      if (!rels) continue
+      for (const other in rels) {
+        if (rels[other]?.war) {
+          warNations.add(n)
+          warNations.add(other)
+        }
+      }
+    }
+    sharedTurnCtx.warNations = warNations
     for (const nation of aiState.order) {
       const st = aiState.nations[nation]
       if (!st) continue
-      advanceNationTurn(s, st)
+      advanceNationTurn(s, st, sharedTurnCtx, nextYear)
       if (runPolitics) {
         evaluatePolitics(s, nation)
       }
@@ -1253,6 +1432,9 @@ export const ai = {
       }
       if (st.events && hasEligibleEventWindow(s, st, nation)) {
         evaluateEvents(s, nation)
+      }
+      if (hasBattleActionNeeded(s, st, nation, warNations, sharedTurnCtx)) {
+        evaluateBattle(s, nation, sharedTurnCtx)
       }
     }
   },
@@ -1275,6 +1457,7 @@ export const ai = {
         policies: structuredClone(st.policies),
         diplomacy: structuredClone(st.diplomacy ?? createDiplomacyState()),
         events: structuredClone(st.events ?? createEventState()),
+        battle: structuredClone(st.battle ?? createBattleState(st.map ?? s.map, st.nation, s)),
         stock: {...st.stock},
         deficitMonths: st.deficitMonths,
         log: st.log.slice(-10)
