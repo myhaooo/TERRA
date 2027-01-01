@@ -17,7 +17,7 @@ export interface Forecast {
 }
 export type Amounts=Record<string,number>
 export interface Row {
-  buildings:Amounts,workforce:Amounts,available:number,active:number,fromMilitary:number,fromFree:number,wounded:number,
+  buildings:Amounts,potential?:Amounts,workforce:Amounts,available:number,active:number,fromMilitary:number,fromFree:number,wounded:number,
   used:number,emergency:boolean,unrest:number,quota:number,trained:number,trust:number,
   id:string,storage:Amounts,held:Amounts,initial:Amounts,population?:number,remainder:number
 }

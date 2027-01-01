@@ -72,6 +72,7 @@ function focus(ui){
   const {view,button,line,node}=controls(ui,'focus')
   const {pp,current,rows,reports}=view()
   line('政治点 '+pp+' · 单槽国策')
+  if(current&&!rows.some(p=>p.id===current.id))line('增补国策推行中，前往国策树查看或撤回。')
   for(const p of rows){
     line(p.id+' '+p.name+' · '+p.turns+' 回合')
     node('small',p.description)
