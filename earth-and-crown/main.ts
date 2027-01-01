@@ -1,3 +1,6 @@
+import {initDesk,paintScene,countryGrid} from './desk.mjs'
+import {marks} from './map-marks.mjs'
+import {displayName,searchPlaces} from './place-names.mjs'
 import geography from './content/v7/geography.json' with {type:'json'}
 import {countryGoal} from './country-stories.mjs'
 import {options} from './relocation.mjs'
@@ -15,7 +18,7 @@ import {weatherPanel} from './weather-panel'
 import type {Motion} from './warehouse.mjs'
 import {stockPanel, lastJournal, recoverOrders} from './stock-panel'
 import {canInspect,createOrders,type Orders} from './warehouse.mjs'
-import {type Atlas,type Town,xy,step,pigments,landscape,engraving} from './paint'
+import {type Atlas,type Town,xy,step,pigments,landscape} from './paint'
 const el=(id:string)=>document.getElementById(id)!
 const map=el('map') as HTMLCanvasElement, c=map.getContext('2d')!
 const nation=el('nation') as HTMLSelectElement,query=el('query') as HTMLInputElement
@@ -30,7 +33,7 @@ function updateLegend(){
   if(ramps[cover.value]){
     const bar=document.createElement('div')
     const endColor=colorblind.checked?'#0072B2':ramps[cover.value]
-    bar.className='gradient';bar.style.background='linear-gradient(90deg,#f3e5bb,'+endColor+')'
+    bar.className='gradient';bar.style.background='linear-gradient(90deg,#f0f7fa,'+endColor+')'
     legend.append('0 弱',bar,'9 强')
   }
   if(cover.value==='terrain')for(const [code,color] of Object.entries(terrainColors)){
@@ -49,21 +52,32 @@ hubs.onchange=()=>{
   inspect(moving.get(site.id)?.position??[site.col,site.row]);draw()
   ;(el('layer-panel') as HTMLDialogElement).close()
 }
-el('economy-open').onclick=()=>{
+function openEconomy(name:string){
   if(!supplies)return
   const stock=el('book-stock') as HTMLDetailsElement
   stock.open=false
   ;(el('economics') as HTMLDetailsElement).open=true
   el('books-open').click()
   const select=el('book-city') as HTMLSelectElement
-  if(supplies.orders.accounts().rows[chosen.id]?.workforce){
-    select.value=chosen.id
-    select.dispatchEvent(new Event('change'))
+  const accounts=supplies.orders.accounts()
+  const account=supplies.orders.view().account
+  const id=[name==='events'?account:chosen.id,account,...Object.keys(accounts.rows)].find(k=>accounts.rows[k]?.workforce)
+  if(id)select.value=id
+  const notice=el('book-context')
+  notice.hidden=!id||id===chosen.id
+  if(id&&!notice.hidden){
+    const site=currentSite(id)
+    notice.textContent=(name==='events'?'事件默认从军需账户办理':'当前地点无可用事务账户')+'，已选 '+(site?label(site):id)+'。'
   }
+  const mode=el('econ-mode') as HTMLSelectElement
+  mode.value=name
+  select.dispatchEvent(new Event('change'))
+  el('books').scrollTop=0
 }
 el('industry').onclick=()=>{
-  el('industry-title').textContent=chosen.name+' · 产业与仓储'
-  el('industry-info').replaceChildren(...industry(current.map,grid,chosen,!clock||canInspect(current,chosen),supplies?.orders.view(),supplies?.orders.inventory(chosen.id),moving.get(chosen.id),supplies?.orders.accounts().rows[chosen.id]?.buildings).map(([key,desc])=>{
+  const row=supplies?.orders.accounts().rows[chosen.id]
+  el('industry-title').textContent=label(chosen)+' · 产业与仓储'
+  el('industry-info').replaceChildren(...industry(current.map,grid,chosen,!clock||canInspect(current,chosen),supplies?.orders.view(),supplies?.orders.inventory(chosen.id),moving.get(chosen.id),row?.buildings,row?.potential).map(([key,desc])=>{
     const group=document.createElement('section')
     const title=document.createElement('b'),p=document.createElement('p')
     title.textContent=key;p.textContent=desc;group.append(title,p)
@@ -147,13 +161,16 @@ function fit(){
 }
 const moving=new Map<string,Motion>()
 let upgrades:ReturnType<Orders['network']>['edges'][string][]=[]
+let hit:ReturnType<typeof marks>|undefined
+let mobileIds=new Set<string>()
+let networkView:ReturnType<Orders['network']>|undefined
 let roadVersion=-1
 let runtimeSites:ReturnType<typeof createPlaceIndex>|undefined
 function currentSite(id:string):Readonly<Town>|undefined{
   return cityAt(current.map,id)??atlas.cities.find(t=>t.id===id)
 }
 function refreshNetwork(){
-  const network=supplies?.orders.network()
+  const network=networkView=supplies?.orders.network()
   if(roadVersion!==(network?.version??0)){
     planner=undefined
     el('trace').hidden=true
@@ -246,8 +263,8 @@ function draw(){
   document.body.dataset.colorblind=String(cb)
   map.dataset.colorblind=String(cb)
   const left=w/2-cx*s,top=h/2-cy*s
-  c.fillStyle='#decca4';c.fillRect(0,0,w,h)
-  base.render(c,left,top,s,w,h,cover.value,boundaries.checked,cb)
+  c.fillStyle='#ecf6ff';c.fillRect(0,0,w,h)
+  base.render(c,left,top,s,w,h,cover.value,boundaries.checked,cb,current.actor)
   for(const edge of upgrades){
     c.save()
     c.beginPath()
@@ -275,8 +292,6 @@ function draw(){
   planner?.paint(c,left,top,s)
   paintOrderPreview(left,top,s)
   weather.paint(c,left,top,s)
-  c.strokeStyle='#725b37';c.lineWidth=1
-  for(const n of [1,5])c.strokeRect(left-n,top-n,W*s+2*n,H*s+2*n)
   document.querySelector('output')!.textContent=Math.round(zoom*100)+'%'
   if(selectedCell){
     const [x,y]=xy(selectedCell[0],selectedCell[1])
@@ -295,97 +310,22 @@ function draw(){
     }
     c.restore()
   }
-  const towns=atlas.cities.filter(t=>{
-    if(!t.isCity&&t!==chosen&&!seats.has(t.id)&&zoom<2.5&&t.strategic<50)return false
-    const [x,y]=project(t)
-    return x>=-16&&x<=w+16&&y>=-16&&y<=h+16
-  }).sort((a,b)=>rank(b)-rank(a))
-  function rank(t:Town){return t===chosen?1e9:seats.has(t.id)?1e8:t.strategic*1000000+(t.population||0)}
-  const margin=6
-  const occupied:number[][]=[]
-  const placedLabels:{text:string,x:number,y:number,left:number,top:number,right:number,bottom:number,kind:string}[]=[]
-  function label(text:string,x:number,y:number,size:number,kind:string,large=false){
-    c.font='bold '+size+'px "Noto Serif CJK SC",SimSun,serif'
-    c.textAlign='center';c.textBaseline='middle'
-    const width=c.measureText(text).width/2,hh=size*.6
-    if(x<width+margin||x>w-width-margin||y<Math.max(top,0)+hh+margin||y>Math.min(h,top+H*s)-hh-margin||occupied.some(([a,b,r,d])=>Math.abs(a-x)<width+r+6&&Math.abs(b-y)<d+hh+2))return false
-    occupied.push([x,y,width,hh])
-    placedLabels.push({text,x,y,left:x-width,top:y-hh,right:x+width,bottom:y+hh,kind})
-    c.strokeStyle=large?(cb?'#fffbebcc':'#f8eac575'):'#f9edcf';c.lineWidth=large?4:3
-    c.lineJoin='round';c.strokeText(text,x,y);c.fillStyle=large?(cb?'#111827':'#392c23cf'):'#30271d';c.fillText(text,x,y)
-    return true
-  }
-  function dot(x:number,y:number,r:number,fill:string,stroke:string){
-    c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.2;c.stroke()
-  }
-  for(const [id] of moving){
-    const old=cityAt(current.map,id)!
-    const [u,v]=xy(old.col,old.row),x=left+u*s,y=top+v*s
-    dot(x,y,4,'#d8ccb0','#61402a')
-  }
-  for(const t of towns.slice().reverse()){
-    const [x,y]=project(t)
-    if(x<0||y<0||x>w||y>h)continue
-    if(t===chosen){
-      dot(x,y,16,'#fff1ab9e','#8a3523')
-      dot(x,y,13,'#ffdc7a','#fff5cb')
-    }
-    if(seats.has(t.id)){
-      dot(x,y,9,t===chosen?'#8c3222':'#263932','#ffeaac')
-      c.fillStyle='#ffedba'
-      c.fillRect(x-4,y-3,8,7);c.fillRect(x-5,y+3,10,2)
-      for(let i=-4;i<=4;i+=3)c.fillRect(x+i,y-5,2,3)
-    }else if(!t.isCity&&t!==chosen){
-      c.fillStyle='#454532';c.fillRect(x-2.5,y-2.5,5,5)
-      c.fillStyle='#ffe3a0';c.fillRect(x-1.5,y-1.5,3,3)
-    }else dot(x,y,t===chosen?6:Math.min(3.6,1.25+s*.34),t===chosen?'#9f3520':'#f7e5b9','#594125')
-  }
-  const labelOf=(t:Town)=>supplies?.orders.cityName(t.id)??t.name
-  if(chosen){
-    const [x,y]=project(chosen)
-    if(x>=0&&x<=w&&y>=0&&y<=h){
-      if(!label(labelOf(chosen),x,y+28,16,'chosen'))label(labelOf(chosen),x,y-24,16,'chosen')
-    }
-  }
-  for(const t of towns){
-    if(t===chosen||!seats.has(t.id))continue
-    const [x,y]=project(t)
-    if(x>=0&&x<=w&&y>=0&&y<=h){
-      if(!label(labelOf(t),x,y+20,14,'seat'))label(labelOf(t),x,y-18,14,'seat')
-    }
-  }
-  const isHighPriority=(t:Town)=>t.strategic>=60||(t.population||0)>=80000
-  if(s>=1.6)for(const t of towns){
-    if(t===chosen||seats.has(t.id)||!isHighPriority(t))continue
-    if(zoom<5&&t.strategic<60&&(t.population||0)<(current.map===1029?96000:135000)/zoom)continue
-    const [x,y]=project(t)
-    label(labelOf(t),x,y+13,12,'major')
-  }
-  if(zoom>=2)for(const [id] of moving){
-    const old=cityAt(current.map,id)!
-    const [u,v]=xy(old.col,old.row),x=left+u*s,y=top+v*s
-    label(old.name+'旧址',x,y+15,12,'old')
-  }
-  if(s>=1.6)for(const t of towns){
-    if(t===chosen||seats.has(t.id)||isHighPriority(t))continue
-    if(zoom<5&&t.strategic<60&&(t.population||0)<(current.map===1029?96000:135000)/zoom)continue
-    const [x,y]=project(t)
-    label(labelOf(t),x,y+13,12,'town')
-  }
-  if(current.map===1029&&zoom<2.4&&s>1.25){
-    const centers=[[.245,.465],[.73,.72],[.207,.745],[.537,.126]]
-    atlas.countries.forEach((n,i)=>label(n.name.split('').join(' '),left+centers[i][0]*W*s,top+centers[i][1]*H*s,Math.max(15,Math.min(32,w/37)),'region',true))
-  }
+  hit=marks(c,{w,h,s,project,atlas,current,seats,chosen,moving,left,top,mobiles:mobileIds,
+    layer:desk.migration()?'move':cover.value,network:networkView,colors:pigments,rename:(t:Town)=>supplies?.orders.cityName(t.id)})
+  const placedLabels=hit.labels.map(({text,t,l,r,u,v})=>Object.freeze({
+    text,x:(l+r)/2,y:(u+v)/2,left:l,top:u,right:r,bottom:v,
+    kind:t.id===chosen?.id?'chosen':seats.has(t.id)?'seat':t.strategic>=60||(t.population||0)>=80000?'major':'town'
+  }))
   map.dataset.labelCount=String(placedLabels.length)
   map.dataset.zoom=zoom.toFixed(4)
   ;(window as unknown as Record<string,unknown>).__terraMapDebug=Object.freeze({
-    zoom,cx,cy,scale,w,h,colorblind:cb,
-    labels:Object.freeze(placedLabels.map(l=>Object.freeze({...l})))
+    zoom,cx,cy,scale,w,h,colorblind:cb,labels:Object.freeze(placedLabels)
   })
 }
+function label(t:Town){return displayName(t,supplies?.orders.cityName(t.id))}
 function show(t:Town,focus=false){
   chosen=t
-  el('city').textContent=supplies?.orders.cityName(t.id)??t.name;el('kind').textContent=t.type
+  el('city').dataset.id=t.id;el('city').textContent=label(t);el('kind').textContent=t.type
   const owner=(id:string|null)=>authority(current.map,id)
   const move=moving.get(t.id)
   const [col,row]=move?.position??[t.col,t.row]
@@ -399,7 +339,8 @@ function show(t:Town,focus=false){
   const stats=[['地形',grid.get(col,row)?.name],['人口',visible?fmt(move?(residents??0)-move.old.population:residents):'未获情报'],['工业指数',visible?fmt(t.industry):'—'],['市场等级',visible?fmt(t.market):'—']]
   if(move&&visible)stats.push(['出发随行',fmt(move.manifest.population)])
   el('details').innerHTML=stats.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')
-  engraving(el('art') as HTMLCanvasElement,t)
+  paintScene(el('art'),current.map,t,supplies?.orders)
+  desk.update(current,atlas,t,supplies?.orders)
   if(focus){
     inspect(null)
     ;[cx,cy]=position(t)
@@ -502,11 +443,11 @@ el('advance').onclick=()=>{
   supplies.complete(next.turn)
   clock=next
   refreshPositions()
-  if(moving.size||next.turn%6===1)show(chosen)
+  show(chosen)
   if(nation.value===current.actor)el('summary').querySelector('b')!.textContent=fmt(supplies.orders.population())
   renderClock()
   if(planner)planner.clear()
-  else if(weather.dirty())draw()
+
 }
 const landscapes=new Map<number,ReturnType<typeof landscape>>()
 function install(next:Scenario, start=false, restored?:Orders){
@@ -514,14 +455,14 @@ function install(next:Scenario, start=false, restored?:Orders){
   const nextBase=landscapes.get(next.map)??landscape(data,next.map)
   landscapes.set(next.map,nextBase)
   const panel=start?stockPanel(next,restored):undefined
-  const options=data.countries.map(n=>new Option(n.name,n.id))
+  const countryOptions=data.countries.map(n=>new Option(n.name,n.id))
   grid=nextBase.cells;inspect(null)
   planner=undefined;freightPreview=null
   const traceBtn=el('trace') as HTMLButtonElement
   traceBtn.hidden=true;delete traceBtn.dataset.source
-  current=next;atlas=data;base=nextBase
+  current=next;atlas=data;base=nextBase;mobileIds=new Set(options(next.map))
   seats=new Set(data.countries.map(n=>n.seat))
-  nation.replaceChildren(...options)
+  nation.replaceChildren(...countryOptions)
   nation.value=next.actor
   query.value='';el('hits').hidden=true;el('hint').hidden=true;el('error').hidden=true
   roadVersion=-1
@@ -532,6 +473,13 @@ function install(next:Scenario, start=false, restored?:Orders){
   el('count').textContent=data.countries.length+' 国　·　'+atlas.cities.filter(t=>t.isCity).length+' 城'
   document.querySelectorAll<HTMLButtonElement>('nav [data-map]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.map)===next.map)))
   fit();switchNation(false)
+  if(!restored){
+    const [x,y]=position(chosen),[W,H]=dim()
+    zoom=Math.min(16,Math.max(1,Math.max(6.6,w/138)/scale))
+    const l=w/(scale*zoom*2),u=h/(scale*zoom*2)
+    cx=Math.min(W-l,Math.max(l,x));cy=Math.min(H-u,Math.max(u,y))
+    draw()
+  }
 }
 
 const setup=el('setup') as HTMLDialogElement, actor=el('actor') as HTMLSelectElement
@@ -541,6 +489,7 @@ let draft:Scenario|undefined, selected=0, seed=0, revision=0
 // A newer selection or a closed dialog invalidates any outstanding validation.
 async function preview(){
   const ticket=++revision
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-actor]'))b.setAttribute('aria-pressed',String(b.dataset.actor===actor.value))
   const opening=openings[selected]
   draft=undefined;begin.disabled=true
   el('preview').hidden=true;el('portrait').hidden=true
@@ -550,9 +499,9 @@ async function preview(){
     if(ticket!==revision||!setup.open)return
     const n=countryAt(result.map,result.actor)!
     const seat=cityAt(result.map,n.seat)!
-    engraving(el('portrait') as HTMLCanvasElement,seat)
+    paintScene(el('portrait'),result.map,seat)
     el('capital').textContent='驻地 · '+seat.name
-    el('overview').textContent=n.cityCount+' 座城市　·　人口 '+fmt(n.population)
+    el('overview').textContent=source[result.map].cities.filter(t=>t.isCity&&t.legal===n.id).length+' 座城市　·　人口 '+fmt(n.population)
     el('setup-status').textContent='国家目标 · '+countryGoal(result.map,result.actor)
     el('preview').hidden=false;el('portrait').hidden=false
     draft=result;begin.disabled=false
@@ -565,6 +514,7 @@ function chooseOpening(index:number, preferred?:string){
   const options=source[openings[index].map].countries
   actor.replaceChildren(...options.map(n=>new Option(n.name,n.id)))
   if(preferred&&options.some(n=>n.id===preferred))actor.value=preferred
+  countryGrid(options)
   el('available').textContent=options.length+' 方可选'
   Array.from(el('scenarios').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
   preview()
@@ -596,7 +546,7 @@ el('cancel-start').onclick=()=>setup.close()
 setup.onclose=()=>{draft=undefined;begin.disabled=true}
 begin.onclick=()=>{
   if(!draft||draft.map!==openings[selected].map||actor.value!==draft.actor)return
-  try{install(draft,true);setup.close()}
+  try{install(draft,true);setup.close();desk.enter()}
   catch{el('setup-status').textContent='开局资料不完整，未切换当前局。'}
 }
 el('recover').onclick=async()=>{
@@ -673,14 +623,16 @@ function magnify(factor:number,x=w/2,y=h/2){
 el('plus').onclick=()=>magnify(1.5)
 el('minus').onclick=()=>magnify(1/1.5)
 map.onwheel=e=>{e.preventDefault();el('hint').hidden=true;magnify(Math.exp(-e.deltaY*.0017),e.offsetX,e.offsetY)}
-function closest(x:number,y:number){
+function mapTarget(x:number,y:number){
   let best:Town|undefined,dist=15
-  for(const t of atlas.cities){
-    if(!t.isCity&&t!==chosen&&!seats.has(t.id)&&zoom<2.5&&t.strategic<50)continue
-    const [a,b]=project(t),d=Math.hypot(a-x,b-y)
-    if(d<dist){best=t;dist=d}
+  for(const node of hit?.nodes??[]){
+    const d=Math.hypot(node.x-x,node.y-y)
+    if(d<dist){best=node.t;dist=d}
   }
-  return best
+  const cluster=hit?.clusters.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(10,dist))
+  if(cluster)return {cluster}
+  if(!best)best=hit?.labels.find(r=>x>=r.l&&x<=r.r&&y>=r.u&&y<=r.v)?.t
+  return {town:best}
 }
 let drag:number[]|undefined
 const fingers=new Map<number,number[]>()
@@ -716,10 +668,10 @@ map.onpointerdown=e=>{
     drag=undefined
     const cell=cellAt(x,y)
     inspect(cell)
-    const near=closest(x,y),tip=el('hint')
+    const near=mapTarget(x,y).town,tip=el('hint')
     const a=cell&&grid.get(cell[0],cell[1])
     if(near||a){
-      const cityLabel=near?(supplies?.orders.cityName(near.id)??near.name):''
+      const cityLabel=near?label(near):''
       const cellLabel=a?a.col+' , '+a.row+' · '+a.name:''
       tip.textContent=cityLabel&&cellLabel?cityLabel+' · '+cellLabel:(cityLabel||cellLabel)
       tip.hidden=false
@@ -748,10 +700,10 @@ map.onpointermove=e=>{
     cx=drag[2]-(x-drag[0])/(scale*zoom);cy=drag[3]-(y-drag[1])/(scale*zoom)
     draw();return
   }
-  const t=closest(x,y),tip=el('hint')
-  map.style.cursor=t?'pointer':'grab'
+  const {town:t,cluster}=mapTarget(x,y),tip=el('hint')
+  map.style.cursor=cluster?'zoom-in':t?'pointer':'grab'
   tip.hidden=!t
-  if(t){tip.textContent=supplies?.orders.cityName(t.id)??t.name;tip.style.left=Math.min(x+12,w-145)+'px';tip.style.top=Math.max(y-45,0)+'px'}
+  if(t){tip.textContent=label(t);tip.style.left=Math.min(x+12,w-145)+'px';tip.style.top=Math.max(y-45,0)+'px'}
 }
 map.onpointerleave=e=>{
   cancelLongPress()
@@ -772,8 +724,11 @@ map.onpointerup=e=>{
   if(!drag||!e.isPrimary)return
   const [x,y]=localPoint(e)
   const d=Math.hypot(x-drag[0],y-drag[1]);drag=undefined;pointerStart=undefined
-  const t=closest(x,y)
-  if(d<5){inspect(cellAt(x,y));if(t){show(t);planner?.pick(t)}else draw()}
+  if(d>=5)return
+  const {town:t,cluster}=mapTarget(x,y)
+  if(cluster){magnify(2.5,cluster.x,cluster.y);return}
+  inspect(cellAt(x,y))
+  if(t){show(t);planner?.pick(t)}else draw()
 }
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return
@@ -797,14 +752,14 @@ function search(){
   const q=query.value.trim()
   hits.replaceChildren();hits.hidden=!q
   if(!q)return
-  const rank=(p:Town)=>p.name===q||p.id===q.toUpperCase()?0:(p.historical as string[]).includes(q)?1:2
-  const matches=(runtimeSites??locations[current.map]).search(q).sort((a:Town,b:Town)=>rank(a)-rank(b))
+  const rank=(p:Town)=>label(p)===q||p.id===q.toUpperCase()?0:(p.historical as string[]).includes(q)?1:2
+  const matches=searchPlaces(runtimeSites??locations[current.map],q).sort((a:Town,b:Town)=>rank(a)-rank(b))
   for(const match of matches.slice(0,18)){
     const t=currentSite(match.id)
     if(!t)continue
     const b=document.createElement('button')
-    b.textContent=(supplies?.orders.cityName(t.id)??t.name)+'　·　'+t.type
-    b.onclick=()=>{show(t,true);hits.hidden=true;query.value='';query.blur();planner?.pick(t)}
+    b.dataset.site=t.id;b.textContent=label(t)+'　·　'+t.type
+    b.onclick=()=>{show(t,true);hits.hidden=true;query.value='';query.blur();el('left').classList.remove('shown');planner?.pick(t)}
     hits.append(b)
   }
   if(!hits.childElementCount)hits.innerHTML='<span>本图未找到地点</span>'
@@ -841,7 +796,7 @@ async function readFile(read:()=>Promise<Awaited<ReturnType<typeof decode>>&{not
     if(hasView){
       cover.value=camera.cover??'realm'
       boundaries.checked=camera.edges??true
-      updateLegend()
+      cover.dispatchEvent(new Event('change'))
       cx=camera.cx
       cy=camera.cy
       zoom=camera.zoom
@@ -891,5 +846,11 @@ upload.onchange=()=>{
   if(file)readFile(async()=>decode(await file.text()))
   upload.value=''
 }
+const desk=initDesk({
+  choose:(t:Town)=>{show(t,true);planner?.pick(t)},
+  start:()=>openSetup(current.map,nation.value),
+  open:openEconomy,
+  layer:(id:string)=>{cover.value=id;updateLegend();inspect(null);draw()}
+})
 install(Object.freeze({...openings[0],actor:source[1029].countries[0].id,seed:0}))
 new ResizeObserver(layout).observe(map)

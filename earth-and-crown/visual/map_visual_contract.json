@@ -1,0 +1,19 @@
+{
+  "status":"DESIGN_ONLY_WAIT_REAL_ENGINE",
+  "palette":{"land":"#E8F3F7","landSide":"#B1D0DE","sea":"#ACCDDF","lake":"#8BC5DB","river":"#5389A8","grid":"#C7DCE5","boundary":"#587584","label":"#172F3C","road":"#8397A2","rail":"#556F81","migrationCorridor":"#00758A","plannedRoute":"#7A5C00","activeSelection":"#006D82","catastrophe":"#A32531"},
+  "layers":[
+    {"id":"relief","display":"low contrast contours not repeated antique trees or mountains","source":"real terrain+water, not CSS fake data"},
+    {"id":"ordinaryRoad","display":"thin neutral solid or dashed","source":"real road routes"},
+    {"id":"rail","display":"parallel/track line","source":"actual rail link"},
+    {"id":"cityMigrationCorridor","display":"cyan double line with arrow/width by status","source":"verified migration graph, never roads renamed"},
+    {"id":"inTransit","display":"moving platform marker and ETA","source":"real current city body location and remaining turns"},
+    {"id":"docking","display":"ico-connection","source":"actual legal docking/energy node"},
+    {"id":"hazard","display":"transparent warning ring + label","source":"visible forecast/actual disaster; no hidden info"},
+    {"id":"fixedCity","display":"ico-city","source":"real city ID and mobility state"},
+    {"id":"mobileCity","display":"ico-mobile-city","source":"real city ID and mobility state"},
+    {"id":"capital","display":"ico-capital badge","source":"real national administrative seat"}
+  ],
+  "zoom":{"overview":"cluster with exact count; allow select and zoom","regional":"principal labels with overlap control","local":"all visible city nodes selectable, details and valid routes"},
+  "required_counts":{"oldBaseline":{"1029":360,"1096":509},"proposalAdditionalPerScenario":100,"plannedMigrationTrunks":{"1029":68,"1096":70}},
+  "guards":["real active counts exported; never present proposals as integrated","no changes to saved state from a render","do not change geographic coordinates during visual-only patch","water/topology corrections isolated to separately tested data migration","use own faction writable permissions only"]
+}

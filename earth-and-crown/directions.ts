@@ -212,12 +212,12 @@ export function routePanel(scene:Scenario,grid:ReturnType<typeof createGrid>,cho
     c.lineCap='round';c.lineJoin='round'
     c.beginPath()
     for(const [x,y] of points)c.lineTo(l+x*s,t+y*s)
-    c.lineWidth=7;c.strokeStyle='#371e1d';c.stroke()
-    c.lineWidth=4;c.strokeStyle='#ffdb69';c.stroke()
+    c.lineWidth=7;c.strokeStyle='#ffffff';c.stroke()
+    c.lineWidth=4;c.strokeStyle='#0c74d9';c.stroke()
     for(const [i,[x,y]] of [points[0],points[points.length-1]].entries()){
       c.beginPath();c.arc(l+x*s,t+y*s,9,0,2*Math.PI)
-      c.fillStyle=i?'#a23f27':'#16685e';c.fill()
-      c.lineWidth=3;c.strokeStyle='#ffe298';c.stroke()
+      c.fillStyle=i?'#dd6147':'#14738f';c.fill()
+      c.lineWidth=3;c.strokeStyle='#ffffff';c.stroke()
     }
     c.restore()
   }

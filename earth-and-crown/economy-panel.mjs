@@ -1,4 +1,5 @@
 import {departments} from './departments.mjs'
+import {actionPanels} from './action-panels.mjs'
 import {researchPanel} from './research-panel.mjs'
 import inputs from './content/v7/production.json' with {type:'json'}
 const money=n=>(n/100).toFixed(2)
@@ -39,15 +40,20 @@ export function economyPanel(orders,label,changed){
     const out=orders.submit(orders.operation(kind,data))
     if(out.accepted)changed()
     note.textContent=out.accepted?'回执 '+out.receipt.revision+' · '+out.receipt.status:
-      ({NO_RIGHT:'无调度权',LOCKED:'本回合已锁定',NO_STOCK:'库存不足',CORRUPT:'请核对输入'}[out.reason]??out.reason)
+      ({NO_RIGHT:'无调度权',LOCKED:'本回合已锁定',NO_STOCK:'库存不足',CORRUPT:'请核对输入',STALE:'状态已变化，请重新选择',UNSUPPORTED:'此命令不可用'}[out.reason]??out.reason)
   }
   const research=researchPanel({body,label,send,render,locked:()=>orders.view().locked})
+  const panels=actionPanels({body,tabs:el('domain-tabs'),mode,citySelect:el('book-city'),orders,label,send,render,choices})
   function render(){
+    panels.clear()
     body.replaceChildren()
     note.textContent=''
     if(!section.open||!c?.workforce)return
     const city=c.id
-    if(orders.view().crisis)mode.value='events'
+    const status=orders.view()
+    if(status.crisis)mode.value='events'
+    body.dataset.mode=mode.value
+    panels.show(city,a,status)
     const view=(query={})=>orders.economy(city,mode.value,query)
     if(['research','national'].includes(mode.value))research(orders.economy(city,'research'),a.treasury,mode.value==='national')
     if(departments[mode.value]) {
@@ -205,7 +211,10 @@ export function economyPanel(orders,label,changed){
   section.open=false
   mode.value='people'
   return (accounts,row)=>{
-    if(c?.id!==row.id)plot=edge=undefined
+    if(c?.id!==row.id){
+      plot=edge=undefined
+      choices.group=choices.role=choices.officer=undefined
+    }
     a=accounts;c=row
     section.hidden=!c.workforce
     render()

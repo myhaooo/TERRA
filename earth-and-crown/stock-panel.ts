@@ -79,6 +79,7 @@ export function stockPanel(scenario:Scenario,restored?:Orders){
     if(!result.accepted){el('stock-result').textContent=refusal[result.reason]??'预留失败，库存未变。';return}
     save()
     refresh()
+    document.dispatchEvent(new Event('economy-updated'))
     const s=orders.view()
     el('stock-result').textContent='回执 '+result.receipt.revision+' · '+(result.replayed?'已处理过，未重复记账。':r.kind==='Withdraw'?'已撤回，可用 '+s.free+' 份。':r.kind==='Lock'?'锁定成功，尚未发运。':'已预留 '+s.pending+' 份，可用 '+s.free+' 份。')
   }
@@ -88,7 +89,7 @@ export function stockPanel(scenario:Scenario,restored?:Orders){
   button('seal').onclick=()=>apply(orders.request('Lock'))
   button('stock-open').onclick=()=>dialog.showModal()
   booksPanel(scenario,orders,()=>{save();refresh();document.dispatchEvent(new Event('economy-updated'))})
-  freightPanel(scenario,orders,()=>{save();refresh()})
+  freightPanel(scenario,orders,()=>{save();refresh();document.dispatchEvent(new Event('economy-updated'))})
   refresh()
   return {
     orders,turn:orders.view().turn,

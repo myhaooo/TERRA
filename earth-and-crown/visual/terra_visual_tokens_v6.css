@@ -1,0 +1,21 @@
+/* Additive theme only. Opt-in container; preserve existing input, state and IDs. */
+.terra-v6{
+ --terra-surface:#E8F3F7;--terra-panel:#FFFFFF;--terra-ink:#172F3C;--terra-muted:#526B78;
+ --terra-line:#A8C6D2;--terra-accent:#006D82;--terra-accent-soft:#D7EBF0;
+ --terra-pending:#795A00;--terra-pending-soft:#FFF3CD;--terra-danger:#A32531;--terra-danger-soft:#FCE9EA;
+ --terra-map-top:#E8F3F7;--terra-map-side:#B1D0DE;--terra-map-grid:#C7DCE5;
+ --terra-radius:2px;--terra-icon-size:22px;--terra-shadow:0 6px 18px rgb(32 65 80 / 10%);
+ background:var(--terra-surface);color:var(--terra-ink);
+}
+.terra-v6 .terra-card{background:var(--terra-panel);border:1px solid var(--terra-line);border-radius:var(--terra-radius);box-shadow:var(--terra-shadow)}
+.terra-v6 .terra-section-heading{background:var(--terra-ink);color:#fff;border-inline-start:5px solid var(--terra-accent);padding:.75rem 1rem;font-weight:700}
+.terra-v6 .terra-icon{display:inline-block;inline-size:var(--terra-icon-size);block-size:var(--terra-icon-size);vertical-align:middle;flex:none}
+.terra-v6 .terra-action{min-block-size:44px;min-inline-size:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.terra-v6 :is(button,a,input,[tabindex]):focus-visible{outline:2px solid var(--terra-accent);outline-offset:3px}
+.terra-v6 .terra-status[data-status="pending"]{color:var(--terra-pending);background:var(--terra-pending-soft)}
+.terra-v6 .terra-status[data-status="danger"]{color:var(--terra-danger);background:var(--terra-danger-soft)}
+.terra-v6 .terra-status[data-status="active"]{color:var(--terra-accent);background:var(--terra-accent-soft)}
+.terra-v6 .terra-cover{aspect-ratio:16/9;display:block;width:100%;object-fit:cover;background:#D7EBF0}
+.terra-v6 .terra-number{font-variant-numeric:tabular-nums}
+.terra-v6 .terra-marker[aria-selected="true"]{outline:2px solid var(--terra-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.terra-v6 .terra-marker,.terra-v6 .terra-action{animation:none!important;transition:none!important}}
