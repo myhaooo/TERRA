@@ -1,50 +1,71 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>泰拉：帝国时代</title>
-<link rel="stylesheet" href="/style.css"></head><body>
-<header>
-<div class="brand"><svg width="52" height="50" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="1.6">
-<path d="M8 15 19 24 28 11 37 24 48 15 42 34Q28 30 14 34ZM14 38Q28 34 42 38M16 28 28 18 40 28M28 1l3 4-3 4-3-4zM20 43l8 6 8-6"/><path fill="currentColor" d="M28 22l2 4-2 3-2-3zM4 10h4v4H4zM48 10h4v4h-4z"/></svg>
-<div>泰拉：帝国时代<small>TERRA · IMPERIAL ERA</small></div></div>
-<nav><button data-map="1029">四国战争 <i>1029</i></button><button data-map="1096">泰拉大陆 <i>1096</i></button></nav>
-<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" autocomplete="off" type="search" placeholder="搜索地点或旧称" aria-label="搜索地点或旧称"><div id="hits" hidden></div></div>
+<link rel="stylesheet" href="/style.css"></head><body class="terra-v6 terra-command-shell">
+<header class="top terra-command-topbar">
+  <div class="brand"><svg width="34" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path fill="#137fce" d="m1 10 17-10 17 10-5 3-12-7-12 7Zm0 4 5 3v8l9 5v6L1 28Zm34 0-5 3v8l-9 5v6l14-8Z"/><path fill="#172f47" d="m9 15 9-5 9 5-6 3v8l-3 2-3-2v-8z"/></svg><div>泰拉：帝国时代<small>TERRA / IMPERIAL ERA</small></div></div>
+  <div class="nation"><span id="crest"></span><strong id="country"></strong><span class="caret">⌄</span><select aria-label="选择国家" id="nation"></select></div>
+  <div class="meters">
+    <button data-panel="budget" title="财政预算"><i data-ic="funds"></i><span>国库<b id="funds">—</b></span></button>
+    <button data-panel="energy" title="仓储 · 能源"><i data-ic="energy"></i><span>能源<b id="power">—</b></span></button>
+    <button data-panel="people" title="人口与劳动力"><i data-ic="population"></i><span>人口<b id="residents">—</b></span></button>
+    <button data-panel="research"><i data-ic="science-slot"></i><span>科研槽<b id="science">—</b></span></button>
+    <button id="climate"><i data-ic="forecast"></i><span>预警<b id="sky">—</b></span></button>
+    <button id="forecast" hidden></button>
+  </div>
+  <div class="calendar"><time id="date"></time><button id="archives">国家档案</button></div>
 </header>
+<nav class="nav terra-command-nav" aria-label="国家操作台">
+  <div class="eras"><button data-map="1029">四国战争 <b>1029</b></button><button data-map="1096">泰拉大陆 <b>1096</b></button></div>
+  <div class="nav-pages">
+    <button data-panel="overview" class="active"><i data-ic="overview"></i>总览</button>
+    <button data-panel="budget" id="economy-open" aria-haspopup="dialog"><i data-ic="market"></i>经济</button>
+    <button data-panel="military"><i data-ic="military"></i>军事</button>
+    <button data-panel="focus"><i data-ic="policy"></i>国策</button>
+    <button data-panel="research"><i data-ic="research"></i>科研</button>
+    <button data-panel="diplomacy"><i data-ic="diplomacy"></i>外交</button>
+    <button data-panel="personnel"><i data-ic="officer"></i>人事</button>
+    <button data-panel="governance"><i data-ic="administration"></i>行政</button>
+    <button data-panel="events"><i data-ic="event"></i>事件<span id="story-count"></span></button>
+    <button data-panel="news"><i data-ic="newspaper"></i>报纸</button>
+  </div>
+  <button id="switch-level" aria-pressed="false" title="在基础信息与进阶数据之间切换"><i data-ic="filter"></i><span>基础</span></button>
+</nav>
 <main>
-<aside>
-<div class="nation">
-<div id="crest"><svg viewBox="0 0 56 64"><path d="M4 5Q16 7 28 2Q40 7 52 5V31Q51 48 28 61Q5 48 4 31Z" fill="var(--flag)" stroke="#ffdf9d" stroke-width="2"/>
-<path d="M9 10Q19 11 28 7Q37 11 47 10V31Q47 46 28 55Q9 46 9 31Z" fill="none" stroke="#ffdf9d"/>
-<path fill="#ffe3a1" d="M28 12Q17 22 26 31Q14 18 13 29Q13 35 20 34Q17 28 25 34H21V37H26Q25 41 20 42Q25 45 28 40Q31 45 36 42Q31 41 30 37H35V34H31Q39 28 36 34Q43 35 43 29Q42 18 30 31Q39 22 28 12Z"/></svg></div>
-<div><small>当前国家</small><strong id="country"></strong></div><span>⌄</span>
-<select aria-label="选择国家" id="nation"></select>
-</div>
-<div id="summary"></div>
-<section>
-<div class="section-title">地点档案</div>
-<div class="print"><canvas id="art" width="900" height="375"></canvas></div>
-<div class="title"><h1 id="city"></h1><span id="kind"></span></div>
-<div id="coords"></div><div id="rights"></div>
-<dl id="details"></dl>
-<button id="industry">产业与仓储</button>
-<button id="locate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></svg>定位此地</button>
-</section>
+<aside class="left" id="left">
+  <div class="cap"><h2>城市网络</h2><button id="search-open" title="搜索地点" aria-label="搜索地点"><i data-ic="search"></i></button></div>
+  <div class="search"><input id="query" autocomplete="off" type="search" placeholder="检索地点" aria-label="搜索地点或旧称"><div id="hits" hidden></div></div>
+  <div class="tabs"><button data-list="all" aria-pressed="true">本国</button><button data-list="mobile">移动城</button><button data-list="global">全图</button></div>
+  <div class="list-header"><span id="list-count"></span><button id="sort">人口 ↓</button></div>
+  <div id="towns"></div>
+  <div id="summary"></div>
 </aside>
 <div class="viewport">
-<canvas aria-label="战略地图，可拖动、缩放并点选城市" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - 0" id="map" tabindex="0"></canvas>
-<div class="start-bar"><time id="date"></time><button id="new-game" aria-haspopup="dialog">新建开局</button></div>
-<button id="forecast" hidden></button>
-<div id="turn-bar" hidden><span id="turn-info" aria-live="polite"></span><button id="report-open" hidden>查看评定</button><button id="economy-open" aria-haspopup="dialog">经济</button><button id="stock-open" aria-haspopup="dialog"></button><button id="advance">下一回合 →</button></div>
-<div class="compass"><svg width="82" height="96" viewBox="-48 -61 96 110" fill="none" stroke="currentColor"><text x="-5" y="-44" font-family="Georgia" font-size="15" fill="currentColor" stroke="none">N</text><circle r="32"/><circle r="28" stroke-width="4" stroke-dasharray="1 3"/><circle r="21"/>
-<path id="point" d="M0 -41L7 -7 0 0 -7 -7Z" fill="#f5e7bb"/><path id="shade" d="M0 -41L7 -7 0 0Z" fill="currentColor"/><g id="rays"><use href="#point"/><use href="#shade"/></g>
-<use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(270)"/><circle r="4" fill="#ead399"/></svg></div>
-<button id="trace" hidden></button>
-<div id="cell" hidden></div>
-<div id="hint" hidden></div>
-<div class="controls"><button id="plus" aria-label="放大">+</button><output></output><button id="minus" aria-label="缩小">−</button><button title="全图" aria-label="全图" id="reset"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div>
-<div id="error" role="alert" hidden></div>
+  <canvas aria-label="战略地图，可拖动、缩放并点选城市" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - 0" id="map" tabindex="0"></canvas>
+  <div class="mapbar glass"><button id="town-toggle" title="城市列表"><i data-ic="city"></i></button><button data-layer="realm" aria-pressed="true">政区</button><button data-layer="terrain">地形</button><button data-layer="move">迁城</button><button id="layers" title="资源图层及矿区"><i data-ic="layers"></i>图层</button></div>
+  <button id="routes" class="glass"><i data-ic="route"></i>路线</button>
+  <button id="trace" hidden></button><div id="cell" hidden></div><div id="hint" hidden></div>
+  <div class="controls glass"><button id="plus" aria-label="放大"><i data-ic="zoom-in"></i></button><output></output><button id="minus" aria-label="缩小"><i data-ic="zoom-out"></i></button><button title="全图" aria-label="全图" id="reset"><i data-ic="reset-view"></i></button></div>
+  <div class="key glass" id="map-key"></div>
+  <button id="detail-toggle" class="glass"><i data-ic="info"></i>城市详情</button>
+  <div id="error" role="alert" hidden></div>
 </div>
+<aside class="right" id="right">
+  <div class="cap"><h2>地点情报</h2><button id="locate" title="居中定位"><i data-ic="location"></i>定位</button><button id="collapse-detail" aria-label="收起情报">×</button></div>
+  <div class="print"><canvas id="art" width="720" height="270"></canvas><div class="overlay"><h1 id="city"></h1><span id="kind"></span></div></div>
+  <section class="brief"><div id="identity"></div><div id="coords" class="precision"></div><div id="rights" class="precision"></div><dl id="details"></dl><button id="industry"><i data-ic="factory"></i>产业与仓储<span>›</span></button></section>
+  <section class="brief" id="move-card"></section>
+  <section class="brief" id="concerns"></section>
+</aside>
 </main>
-<footer><b id="count"></b><button id="layers">图层</button><button id="routes" aria-haspopup="dialog">路线</button><button id="files" aria-haspopup="dialog">战役存档</button><button id="archives" aria-haspopup="dialog">国家档案</button><span>♜　国家驻地　 ●　城市　 ┄　道路</span><em>拖动平移　 /　 滚轮缩放　 /　 点选城市</em></footer>
+<footer class="bottom terra-command-footer">
+  <div class="savebox"><button id="files"><i data-ic="save"></i>战役存档</button><button id="new-game" aria-haspopup="dialog">新建开局</button></div>
+  <div id="count"></div>
+  <button id="orders" data-panel="orders"><i data-ic="order"></i>指令队列<span></span></button>
+  <div id="turn-bar" hidden><button id="stock-open" aria-haspopup="dialog"></button><button id="report-open" hidden>查看评定</button><span id="turn-info" aria-live="polite"></span><button id="advance" class="primary">下一回合 <span>→</span></button></div>
+  <div id="lobby"><span>开局预览</span><button id="play" class="primary">选择阵营 →</button></div>
+</footer>
+<dialog id="desk-modal" aria-labelledby="desk-title"><div class="dlg-head"><h2 id="desk-title"></h2><form method="dialog"><button aria-label="关闭">×</button></form></div><div id="desk-tabs"></div><div id="desk-body"></div><p id="desk-status" role="status"></p></dialog>
 <dialog class="sheet" id="weather-panel" aria-label="气象与灾害">
 <h2>气象与灾害</h2>
 <div id="season"></div><div id="warnings"></div><p id="heating"></p><div id="damage"></div>
@@ -113,10 +134,10 @@
   <form method="dialog"><button autofocus>返回地图</button></form>
 </dialog>
 <dialog id="books" class="sheet" aria-label="城市账本">
-  <h2>城市账本</h2>
+  <h2>国家事务</h2><form method="dialog" class="close"><button aria-label="关闭">×</button></form>
   <div id="book-top"></div>
   <label>账户<select id="book-city"></select></label>
-  <p id="book-town"></p>
+  <p id="book-town"></p><p id="book-context" hidden></p>
   <details open id="book-stock"><summary>仓储明细</summary>
     <div id="book-items"></div>
     <p id="book-total"></p><div id="book-trace"></div>
@@ -129,8 +150,8 @@
     <div class="book-pair"><label>人数<input id="workers" type="number" min="1" step="1" value="1"></label><button id="job-submit">确认</button></div>
     <p id="job-quote"></p><div id="job-result" role="status"></div>
   </details>
-  <details id="economics"><summary>人口、经济与科研</summary>
-    <select id="econ-mode" aria-label="经济事务"><option value="people">迁徙与安置</option><option value="gather">采集与诊疗</option><option value="market">地方价格</option><option value="budget">财政与债券</option><option value="trade">贸易与托管</option><option value="build">勘址与建设</option><option value="produce">工厂排产</option><option value="research">科研与研究槽</option><option value="national">国家专研</option><option value="purchase">采购与装备</option><option value="events">事件与决策</option><option value="review">阶段评定与续局</option><option value="historic">历史与海岸</option><option value="officers">军官任免与成长</option><option value="towers">特色兵种与塔网</option><option value="aviation">工事与低空行动</option><option value="logistics">军需与卫勤</option><option value="combat">交战与伤亡</option><option value="maneuver">军令与侦察</option><option value="forces">编组与军械</option><option value="war">同盟与战争</option><option value="bargain">外交博弈</option><option value="foreign">双边外交</option><option value="focus">国家路线</option><option value="policy">国内政策</option><option value="council">政治点与议事</option><option value="fieldTasks">地方事务与军报</option></select>
+  <details id="economics"><summary>国家事务</summary>
+    <div id="domain-tabs"></div><select id="econ-mode" aria-label="全部国家事务"><option value="formation">军事编制</option><option value="appointments">人事档案</option><option value="tree">国策树</option><option value="people">迁徙与安置</option><option value="gather">采集与诊疗</option><option value="market">地方价格</option><option value="budget">财政与债券</option><option value="trade">贸易与托管</option><option value="build">勘址与建设</option><option value="produce">工厂排产</option><option value="research">科研与研究槽</option><option value="national">国家专研</option><option value="purchase">采购与装备</option><option value="events">事件与决策</option><option value="review">阶段评定与续局</option><option value="historic">历史与海岸</option><option value="officers">军官任免与成长</option><option value="towers">特色兵种与塔网</option><option value="aviation">工事与低空行动</option><option value="logistics">军需与卫勤</option><option value="combat">交战与伤亡</option><option value="maneuver">军令与侦察</option><option value="forces">编组与军械</option><option value="war">同盟与战争</option><option value="bargain">外交博弈</option><option value="foreign">双边外交</option><option value="focus">国家路线</option><option value="policy">国内政策</option><option value="council">政治点与议事</option><option value="fieldTasks">地方事务与军报</option></select>
     <div id="econ-body"></div><div id="econ-note" role="status"></div>
   </details>
   <button id="books-next">推进一回合</button>
@@ -162,10 +183,10 @@
   <h2 id="setup-title" class="section-title">新建开局</h2>
   <div id="scenarios" role="group" aria-label="选择剧本"></div>
   <label for="actor">选择国家 <span id="available"></span></label>
-  <select id="actor"></select>
+  <div id="nation-grid"></div><select id="actor"></select>
   <details id="seed-details"><summary>战役种子</summary><input id="scenario-seed" type="number" min="0" step="1" aria-label="战役种子"></details>
   <div class="start-preview">
-    <canvas id="portrait" width="900" height="375" aria-hidden="true"></canvas>
+    <canvas id="portrait" width="900" height="340" aria-hidden="true"></canvas>
     <div id="preview" hidden>
       <strong id="capital"></strong>
       <span id="overview"></span>

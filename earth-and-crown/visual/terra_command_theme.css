@@ -1,0 +1,40 @@
+/* Apply only by adding the .terra-v6 .terra-command-shell classes to actual components.
+ * No selectors outside that scope; this is not a substitute for real command binding. */
+.terra-v6.terra-command-shell {
+  font-family: "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height: 1.45;
+  min-width: 0;
+  background: var(--terra-surface);
+  color: var(--terra-ink);
+}
+.terra-v6 .terra-command-topbar, .terra-v6 .terra-command-footer {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;
+  background:var(--terra-panel); border:1px solid var(--terra-line); padding:.5rem .75rem;
+}
+.terra-v6 .terra-command-nav {
+  display:flex; gap:.25rem; overflow-x:auto; scrollbar-width:thin;
+  background:var(--terra-ink); color:white; padding:.35rem;
+}
+.terra-v6 .terra-command-nav .terra-action {white-space:nowrap; flex:0 0 auto; padding:.45rem .75rem}
+.terra-v6 .terra-command-nav [aria-current="page"] {background:var(--terra-accent); color:white}
+.terra-v6 .terra-command-grid {display:grid;grid-template-columns:minmax(12rem,20%) minmax(0,1fr) minmax(14rem,24%);gap:.65rem;min-height:0}
+.terra-v6 .terra-city-list,.terra-v6 .terra-detail-panel {min-width:0;overflow:auto;background:var(--terra-panel);border:1px solid var(--terra-line)}
+.terra-v6 .terra-map-pane{min-width:0;min-height:24rem;position:relative;background:var(--terra-map-top);border:1px solid var(--terra-line)}
+.terra-v6 .terra-map-controls {display:flex;flex-wrap:wrap;gap:.3rem;background:var(--terra-panel);padding:.35rem}
+.terra-v6 .terra-command-card{background:var(--terra-panel);border:1px solid var(--terra-line);padding:.7rem;min-width:0}
+.terra-v6 .terra-metric {font-variant-numeric:tabular-nums;white-space:nowrap}
+.terra-v6 .terra-text-button {min-width:44px;min-height:44px; padding:.4rem .75rem}
+.terra-v6 .terra-command-nav button:disabled {opacity:.55}
+.terra-v6 .terra-map-marker {color:var(--terra-accent); background:var(--terra-panel);border:1px solid var(--terra-line)}
+.terra-v6 .terra-map-marker[data-state="moving"]{border-style:dashed;color:var(--terra-accent)}
+.terra-v6 .terra-map-marker[data-state="blocked"]{color:var(--terra-danger);border-color:var(--terra-danger)}
+.terra-v6 .terra-map-marker[aria-selected="true"] {outline:2px solid var(--terra-accent);outline-offset:2px}
+@media(max-width:950px){
+  .terra-v6 .terra-command-grid{grid-template-columns:minmax(0,1fr) minmax(14rem,34%)}
+  .terra-v6 .terra-city-list{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .terra-v6 .terra-command-grid{display:flex;flex-direction:column}
+  .terra-v6 .terra-map-pane{min-height:18rem}
+  .terra-v6 .terra-command-nav{position:sticky;top:0;z-index:2}
+}

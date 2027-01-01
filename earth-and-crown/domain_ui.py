@@ -467,7 +467,7 @@ if card=='T085':
     advance(1)
     check('当前运量 8')
     click('#locate-A13-B3')
-    assert get('#city')=='凡尔登'
+    assert get('#city')=='瓦莱讷大桥'
     ok(card)
 if card=='T086':
     from playtest import save,reload_latest
@@ -1404,6 +1404,8 @@ elif card=='T122':
     atlas_data=json.loads(Path('atlas.json').read_text(encoding='utf-8'))
     def city_info(year,cid):
         return next(c for c in atlas_data[str(year)]['cities'] if c['id']==cid)
+    def stock_button():
+        return '#stock-open' if p.is_visible('#stock-open') else '#orders'
     def dbg():
         return p.evaluate('()=>window.__terraMapDebug')
     def hex_screen(col,row):
@@ -1447,8 +1449,8 @@ elif card=='T122':
         for open_fn,dlg in [
             (lambda:p.click('#layers'),'#layer-panel'),
             (lambda:p.click('#routes'),'#planner'),
-            (lambda:p.click('#stock-open'),'#stock-panel'),
-            (lambda:(p.click('#stock-open'),p.click('#freight-open')),'#freight'),
+            (lambda:p.click(stock_button()),'#stock-panel'),
+            (lambda:(p.click(stock_button()),p.click('#freight-open')),'#freight'),
             (lambda:p.click('#economy-open'),'#books'),
         ]:
             open_fn()
@@ -1456,7 +1458,7 @@ elif card=='T122':
             assert p.evaluate(f'()=>{{const d=document.querySelector("{dlg}");return d.scrollWidth<=d.clientWidth+1}}'),f'{dlg} horizontal overflow at {vw}x{vh}'
             p.keyboard.press('Escape')
         # Trigger #trace via freight preview on this viewport too
-        p.click('#stock-open');p.click('#freight-open')
+        p.click(stock_button());p.click('#freight-open')
         if not p.is_visible('#origin'):p.click('#transfer summary')
         p.select_option('#origin','G1');p.select_option('#destination','G18')
         p.click('#freight-map')
@@ -1471,7 +1473,10 @@ elif card=='T122':
     assert p.get_attribute('#map','tabindex')=='0'
     # Focus map and test keyboard pan & zoom
     p.eval_on_selector('#map','m=>m.focus()')
+    # The new camera initially centers the capital. Exercise the same world baseline.
+    p.keyboard.press('0')
     d0=dbg()
+    assert abs(d0['zoom']-1)<1e-6
     p.keyboard.press('ArrowRight');p.keyboard.press('ArrowDown')
     d1=dbg()
     assert d1['cx']>d0['cx'] and d1['cy']>d0['cy'],(d0,d1)
@@ -1513,6 +1518,8 @@ elif card=='T122':
 
     # Touch long-press (>= 460ms) inspect without opening dialog or shifting camera or double-firing tap
     verdun=city_info(1029,'B3')
+    assert verdun['placeId']=='A_B3' and verdun['name']=='凡尔登'
+    bridge_name='瓦莱讷大桥'
     vx,vy=hex_screen(verdun['col'],verdun['row'])
     cam_before=dbg()
     city_before=get('#city')
@@ -1520,7 +1527,7 @@ elif card=='T122':
     p.wait_for_timeout(540)
     assert not p.evaluate('()=>!!document.querySelector("dialog[open]")')
     assert p.is_visible('#cell') and get('#cell').startswith(f"{verdun['col']} , {verdun['row']} ")
-    assert p.is_visible('#hint') and verdun['name'] in get('#hint')
+    assert p.is_visible('#hint') and bridge_name in get('#hint')
     assert get('#city')==city_before
     cam_after=dbg()
     assert abs(cam_after['cx']-cam_before['cx'])<1e-6 and abs(cam_after['cy']-cam_before['cy'])<1e-6 and abs(cam_after['zoom']-cam_before['zoom'])<1e-6
@@ -1529,7 +1536,7 @@ elif card=='T122':
     # Verify normal tap does select city
     send_touch('pointerdown',vx,vy,pid=32,primary=True)
     send_touch('pointerup',vx,vy,pid=32,primary=True)
-    assert get('#city')==verdun['name']
+    assert get('#city')==bridge_name
 
     # Continuous zoom (1.0 -> 2.37 -> 6.84 -> 14.2) hit-testing & label non-overlap
     import math
@@ -1602,7 +1609,7 @@ elif card=='T122':
     p.click('#routes');p.select_option('#from','G1');p.select_option('#to','G18');p.click('#follow')
     p.wait_for_selector('#trace:not([hidden])')
     assert p.get_attribute('#trace','data-source') is None
-    p.click('#stock-open');p.click('#freight-open')
+    p.click(stock_button());p.click('#freight-open')
     if not p.is_visible('#origin'):p.click('#transfer summary')
     p.select_option('#origin','G1');p.select_option('#destination','G18')
     p.click('#freight-map')
@@ -1631,9 +1638,12 @@ elif card=='T122':
     # inspect city -> select route -> submit order -> cancel/withdraw order -> submit shipment -> save & reload!
     for year,actor,c_from,c_to,target_name in [(1029,'GAU','G1','G18','圣洛'),(1096,'URS','URS01','URS05','图利斯卡亚')]:
         run('domain-ui')
-        if year==1096:change_map(1096)
-        p.click('#new-game');p.select_option('#actor',actor);p.click('#begin')
+        p.click('#new-game')
+        p.click('#scenarios button:nth-child('+('1' if year==1029 else '2')+')')
+        p.click('#nation-grid [data-actor='+actor+']')
+        p.click('#begin')
         dest=city_info(year,c_to)
+        if not p.is_visible('#query'):p.click('#town-toggle')
         p.fill('#query',target_name);p.press('#query','Enter')
         assert get('#city')==target_name
         dx,dy=hex_screen(dest['col'],dest['row'])
@@ -1645,7 +1655,7 @@ elif card=='T122':
         p.click('#follow')
         assert p.is_visible('#trace') and target_name in get('#trace')
         p.click('#trace');p.click('#erase')
-        p.click('#stock-open')
+        p.click(stock_button())
         p.click('#reserve');assert get('#held')=='12'
         p.click('#release');assert get('#held')=='0'
         p.click('#freight-open')
@@ -1656,7 +1666,7 @@ elif card=='T122':
         p.reload()
         reload_latest()
         assert get('#city')==target_name
-        freight()
+        p.click(stock_button());p.click('#freight-open')
         assert '在途 1' in get('#freight-summary')
         p.click('#freight-close')
         check_labels_no_overlap(f'e2e-{year}')

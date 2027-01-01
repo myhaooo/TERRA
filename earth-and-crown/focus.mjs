@@ -1,3 +1,4 @@
+import {candidates,checkCharter,startCharter,cancelCharter,charterTurn,charterView} from './gaul-charter.mjs'
 import nodes from './content/v7/focus.json' with {type:'json'}
 import {calendarAt} from './turns.ts'
 import {focusEligibility} from './vendor/dot/government.mjs'
@@ -28,12 +29,13 @@ export function validateFocus(rows){
   rows.forEach(visit)
   return byId
 }
-const lookup=validateFocus(nodes)
+const catalog=[...nodes,...candidates]
+const lookup=validateFocus(catalog)
 function reason(s,r,turn){
   const g=s.civic.gov
   if(r?.nation!==g.nation)return '非本国国策'
   const year=calendarAt(s.epoch,turn).date[0]
-  const v=focusEligibility(g,nodes,r.id,year)
+  const v=focusEligibility(g,catalog,r.id,year)
   if(v.allowed)return ''
   if(g.completed.includes(r.id))return '已完成'
   if(year<r.minYear)return '限 '+r.minYear+' 年起'
@@ -41,9 +43,10 @@ function reason(s,r,turn){
   if(v.anyMissing)return '任一前置 '+r.anyOf.join(' 或 ')
   return '需完成 '+v.missing.join('、')
 }
-function order(s,{action,id}){
+function order(s,{action,id,city}){
   const g=s.civic.gov,r=lookup.get(id)
   if(action==='cancel'&&g.focus?.id===id&&g.focus){
+    if(r?.binding)return cancelCharter(s,r)
     const credit=Math.min(200-g.pp,Math.max(0,refund(g.focus,s.turn)))
     g.pp+=credit
     g.focus=null
@@ -53,6 +56,7 @@ function order(s,{action,id}){
   const why=reason(s,r,s.turn)
   if(why)throw Error(why)
   if(g.pp<r.pp)throw Error('政治点不足')
+  if(r.binding)return startCharter(s,r,city)
   g.pp-=r.pp
   g.focus={id,start:s.turn,end:s.turn+r.turns,cost:r.pp}
   return '推行 '+r.name+' · 支付 '+r.pp+' 点'
@@ -85,7 +89,8 @@ function after(s){
   for(const receipt of g.reports??[]){
     receipt.deliveries=receipt.deliveries.map(d=>d.status==='待仓位'?deliver(s,receipt.id,d.key,d.n):d)
   }
-  if(!p||turn<p.end)return
+  if(g.charter||p&&lookup.get(p.id)?.binding)charterTurn(s)
+  if(!p||lookup.get(p.id)?.binding||turn<p.end)return
   const r=lookup.get(p.id)
   p.reason=reason(s,r,turn)
   if(p.reason)return
@@ -105,9 +110,12 @@ function after(s){
   g.reports.push({id:p.id,turn,paid:p.cost,credited:g.pp-before,deliveries,applied})
   g.focus=null
 }
-export const focus={order,after,view(s){
-  const g=s.civic.gov
-  return {pp:g.pp,current:g.focus,reports:g.reports??[],rows:nodes.filter(r=>r.nation===g.nation).map(r=>({
-    ...r,reason:reason(s,r,s.turn)||(g.focus?'国策槽已占用':g.pp<r.pp?'政治点不足':'')
-  }))}
+export const focus={order,after,view(s,city,query={}){
+  const g=s.civic.gov,extended=query.catalog==='v10'&&s.map===1029&&g.nation==='GAU'
+  const rows=(extended?catalog:nodes).filter(r=>r.nation===g.nation).map(r=>{
+    const why=reason(s,r,s.turn)||(g.focus?'国策槽已占用':g.pp<r.pp?'政治点不足':'')
+    const blocked=r.binding==='UNBOUND'
+    return {...r,reason:blocked?r.implementation:why||(r.binding?checkCharter(s,r,city):'')}
+  })
+  return {pp:g.pp,current:g.focus,reports:g.reports??[],rows,...(extended?charterView(s):{})}
 }}

@@ -11,12 +11,12 @@ export function weatherPanel(orders:()=>Orders|undefined,map:()=>number,chosen:(
     changed=!!(next?.events.length||sky?.events.length)
     sky=next
     opener.hidden=!sky
-    if(sky)opener.textContent=sky.season+' '+sky.temperature+'℃ · '+(sky.events.length?'预警 '+sky.events.length:'气象')
+    if(sky)opener.textContent=sky.season+' '+sky.temperature.toFixed(1)+' °C · '+(sky.events.length?'预警 '+sky.events.length:'气象')
   }
   opener.onclick=()=>{
     if(!sky)return
     const id=chosen(),heat=sky.heating[id]
-    el('season').textContent=sky.season+' · '+sky.temperature+'℃ · 积雪 '+sky.snow+' 厘米 · 供暖不足累计稳定损失 '+sky.cold+' · 占床 '+sky.beds
+    el('season').textContent=sky.season+' · '+sky.temperature.toFixed(1)+' °C · 积雪 '+sky.snow+' 厘米 · 供暖不足累计稳定损失 '+sky.cold+' · 占床 '+sky.beds
     const alerts=el('warnings')
     alerts.textContent=sky.events.length?'':'未来'+(sky.warning===3?'三':sky.warning)+'回合暂未发现灾害。'
     for(const e of sky.events){
